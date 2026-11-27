@@ -12,5 +12,7 @@
   },
   "indexing": {
     "searchMinScore": 0.2,
+    "searchMaxResults": 100,
+    "embeddingBatchSize": 100,
   },
 }
