@@ -6,5 +6,12 @@
   "[yml]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": true
-  }
+  },
+  "git.confirmSync": false,
+  "git.enableSmartCommit": true,
+  "kilo-code.new.showTaskTimeline": false,
+  "diffEditor.hideUnchangedRegions.enabled": true,
+  "scm.repositories.selectionMode": "single",
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+  "kilo-code.new.autocomplete.enableAutoTrigger": false
 }
