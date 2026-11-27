@@ -8,15 +8,15 @@
 # ============================================================
 
 set -euo pipefail
-
-REPO="mbadrudin170-jpg/apk_scope"
-WORKFLOW_FILE="build-apk.yml"
+ROOT="apk_scope"
+REPO="mbadrudin170-jpg/$ROOT"
+WORKFLOW_FILE="build-apk-dev.yml"
 REF="main"
-ARTIFACT="app-release-apk"   # samakan dengan 'name' di step upload-artifact
+ARTIFACT="apk-development-arm64"   # samakan dengan 'name' di step upload-artifact
 
-# Pastikan output masuk ke folder repo admin_wifi, bukan cwd pemanggil
+# Pastikan output masuk ke folder repo, bukan cwd pemanggil
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_DIR="$(cd "$SCRIPT_DIR/../admin_wifi" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 OUTPUT_DIR="$PROJECT_DIR/apk"
 
 latest_run_id() {
