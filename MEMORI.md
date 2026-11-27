@@ -1,0 +1,22 @@
+# Memori Proyek
+
+## Ringkasan
+APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server self-hosted). Backend FastAPI + MobSF, client React Native Expo. Status: MVP backend+client dasar; library/framework detector, code explorer, native/security analyzer belum diimplementasikan.
+
+## Keputusan
+- [2026-11-27] SQLite dan filesystem untuk tahap awal — prinsip biaya rendah, tanpa PostgreSQL/Redis/object storage.
+
+## Konvensi
+- [2026-11-27] Selalu gunakan bahasa Indonesia dalam komunikasi dan pesan commit.
+
+## Batasan
+- [2026-11-27] APK adalah input tidak tepercaya; analisis harus terisolasi dengan batas resource.
+
+## Bug dan Perbaikan
+Belum ada.
+
+## Konfigurasi
+- [2026-11-27] Memori proyek disimpan di `docs/MEMORI.md`; skill `memori-proyek` mengaturnya.
+
+## Referensi
+- [2026-11-27] Expo docs — https://docs.expo.dev/
