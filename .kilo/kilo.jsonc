@@ -10,4 +10,7 @@
     "enabled": true,
     "maxAgeDays": 7,
   },
+  "indexing": {
+    "searchMinScore": 0.2,
+  },
 }
