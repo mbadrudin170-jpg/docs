@@ -1,0 +1,13 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "commit_message": {
+    "prompt": "saya tidak bisa bahasa inggris jadi gunakan bahasa indonesia untuk pesan commitnya",
+  },
+  "instructions": [".agents/rules/kustom.md"],
+  "reasoning_display": "headline",
+  "terminal_command_display": "collapsed",
+  "retention": {
+    "enabled": true,
+    "maxAgeDays": 7,
+  },
+}
