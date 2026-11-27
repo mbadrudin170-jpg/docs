@@ -3,7 +3,11 @@
   "commit_message": {
     "prompt": "saya tidak bisa bahasa inggris jadi gunakan bahasa indonesia untuk pesan commitnya",
   },
-  "instructions": [".agents/rules/kustom.md", "docs/MEMORI.md"],
+  "instructions": [
+    ".agents/rules/kustom.md",
+    ".agents/rules/skill_index.md",
+    "docs/MEMORI.md",
+  ],
   "reasoning_display": "headline",
   "terminal_command_display": "collapsed",
   "retention": {

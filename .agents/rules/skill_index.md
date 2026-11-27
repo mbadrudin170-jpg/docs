@@ -1,0 +1,36 @@
+# Indeks Skill Proyek
+
+Aturan ini wajib dibaca bersama `.agents/rules/kustom.md` dan `docs/MEMORI.md`.
+
+## Tujuan
+
+Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dikenali dan dimuat. Jangan mengerjakan tugas yang sudah dicakup skill tanpa memuat skill tersebut terlebih dahulu.
+
+## Aturan wajib
+
+1. Sebelum bekerja, periksa daftar skill yang tersedia (`.agents/skills/*/SKILL.md`).
+2. Jika tugas menyentuh topik yang dicakup skill, muat skill tersebut dengan tool `skill` sebelum bertindak.
+3. Jangan menyalin isi skill ke aturan atau kode; rujuk dan muat skill.
+4. Jika skill tidak ada untuk topik yang dibutuhkan, pertimbangkan membuat skill baru (lihat pola skill yang ada).
+5. Setelah memuat skill, ikuti aturannya secara ketat; aturan skill mengalahkan asumsi umum.
+6. Perbarui indeks ini setiap ada skill baru atau perubahan pemicu skill.
+
+## Skill yang tersedia
+
+### memori-proyek
+- Path: `.agents/skills/memori-proyek/SKILL.md`
+- Pemicu: menemukan info berguna yang perlu dipertahankan antar sesi (keputusan, konvensi, batasan, root cause bug, konfigurasi, referensi).
+- Tindakan: perbarui `docs/MEMORI.md` secara aman, ringkas, dan tanpa duplikasi.
+- Rujukan: `docs/MEMORI.md` (dimuat otomatis via instructions).
+
+### penyiapan-workflow-android
+- Path: `.agents/skills/penyiapan-workflow-android/SKILL.md`
+- Pemicu: membuat/memperbaiki/menganalisis GitHub Actions dan build APK Android (Flutter atau React Native Expo), termasuk Expo Development Build, EAS, ABI, SDK, cache, artefak.
+- Tindakan: ikuti prosedur khusus framework; jangan mencampur Flutter dan Expo.
+
+## Menambah skill baru
+
+1. Buat direktori `.agents/skills/<slug>/` dan file `SKILL.md` dengan frontmatter `name` dan `description`.
+2. Tambahkan entri skill di bagian "Skill yang tersedia" pada file ini.
+3. Jika skill terkait memori/konteks lintas sesi, pastikan `docs/MEMORI.md` dan `.kilo/kilo.jsonc` (instructions) tetap konsisten.
+4. Jaga deskripsi skill singkat dan jelas agar mudah dikenali saat memilih skill.
