@@ -1,0 +1,1 @@
+selalu guanakn bahasa indonesia karena saya tidak bisa bahasa inggris.
