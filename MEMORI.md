@@ -13,7 +13,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-27] APK adalah input tidak tepercaya; analisis harus terisolasi dengan batas resource.
 
 ## Bug dan Perbaikan
-Belum ada.
+- [2026-11-27] Stray quote pada `InstalledAppsModule.kt` baris `"apkFiles" to ...map { ... },` menyebabkan kompilasi Kotlin gagal — hapus tanda kutip; judul section Permissions dipulihkan di `detail-apk.tsx`.
 
 ## Konfigurasi
 - [2026-11-27] Memori proyek disimpan di `docs/MEMORI.md`; skill `memori-proyek` mengaturnya.
