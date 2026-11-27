@@ -18,12 +18,14 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 ## Skill yang tersedia
 
 ### memori-proyek
+
 - Path: `.agents/skills/memori-proyek/SKILL.md`
 - Pemicu: menemukan info berguna yang perlu dipertahankan antar sesi (keputusan, konvensi, batasan, root cause bug, konfigurasi, referensi).
 - Tindakan: perbarui `docs/MEMORI.md` secara aman, ringkas, dan tanpa duplikasi.
 - Rujukan: `docs/MEMORI.md` (dimuat otomatis via instructions).
 
 ### penyiapan-workflow-android
+
 - Path: `.agents/skills/penyiapan-workflow-android/SKILL.md`
 - Pemicu: membuat/memperbaiki/menganalisis GitHub Actions dan build APK Android (Flutter atau React Native Expo), termasuk Expo Development Build, EAS, ABI, SDK, cache, artefak.
 - Tindakan: ikuti prosedur khusus framework; jangan mencampur Flutter dan Expo.
