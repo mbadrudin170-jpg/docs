@@ -11,16 +11,19 @@ tampil_homepage=0
 tampil_repository=0
 tampil_skor=0
 tampil_likes=0
-tampil_download=0
+tampil_download=1
 tampil_tags=0
-tampil_tanggal=0
+tampil_tanggal=1
 
 # Filter platform (1/0)
-filter_web=1
+filter_web=0
 filter_android=0
 filter_ios=0
 
-pages=10
+# Urutan output: relevance, nama, versi, tanggal, likes, skor, download
+sort_by=download
+
+pages=0
 query_args=()
 
 while [ $# -gt 0 ]; do
@@ -28,6 +31,10 @@ while [ $# -gt 0 ]; do
     --pages|--halaman|--page|-p)
       shift
       pages="${1:-0}"
+      ;;
+    --sort|--urut|--sort-by)
+      shift
+      sort_by="${1:-relevance}"
       ;;
     --nama) tampil_nama=1 ;;
     --no-nama) tampil_nama=0 ;;
@@ -130,163 +137,158 @@ if ! [[ "$pages" =~ ^[0-9]+$ ]] || [ "$pages" -lt 0 ]; then
 fi
 
 query="${query_args[*]}"
-search_query="$query"
-if [ "$filter_web" = "1" ]; then
-  search_query="$search_query platform:web"
-fi
-if [ "$filter_android" = "1" ]; then
-  search_query="$search_query platform:android"
-fi
-if [ "$filter_ios" = "1" ]; then
-  search_query="$search_query platform:ios"
-fi
-search_query="${search_query# }"
-encoded="$(python3 -c 'import urllib.parse,sys; print(urllib.parse.quote_plus(sys.argv[1]))' "$search_query")"
-url="https://pub.dev/packages?q=${encoded}"
 
-echo "Mencari paket: $search_query"
-echo "URL: $url"
-if [ "$pages" -gt 0 ]; then
-  echo "Jumlah halaman: $pages"
-else
-  echo "Jumlah halaman: semua"
-fi
+export QUERY="$query"
+export PAGES="$pages"
+export SORT_BY="$sort_by"
+export FILTER_WEB="$filter_web"
+export FILTER_ANDROID="$filter_android"
+export FILTER_IOS="$filter_ios"
+export TAMPIL_NAMA="$tampil_nama"
+export TAMPIL_VERSI="$tampil_versi"
+export TAMPIL_DESKRIPSI="$tampil_deskripsi"
+export TAMPIL_LINK="$tampil_link"
+export TAMPIL_HOMEPAGE="$tampil_homepage"
+export TAMPIL_REPOSITORY="$tampil_repository"
+export TAMPIL_SKOR="$tampil_skor"
+export TAMPIL_LIKES="$tampil_likes"
+export TAMPIL_DOWNLOAD="$tampil_download"
+export TAMPIL_TAGS="$tampil_tags"
+export TAMPIL_TANGGAL="$tampil_tanggal"
 
-export tampil_nama tampil_versi tampil_deskripsi tampil_link tampil_homepage tampil_repository tampil_skor tampil_likes tampil_download tampil_tags tampil_tanggal filter_web filter_android filter_ios
+python3 - <<'PY'
+import json
+import os
+import urllib.parse
+import urllib.request
+import webbrowser
 
-need_score=0
-if [ "$tampil_skor" = "1" ] || [ "$tampil_likes" = "1" ] || [ "$tampil_download" = "1" ] || [ "$tampil_tags" = "1" ]; then
-  need_score=1
-fi
+query = os.environ.get("QUERY", "").strip()
+pages = int(os.environ.get("PAGES", "0") or 0)
+sort_by = os.environ.get("SORT_BY", "relevance").lower()
 
-if command -v curl >/dev/null 2>&1; then
-  p=1
-  while true; do
-    if [ "$pages" -gt 0 ] && [ "$p" -gt "$pages" ]; then
-      break
-    fi
-    if [ "$p" -eq 1 ]; then
-      api_url="https://pub.dev/api/search?q=${encoded}"
-    else
-      api_url="https://pub.dev/api/search?q=${encoded}&page=${p}"
-    fi
-    json="$(curl -fsSL "$api_url" 2>/dev/null || true)"
-    if [ -z "${json:-}" ]; then
-      break
-    fi
-    names="$(printf '%s' "$json" | python3 -c 'import json,sys
-try:
-    data=json.load(sys.stdin)
-except Exception:
-    sys.exit(0)
-for item in data.get("packages", []):
-    print(item.get("package",""))
-')"
-    if [ -z "$names" ]; then
-      break
-    fi
-    while IFS= read -r name; do
-      [ -z "$name" ] && continue
-      need_detail=0
-      if [ "$tampil_versi" = "1" ] || [ "$tampil_deskripsi" = "1" ] || [ "$tampil_link" = "1" ] || [ "$tampil_homepage" = "1" ] || [ "$tampil_repository" = "1" ] || [ "$tampil_tanggal" = "1" ]; then
-        need_detail=1
-      fi
-      if [ "$need_detail" -eq 1 ] || [ "$need_score" -eq 1 ]; then
-        info="$(curl -fsSL "https://pub.dev/api/packages/${name}" 2>/dev/null || true)"
-        score_json=""
-        if [ "$need_score" -eq 1 ]; then
-          score_json="$(curl -fsSL "https://pub.dev/api/packages/${name}/score" 2>/dev/null || true)"
-        fi
-        if [ -n "$info" ]; then
-          info_file="$(mktemp)"
-          score_file="$(mktemp)"
-          printf '%s' "$info" > "$info_file"
-          printf '%s' "$score_json" > "$score_file"
-          PKG="$name" INFO_FILE="$info_file" SCORE_FILE="$score_file" python3 - <<'PY'
-import json, os
-name = os.environ["PKG"]
-try:
-    with open(os.environ["INFO_FILE"], "r", encoding="utf-8") as f:
-        data = json.load(f)
-except Exception:
-    print("-", name)
-    raise SystemExit(0)
-score = {}
-raw_score_path = os.environ.get("SCORE_FILE", "")
-if raw_score_path:
+filters = []
+if os.environ.get("FILTER_WEB") == "1":
+    filters.append("platform:web")
+if os.environ.get("FILTER_ANDROID") == "1":
+    filters.append("platform:android")
+if os.environ.get("FILTER_IOS") == "1":
+    filters.append("platform:ios")
+
+search_query = " ".join([query] + filters).strip()
+
+def t(key):
+    return os.environ.get(key, "0") == "1"
+
+def fetch_json(url):
     try:
-        with open(raw_score_path, "r", encoding="utf-8") as f:
-            score = json.load(f)
+        with urllib.request.urlopen(url, timeout=30) as response:
+            return json.load(response)
     except Exception:
-        score = {}
-latest = data.get("latest", {})
-version = latest.get("version", "")
-desc = latest.get("pubspec", {}).get("description", "")
-homepage = latest.get("pubspec", {}).get("homepage", "")
-repository = latest.get("pubspec", {}).get("repository", "")
-published = latest.get("published", "")
+        return None
 
-tn = os.environ.get("tampil_nama", "1") == "1"
-tv = os.environ.get("tampil_versi", "1") == "1"
-td = os.environ.get("tampil_deskripsi", "1") == "1"
-tl = os.environ.get("tampil_link", "1") == "1"
-th = os.environ.get("tampil_homepage", "0") == "1"
-tr = os.environ.get("tampil_repository", "0") == "1"
-ts = os.environ.get("tampil_skor", "0") == "1"
-tk = os.environ.get("tampil_likes", "0") == "1"
-tdl = os.environ.get("tampil_download", "0") == "1"
-tt = os.environ.get("tampil_tags", "0") == "1"
-tg = os.environ.get("tampil_tanggal", "0") == "1"
+# Ambil semua halaman hasil pencarian
+names = []
+p = 1
+while True:
+    if pages > 0 and p > pages:
+        break
+    url = "https://pub.dev/api/search?q=" + urllib.parse.quote_plus(search_query)
+    if p > 1:
+        url += "&page=" + str(p)
+    data = fetch_json(url)
+    if not data:
+        break
+    page_names = [x.get("package") for x in data.get("packages", []) if x.get("package")]
+    if not page_names:
+        break
+    names.extend(page_names)
+    p += 1
 
-line = ""
-if tn:
-    line += name
-if tv and version:
+url = "https://pub.dev/packages?q=" + urllib.parse.quote_plus(search_query)
+
+print("Mencari paket:", search_query)
+print("URL:", url)
+if pages > 0:
+    print("Jumlah halaman:", pages)
+else:
+    print("Jumlah halaman: semua")
+print("Urutan:", sort_by)
+
+need_detail = any(t(k) for k in ("TAMPIL_VERSI", "TAMPIL_DESKRIPSI", "TAMPIL_LINK", "TAMPIL_HOMEPAGE", "TAMPIL_REPOSITORY", "TAMPIL_TANGGAL"))
+need_score = any(t(k) for k in ("TAMPIL_SKOR", "TAMPIL_LIKES", "TAMPIL_DOWNLOAD", "TAMPIL_TAGS"))
+
+items = []
+for name in names:
+    item = {"name": name, "version": "", "desc": "", "homepage": "", "repository": "", "published": "", "score": {}}
+    if need_detail or need_score:
+        info = fetch_json("https://pub.dev/api/packages/" + name)
+        if info:
+            latest = info.get("latest", {})
+            item["version"] = latest.get("version", "")
+            item["desc"] = latest.get("pubspec", {}).get("description", "")
+            item["homepage"] = latest.get("pubspec", {}).get("homepage", "")
+            item["repository"] = latest.get("pubspec", {}).get("repository", "")
+            item["published"] = latest.get("published", "")
+        if need_score:
+            score = fetch_json("https://pub.dev/api/packages/" + name + "/score")
+            if score:
+                item["score"] = score
+    items.append(item)
+
+if sort_by == "nama":
+    items.sort(key=lambda x: x["name"].lower())
+elif sort_by == "versi":
+    items.sort(key=lambda x: x["version"], reverse=True)
+elif sort_by == "tanggal":
+    items.sort(key=lambda x: x["published"], reverse=True)
+elif sort_by == "likes":
+    items.sort(key=lambda x: x["score"].get("likeCount", 0), reverse=True)
+elif sort_by == "skor":
+    items.sort(key=lambda x: x["score"].get("grantedPoints", 0), reverse=True)
+elif sort_by == "download":
+    items.sort(key=lambda x: x["score"].get("downloadCount30Days", 0), reverse=True)
+
+for item in items:
+    name = item["name"]
+    line = ""
+    if t("TAMPIL_NAMA"):
+        line += name
+    if t("TAMPIL_VERSI") and item["version"]:
+        if line:
+            line += f" ({item['version']})"
+        else:
+            line += item["version"]
+    if t("TAMPIL_DESKRIPSI") and item["desc"]:
+        if line:
+            line += f" - {item['desc']}"
+        else:
+            line += item["desc"]
     if line:
-        line += f" ({version})"
-    else:
-        line += version
-if td and desc:
-    if line:
-        line += f" - {desc}"
-    else:
-        line += desc
-if line:
-    print("- " + line)
-if tl:
-    print(f"  Link: https://pub.dev/packages/{name}")
-if th and homepage:
-    print(f"  Homepage: {homepage}")
-if tr and repository:
-    print(f"  Repository: {repository}")
-if tg and published:
-    print(f"  Diperbarui: {published[:10]}")
-extra = []
-if ts and "grantedPoints" in score:
-    extra.append(f"Skor: {score.get('grantedPoints')}/{score.get('maxPoints')}")
-if tk and "likeCount" in score:
-    extra.append(f"Likes: {score.get('likeCount')}")
-if tdl and "downloadCount30Days" in score:
-    extra.append(f"Download 30 hari: {score.get('downloadCount30Days')}")
-if extra:
-    print("  " + " | ".join(extra))
-if tt and score.get("tags"):
-    print("  Tags: " + ", ".join(score.get("tags", [])))
+        print("- " + line)
+    if t("TAMPIL_LINK"):
+        print(f"  Link: https://pub.dev/packages/{name}")
+    if t("TAMPIL_HOMEPAGE") and item["homepage"]:
+        print(f"  Homepage: {item['homepage']}")
+    if t("TAMPIL_REPOSITORY") and item["repository"]:
+        print(f"  Repository: {item['repository']}")
+    if t("TAMPIL_TANGGAL") and item["published"]:
+        print(f"  Diperbarui: {item['published'][:10]}")
+    extra = []
+    score = item["score"]
+    if t("TAMPIL_SKOR") and "grantedPoints" in score:
+        extra.append(f"Skor: {score.get('grantedPoints')}/{score.get('maxPoints')}")
+    if t("TAMPIL_LIKES") and "likeCount" in score:
+        extra.append(f"Likes: {score.get('likeCount')}")
+    if t("TAMPIL_DOWNLOAD") and "downloadCount30Days" in score:
+        extra.append(f"Download 30 hari: {score.get('downloadCount30Days')}")
+    if extra:
+        print("  " + " | ".join(extra))
+    if t("TAMPIL_TAGS") and score.get("tags"):
+        print("  Tags: " + ", ".join(score.get("tags", [])))
+
+try:
+    webbrowser.open(url)
+except Exception:
+    pass
 PY
-          rm -f "$info_file" "$score_file"
-        else
-          if [ "$tampil_nama" = "1" ]; then
-            echo "- $name"
-          fi
-        fi
-      else
-        if [ "$tampil_nama" = "1" ]; then
-          echo "- $name"
-        fi
-      fi
-    done <<< "$names"
-    p=$((p+1))
-  done
-fi
-
-python3 -c 'import webbrowser,sys; webbrowser.open(sys.argv[1])' "$url" >/dev/null 2>&1 || true
