@@ -40,7 +40,13 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 
 - Path: `.agents/skills/pubspec-flutter/SKILL.md`
 - Pemicu: menambah, memperbarui, atau memeriksa dependensi di pubspec.yaml (runtime/dev, generator).
-- Tindakan: ikuti pola dependensi dan jalankan pub get/build_runner.
+- Tindakan: ikuti pola dependensi dan jalanan pub get/build_runner.
+
+### git-submodule
+
+- Path: `.agents/skills/git-submodule/SKILL.md`
+- Pemicu: membuat, memeriksa, memperbarui, sinkronisasi, atau menghapus git submodule (gitmodul), termasuk pointer commit dan status working tree.
+- Tindakan: ikuti prosedur submodule dan jaga konsistensi pointer commit.
 
 ## Menambah skill baru
 
