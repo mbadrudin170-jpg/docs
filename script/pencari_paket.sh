@@ -8,12 +8,12 @@ tampil_nama=1
 tampil_versi=1
 tampil_deskripsi=1
 tampil_link=1
-tampil_homepage=1
-tampil_repository=1
+tampil_homepage=0
+tampil_repository=
 tampil_skor=1
 tampil_likes=1
 tampil_download=1
-tampil_tags=1
+tampil_tags=0
 tampil_tanggal=1
 
 # Filter platform (1/0)
