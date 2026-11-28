@@ -14,5 +14,9 @@
   "terminal.integrated.enableMultiLinePasteWarning": "never",
   "kilo-code.new.autocomplete.enableAutoTrigger": false,
   "dart.flutterCreatePlatforms": ["android", "ios", "web"],
-  "git.confirmSync": false
+  "git.confirmSync": false,
+  "dart.flutterHotReloadOnSave": "allIfDirty",
+  "dart.hotReloadOnSave": "allIfDirty",
+  "dart.hotReloadProgress": "statusBar",
+  "dart.previewHotReloadOnSaveWatcher": true
 }
