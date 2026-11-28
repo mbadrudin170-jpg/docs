@@ -248,12 +248,13 @@ for name in names:
     if need_detail or need_score:
         info = fetch_json("https://pub.dev/api/packages/" + name)
         if info:
-            latest = info.get("latest", {})
-            item["version"] = latest.get("version", "")
-            item["desc"] = latest.get("pubspec", {}).get("description", "")
-            item["homepage"] = latest.get("pubspec", {}).get("homepage", "")
-            item["repository"] = latest.get("pubspec", {}).get("repository", "")
-            item["published"] = latest.get("published", "")
+            latest = info.get("latest", {}) or {}
+            item["version"] = latest.get("version") or ""
+            pubspec = latest.get("pubspec") or {}
+            item["desc"] = pubspec.get("description") or ""
+            item["homepage"] = pubspec.get("homepage") or ""
+            item["repository"] = pubspec.get("repository") or ""
+            item["published"] = latest.get("published") or ""
         if need_score:
             score = fetch_json("https://pub.dev/api/packages/" + name + "/score")
             if score:
@@ -278,17 +279,17 @@ for item in items:
 items = filtered_items
 
 if sort_by == "nama":
-    items.sort(key=lambda x: x["name"].lower())
+    items.sort(key=lambda x: (x.get("name") or "").lower())
 elif sort_by == "versi":
-    items.sort(key=lambda x: x["version"], reverse=True)
+    items.sort(key=lambda x: (x.get("version") or ""), reverse=True)
 elif sort_by == "tanggal":
-    items.sort(key=lambda x: x["published"], reverse=True)
+    items.sort(key=lambda x: (x.get("published") or ""), reverse=True)
 elif sort_by == "likes":
-    items.sort(key=lambda x: x["score"].get("likeCount", 0), reverse=True)
+    items.sort(key=lambda x: (x.get("score") or {}).get("likeCount") or 0, reverse=True)
 elif sort_by == "skor":
-    items.sort(key=lambda x: x["score"].get("grantedPoints", 0), reverse=True)
+    items.sort(key=lambda x: (x.get("score") or {}).get("grantedPoints") or 0, reverse=True)
 elif sort_by == "download":
-    items.sort(key=lambda x: x["score"].get("downloadCount30Days", 0), reverse=True)
+    items.sort(key=lambda x: (x.get("score") or {}).get("downloadCount30Days") or 0, reverse=True)
 
 for item in items:
     name = item["name"]
@@ -315,14 +316,14 @@ for item in items:
         print(f"  Repository: {item['repository']}")
     if t("TAMPIL_TANGGAL") and item["published"]:
         print(f"  Diperbarui: {item['published'][:10]}")
+    score = item["score"] or {}
     extra = []
-    score = item["score"]
     if t("TAMPIL_SKOR") and "grantedPoints" in score:
-        extra.append(f"Skor: {score.get('grantedPoints')}/{score.get('maxPoints')}")
+        extra.append(f"Skor: {score.get('grantedPoints') or 0}/{score.get('maxPoints') or 0}")
     if t("TAMPIL_LIKES") and "likeCount" in score:
-        extra.append(f"Likes: {score.get('likeCount')}")
+        extra.append(f"Likes: {score.get('likeCount') or 0}")
     if t("TAMPIL_DOWNLOAD") and "downloadCount30Days" in score:
-        extra.append(f"Download 30 hari: {score.get('downloadCount30Days')}")
+        extra.append(f"Download 30 hari: {score.get('downloadCount30Days') or 0}")
     if extra:
         print("  " + " | ".join(extra))
     if t("TAMPIL_TAGS") and score.get("tags"):
