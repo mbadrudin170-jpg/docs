@@ -2,6 +2,7 @@
 
 set -euo pipefail
 
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # Variabel tampilan (ubah 1/0 sesuai kebutuhan)
 tampil_nama=1
 tampil_versi=1
@@ -168,7 +169,7 @@ export TAMPIL_DOWNLOAD="$tampil_download"
 export TAMPIL_TAGS="$tampil_tags"
 export TAMPIL_TANGGAL="$tampil_tanggal"
 
-python3 - <<'PY'
+python3 - <<'PY' >> "$ROOT_DIR/docs/hasil_paket.md"
 import json
 import os
 from datetime import datetime, date
