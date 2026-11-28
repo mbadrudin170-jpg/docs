@@ -19,6 +19,7 @@ Menstandarkan pengelolaan git submodule agar pointer commit, konfigurasi `.gitmo
 
 - `docs` → `https://github.com/mbadrudin170-jpg/docs.git`
   - Path: `docs/`
+  - Branch yang dilacak: `main`
   - Berisi memori, skill, dan konfigurasi pendukung proyek.
 
 ## Perintah dasar
@@ -33,10 +34,11 @@ Inisialisasi/clone:
 Sinkronisasi konfigurasi (setelah edit `.gitmodules`):
 - `git submodule sync --recursive`
 
-Perbarui pointer ke commit terbaru remote:
-- `git submodule update --remote --merge` (atau `--rebase`)
+Pelacakan branch:
+- Set branch yang dilacak: `git submodule set-branch --branch main docs` atau tambahkan `branch = main` di `.gitmodules` lalu `git submodule sync`.
+- Perbarui ke commit terbaru branch yang dilacak: `git submodule update --remote --merge` (atau `--rebase`).
 
-Checkout commit tertentu di submodule:
+Perbarui pointer ke commit tertentu:
 - `cd <path> && git checkout <commit> && cd .. && git add <path>`
 
 ## Aturan penanganan perubahan
