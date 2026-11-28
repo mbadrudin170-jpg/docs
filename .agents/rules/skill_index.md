@@ -36,6 +36,12 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 - Pemicu: membuat, memperbarui, atau memeriksa data dummy/mock untuk model Flutter (file di lib/dummy/*_dummy.dart).
 - Tindakan: ikuti pola lokasi, penamaan, import, dan tipe List yang terstandar.
 
+### pubspec-flutter
+
+- Path: `.agents/skills/pubspec-flutter/SKILL.md`
+- Pemicu: menambah, memperbarui, atau memeriksa dependensi di pubspec.yaml (runtime/dev, generator).
+- Tindakan: ikuti pola dependensi dan jalankan pub get/build_runner.
+
 ## Menambah skill baru
 
 1. Buat direktori `.agents/skills/<slug>/` dan file `SKILL.md` dengan frontmatter `name` dan `description`.
