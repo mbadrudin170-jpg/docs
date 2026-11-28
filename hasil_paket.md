@@ -1,14 +1,15 @@
-Mencari paket: platform:web sdk:flutter music
+#Mencari paket: platform:web sdk:flutter music
 URL: https://pub.dev/packages?q=platform%3Aweb+sdk%3Aflutter+music
 Jumlah halaman: semua
 Urutan: download
+
 - audio_session (0.2.4) - Sets the iOS audio session category and Android audio attributes for your app, and manages your app's audio focus, mixing and ducking behaviour.
   Link: https://pub.dev/packages/audio_session
   Homepage: https://github.com/ryanheise/audio_session
   Diperbarui: 2026-06-29
   Skor: 150/160 | Likes: 370 | Download 30 hari: 1945400
   Tags: publisher:ryanheise.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:plugin, is:null-safe, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:audio, topic:audio-session
-- flutter_tts (4.2.5) - A flutter plugin for Text to Speech.  This plugin is supported on iOS, macOS, Android, Web, & Windows.
+- flutter_tts (4.2.5) - A flutter plugin for Text to Speech. This plugin is supported on iOS, macOS, Android, Web, & Windows.
   Link: https://pub.dev/packages/flutter_tts
   Homepage: https://github.com/dlutton/flutter_tts
   Diperbarui: 2026-01-05
@@ -54,6 +55,7 @@ Urutan: download
   Diperbarui: 2026-07-19
   Skor: 140/160 | Likes: 112 | Download 30 hari: 45091
   Tags: publisher:flame-engine.org, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:flame, topic:audio
+
 - webview_all (1.5.2) - A WebView plugin supporting Android, iOS, macOS, Windows, Linux, Web, and OpenHarmony, with an API compatible with webview_flutter.
   Link: https://pub.dev/packages/webview_all
   Homepage: https://github.com/abandoft/webview_all
@@ -367,6 +369,7 @@ Urutan: download
   Diperbarui: 2024-03-06
   Skor: 140/160 | Likes: 40 | Download 30 hari: 152
   Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+
 - flutter_music_notation (0.4.1) - A professional music notation rendering library for Flutter with MIDI support and synchronized playback.
   Link: https://pub.dev/packages/flutter_music_notation
   Homepage: https://github.com/empyrealworks/flutter_music_notation
@@ -537,13 +540,14 @@ Urutan: download
   Diperbarui: 2024-08-06
   Skor: 110/160 | Likes: 2 | Download 30 hari: 32
   Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
-- honeycomb_view (0.0.7) - A Flutter widget that displays images in a beautiful honeycomb  grid layout with dynamic scale and opacity scroll effect.  Inspired by Apple Music's artist view.
+- honeycomb_view (0.0.7) - A Flutter widget that displays images in a beautiful honeycomb grid layout with dynamic scale and opacity scroll effect. Inspired by Apple Music's artist view.
 
   Link: https://pub.dev/packages/honeycomb_view
   Homepage: https://github.com/Abdullohali/honeycomb_view
   Diperbarui: 2026-03-25
   Skor: 145/160 | Likes: 2 | Download 30 hari: 29
   Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+
 - saavy_music (0.4.0) - An opinionated, compositional, and immutable music theory library for Dart, designed for developers who think about harmony in terms of shapes and relationships.
   Link: https://pub.dev/packages/saavy_music
   Homepage: https://github.com/SaavyLab/saavy_music
@@ -564,6 +568,7 @@ Urutan: download
 
   Skor: 160/160 | Likes: 0 | Download 30 hari: 25
   Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+
 - spectrum_seekbar (1.1.0) - A customizable spectrum waveform seekbar for Flutter.
   Link: https://pub.dev/packages/spectrum_seekbar
   Homepage: https://github.com/variantxx/spectrum-seekbar
