@@ -17,11 +17,14 @@ Menstandarkan pengelolaan dependensi di `pubspec.yaml` proyek Flutter ini agar v
 ## Pola dependensi
 
 Runtime (dependencies):
-- `flutter` (sdk)
 - `cupertino_icons`
-- `material_ui`
+- `flutter` (sdk)
 - `flutter_riverpod`
 - `freezed_annotation`
+- `just_audio`
+- `material_ui`
+- `on_audio_query`
+- `permission_handler`
 - `riverpod_annotation`
 
 Dev (dev_dependencies):

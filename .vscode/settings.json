@@ -18,5 +18,7 @@
   "dart.flutterHotReloadOnSave": "allIfDirty",
   "dart.hotReloadOnSave": "allIfDirty",
   "dart.hotReloadProgress": "statusBar",
-  "dart.previewHotReloadOnSaveWatcher": true
+  "dart.previewHotReloadOnSaveWatcher": true,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 300
 }
