@@ -175,7 +175,6 @@ import os
 from datetime import datetime, date
 import urllib.parse
 import urllib.request
-import webbrowser
 
 query = os.environ.get("QUERY", "").strip()
 pages = int(os.environ.get("PAGES", "0") or 0)
@@ -322,8 +321,4 @@ for item in items:
     if t("TAMPIL_TAGS") and score.get("tags"):
         print("  Tags: " + ", ".join(score.get("tags", [])))
 
-try:
-    webbrowser.open(url)
-except Exception:
-    pass
 PY

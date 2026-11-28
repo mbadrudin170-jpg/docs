@@ -564,7 +564,7 @@ Urutan: download
 - songbird_smufl (0.1.1) - SMuFL music-font support in pure Dart: generated glyph names, font metadata (bounding boxes, anchors, engraving defaults) and the bundled Bravura font.
   Link: https://pub.dev/packages/songbird_smufl
   Repository: https://github.com/wim07101993/songbird_music_notation
-  Diperbarui: 2026-09-13https://pub.dev/packages?q=platform%3Aweb+sdk%3Aflutter+music
+  Diperbarui: 2026-09-13
 
   Skor: 160/160 | Likes: 0 | Download 30 hari: 25
   Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
