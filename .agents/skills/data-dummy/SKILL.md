@@ -18,8 +18,9 @@ Menstandarkan pembuatan data dummy/mock di proyek Flutter ini agar konsisten, mu
 ## Pola kode
 
 - Import model dengan path paket: `import 'package:music/model/<model_snake>.dart';`.
-- Nama variabel: `<modelCamel>Dummy` bertipe `List<<Model>>` (contoh: `musikDummy`).
-- Gunakan `final` untuk daftar dummy.
+- Bungkus data dummy dalam class bernama `<Model>Dummy` (contoh: `MusikDummy`).
+- ID disimpan sebagai `static const String idN = '...';` di dalam class.
+- Daftar dummy disimpan sebagai `static final List<<Model>> data = [...];`.
 - Setiap entri dibuat via constructor model (Freezed `const factory`), isi semua field `required`.
 - Gunakan id unik (string) dan nilai contoh yang bermakna.
 - Jangan tambahkan logika bisnis, hanya data statis.
@@ -29,10 +30,15 @@ Contoh:
 ```dart
 import 'package:music/model/musik_model.dart';
 
-final List<MusikModel> musikDummy = [
-  MusikModel(id: '1', naam: 'Lagu 1'),
-  MusikModel(id: '2', naam: 'Lagu 2'),
-];
+class MusikDummy {
+  static const String id1 = '1';
+  static const String id2 = '2';
+
+  static final List<MusikModel> data = [
+    MusikModel(id: id1, naam: 'Lagu 1'),
+    MusikModel(id: id2, naam: 'Lagu 2'),
+  ];
+}
 ```
 
 ## Pemicu penggunaan
