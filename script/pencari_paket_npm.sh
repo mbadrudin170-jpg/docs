@@ -17,14 +17,19 @@ tampil_download=1
 tampil_tags=1
 tampil_tanggal=1
 
-pages=1
+page=0
+per_page=100
 query_args=()
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --pages|--halaman|--page|-p)
       shift
-      pages="${1:-1}"
+      page="${1:-0}"
+      ;;
+    --per-page|--perpage|--limit)
+      shift
+      per_page="${1:-20}"
       ;;
     --sort|--urut|--sort-by)
       shift
@@ -95,13 +100,22 @@ sort_by="${sort_by:-download}"
 if [ "${#query_args[@]}" -gt 1 ]; then
   last="${query_args[-1]}"
   if [[ "$last" =~ ^[0-9]+$ ]]; then
-    pages="$last"
+    page="$last"
     unset 'query_args[-1]'
   fi
 fi
 
 if [ "${#query_args[@]}" -eq 0 ]; then
-  query_args=("music")
+  printf "Masukkan kata kunci paket: "
+  read -r line
+  read -r -a query_args <<< "$line"
+  if [ "${#query_args[@]}" -gt 1 ]; then
+    last="${query_args[-1]}"
+    if [[ "$last" =~ ^[0-9]+$ ]]; then
+      page="$last"
+      unset 'query_args[-1]'
+    fi
+  fi
 fi
 
 if [ "${#query_args[@]}" -eq 0 ]; then
@@ -118,12 +132,19 @@ if [ -f "$OUT_FILE" ] && grep -Fxq "# $query" "$OUT_FILE"; then
   exit 0
 fi
 
-if ! [[ "$pages" =~ ^[0-9]+$ ]] || [ "$pages" -lt 1 ]; then
-  pages=1
+if ! [[ "$page" =~ ^[0-9]+$ ]] || [ "$page" -lt 0 ]; then
+  page=0
+fi
+if ! [[ "$per_page" =~ ^[0-9]+$ ]] || [ "$per_page" -lt 1 ]; then
+  per_page=20
+fi
+if [ "$per_page" -gt 100 ]; then
+  per_page=100
 fi
 
 export QUERY="$query"
-export PAGES="$pages"
+export PAGE="$page"
+export PER_PAGE="$per_page"
 export SORT_BY="$sort_by"
 export OUT_FILE="$OUT_FILE"
 export TAMPIL_NAMA="$tampil_nama"
@@ -142,12 +163,14 @@ python3 - <<'PY' >> "$OUT_FILE"
 import json
 import os
 import time
+from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib.parse
 import urllib.request
 
 query = os.environ.get("QUERY", "").strip()
-pages = int(os.environ.get("PAGES", "1") or 1)
+page = int(os.environ.get("PAGE", "0") or 0)
+per_page = int(os.environ.get("PER_PAGE", "20") or 20)
 sort_by = os.environ.get("SORT_BY", "download").lower()
 out_file = os.environ.get("OUT_FILE", "")
 
@@ -169,10 +192,14 @@ def fetch_json(url, payload=None):
         return None
 
 # Ambil kandidat hasil pencarian registry npm (maks 250) lalu urutkan berdasarkan download mingguan
-candidate_size = 100
+candidate_size = per_page
+if candidate_size < 1:
+    candidate_size = 20
+if candidate_size > 100:
+    candidate_size = 100
 
 hits = []
-url = REGISTRY_SEARCH + "?text=" + urllib.parse.quote_plus(query) + "&size=" + str(candidate_size) + "&from=0"
+url = REGISTRY_SEARCH + "?text=" + urllib.parse.quote_plus(query) + "&size=" + str(candidate_size) + "&from=" + str(page * per_page)
 data = fetch_json(url)
 if data:
     hits.extend(data.get("objects", []) or [])
@@ -240,6 +267,23 @@ for h, pkg, name in pkg_map:
         "downloads": downloads_map.get(name, 0),
     })
 
+# Hanya paket yang diperbarui kurang dari 3 tahun
+today = datetime.now().date()
+try:
+    cutoff = today.replace(year=today.year - 3)
+except ValueError:
+    cutoff = today.replace(year=today.year - 3, day=28)
+filtered_items = []
+for item in items:
+    published = (item.get("date") or "").strip()
+    try:
+        published_date = datetime.fromisoformat(published.replace("Z", "+00:00")).date()
+    except ValueError:
+        published_date = None
+    if published_date is not None and published_date >= cutoff:
+        filtered_items.append(item)
+items = filtered_items if filtered_items else items
+
 if sort_by in ("download", "downloads", "weekly", "download"):
     items.sort(key=lambda x: x.get("downloads", 0), reverse=True)
 elif sort_by == "nama":
@@ -249,16 +293,11 @@ elif sort_by == "versi":
 elif sort_by == "tanggal":
     items.sort(key=lambda x: (x.get("date") or ""), reverse=True)
 
-if pages and pages > 0:
-    items = items[:pages * 20]
-
 print(f"# {query}")
 print("Mencari paket npm:", query)
-print("Sumber: https://www.npmjs.com/search?page=0&q=" + urllib.parse.quote_plus(query) + "&sortBy=downloads_weekly")
-if pages > 0:
-    print("Jumlah halaman:", pages)
-else:
-    print("Jumlah halaman: 1")
+print("Sumber: https://www.npmjs.com/search?page=" + str(page) + "&q=" + urllib.parse.quote_plus(query) + "&sortBy=downloads_weekly")
+print("Halaman:", page)
+print("Per halaman:", per_page)
 print("Urutan:", sort_by)
 print("Total hasil:", len(items))
 print()
