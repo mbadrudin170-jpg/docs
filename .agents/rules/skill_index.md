@@ -30,6 +30,12 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 - Pemicu: membuat/memperbaiki/menganalisis GitHub Actions dan build APK Android (Flutter atau React Native Expo), termasuk Expo Development Build, EAS, ABI, SDK, cache, artefak.
 - Tindakan: ikuti prosedur khusus framework; jangan mencampur Flutter dan Expo.
 
+### data-dummy
+
+- Path: `.agents/skills/data-dummy/SKILL.md`
+- Pemicu: membuat, memperbarui, atau memeriksa data dummy/mock untuk model Flutter (file di lib/dummy/*_dummy.dart).
+- Tindakan: ikuti pola lokasi, penamaan, import, dan tipe List yang terstandar.
+
 ## Menambah skill baru
 
 1. Buat direktori `.agents/skills/<slug>/` dan file `SKILL.md` dengan frontmatter `name` dan `description`.
