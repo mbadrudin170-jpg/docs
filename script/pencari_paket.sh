@@ -16,11 +16,11 @@ tampil_tags=0
 tampil_tanggal=0
 
 # Filter platform (1/0)
-filter_web=0
+filter_web=1
 filter_android=0
 filter_ios=0
 
-pages=0
+pages=10
 query_args=()
 
 while [ $# -gt 0 ]; do
