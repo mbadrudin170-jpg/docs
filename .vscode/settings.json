@@ -20,5 +20,10 @@
   "dart.hotReloadProgress": "statusBar",
   "dart.previewHotReloadOnSaveWatcher": true,
   "files.autoSave": "afterDelay",
-  "files.autoSaveDelay": 300
+  "files.autoSaveDelay": 300,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.organizeImports": "explicit",
+    "source.sortMembers": "explicit"
+  }
 }
