@@ -7,16 +7,16 @@ tampil_nama=1
 tampil_versi=1
 tampil_deskripsi=1
 tampil_link=1
-tampil_homepage=0
-tampil_repository=0
-tampil_skor=0
-tampil_likes=0
+tampil_homepage=1
+tampil_repository=1
+tampil_skor=1
+tampil_likes=1
 tampil_download=1
-tampil_tags=0
+tampil_tags=1
 tampil_tanggal=1
 
 # Filter platform (1/0)
-filter_web=0
+filter_web=1
 filter_android=0
 filter_ios=0
 
