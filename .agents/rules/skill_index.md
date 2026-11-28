@@ -17,6 +17,13 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 
 ## Skill yang tersedia
 
+### musik-lokal
+
+- Path: `.agents/skills/musik-lokal/SKILL.md`
+- Pemicu: menampilkan, memutar, atau mengelola musik lokal dari perangkat di aplikasi Flutter, termasuk query lagu, izin akses media/storage, pemetaan ke MusikModel, dan pemutaran dengan just_audio.
+- Tindakan: ikuti pola lokasi, dependensi, query lagu, dan pemutaran yang terstandar.
+- Rujukan: `lib/model/musik_model.dart`, `lib/state/musik_state.dart`, `lib/notifier/musik_notifier.dart`.
+
 ### memori-proyek
 
 - Path: `.agents/skills/memori-proyek/SKILL.md`
@@ -47,6 +54,13 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 - Path: `.agents/skills/git-submodule/SKILL.md`
 - Pemicu: membuat, memeriksa, memperbarui, sinkronisasi, atau menghapus git submodule (gitmodul), termasuk pointer commit dan status working tree.
 - Tindakan: ikuti prosedur submodule dan jaga konsistensi pointer commit.
+
+### ripgrep
+
+- Path: `.agents/skills/ripgrep/SKILL.md`
+- Pemicu: mencari teks/kode di repositori dengan ripgrep (rg), termasuk pola, filter file/tipe, konteks output, dan performa.
+- Tindakan: ikuti pola perintah dan batasan output.
+- Rujukan: `.agents/skills/ripgrep/SKILL.md`.
 
 ## Menambah skill baru
 

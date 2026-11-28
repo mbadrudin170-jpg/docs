@@ -1226,3 +1226,551 @@ Urutan: download
   Diperbarui: 2023-12-05
   Skor: 160/160 | Likes: 10 | Download 30 hari: 60
   Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, has:screenshot, topic:metronome, topic:tempo, topic:music, topic:audio
+# song
+Mencari paket: platform:web sdk:flutter song
+URL: https://pub.dev/packages?q=platform%3Aweb+sdk%3Aflutter+song
+Jumlah halaman: semua
+Urutan: download
+- json_annotation (4.12.0) - Classes and helper functions that support JSON code generation via the `json_serializable` package.
+  Link: https://pub.dev/packages/json_annotation
+  Repository: https://github.com/google/json_serializable.dart/tree/master/json_annotation
+  Diperbarui: 2026-05-15
+  Skor: 150/160 | Likes: 1317 | Download 30 hari: 16404853
+  Tags: publisher:google.dev, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, topic:json, topic:build-runner, topic:json-serializable, topic:codegen
+- dart_jsonwebtoken (3.4.1) - An easy to use JSON Web Token (JWT) implementation in Dart with all algorithms supported.
+  Link: https://pub.dev/packages/dart_jsonwebtoken
+  Homepage: https://dart-jwt.dev
+  Repository: https://github.com/jonasroussel/dart_jsonwebtoken
+  Diperbarui: 2026-04-19
+  Skor: 160/160 | Likes: 360 | Download 30 hari: 2211348
+  Tags: publisher:jonasroussel.com, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- latlong2 (0.10.1) - Lightweight library for common latitude and longitude calculation
+  Link: https://pub.dev/packages/latlong2
+  Homepage: https://github.com/ThexXTURBOXx/dart-latlong
+  Repository: https://github.com/ThexXTURBOXx/dart-latlong
+  Diperbarui: 2026-04-27
+  Skor: 150/160 | Likes: 403 | Download 30 hari: 1467873
+  Tags: publisher:femtopedia.de, has:funding-link, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, has:screenshot, topic:coordinates, topic:dart, topic:geolocation, topic:gps, topic:map
+- json_path (0.9.0) - Implementation of RFC 9535 - JSONPath: Query Expressions for JSON. Reads and writes values in parsed JSON objects using queries like `$.store.book[2].price`.
+  Link: https://pub.dev/packages/json_path
+  Homepage: https://github.com/f3ath/jessie
+  Diperbarui: 2025-12-11
+  Skor: 160/160 | Likes: 126 | Download 30 hari: 479710
+  Tags: publisher:karapetov.com, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- json_schema_builder (0.1.7) - A full-featured package used to build and validate JSON schemas in Dart.
+  Link: https://pub.dev/packages/json_schema_builder
+  Homepage: https://github.com/flutter/genui/tree/main/packages/json_schema_builder
+  Diperbarui: 2026-09-01
+  Skor: 160/160 | Likes: 34 | Download 30 hari: 209325
+  Tags: publisher:labs.flutter.dev, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, has:executable
+- mason_cli (0.1.4) - Mason CLI allows developers to create and consume reusable templates called bricks.
+
+  Link: https://pub.dev/packages/mason_cli
+  Homepage: https://github.com/felangel/mason
+  Repository: https://github.com/felangel/mason
+  Diperbarui: 2026-09-15
+  Skor: 160/160 | Likes: 424 | Download 30 hari: 199252
+  Tags: publisher:brickhub.dev, has:funding-link, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:executable, topic:mason, topic:cli, topic:template, topic:generator
+- just_audio_background (0.0.1-beta.17) - An add-on for just_audio that supports background playback and media notifications.
+  Link: https://pub.dev/packages/just_audio_background
+  Homepage: https://github.com/ryanheise/just_audio/tree/master/just_audio_background
+  Diperbarui: 2025-05-13
+  Skor: 120/160 | Likes: 367 | Download 30 hari: 77636
+  Tags: publisher:ryanheise.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:audio, topic:sound, topic:player, topic:background
+- extension_google_sign_in_as_googleapis_auth (3.0.0) - A bridge package between google_sign_in and googleapis_auth, to create Authenticated Clients from google_sign_in user credentials.
+  Link: https://pub.dev/packages/extension_google_sign_in_as_googleapis_auth
+  Repository: https://github.com/flutter/packages/tree/main/packages/extension_google_sign_in_as_googleapis_auth
+  Diperbarui: 2025-06-26
+  Skor: 160/160 | Likes: 110 | Download 30 hari: 61333
+  Tags: publisher:flutter.dev, has:topic, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, topic:authentication, topic:google-sign-in
+- canonical_json (1.1.3) - Encoder and decoder for a canonical JSON format, useful when cryptographically hashing or signing JSON objects.
+  Link: https://pub.dev/packages/canonical_json
+  Homepage: https://github.com/google/dart-neats/tree/master/canonical_json
+  Repository: https://github.com/google/dart-neats.git
+  Diperbarui: 2026-02-24
+  Skor: 160/160 | Likes: 11 | Download 30 hari: 51678
+  Tags: publisher:google.dev, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, topic:json, topic:crypto, topic:security
+- genkit_google_genai (1.2.0) - Google AI plugin for Genkit Dart.
+  Link: https://pub.dev/packages/genkit_google_genai
+  Repository: https://github.com/genkit-ai/genkit-dart
+  Diperbarui: 2026-11-19
+  Skor: 150/160 | Likes: 1 | Download 30 hari: 24869
+  Tags: publisher:genkit.dev, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved
+- flutter_json_view (1.1.5) - Displaying json models in a Flutter widget with customization.
+  Link: https://pub.dev/packages/flutter_json_view
+  Homepage: https://github.com/Frezyx/flutter_json_view
+  Diperbarui: 2024-08-14
+  Skor: 150/160 | Likes: 145 | Download 30 hari: 18232
+  Tags: publisher:frezycode.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:widget, topic:ui, topic:json, topic:debug, topic:inspector
+- iconify_flutter (0.0.7) - 100+ open source icon sets for Flutter to make your app more beautiful
+  Link: https://pub.dev/packages/iconify_flutter
+  Homepage: https://github.com/andronasef/iconify_flutter
+  Diperbarui: 2024-10-17
+  Skor: 150/160 | Likes: 473 | Download 30 hari: 15917
+  Tags: publisher:andronasef.com, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- lunar (1.7.9) - a calendar library for Solar and Chinese Lunar
+  Link: https://pub.dev/packages/lunar
+  Homepage: https://github.com/6tail/lunar-flutter
+  Diperbarui: 2026-11-06
+  Skor: 110/160 | Likes: 54 | Download 30 hari: 14886
+  Tags: publisher:6tail.cn, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:calendar, topic:lunar, topic:solar, topic:chinese
+- geojson_vi (2.2.5) - An Open-Source Dart and Flutter Library for Efficiently Handling GeoJSON Data in Compliance with RFC 7946
+  Link: https://pub.dev/packages/geojson_vi
+  Homepage: https://github.com/chuyentt/geojson_vi
+  Diperbarui: 2024-06-27
+  Skor: 150/160 | Likes: 66 | Download 30 hari: 14206
+  Tags: publisher:humg.edu.vn, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- audio_decoder (0.8.1) - Decode MP3, M4A, AAC, FLAC, OGG & more to WAV/PCM using native platform APIs. Convert, trim, and analyze audio — no FFmpeg required.
+  Link: https://pub.dev/packages/audio_decoder
+  Homepage: https://www.silversoft.nl
+  Repository: https://github.com/sjoenk/audio_decoder
+  Diperbarui: 2026-05-29
+  Skor: 160/160 | Likes: 16 | Download 30 hari: 8521
+  Tags: has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:audio, topic:audio-processing, topic:decoder, topic:pcm, topic:flutter-plugin
+- haudiotagger (3.2.0) - Read and write audio metadata in Flutter. Supports MP3, FLAC, OGG, MP4, WAV, AIFF, and more. Powered by Rust for fast, reliable performance.
+  Link: https://pub.dev/packages/haudiotagger
+  Homepage: https://github.com/Hirdaya-Shrestha/haudiotagger
+  Repository: https://github.com/Hirdaya-Shrestha/haudiotagger
+  Diperbarui: 2026-11-26
+  Skor: 160/160 | Likes: 39 | Download 30 hari: 6408
+  Tags: publisher:hirdaya-shrestha.com.np, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:metadata, topic:audio, topic:audio-tagging, topic:web-audio, topic:metadata-extraction
+- json_editor_flutter (1.4.2) - Edit your JSON object with the help of this package. Create and delete objects using this user friendly widget.
+  Link: https://pub.dev/packages/json_editor_flutter
+  Repository: https://github.com/SanjaySodani/json_editor_flutter
+  Diperbarui: 2024-06-06
+  Skor: 150/160 | Likes: 31 | Download 30 hari: 4362
+  Tags: publisher:makecv.in, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved
+- haudiotagger_fingerprint (0.4.0) - Perceptual audio fingerprinting for Flutter. Identify and compare recordings by content - duplicate detection, library cleanup, song matching. Powered by Rust.
+  Link: https://pub.dev/packages/haudiotagger_fingerprint
+  Homepage: https://github.com/Hirdaya-Shrestha/haudiotagger_fingerprint
+  Repository: https://github.com/Hirdaya-Shrestha/haudiotagger_fingerprint
+  Diperbarui: 2026-10-02
+  Skor: 160/160 | Likes: 19 | Download 30 hari: 2647
+  Tags: publisher:hirdaya-shrestha.com.np, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:audio, topic:fingerprint, topic:duplicate-detection, topic:audio-identification
+- mongol (11.2.0) - Flutter widget package for displaying and editing vertical Mongolian text.
+  Link: https://pub.dev/packages/mongol
+  Homepage: https://github.com/suragch/mongol
+  Diperbarui: 2026-10-12
+  Skor: 155/160 | Likes: 61 | Download 30 hari: 2048
+  Tags: publisher:suragch.dev, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, has:screenshot, topic:text
+- flutter_circle_of_fifths (2.0.1) - A comprehensive Flutter music suite: interactive Circle of Fifths, ChordPro sheet viewer, instrument diagrams, progressions, and modes.
+  Link: https://pub.dev/packages/flutter_circle_of_fifths
+  Homepage: https://github.com/Juancito1984/flutter_circle_of_fifths/blob/master/README.md
+  Repository: https://github.com/Juancito1984/flutter_circle_of_fifths
+  Diperbarui: 2026-11-20
+  Skor: 160/160 | Likes: 0 | Download 30 hari: 1624
+  Tags: is:recent, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:circle-of-fifths, topic:music-theory, topic:chords, topic:guitar-tabs, topic:piano
+- sheen (0.6.12) - A glass design system for Flutter: frosted glass, spring motion, one-accent theming and 80+ widgets, with booking widgets for travel apps.
+  Link: https://pub.dev/packages/sheen
+  Homepage: https://marzipane.github.io/sheen/
+  Repository: https://github.com/Marzipane/sheen
+  Diperbarui: 2026-11-18
+  Skor: 150/160 | Likes: 1 | Download 30 hari: 1220
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:design-system, topic:glassmorphism, topic:ui, topic:widget, topic:theme
+- xue_hua_audio (3.0.0) - Cross-platform native Flutter audio plugin — playback (file/URL/asset) and microphone recording with real-time amplitude, on Android/iOS/macOS/Windows/Linux/Web.
+  Link: https://pub.dev/packages/xue_hua_audio
+  Repository: https://github.com/Matkurban/xue_hua_audio
+  Diperbarui: 2026-11-13
+  Skor: 160/160 | Likes: 2 | Download 30 hari: 1156
+  Tags: publisher:jsontodart.cn, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved
+- guitar_chord_library (0.1.0) - A perfect simple chord library for guitar and ukulele. Both flat and sharp note usage are supported.
+  Link: https://pub.dev/packages/guitar_chord_library
+  Homepage: https://github.com/ygnCybernoob/guitar_chord_library
+  Repository: https://github.com/ygnCybernoob/guitar_chord_library
+  Diperbarui: 2026-09-19
+  Skor: 160/160 | Likes: 6 | Download 30 hari: 1109
+  Tags: publisher:coderverse.org, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, topic:guitar, topic:chords, topic:ukulele, topic:music, topic:tab
+- on_audio_query_pluse (3.0.7) - Flutter Plugin used to query audios/songs infos [title, artist, album, etc..] from device storage.
+  Link: https://pub.dev/packages/on_audio_query_pluse
+  Homepage: https://github.com/TalebRafiepour/on_audio_query/tree/main/packages/on_audio_query_pluse
+  Diperbarui: 2026-06-19
+  Skor: 140/160 | Likes: 9 | Download 30 hari: 1057
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:darwin-legacy-native-build, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, topic:audio, topic:song, topic:audioquery, topic:on-audio-query, topic:storage
+- chord_pro (0.8.0) - A Dart parser for the ChordPro 6 song format. Extracts chords, lyrics, metadata, comments, layout hints and chord diagrams.
+  Link: https://pub.dev/packages/chord_pro
+  Repository: https://github.com/ryzizub/chord_pro
+  Diperbarui: 2026-09-20
+  Skor: 160/160 | Likes: 1 | Download 30 hari: 1011
+  Tags: publisher:ryzizub.com, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:chordpro, topic:parser, topic:music, topic:chords, topic:songbook
+- smart_localize (0.0.16) - is a Flutter localization package that efficiently handles translations by dynamically loading language resources based on the app's locale, with robust fallback support.
+  Link: https://pub.dev/packages/smart_localize
+  Homepage: https://github.com/abdelrahmanghanem
+  Repository: https://github.com/abdelrahmanghanem/smart_localize
+  Diperbarui: 2024-12-29
+  Skor: 150/160 | Likes: 2 | Download 30 hari: 998
+  Tags: publisher:abdelrahman.ghanem.eg, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- aud_midi_standard (1.0.0) - MIDI 1.0 and 2.0 (UMP) standards as dependency-free Dart: constants, models, parsers, codecs
+  Link: https://pub.dev/packages/aud_midi_standard
+  Homepage: https://github.com/audmidi/aud_midi_standard
+  Repository: https://github.com/audmidi/aud_midi_standard
+  Diperbarui: 2026-11-14
+  Skor: 160/160 | Likes: 0 | Download 30 hari: 985
+  Tags: publisher:audanika.com, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:midi, topic:audio, topic:music
+- marqflow (0.1.3) - A lightweight, customizable Flutter marquee widget with overflow detection and locale-aware behavior.
+  Link: https://pub.dev/packages/marqflow
+  Homepage: https://github.com/Vishnu0074/marqflow
+  Repository: https://github.com/Vishnu0074/marqflow
+  Diperbarui: 2026-11-04
+  Skor: 150/160 | Likes: 1 | Download 30 hari: 863
+  Tags: is:recent, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:marquee, topic:scrolling, topic:animation, topic:text, topic:widgets
+- android_auto_platform_interface (0.2.1) - Common platform interface for the android_auto plugin. Defines the contract every platform implementation has to fulfil.
+  Link: https://pub.dev/packages/android_auto_platform_interface
+  Repository: https://github.com/Mauznemo/FlutterAndroidAuto
+  Diperbarui: 2026-10-29
+  Skor: 150/160 | Likes: 0 | Download 30 hari: 848
+  Tags: publisher:mauznemo.dev, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:gpl-3.0, license:fsf-libre, license:osi-approved
+- aud_midi (1.0.0) - MIDI for Dart and Flutter apps on iOS, macOS, Android, Windows, Linux and the web: USB, Bluetooth LE, virtual and network MIDI in a MIDI isolate
+  Link: https://pub.dev/packages/aud_midi
+  Homepage: https://github.com/audmidi/aud_midi
+  Repository: https://github.com/audmidi/aud_midi
+  Diperbarui: 2026-11-14
+  Skor: 160/160 | Likes: 0 | Download 30 hari: 768
+  Tags: publisher:audanika.com, has:topic, sdk:flutter, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:midi, topic:audio, topic:music
+- hertzhound (0.1.0) - Dart & Flutter: find the real audio format (WAV, FLAC, MP3, AIFF, M4A) and exact duration from bytes when a lying extension shows the wrong duration or plays silence.
+  Link: https://pub.dev/packages/hertzhound
+  Homepage: https://github.com/saimskywalker/hertzhound
+  Repository: https://github.com/saimskywalker/hertzhound
+  Diperbarui: 2026-11-01
+  Skor: 160/160 | Likes: 0 | Download 30 hari: 679
+  Tags: is:recent, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:executable, topic:audio, topic:flutter, topic:wav, topic:mp3, topic:flac
+- ffuzzy (0.6.6) - Fast fuzzy search for Flutter: a C engine via dart:ffi with fuzzy, substring, prefix, suffix and exact matching, resident corpus, threads, async, highlights, CJK.
+  Link: https://pub.dev/packages/ffuzzy
+  Homepage: https://github.com/icodejoo/dart-labs/tree/main/ffuzzy
+  Repository: https://github.com/icodejoo/dart-labs/tree/main/ffuzzy
+  Diperbarui: 2026-11-13
+  Skor: 160/160 | Likes: 1 | Download 30 hari: 608
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:fuzzy-search, topic:ffi, topic:matcher, topic:search, topic:unicode
+- custom_flutter_chord (1.2.3) - Lyrics Chord parser and renderer for Flutter. It also comes with transpose and auto-scroll features.
+  Link: https://pub.dev/packages/custom_flutter_chord
+  Repository: https://github.com/claudemircasa/custom_flutter_chord
+  Diperbarui: 2026-11-06
+  Skor: 140/160 | Likes: 9 | Download 30 hari: 498
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:unknown
+- on_audio_query_forked (2.9.1) - Flutter Plugin used to query audios/songs infos [title, artist, album, etc..] from device storage. This is not original plugin, this is a forked version.
+  Link: https://pub.dev/packages/on_audio_query_forked
+  Homepage: https://github.com/Sanjarbek17/on_audio_query/tree/main/packages/on_audio_query
+  Diperbarui: 2024-10-13
+  Skor: 140/160 | Likes: 5 | Download 30 hari: 375
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:darwin-legacy-native-build, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, topic:audio, topic:song, topic:audioquery, topic:on-audio-query, topic:storage
+- adwaitter_icons (1.0.0-alpha.12) - Official GNOME Adwaita symbolic and full-color icon theme for Flutter.
+  Link: https://pub.dev/packages/adwaitter_icons
+  Homepage: https://github.com/CarrsterX/Adwaitter_Icons
+  Repository: https://github.com/CarrsterX/Adwaitter_Icons
+  Diperbarui: 2026-11-28
+  Skor: 160/160 | Likes: 1 | Download 30 hari: 324
+  Tags: is:recent, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:lgpl-2.1, license:fsf-libre, license:osi-approved
+- hm_symbol (1.1.0) - HarmonyOS Symbol icon library for Flutter. 3,844 variable font icons with runtime search support.
+  Link: https://pub.dev/packages/hm_symbol
+  Homepage: https://runoob-coder.github.io/hm_symbol_flutter
+  Repository: https://github.com/runoob-coder/hm_symbol_flutter
+  Diperbarui: 2026-10-26
+  Skor: 160/160 | Likes: 1 | Download 30 hari: 257
+  Tags: publisher:noob-coder.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:assets, topic:icons, topic:huawei, topic:harmony-os, topic:symbol
+- universal_downloader (1.2.1) - Fast file downloader for Flutter. Download files with parallel connections, progress and speed tracking on Android, iOS, Web, Windows, macOS and Linux.
+  Link: https://pub.dev/packages/universal_downloader
+  Homepage: https://github.com/himanshujjp/universal_downloader
+  Repository: https://github.com/himanshujjp/universal_downloader
+  Diperbarui: 2026-11-12
+  Skor: 160/160 | Likes: 5 | Download 30 hari: 239
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:download, topic:downloader, topic:file-download, topic:http, topic:cross-platform
+- duo_dynamic_sizing (2.0.5) - Adaptive layout for the foldable iPhone Duo and any screen. Live hinge angle, posture, fold and camera regions, split panes, side navigation and a pose simulator.
+  Link: https://pub.dev/packages/duo_dynamic_sizing
+  Homepage: https://abojawdat.github.io/iPhone-Duo-package-/
+  Repository: https://github.com/Abojawdat/iPhone-Duo-package-
+  Diperbarui: 2026-10-20
+  Skor: 150/160 | Likes: 4 | Download 30 hari: 237
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:foldable, topic:iphone-duo, topic:responsive, topic:adaptive, topic:layout
+- flame_gallery_rhythm (0.1.0) - Note Rush: a four-lane rhythm tap Flame mini game for Flame Gallery with timing judgements, combos and pluggable music playback.
+  Link: https://pub.dev/packages/flame_gallery_rhythm
+  Repository: https://github.com/VB10/flutter_flame_gallery/tree/main/packages/flame_gallery_rhythm
+  Diperbarui: 2026-10-25
+  Skor: 150/160 | Likes: 0 | Download 30 hari: 204
+  Tags: publisher:vbxtech.app, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:flame, topic:game, topic:minigame, topic:gamification, topic:rhythm
+- flame_gallery (0.1.0) - Drop-in, brandable 2D mini games (slice, endless runner, match-3, rhythm) for any Flutter app, opened with one FlameGallery.show call.
+  Link: https://pub.dev/packages/flame_gallery
+  Repository: https://github.com/VB10/flutter_flame_gallery/tree/main/packages/flame_gallery
+  Diperbarui: 2026-10-25
+  Skor: 150/160 | Likes: 0 | Download 30 hari: 204
+  Tags: publisher:vbxtech.app, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:flame, topic:game, topic:minigame, topic:gamification, topic:widget
+- dart_gp_tab_reader (0.4.0) - Pure-Dart, read-only reader for Guitar Pro tablature files (GP3, GP4, GP5, GP6 .gpx and GP7/GP8 .gp). Parses them into a Song > Track > Measure > Voice > Beat > Note tree.
+  Link: https://pub.dev/packages/dart_gp_tab_reader
+  Repository: https://github.com/ron-diesel/dart_gp_tab_reader
+  Diperbarui: 2026-07-29
+  Skor: 160/160 | Likes: 0 | Download 30 hari: 166
+  Tags: has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:lgpl-3.0, license:fsf-libre, license:osi-approved, topic:guitar, topic:tablature, topic:music, topic:parser
+- dart_chromaprint (1.1.1) - Pure Dart Chromaprint fingerprinting for PCM and WAV inputs.
+  Link: https://pub.dev/packages/dart_chromaprint
+  Homepage: https://github.com/axel10/dart_chromaprint
+  Diperbarui: 2026-04-19
+  Skor: 150/160 | Likes: 0 | Download 30 hari: 152
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:darwin-legacy-native-build, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved
+- jiosaavn (0.1.1) - Unofficial API client for jiosaavn.com
+  Link: https://pub.dev/packages/jiosaavn
+  Homepage: https://github.com/KRTirtho/jiosaavn
+  Repository: https://github.com/KRTirtho/jiosaavn
+  Diperbarui: 2025-10-17
+  Skor: 130/160 | Likes: 7 | Download 30 hari: 142
+  Tags: publisher:krtirtho.dev, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:jiosaavn, topic:jiosaavn-api, topic:music
+- file_type_plus (1.1.0) - Categorize files into high-level types (image, audio, video, document, HTML, archive) from extensions, MIME types, paths, URLs, or magic-number bytes.
+  Link: https://pub.dev/packages/file_type_plus
+  Repository: https://github.com/balsm-health/file_type_plus.git
+  Diperbarui: 2026-07-13
+  Skor: 150/160 | Likes: 6 | Download 30 hari: 127
+  Tags: publisher:balsm.health, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:mime, topic:mimetype, topic:file-extensions, topic:file-type, topic:media-type
+- typed_json_getters (0.2.0) - A Dart library providing type-safe getters for JSON maps with robust error handling.
+  Link: https://pub.dev/packages/typed_json_getters
+  Repository: https://github.com/ristocloud-group/app-lib-typed-json-getters
+  Diperbarui: 2026-11-25
+  Skor: 160/160 | Likes: 3 | Download 30 hari: 124
+  Tags: publisher:ristocloudgroup.com, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- dart_cue (0.1.1) - A pure Dart CUE sheet parser and serialiser for album, track, and index metadata with lossless round-trip support and no runtime dependencies.
+  Link: https://pub.dev/packages/dart_cue
+  Repository: https://github.com/bovinemagnet/dart_cue
+  Diperbarui: 2026-07-11
+  Skor: 160/160 | Likes: 0 | Download 30 hari: 123
+  Tags: has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, has:executable, topic:cue, topic:audio, topic:parser, topic:cd, topic:metadata
+- brain_dev_tools (1.0.11) - brain_dev_tools est un plugin tout-en-un conçu pour simplifier le développement Flutter en regroupant plusieurs utilitaires essentiels en un seul package. Il inclut des outils pour la gestion des dates, le stockage local, la manipulation de chaînes, les conversions de données et bien plus encore. Idéal pour les développeurs cherchant à optimiser leur code avec des fonctions réutilisables et performantes.
+  Link: https://pub.dev/packages/brain_dev_tools
+  Homepage: https://github.com/Grafritz/brain_dev_tools_plugin.git
+  Diperbarui: 2026-07-26
+  Skor: 100/160 | Likes: 1 | Download 30 hari: 120
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:darwin-legacy-native-build, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- av_player (0.3.0) - A powerful Flutter video player with native Picture-in-Picture support, gesture controls, media notifications, and playlist management. Zero external dependencies.
+  Link: https://pub.dev/packages/av_player
+  Homepage: https://github.com/FlutterPlaza/av_player
+  Repository: https://github.com/FlutterPlaza/av_player
+  Diperbarui: 2026-02-16
+  Skor: 150/160 | Likes: 5 | Download 30 hari: 113
+  Tags: publisher:flutterplaza.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, topic:video-player, topic:picture-in-picture, topic:media, topic:pip, topic:player
+- ai_make_music (1767.667.326) - Professional integration for https://supermaker.ai/music/ai-make-music/
+  Link: https://pub.dev/packages/ai_make_music
+  Homepage: https://supermaker.ai/music/ai-make-music/
+  Repository: https://github.com/qy-upup/ai-make-music
+  Diperbarui: 2026-01-06
+  Skor: 150/160 | Likes: 0 | Download 30 hari: 93
+  Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- scrollable_text (0.0.3) - A Flutter package that provides a widget for automatically scrolling text, similar to the scrolling song names seen in music players. This package allows you to customize the scrolling speed and text style, including font size, color, and weight.
+  Link: https://pub.dev/packages/scrollable_text
+  Homepage: https://github.com/hanan0007/scrollable_text.git
+  Diperbarui: 2024-08-03
+  Skor: 115/160 | Likes: 1 | Download 30 hari: 91
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- dart_holodex_api (2.2.0) - A Dart wrapper for Holodex API v2. Holodex is a website dedicated towards your favorite vtubers, with features like clips management, and music-centric playback.
+  Link: https://pub.dev/packages/dart_holodex_api
+  Homepage: https://github.com/getBoolean/dart_holodex_api
+  Diperbarui: 2025-09-10
+  Skor: 160/160 | Likes: 9 | Download 30 hari: 91
+  Tags: publisher:getboolean.dev, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved
+- audio_betters (1.0.0) - Cross-platform audio playback, recording, and voice-activated conversation mode (hands-free, ChatGPT-style voice capture) for Android, iOS, macOS, Windows, Linux, and Web.
+  Link: https://pub.dev/packages/audio_betters
+  Homepage: https://github.com/SwanFlutter/audio_betters
+  Repository: https://github.com/SwanFlutter/audio_betters
+  Diperbarui: 2026-11-14
+  Skor: 160/160 | Likes: 1 | Download 30 hari: 88
+  Tags: is:recent, publisher:swanflutterdev.com, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- media_source (2.0.0) - Type-safe, cross-platform media handling for files, memory, asset, and network sources with automatic type detection, seamless conversions, and Flutter integration.
+  Link: https://pub.dev/packages/media_source
+  Homepage: https://github.com/balsm-health/media_source
+  Repository: https://github.com/balsm-health/media_source
+  Diperbarui: 2026-11-26
+  Skor: 150/160 | Likes: 8 | Download 30 hari: 81
+  Tags: publisher:balsm.health, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:media, topic:media-type, topic:files, topic:storage, topic:file-type
+- dart_metaflac (0.0.3) - A pure Dart implementation of metaflac for reading and writing FLAC metadata. No dart:io dependency in core — works with Dart, Flutter, and web applications.
+  Link: https://pub.dev/packages/dart_metaflac
+  Homepage: https://github.com/bovinemagnet/dart-metaflac
+  Repository: https://github.com/bovinemagnet/dart-metaflac
+  Diperbarui: 2026-07-17
+  Skor: 160/160 | Likes: 0 | Download 30 hari: 79
+  Tags: has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, has:executable, topic:flac, topic:metadata, topic:audio, topic:tags, topic:vorbis-comments
+- dart_taglib (0.1.0) - Cross-platform Dart bindings for TagLib with native FFI and WebAssembly backends.
+  Link: https://pub.dev/packages/dart_taglib
+  Homepage: https://github.com/chenmozhijin/dart_taglib
+  Repository: https://github.com/chenmozhijin/dart_taglib
+  Diperbarui: 2026-07-29
+  Skor: 150/160 | Likes: 0 | Download 30 hari: 79
+  Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:executable
+- chordify_lyrics (1.0.3) - A Flutter package to beautifully render and transpose chorded lyrics with ease — perfect for music apps, karaoke, or chord sheets.
+  Link: https://pub.dev/packages/chordify_lyrics
+  Homepage: https://github.com/winminhtetz/chordify_lyrics
+  Repository: https://github.com/winminhtetz/chordify_lyrics
+  Diperbarui: 2025-10-17
+  Skor: 150/160 | Likes: 3 | Download 30 hari: 71
+  Tags: publisher:wayne-craft.click, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- smart_snack (1.0.6) - A beautiful, feature-rich Dynamic Island-style notification system for Flutter. Premium animations, glass morphism, gradient effects, priority queues, haptic feedback, and more.
+  Link: https://pub.dev/packages/smart_snack
+  Homepage: https://github.com/salauddinmajumder/smart_snack
+  Repository: https://github.com/salauddinmajumder/smart_snack
+  Diperbarui: 2025-12-14
+  Skor: 150/160 | Likes: 6 | Download 30 hari: 68
+  Tags: has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:notification, topic:snackbar, topic:toast, topic:dynamic-island, topic:ui
+- subsonic_api (0.0.6) - Package that provides a simple API to interact with SubSonic API compatible servers. Focused on Navidrome.
+  Link: https://pub.dev/packages/subsonic_api
+  Repository: https://github.com/f1ammetta/subsonic_api
+  Diperbarui: 2024-09-08
+  Skor: 160/160 | Likes: 3 | Download 30 hari: 55
+  Tags: publisher:soncore.net, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- bpm_finder_app (1.0.0) - Official Dart and Flutter SDK for BPM Finder App. Calculate song tempo, tap intervals, and delay note divisions for mobile and web.
+  Link: https://pub.dev/packages/bpm_finder_app
+  Homepage: https://bpmfinderapp.com
+  Repository: https://github.com/nazzal5448/bpm-finder-app
+  Diperbarui: 2026-08-04
+  Skor: 140/160 | Likes: 0 | Download 30 hari: 53
+  Tags: publisher:bpmfinderapp.com, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- dart_suno (1.1.0) - A powerful Dart library for interacting with Suno AI music generation API. Generate music from text prompts, manage tasks, and retrieve audio files with ease.
+  Link: https://pub.dev/packages/dart_suno
+  Homepage: https://github.com/Foodie05/dart_suno
+  Repository: https://github.com/Foodie05/dart_suno
+  Diperbarui: 2025-12-07
+  Skor: 150/160 | Likes: 1 | Download 30 hari: 53
+  Tags: has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:ai, topic:music, topic:generation, topic:suno, topic:audio
+- copyright_free_songs (1767.774.444) - Professional integration for https://supermaker.ai/music/copyright-free-songs/
+  Link: https://pub.dev/packages/copyright_free_songs
+  Homepage: https://supermaker.ai/music/copyright-free-songs/
+  Repository: https://github.com/qy-upup/copyright-free-songs
+  Diperbarui: 2026-01-07
+  Skor: 150/160 | Likes: 0 | Download 30 hari: 48
+  Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- factlite (1.1.1) - A feather-light Dart/Flutter framework for LLM fact-checking and self-correction. Give your LLM a 'System 2' brain.
+  Link: https://pub.dev/packages/factlite
+  Homepage: https://github.com/SRInternet-Studio/FactLite/tree/flutter-package
+  Repository: https://github.com/SRInternet-Studio/FactLite/tree/flutter-package
+  Diperbarui: 2026-04-18
+  Skor: 135/160 | Likes: 0 | Download 30 hari: 46
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:ai, topic:fact-checking, topic:self-correction, topic:llm, topic:system-2-thinking
+- libtab (0.0.13) - Flutter widgets for modelling tab notation, rendering charts of chord finger positions and tabs
+  Link: https://pub.dev/packages/libtab
+  Homepage: https://github.com/eighty4/libtab
+  Repository: https://github.com/eighty4/libtab
+  Diperbarui: 2025-06-19
+  Skor: 160/160 | Likes: 1 | Download 30 hari: 45
+  Tags: publisher:eighty4.tech, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- landart (1.4.0) - A featureful API wrapper for Lanyard & Lanyard KV written in Dart.
+  Link: https://pub.dev/packages/landart
+  Homepage: https://github.com/NightFeather0615/landart
+  Repository: https://github.com/NightFeather0615/landart
+  Diperbarui: 2023-12-14
+  Skor: 150/160 | Likes: 1 | Download 30 hari: 43
+  Tags: publisher:nightfeather.dev, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mpl-2.0, license:osi-approved, topic:discord, topic:lanyard
+- genius_api_unofficial (3.0.0) - This library provides you with a nice interface to Genius API.
+  Link: https://pub.dev/packages/genius_api_unofficial
+  Homepage: https://github.com/nt4f04uNd/genius_api_unofficial
+  Repository: https://github.com/nt4f04uNd/genius_api_unofficial
+  Diperbarui: 2025-03-22
+  Skor: 160/160 | Likes: 4 | Download 30 hari: 41
+  Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:bsd-2-clause, license:fsf-libre, license:osi-approved
+- flex_audio (1.1.1) - A flexible and customizable audio player for Flutter apps.
+  Link: https://pub.dev/packages/flex_audio
+  Homepage: https://github.com/ashiq-dev-codes/flex_audio
+  Repository: https://github.com/ashiq-dev-codes/flex_audio.git
+  Diperbarui: 2025-09-21
+  Skor: 130/160 | Likes: 1 | Download 30 hari: 37
+  Tags: sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- saavn_play (1.2.0) - Unofficial API client for JioSaavn. Search songs, albums, artists, playlists, podcasts, radio stations, and more.
+  Link: https://pub.dev/packages/saavn_play
+  Homepage: https://github.com/krishna-9099/saavn_play
+  Repository: https://github.com/krishna-9099/saavn_play
+  Diperbarui: 2026-04-24
+  Skor: 160/160 | Likes: 3 | Download 30 hari: 32
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:saavn, topic:jiosaavn, topic:music, topic:api-client, topic:streaming
+- frustbite (0.0.5) - Read and edit audio in Dart and Flutter: decode MP3, AAC, FLAC, Opus and more, read tags and cover art, draw waveforms, trim, mix and save as WAV.
+  Link: https://pub.dev/packages/frustbite
+  Homepage: https://sb-dor.github.io/frustbite/
+  Repository: https://github.com/sb-dor/frustbite
+  Diperbarui: 2026-11-28
+  Skor: 160/160 | Likes: 1 | Download 30 hari: 32
+  Tags: is:recent, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:audio, topic:waveform, topic:ffi, topic:wasm, topic:rust
+- ncs_io (1.0.0) - Unofficial NoCopyrightSound client for flutter to play/download copyright free songs.
+  Link: https://pub.dev/packages/ncs_io
+  Homepage: https://github.com/ashishpipaliya/ncs_io
+  Diperbarui: 2026-01-25
+  Skor: 150/160 | Likes: 3 | Download 30 hari: 31
+  Tags: publisher:ashiish.space, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- spotify_preview_finder (1.0.0) - A Flutter package to search Spotify tracks, scrape 30-second preview URLs (bypassing the deprecated preview_url API restriction), and play them.
+  Link: https://pub.dev/packages/spotify_preview_finder
+  Homepage: https://github.com/7arj/spotify_preview_finder
+  Repository: https://github.com/7arj/spotify_preview_finder
+  Diperbarui: 2026-07-06
+  Skor: 140/160 | Likes: 1 | Download 30 hari: 27
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- songbird_smufl (0.1.1) - SMuFL music-font support in pure Dart: generated glyph names, font metadata (bounding boxes, anchors, engraving defaults) and the bundled Bravura font.
+  Link: https://pub.dev/packages/songbird_smufl
+  Repository: https://github.com/wim07101993/songbird_music_notation
+  Diperbarui: 2026-09-13
+  Skor: 160/160 | Likes: 0 | Download 30 hari: 25
+  Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- songbird_music_notation (0.1.1) - Renders and edits music notation in Flutter: a staff layout engine, a SMuFL-based painter, and widgets for viewing, zooming, transposing and editing a score.
+  Link: https://pub.dev/packages/songbird_music_notation
+  Repository: https://github.com/wim07101993/songbird_music_notation
+  Diperbarui: 2026-09-13
+  Skor: 150/160 | Likes: 0 | Download 30 hari: 23
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- json_getter (0.0.3) - A useful Flutter package tool to extract values from JSON.
+  Link: https://pub.dev/packages/json_getter
+  Homepage: https://github.com/fluttee/json_getter
+  Diperbarui: 2026-01-03
+  Skor: 160/160 | Likes: 2 | Download 30 hari: 22
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- songbird_musicxml (0.1.1) - Reads and writes MusicXML 4.0, both the uncompressed and the compressed .mxl form, with a generated typed document model and a mapping to songbird_score.
+  Link: https://pub.dev/packages/songbird_musicxml
+  Repository: https://github.com/wim07101993/songbird_music_notation
+  Diperbarui: 2026-09-13
+  Skor: 160/160 | Likes: 0 | Download 30 hari: 20
+  Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- json_guard (4.0.0) - A library for validating, transforming, and parsing JSON data. It provides a type-safe approach to working with JSON without requiring code generation or reflection.
+  Link: https://pub.dev/packages/json_guard
+  Repository: https://github.com/abrahammurciano/json_guard
+  Diperbarui: 2025-06-24
+  Skor: 160/160 | Likes: 2 | Download 30 hari: 17
+  Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- songbird_score (0.1.0) - Format-agnostic, editable model of a musical score: pitches, rhythms, measures, parts, plus transposition and an undoable edit command stack.
+  Link: https://pub.dev/packages/songbird_score
+  Repository: https://github.com/wim07101993/songbird_music_notation
+  Diperbarui: 2026-09-13
+  Skor: 160/160 | Likes: 0 | Download 30 hari: 17
+  Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- lrc_parser (0.0.1) - An ANTLR4-based library to parse, validate, and edit LRC lyrics file. Supports normal, word and hybrid level of lyrics with time-shifting capabilities.
+  Link: https://pub.dev/packages/lrc_parser
+  Repository: https://github.com/infinitetmy/lrc-parser-dart
+  Diperbarui: 2026-02-03
+  Skor: 150/160 | Likes: 0 | Download 30 hari: 17
+  Tags: publisher:infinitytmy.top, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- tomusic_ai_1 (1767.83.237) - Professional integration for https://tomusic.ai/
+  Link: https://pub.dev/packages/tomusic_ai_1
+  Homepage: https://tomusic.ai/
+  Repository: https://github.com/qy-upup/tomusic.ai-1
+  Diperbarui: 2025-12-30
+  Skor: 140/160 | Likes: 0 | Download 30 hari: 15
+  Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- latexsongparser (1.1.0) - A Parser for LatexSongs
+  Link: https://pub.dev/packages/latexsongparser
+  Repository: https://github.com/Webstonesl/DartLatexSongsParser
+  Diperbarui: 2024-02-18
+  Skor: 130/160 | Likes: 0 | Download 30 hari: 13
+  Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- hope_audio_slider (0.0.1-dev.1) -  A sleek and customizable audio slider widget for Flutter, designed for use with just_audio and GetX..
+  Link: https://pub.dev/packages/hope_audio_slider
+  Homepage: https://github.com/todoyalee/home_audio_slider_package
+  Diperbarui: 2025-05-12
+  Skor: 110/160 | Likes: 2 | Download 30 hari: 12
+  Tags: sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:unknown
+- reorderable_tree_list_view (0.0.1) - A high-performance Flutter tree view widget with drag-and-drop reordering, automatic tree generation from URI paths, keyboard navigation, and comprehensive accessibility support.
+  Link: https://pub.dev/packages/reorderable_tree_list_view
+  Homepage: https://github.com/ashish030298/reorderable_tree_list_view
+  Repository: https://github.com/ashish030298/reorderable_tree_list_view
+  Diperbarui: 2025-11-03
+  Skor: 140/160 | Likes: 1 | Download 30 hari: 11
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:tree-view, topic:drag-drop, topic:reorderable, topic:hierarchical, topic:widget
+- jiosaavn_dart (1.0.0) - A powerful Dart wrapper for JioSaavn, allowing developers to search songs, fetch albums and playlists, access lyrics, and decrypt media URLs effortlessly for seamless integration in music apps.
+  Link: https://pub.dev/packages/jiosaavn_dart
+  Repository: https://github.com/ashu-choudhury/jiosaavn_dart
+  Diperbarui: 2025-10-19
+  Skor: 130/160 | Likes: 1 | Download 30 hari: 11
+  Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- vex_channel (1.0.0) - VexChannel — Zero-boilerplate platform channels for Flutter. Write pure Dart, access every native API on Android, iOS, macOS, Windows, Linux and Web without touching Kotlin/Swift/C++ once.
+
+  Link: https://pub.dev/packages/vex_channel
+  Homepage: https://github.com/waqarulnaqvi/vex_channel
+  Repository: https://github.com/waqarulnaqvi/vex_channel
+  Diperbarui: 2026-05-30
+  Skor: 130/160 | Likes: 2 | Download 30 hari: 10
+  Tags: publisher:mysteriouscoder.com, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:darwin-legacy-native-build, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:executable
