@@ -171,6 +171,7 @@ export TAMPIL_TANGGAL="$tampil_tanggal"
 python3 - <<'PY'
 import json
 import os
+from datetime import datetime, date
 import urllib.parse
 import urllib.request
 import webbrowser
@@ -231,7 +232,7 @@ else:
     print("Jumlah halaman: semua")
 print("Urutan:", sort_by)
 
-need_detail = any(t(k) for k in ("TAMPIL_VERSI", "TAMPIL_DESKRIPSI", "TAMPIL_LINK", "TAMPIL_HOMEPAGE", "TAMPIL_REPOSITORY", "TAMPIL_TANGGAL"))
+need_detail = True
 need_score = any(t(k) for k in ("TAMPIL_SKOR", "TAMPIL_LIKES", "TAMPIL_DOWNLOAD", "TAMPIL_TAGS"))
 
 items = []
@@ -251,6 +252,23 @@ for name in names:
             if score:
                 item["score"] = score
     items.append(item)
+
+# Hanya paket yang diperbarui kurang dari 3 tahun
+today = datetime.now().date()
+try:
+    cutoff = today.replace(year=today.year - 3)
+except ValueError:
+    cutoff = today.replace(year=today.year - 3, day=28)
+filtered_items = []
+for item in items:
+    published = (item.get("published") or "").strip()
+    try:
+        published_date = datetime.fromisoformat(published.replace("Z", "+00:00")).date()
+    except ValueError:
+        published_date = None
+    if published_date is not None and published_date >= cutoff:
+        filtered_items.append(item)
+items = filtered_items
 
 if sort_by == "nama":
     items.sort(key=lambda x: x["name"].lower())
