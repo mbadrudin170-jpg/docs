@@ -7,21 +7,25 @@ tampil_nama=1
 tampil_versi=1
 tampil_deskripsi=1
 tampil_link=1
-tampil_homepage=1
-tampil_repository=1
-tampil_skor=1
-tampil_likes=1
-tampil_download=1
-tampil_tags=1
-tampil_tanggal=1
+tampil_homepage=0
+tampil_repository=0
+tampil_skor=0
+tampil_likes=0
+tampil_download=0
+tampil_tags=0
+tampil_tanggal=0
 
 # Filter platform (1/0)
 filter_web=1
 filter_android=0
 filter_ios=0
 
+# Filter SDK (1/0)
+filter_sdk_flutter=1
+filter_sdk_dart=0
+
 # Urutan output: relevance, nama, versi, tanggal, likes, skor, download
-sort_by=download
+sort_by=likes
 
 pages=0
 query_args=()
@@ -64,6 +68,10 @@ while [ $# -gt 0 ]; do
     --no-android) filter_android=0 ;;
     --ios) filter_ios=1 ;;
     --no-ios) filter_ios=0 ;;
+    --sdk-flutter) filter_sdk_flutter=1 ;;
+    --no-sdk-flutter) filter_sdk_flutter=0 ;;
+    --sdk-dart) filter_sdk_dart=1 ;;
+    --no-sdk-dart) filter_sdk_dart=0 ;;
     --all)
       tampil_nama=1
       tampil_versi=1
@@ -79,6 +87,8 @@ while [ $# -gt 0 ]; do
       filter_web=1
       filter_android=1
       filter_ios=1
+      filter_sdk_flutter=1
+      filter_sdk_dart=1
       ;;
     --ringkas|--names-only)
       tampil_versi=0
@@ -144,6 +154,8 @@ export SORT_BY="$sort_by"
 export FILTER_WEB="$filter_web"
 export FILTER_ANDROID="$filter_android"
 export FILTER_IOS="$filter_ios"
+export FILTER_SDK_FLUTTER="$filter_sdk_flutter"
+export FILTER_SDK_DART="$filter_sdk_dart"
 export TAMPIL_NAMA="$tampil_nama"
 export TAMPIL_VERSI="$tampil_versi"
 export TAMPIL_DESKRIPSI="$tampil_deskripsi"
@@ -174,6 +186,10 @@ if os.environ.get("FILTER_ANDROID") == "1":
     filters.append("platform:android")
 if os.environ.get("FILTER_IOS") == "1":
     filters.append("platform:ios")
+if os.environ.get("FILTER_SDK_FLUTTER") == "1":
+    filters.append("sdk:flutter")
+if os.environ.get("FILTER_SDK_DART") == "1":
+    filters.append("sdk:dart")
 
 search_query = " ".join([query] + filters).strip()
 
