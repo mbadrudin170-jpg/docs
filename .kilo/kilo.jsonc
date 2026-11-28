@@ -6,7 +6,7 @@
   "instructions": [
     ".agents/rules/kustom.md",
     ".agents/rules/skill_index.md",
-    "docs/MEMORI.md",
+    "MEMORI.md",
     "README.md",
   ],
   "reasoning_display": "headline",

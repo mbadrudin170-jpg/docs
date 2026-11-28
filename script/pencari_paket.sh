@@ -143,11 +143,17 @@ if [ "${#query_args[@]}" -eq 0 ]; then
   exit 1
 fi
 
+query="${query_args[*]}"
+
+# Cek apakah query sudah pernah dijalankan (cari baris "# <query>" di hasil)
+if [ -f "$ROOT_DIR/docs/hasil_paket.md" ] && grep -Fxq "# $query" "$ROOT_DIR/docs/hasil_paket.md"; then
+  echo "Query \"$query\" sudah pernah dijalankan sebelumnya. Dihentikan."
+  exit 0
+fi
+
 if ! [[ "$pages" =~ ^[0-9]+$ ]] || [ "$pages" -lt 0 ]; then
   pages=0
 fi
-
-query="${query_args[*]}"
 
 export QUERY="$query"
 export PAGES="$pages"
