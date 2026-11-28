@@ -7,13 +7,13 @@ tampil_nama=1
 tampil_versi=1
 tampil_deskripsi=1
 tampil_link=1
-tampil_homepage=0
-tampil_repository=0
-tampil_skor=0
-tampil_likes=0
-tampil_download=0
-tampil_tags=0
-tampil_tanggal=0
+tampil_homepage=1
+tampil_repository=1
+tampil_skor=1
+tampil_likes=1
+tampil_download=1
+tampil_tags=1
+tampil_tanggal=1
 
 # Filter platform (1/0)
 filter_web=1
@@ -25,7 +25,7 @@ filter_sdk_flutter=1
 filter_sdk_dart=0
 
 # Urutan output: relevance, nama, versi, tanggal, likes, skor, download
-sort_by=likes
+sort_by=download
 
 pages=0
 query_args=()
