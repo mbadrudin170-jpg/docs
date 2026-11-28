@@ -224,6 +224,7 @@ while True:
 
 url = "https://pub.dev/packages?q=" + urllib.parse.quote_plus(search_query)
 
+print(f"# {query}")
 print("Mencari paket:", search_query)
 print("URL:", url)
 if pages > 0:

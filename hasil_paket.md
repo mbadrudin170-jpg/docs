@@ -626,3 +626,603 @@ Urutan: download
   Diperbarui: 2026-11-26
   Skor: 160/160 | Likes: 1 | Download 30 hari: 0
   Tags: is:recent, publisher:droidtank.is-a.dev, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, topic:lyrics, topic:karaoke, topic:audio, topic:music-player, topic:animation
+Mencari paket: platform:web sdk:flutter audio
+URL: https://pub.dev/packages?q=platform%3Aweb+sdk%3Aflutter+audio
+Jumlah halaman: semua
+Urutan: download
+- audio_session (0.2.4) - Sets the iOS audio session category and Android audio attributes for your app, and manages your app's audio focus, mixing and ducking behaviour.
+  Link: https://pub.dev/packages/audio_session
+  Homepage: https://github.com/ryanheise/audio_session
+  Diperbarui: 2026-06-29
+  Skor: 150/160 | Likes: 370 | Download 30 hari: 1945400
+  Tags: publisher:ryanheise.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:plugin, is:null-safe, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:audio, topic:audio-session
+- audioplayers (6.8.1) - A Flutter plugin to play multiple audio files simultaneously
+  Link: https://pub.dev/packages/audioplayers
+  Homepage: https://github.com/bluefireteam/audioplayers
+  Repository: https://github.com/bluefireteam/audioplayers/tree/master/packages/audioplayers
+  Diperbarui: 2026-06-27
+  Skor: 150/160 | Likes: 3449 | Download 30 hari: 1897456
+  Tags: publisher:blue-fire.xyz, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:audio, topic:audio-player
+- audioplayers_platform_interface (7.2.0) - The platform interface for audioplayers, a Flutter plugin to play multiple audio files simultaneously
+  Link: https://pub.dev/packages/audioplayers_platform_interface
+  Homepage: https://github.com/bluefireteam/audioplayers
+  Repository: https://github.com/bluefireteam/audioplayers/tree/master/packages/audioplayers_platform_interface
+  Diperbarui: 2026-06-22
+  Skor: 150/160 | Likes: 8 | Download 30 hari: 1864860
+  Tags: publisher:blue-fire.xyz, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- record (7.2.0) - Audio recorder from microphone to file or stream with multiple codecs, bit rate and sampling rate options.
+  Link: https://pub.dev/packages/record
+  Homepage: https://github.com/llfbandit/record/tree/main/record
+  Diperbarui: 2026-11-11
+  Skor: 160/160 | Likes: 902 | Download 30 hari: 1786026
+  Tags: publisher:cow-level.ovh, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, topic:audio, topic:recorder, topic:audio-recorder
+- just_audio (0.10.6) - A feature-rich audio player for Flutter. Loop, clip and sequence any sound from any source (asset/file/URL/stream) in gapless playlists.
+  Link: https://pub.dev/packages/just_audio
+  Repository: https://github.com/ryanheise/just_audio/tree/minor/just_audio
+  Diperbarui: 2026-06-29
+  Skor: 150/160 | Likes: 4152 | Download 30 hari: 1706262
+  Tags: is:flutter-favorite, publisher:ryanheise.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:plugin, is:null-safe, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:apache-2.0, license:mit, license:fsf-libre, license:osi-approved, topic:audio, topic:sound, topic:player, topic:background, has:multiple-licenses
+- just_audio_platform_interface (4.6.0) - A common platform interface for the just_audio plugin. Different platform implementations of just_audio should implement this interface.
+  Link: https://pub.dev/packages/just_audio_platform_interface
+  Homepage: https://github.com/ryanheise/just_audio/tree/master/just_audio_platform_interface
+  Diperbarui: 2025-08-13
+  Skor: 150/160 | Likes: 12 | Download 30 hari: 1670471
+  Tags: publisher:ryanheise.com, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- just_audio_web (0.4.16) - Web platform implementation of just_audio. This implementation is endorsed and therefore doesn't require a direct dependency.
+  Link: https://pub.dev/packages/just_audio_web
+  Homepage: https://github.com/ryanheise/just_audio/tree/master/just_audio_web
+  Diperbarui: 2025-05-13
+  Skor: 150/160 | Likes: 16 | Download 30 hari: 1662797
+  Tags: publisher:ryanheise.com, sdk:flutter, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- media_kit (1.2.6) - A cross-platform video player & audio player for Flutter & Dart. Performant, stable, feature-proof & modular.
+  Link: https://pub.dev/packages/media_kit
+  Homepage: https://github.com/media-kit/media-kit
+  Repository: https://github.com/media-kit/media-kit
+  Diperbarui: 2025-12-13
+  Skor: 140/160 | Likes: 919 | Download 30 hari: 448182
+  Tags: publisher:media-kit.dev, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:video, topic:video-player, topic:audio, topic:audio-player, topic:cross-platform
+- audio_service_web (0.1.4) - Web platform implementation of audio_service. This implementation is endorsed and therefore doesn't require a direct dependency.
+  Link: https://pub.dev/packages/audio_service_web
+  Homepage: https://github.com/ryanheise/audio_service/tree/master/audio_service_web
+  Diperbarui: 2025-02-02
+  Skor: 130/160 | Likes: 4 | Download 30 hari: 375968
+  Tags: publisher:ryanheise.com, sdk:flutter, platform:web, is:plugin, is:null-safe, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- audio_service (0.18.19) - Flutter plugin to play audio in the background while the screen is off.
+  Link: https://pub.dev/packages/audio_service
+  Repository: https://github.com/ryanheise/audio_service/tree/minor/audio_service
+  Diperbarui: 2026-06-29
+  Skor: 130/160 | Likes: 1337 | Download 30 hari: 364948
+  Tags: publisher:ryanheise.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:plugin, is:null-safe, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:audio, topic:background
+- media_kit_video (2.0.1) - Native implementation for video playback in package:media_kit.
+  Link: https://pub.dev/packages/media_kit_video
+  Homepage: https://github.com/media-kit/media-kit
+  Repository: https://github.com/media-kit/media-kit
+  Diperbarui: 2025-12-02
+  Skor: 140/160 | Likes: 45 | Download 30 hari: 343485
+  Tags: publisher:media-kit.dev, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:darwin-legacy-native-build, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:video, topic:video-player, topic:audio, topic:audio-player, topic:cross-platform
+- livekit_client (2.14.0) - Flutter Client SDK for LiveKit. Build real-time video and audio into your apps. Supports iOS, Android, and Web.
+  Link: https://pub.dev/packages/livekit_client
+  Homepage: https://github.com/livekit/client-sdk-flutter
+  Diperbarui: 2026-11-19
+  Skor: 150/160 | Likes: 276 | Download 30 hari: 311969
+  Tags: publisher:livekit.io, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:swiftpm-plugin, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, topic:webrtc, topic:voip, topic:video, topic:livestream, topic:conference
+- flutter_widget_from_html (0.17.4) - Flutter package to render html as widgets that supports hyperlink, image, audio, video, iframe and many other tags.
+  Link: https://pub.dev/packages/flutter_widget_from_html
+  Homepage: https://github.com/daohoangson/flutter_widget_from_html
+  Diperbarui: 2026-09-08
+  Skor: 150/160 | Likes: 1141 | Download 30 hari: 287212
+  Tags: publisher:daohoangson.com, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:widget, topic:html, topic:css, topic:fwfh
+- fwfh_just_audio (0.17.0) - WidgetFactory extension to render AUDIO with the just_audio plugin.
+  Link: https://pub.dev/packages/fwfh_just_audio
+  Homepage: https://github.com/daohoangson/flutter_widget_from_html
+  Diperbarui: 2025-07-15
+  Skor: 140/160 | Likes: 3 | Download 30 hari: 281512
+  Tags: publisher:daohoangson.com, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:fwfh
+- flutter_soloud (5.4.0) - A low-level audio plugin for Flutter, mainly meant for games and immersive apps. Based on the SoLoud (C++) and miniaudio audio engine.
+  Link: https://pub.dev/packages/flutter_soloud
+  Homepage: https://github.com/alnitak/flutter_soloud
+  Diperbarui: 2026-11-26
+  Skor: 160/160 | Likes: 619 | Download 30 hari: 210068
+  Tags: publisher:marcobavagnoli.com, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:executable, has:screenshot, topic:audio, topic:player, topic:games
+- sherpa_onnx (2.0.3) - Speech recognition, speech synthesis, and speaker recognition using next-gen Kaldi with onnxruntime without Internet connection.
+
+  Link: https://pub.dev/packages/sherpa_onnx
+  Homepage: https://github.com/k2-fsa/sherpa-onnx
+  Repository: https://github.com/k2-fsa/sherpa-onnx/tree/master/flutter
+  Diperbarui: 2026-11-22
+  Skor: 140/160 | Likes: 129 | Download 30 hari: 124980
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:built-in-kotlin, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, topic:speech-recognition, topic:speech-synthesis, topic:speaker-identification, topic:audio-tagging, topic:voice-activity-detection
+- flutter_sound (9.30.0) - A complete api for audio playback and recording. Member of the `Tau` Family. Audio player, audio recorder. Pray for Ukraine.
+  Link: https://pub.dev/packages/flutter_sound
+  Homepage: https://flutter-sound.canardoux.xyz/
+  Repository: https://github.com/canardoux/flutter_sound
+  Diperbarui: 2025-11-27
+  Skor: 140/160 | Likes: 1641 | Download 30 hari: 87382
+  Tags: publisher:tau.canardoux.xyz, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:darwin-legacy-native-build, is:built-in-kotlin, is:dart3-compatible, license:mpl-2.0, license:osi-approved
+- just_audio_background (0.0.1-beta.17) - An add-on for just_audio that supports background playback and media notifications.
+  Link: https://pub.dev/packages/just_audio_background
+  Homepage: https://github.com/ryanheise/just_audio/tree/master/just_audio_background
+  Diperbarui: 2025-05-13
+  Skor: 120/160 | Likes: 367 | Download 30 hari: 77636
+  Tags: publisher:ryanheise.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:audio, topic:sound, topic:player, topic:background
+- audio_video_progress_bar (2.0.3) - A progress bar widget to show or change the position of an audio or video stream.
+  Link: https://pub.dev/packages/audio_video_progress_bar
+  Homepage: https://github.com/suragch/audio_video_progress_bar
+  Diperbarui: 2024-05-22
+  Skor: 150/160 | Likes: 446 | Download 30 hari: 67463
+  Tags: publisher:suragch.dev, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:audio, topic:video, topic:progress-bar
+- flame_audio (2.12.2) - Audio support for the Flame game engine, basically a thin wrapper around the audioplayers package.
+
+  Link: https://pub.dev/packages/flame_audio
+  Homepage: https://github.com/flame-engine/flame/tree/main/packages/flame_audio
+  Diperbarui: 2026-07-19
+  Skor: 140/160 | Likes: 112 | Download 30 hari: 45091
+  Tags: publisher:flame-engine.org, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:flame, topic:audio
+- openai_dart (13.0.0) - Dart client for the OpenAI REST APIs and realtime WebSocket/WebRTC workflows with type-safe access to GPT, image, audio, and Responses APIs.
+  Link: https://pub.dev/packages/openai_dart
+  Homepage: https://github.com/davidmigloz/ai_clients_dart
+  Repository: https://github.com/davidmigloz/ai_clients_dart/tree/main/packages/openai_dart
+  Diperbarui: 2026-11-18
+  Skor: 160/160 | Likes: 139 | Download 30 hari: 44423
+  Tags: publisher:davidmiguel.com, has:funding-link, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:nlp, topic:gen-ai, topic:llms, topic:openai, topic:gpt
+- just_audio_media_kit (2.1.0) - package:media_kit bindings for just_audio to support Linux and Windows.
+  Link: https://pub.dev/packages/just_audio_media_kit
+  Repository: https://github.com/Pato05/just_audio_media_kit
+  Diperbarui: 2025-04-13
+  Skor: 150/160 | Likes: 21 | Download 30 hari: 41535
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:unlicense, license:fsf-libre, license:osi-approved
+- wav (1.5.0) - Super simple pure Dart package for reading and writing WAV and raw audio files.
+
+  Link: https://pub.dev/packages/wav
+  Repository: https://github.com/liamappelbe/wav
+  Diperbarui: 2025-07-03
+  Skor: 160/160 | Likes: 36 | Download 30 hari: 19525
+  Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved
+- waveform_recorder (2.0.0) - A Flutter package for recording audio with real-time waveform visualization, ideal for voice messaging and audio recording features in chat applications.
+  Link: https://pub.dev/packages/waveform_recorder
+  Homepage: https://github.com/csells/waveform_recorder
+  Repository: https://github.com/csells/waveform_recorder
+  Diperbarui: 2026-11-06
+  Skor: 160/160 | Likes: 53 | Download 30 hari: 14062
+  Tags: publisher:sellsbrothers.com, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved
+- flutter_recorder (2.0.8) - A low-level audio recorder plugin which uses miniaudio as backend. Detect silence and save to WAV audio file. Audio wave, FFT and volume level can be get in real-time.
+  Link: https://pub.dev/packages/flutter_recorder
+  Homepage: https://github.com/alnitak/flutter_recorder
+  Diperbarui: 2026-11-21
+  Skor: 160/160 | Likes: 93 | Download 30 hari: 9180
+  Tags: publisher:marcobavagnoli.com, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, has:executable, has:screenshot, topic:audio, topic:recorder, topic:visualizer
+- stream_video_flutter (1.8.0) - The Official UI package for Stream Video, a service for building video calls, audio rooms, and live-streaming applications.
+  Link: https://pub.dev/packages/stream_video_flutter
+  Homepage: https://getstream.io/video/
+  Repository: https://github.com/GetStream/stream-video-flutter
+  Diperbarui: 2026-11-20
+  Skor: 120/160 | Likes: 48 | Download 30 hari: 8878
+  Tags: publisher:getstream.io, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:unknown, topic:video, topic:audio, topic:screen-sharing, topic:webrtc, topic:livestream
+- elevenlabs_agents (0.6.1) - Flutter SDK for ElevenLabs Agent Platform. Build conversational AI applications with real-time audio communication.
+  Link: https://pub.dev/packages/elevenlabs_agents
+  Homepage: https://elevenlabs.io
+  Repository: https://github.com/elevenlabs/elevenlabs-flutter
+  Diperbarui: 2026-06-02
+  Skor: 140/160 | Likes: 10 | Download 30 hari: 8769
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- audio_decoder (0.8.1) - Decode MP3, M4A, AAC, FLAC, OGG & more to WAV/PCM using native platform APIs. Convert, trim, and analyze audio — no FFmpeg required.
+  Link: https://pub.dev/packages/audio_decoder
+  Homepage: https://www.silversoft.nl
+  Repository: https://github.com/sjoenk/audio_decoder
+  Diperbarui: 2026-05-29
+  Skor: 160/160 | Likes: 16 | Download 30 hari: 8521
+  Tags: has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:audio, topic:audio-processing, topic:decoder, topic:pcm, topic:flutter-plugin
+- wav_io (3.0.2) - RIFF-WAV audio file format handling and manipulation written in pure dart.
+  Link: https://pub.dev/packages/wav_io
+  Repository: https://github.com/gnudles/wav_io
+  Diperbarui: 2026-07-03
+  Skor: 160/160 | Likes: 7 | Download 30 hari: 7370
+  Tags: sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- stream_video (1.8.0) - The Official Low-level Client for Stream Video, a service for building video calls, audio rooms, and live-streaming applications.
+  Link: https://pub.dev/packages/stream_video
+  Homepage: https://getstream.io/video/
+  Repository: https://github.com/GetStream/stream-video-flutter
+  Diperbarui: 2026-11-20
+  Skor: 120/160 | Likes: 26 | Download 30 hari: 7074
+  Tags: publisher:getstream.io, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:unknown, topic:video, topic:audio, topic:audioroom, topic:webrtc, topic:livestream
+- haudiotagger (3.2.0) - Read and write audio metadata in Flutter. Supports MP3, FLAC, OGG, MP4, WAV, AIFF, and more. Powered by Rust for fast, reliable performance.
+  Link: https://pub.dev/packages/haudiotagger
+  Homepage: https://github.com/Hirdaya-Shrestha/haudiotagger
+  Repository: https://github.com/Hirdaya-Shrestha/haudiotagger
+  Diperbarui: 2026-11-26
+  Skor: 160/160 | Likes: 39 | Download 30 hari: 6408
+  Tags: publisher:hirdaya-shrestha.com.np, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:metadata, topic:audio, topic:audio-tagging, topic:web-audio, topic:metadata-extraction
+- mp_audio_stream (0.3.0) - A simple multi-platform audio stream player for raw audio data streams.
+  Link: https://pub.dev/packages/mp_audio_stream
+  Repository: https://github.com/reki2000/mp-audio-stream
+  Diperbarui: 2026-09-27
+  Skor: 140/160 | Likes: 16 | Download 30 hari: 4994
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- mpv_audio_kit (0.8.0) - Audio player on mpv v0.42.0 with filters, equalizer, visualizer and waveform, for Android, iOS, macOS, Windows, Linux, web, Android TV, tvOS, Wear OS, Tizen, webOS and HarmonyOS.
+  Link: https://pub.dev/packages/mpv_audio_kit
+  Homepage: https://github.com/ales-drnz/mpv_audio_kit
+  Repository: https://github.com/ales-drnz/mpv_audio_kit
+  Diperbarui: 2026-11-24
+  Skor: 160/160 | Likes: 57 | Download 30 hari: 4992
+  Tags: publisher:ales-drnz.com, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, has:screenshot, topic:audio, topic:audio-player, topic:music, topic:ffmpeg, topic:tv
+- flutter_media_session (3.3.0) - Sync media metadata, background audio playback, and hardware media buttons with OS controls across Android, iOS, macOS, Windows, Linux, and Web.
+  Link: https://pub.dev/packages/flutter_media_session
+  Homepage: https://github.com/wyrindev/flutter-media-session
+  Repository: https://github.com/wyrindev/flutter-media-session
+  Diperbarui: 2026-11-28
+  Skor: 160/160 | Likes: 4 | Download 30 hari: 3299
+  Tags: publisher:wyrin.dev, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:media, topic:audio, topic:playback, topic:media-session, topic:lockscreen
+- spotify_sdk (4.4.0) - A Flutter plugin for communicating with Spotify App Remote SDK and Spotify Web Playback SDK.
+  Link: https://pub.dev/packages/spotify_sdk
+  Homepage: https://github.com/brim-borium/spotify_sdk
+  Repository: https://github.com/brim-borium/spotify_sdk/tree/main/packages/spotify_sdk
+  Diperbarui: 2026-11-28
+  Skor: 160/160 | Likes: 162 | Download 30 hari: 3025
+  Tags: publisher:tobibusch.dev, has:topic, sdk:flutter, platform:android, platform:ios, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, topic:spotify, topic:audio, topic:music, topic:playback, topic:sdk
+- quran (1.4.1) - Quran text, translation, audio URLs, and details of pages, juz, surah, ayah, place of revelation etc.
+  Link: https://pub.dev/packages/quran
+  Homepage: https://github.com/aqeelshamz/quran
+  Diperbarui: 2025-08-19
+  Skor: 160/160 | Likes: 300 | Download 30 hari: 2991
+  Tags: publisher:aqeelshamz.com, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- haudiotagger_fingerprint (0.4.0) - Perceptual audio fingerprinting for Flutter. Identify and compare recordings by content - duplicate detection, library cleanup, song matching. Powered by Rust.
+  Link: https://pub.dev/packages/haudiotagger_fingerprint
+  Homepage: https://github.com/Hirdaya-Shrestha/haudiotagger_fingerprint
+  Repository: https://github.com/Hirdaya-Shrestha/haudiotagger_fingerprint
+  Diperbarui: 2026-10-02
+  Skor: 160/160 | Likes: 19 | Download 30 hari: 2647
+  Tags: publisher:hirdaya-shrestha.com.np, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:audio, topic:fingerprint, topic:duplicate-detection, topic:audio-identification
+- speak (0.2.4) - Text-to-speech for Flutter on iOS, macOS, Android and web: awaitable prompts over other audio, no native code to set up. An alternative to flutter_tts.
+  Link: https://pub.dev/packages/speak
+  Homepage: https://velorki.com
+  Repository: https://github.com/orkitec/speak
+  Diperbarui: 2026-11-17
+  Skor: 160/160 | Likes: 4 | Download 30 hari: 1972
+  Tags: is:recent, publisher:velorki.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:built-in-kotlin, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, topic:tts, topic:text-to-speech, topic:speech, topic:accessibility, topic:audio
+- termui_audio (0.9.0) - A low-latency SoLoud game audio engine and multiplatform API for termui.
+  Link: https://pub.dev/packages/termui_audio
+  Repository: https://github.com/jtmcdole/termui/tree/main/packages/termui_audio
+  Diperbarui: 2026-11-19
+  Skor: 150/160 | Likes: 2 | Download 30 hari: 1465
+  Tags: publisher:mcdole.org, has:topic, sdk:dart, sdk:flutter, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:unknown, topic:audio, topic:player, topic:games, topic:terminal, topic:console
+- wave_blob (1.0.5) - This package provide a blob wave animation that can be customized to your needs. You can playing audio using amplitude of voice.
+  Link: https://pub.dev/packages/wave_blob
+  Homepage: https://github.com/hosein-nadali/flutter-wave-blob/
+  Repository: https://github.com/hosein-nadali/flutter-wave-blob/
+  Diperbarui: 2024-02-22
+  Skor: 140/160 | Likes: 74 | Download 30 hari: 1428
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- audio_stream_player (1.1.0) - Low-latency PCM audio streaming player. Feed raw audio chunks from TTS or realtime voice APIs and hear them as they arrive, with buffer introspection and underrun events.
+  Link: https://pub.dev/packages/audio_stream_player
+  Repository: https://github.com/adrianczuczka/audio_stream_player
+  Diperbarui: 2026-08-02
+  Skor: 160/160 | Likes: 3 | Download 30 hari: 1408
+  Tags: publisher:adrianczuczka.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:audio, topic:pcm, topic:streaming, topic:tts, topic:voice
+- metronome (2.0.13) - Efficient, accurate, cross-platform metronome; supports volume, BPM, and audio source settings.
+  Link: https://pub.dev/packages/metronome
+  Homepage: https://github.com/biner88/metronome
+  Diperbarui: 2026-07-28
+  Skor: 150/160 | Likes: 18 | Download 30 hari: 1271
+  Tags: publisher:dev.sumsg.com, sdk:flutter, platform:android, platform:ios, platform:windows, platform:macos, platform:web, is:plugin, is:null-safe, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, has:screenshot
+- waveform_pro (1.2.1) - Production-quality Flutter waveform widget with GPU-accelerated rendering, discrete bars, curved splines, dual-color progress, zoom, markers, and audio peak extraction.
+  Link: https://pub.dev/packages/waveform_pro
+  Homepage: https://github.com/govindtank/waveform_pro
+  Repository: https://github.com/govindtank/waveform_pro
+  Diperbarui: 2026-11-04
+  Skor: 150/160 | Likes: 2 | Download 30 hari: 1262
+  Tags: publisher:govindtank.is-a.dev, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, topic:waveform, topic:audio-player, topic:visualization, topic:recording, topic:timeline
+- xue_hua_navite_video_player (2.9.1) - A cross-platform Flutter audio/video player plugin powered by native players (ExoPlayer, AVPlayer, mpv).
+  Link: https://pub.dev/packages/xue_hua_navite_video_player
+  Homepage: https://github.com/Matkurban
+  Repository: https://github.com/Matkurban/xue_hua_navite_video_player
+  Diperbarui: 2026-11-24
+  Skor: 160/160 | Likes: 2 | Download 30 hari: 1261
+  Tags: publisher:jsontodart.cn, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, topic:video, topic:video-player, topic:player, topic:media, topic:mp4
+- legacy_timeline_scrubber (4.0.0) - A highly customizable timeline scrubber widget for Flutter, designed for intuitive navigation through time-based data. Ideal for video players, audio editors, and gantt charts.
+  Link: https://pub.dev/packages/legacy_timeline_scrubber
+  Homepage: https://github.com/barneysspeedshop/legacy_timeline_scrubber
+  Repository: https://github.com/barneysspeedshop/legacy_timeline_scrubber
+  Diperbarui: 2026-11-18
+  Skor: 160/160 | Likes: 7 | Download 30 hari: 1228
+  Tags: publisher:gantt-sync.com, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot
+- xue_hua_audio (3.0.0) - Cross-platform native Flutter audio plugin — playback (file/URL/asset) and microphone recording with real-time amplitude, on Android/iOS/macOS/Windows/Linux/Web.
+  Link: https://pub.dev/packages/xue_hua_audio
+  Repository: https://github.com/Matkurban/xue_hua_audio
+  Diperbarui: 2026-11-13
+  Skor: 160/160 | Likes: 2 | Download 30 hari: 1156
+  Tags: publisher:jsontodart.cn, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved
+- taudio (10.3.8) - A complete api for audio playback and recording. Member of the `Tau` Family. Audio player, audio recorder. Pray for Ukraine.
+  Link: https://pub.dev/packages/taudio
+  Homepage: https://taudio.canardoux.xyz/
+  Repository: https://github.com/canardoux/taudio
+  Diperbarui: 2025-07-17
+  Skor: 135/160 | Likes: 10 | Download 30 hari: 1153
+  Tags: publisher:tau.canardoux.xyz, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:darwin-legacy-native-build, is:built-in-kotlin, is:dart3-compatible, license:gpl-3.0, license:fsf-libre, license:osi-approved
+- mediapipe_audio (0.5.0) - Google's MediaPipe Audio Classifier (every platform and the web), Audio Transcriber and Text to Speech for Flutter, with Google's pinned models.
+  Link: https://pub.dev/packages/mediapipe_audio
+  Repository: https://github.com/google/flutter-mediapipe/tree/main/packages/mediapipe-task-audio
+  Diperbarui: 2026-11-26
+  Skor: 160/160 | Likes: 5 | Download 30 hari: 1120
+  Tags: is:recent, publisher:google.dev, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, topic:mediapipe, topic:machine-learning, topic:audio, topic:audio-classification
+- vosk_flutter_service (0.1.3) - Flutter plugin for offline speech recognition using the Vosk speech recognition toolkit.
+  Link: https://pub.dev/packages/vosk_flutter_service
+  Homepage: https://www.bechattaoui.dev
+  Repository: https://github.com/dhia-bechattaoui/vosk-flutter-service
+  Diperbarui: 2026-09-05
+  Skor: 160/160 | Likes: 5 | Download 30 hari: 1106
+  Tags: publisher:bechattaoui.dev, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, has:executable, topic:speech-recognition, topic:vosk, topic:offline, topic:machine-learning, topic:audio-processing
+- mediapipe_retrieval (0.5.0) - Google's MediaPipe retrieval tasks for Flutter: Universal Embedder, one embedding space for text, images and audio, and Semantic Retriever, an on-device vector index over them.
+  Link: https://pub.dev/packages/mediapipe_retrieval
+  Repository: https://github.com/google/flutter-mediapipe/tree/main/packages/mediapipe-task-retrieval
+  Diperbarui: 2026-11-26
+  Skor: 160/160 | Likes: 1 | Download 30 hari: 1089
+  Tags: is:recent, publisher:google.dev, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, topic:mediapipe, topic:machine-learning, topic:embeddings, topic:retrieval
+- xue_hua_media_info (2.2.1) - Cross-platform native Flutter plugin for reading image EXIF and video/audio metadata on Android/iOS/macOS/Windows/Linux/Web
+  Link: https://pub.dev/packages/xue_hua_media_info
+  Repository: https://github.com/Matkurban/xue_hua_media_info
+  Diperbarui: 2026-11-24
+  Skor: 160/160 | Likes: 1 | Download 30 hari: 1067
+  Tags: publisher:jsontodart.cn, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved
+- on_audio_query_pluse (3.0.7) - Flutter Plugin used to query audios/songs infos [title, artist, album, etc..] from device storage.
+  Link: https://pub.dev/packages/on_audio_query_pluse
+  Homepage: https://github.com/TalebRafiepour/on_audio_query/tree/main/packages/on_audio_query_pluse
+  Diperbarui: 2026-06-19
+  Skor: 140/160 | Likes: 9 | Download 30 hari: 1057
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:darwin-legacy-native-build, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, topic:audio, topic:song, topic:audioquery, topic:on-audio-query, topic:storage
+- siri_orb (0.0.4) - Premium, GPU-accelerated audio-reactive animations for Flutter. Includes a fluid watercolor orb and an ultra-authentic iOS-style glowing sphere.
+  Link: https://pub.dev/packages/siri_orb
+  Homepage: https://github.com/AnirudhSharma392/orb
+  Repository: https://github.com/AnirudhSharma392/orb
+  Diperbarui: 2026-11-02
+  Skor: 150/160 | Likes: 5 | Download 30 hari: 1045
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:animation, topic:ui, topic:widget, topic:audio, topic:siri
+- voice_anim_kit (0.3.0) - A collection of beautiful, customizable recording & voice animation widgets for Flutter. 9 premium styles — Wave, Bar, Circle, Blob, Line, Particle, Ripple, AI Gaze, and Glow Bar — all driven by a simple amplitude value.
+
+  Link: https://pub.dev/packages/voice_anim_kit
+  Homepage: https://github.com/BrotherPeng/voice_anim_kit
+  Repository: https://github.com/BrotherPeng/voice_anim_kit
+  Diperbarui: 2026-03-06
+  Skor: 140/160 | Likes: 18 | Download 30 hari: 942
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:animation, topic:audio, topic:recording, topic:visualizer, topic:widget
+- flutter_audio_toolkit (1.0.0) - Professional audio processing plugin with native M4A/AAC conversion, precise audio trimming, waveform visualization, and comprehensive noise analysis for cross-platform Flutter applications
+  Link: https://pub.dev/packages/flutter_audio_toolkit
+  Homepage: https://github.com/Rameshwar-Amancha/flutter_audio_toolkit
+  Repository: https://github.com/Rameshwar-Amancha/flutter_audio_toolkit
+  Diperbarui: 2025-07-10
+  Skor: 130/160 | Likes: 12 | Download 30 hari: 901
+  Tags: publisher:rameshwaramancha.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:darwin-legacy-native-build, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, topic:audio, topic:waveform, topic:conversion, topic:trim, topic:visualization
+- ai_voice_orb (1.1.1) - Fluid, audio-reactive neural voice orb for Conversational AI, Gemini Live & Siri style voice agents with multi-state animations, OKLab color blending, and GPU shaders.
+  Link: https://pub.dev/packages/ai_voice_orb
+  Homepage: https://github.com/govindtank/ai_voice_orb
+  Repository: https://github.com/govindtank/ai_voice_orb
+  Diperbarui: 2026-11-04
+  Skor: 150/160 | Likes: 2 | Download 30 hari: 855
+  Tags: publisher:govindtank.is-a.dev, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved, topic:voice-assistant, topic:audio-visualizer, topic:gemini-live, topic:siri, topic:ai
+- miniaudio_player (3.0.2) - Ultra-low-resource cross-platform audio player and DSP engine using miniaudio. Features dual-deck crossfade queue, equalizer, reverb, limiter, crossfeed, pitch, rate & visualizer.
+  Link: https://pub.dev/packages/miniaudio_player
+  Homepage: https://miniaudio_player.chomusuke.dev
+  Repository: https://github.com/chomusuke-mk/miniaudio_player
+  Diperbarui: 2026-10-29
+  Skor: 160/160 | Likes: 3 | Download 30 hari: 788
+  Tags: publisher:chomusuke.dev, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:audio, topic:miniaudio, topic:sound, topic:player
+- just_game_engine (2.0.0) - A game engine for Flutter: 2D, with 3D graphics and physics to opt into; ECS, level maps, sprites and animator graphs, timelines, virtual cameras, particles, audio and input.
+  Link: https://pub.dev/packages/just_game_engine
+  Homepage: https://engine.justunknown.com/
+  Repository: https://github.com/just-unknown-dev/just-game-engine
+  Diperbarui: 2026-11-06
+  Skor: 150/160 | Likes: 11 | Download 30 hari: 723
+  Tags: publisher:justunknown.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, has:screenshot, topic:game-engine, topic:gamedev, topic:ecs, topic:game, topic:physics
+- studio_ui (0.8.0) - Flutter controls for audio and media apps, with brushed studio panels, dimmable readouts, faders, transport keys, and coordinated light and dark themes.
+  Link: https://pub.dev/packages/studio_ui
+  Homepage: https://wenkaifan0720.github.io/flutter_design_systems/docs/looks/studio/
+  Repository: https://github.com/wenkaifan0720/flutter_design_systems/tree/main/packages/studio_ui
+  Diperbarui: 2026-11-28
+  Skor: 160/160 | Likes: 1 | Download 30 hari: 650
+  Tags: is:recent, publisher:wenkaifan.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, has:screenshot, topic:design-system, topic:widgets, topic:ui, topic:theme, topic:audio
+- subtitle_player (1.0.0) - A library for synchronizing subtitles for video and audio playback.
+  Link: https://pub.dev/packages/subtitle_player
+  Repository: https://github.com/crazelu/subtitle_player
+  Diperbarui: 2025-10-17
+  Skor: 160/160 | Likes: 3 | Download 30 hari: 639
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:subtitle, topic:webvtt, topic:srt, topic:audio, topic:video
+- recite_quran (1.0.5) - Real-time on-device Quran recitation tracking, dynamic DTW word alignment, and deterministic Tajweed rule verification engine for Flutter.
+  Link: https://pub.dev/packages/recite_quran
+  Homepage: https://github.com/Iam-Muslim/ReciteQuran
+  Repository: https://github.com/Iam-Muslim/ReciteQuran
+  Diperbarui: 2026-10-11
+  Skor: 120/160 | Likes: 3 | Download 30 hari: 502
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:unknown, has:executable, topic:quran, topic:audio, topic:speech-to-text, topic:tajweed, topic:ai
+- video_view (1.3.3) - A lightweight media player with subtitle rendering and audio track switching support, leveraging system or app-level components for seamless playback.
+  Link: https://pub.dev/packages/video_view
+  Repository: https://github.com/xxoo/flutter_video_view
+  Diperbarui: 2026-07-06
+  Skor: 150/160 | Likes: 15 | Download 30 hari: 432
+  Tags: publisher:ijoysoft.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:bsd-2-clause, license:fsf-libre, license:osi-approved, has:executable, has:screenshot, topic:player, topic:video, topic:media, topic:subtitles, topic:hls
+- enx_flutter_plugin (3.1.7) - EnableX Flutter Plugin allows developers to implement real-time communication channels such as audio, video, and text chat in their applications on iOS and Android Platforms.
+  Link: https://pub.dev/packages/enx_flutter_plugin
+  Homepage: https://www.enablex.io/
+  Diperbarui: 2026-07-21
+  Skor: 120/160 | Likes: 18 | Download 30 hari: 422
+  Tags: publisher:enablex.io, sdk:flutter, platform:android, platform:ios, platform:web, is:plugin, is:null-safe, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- audio_io (0.6.1) - Very simple interface to provide a stream of audio data for processing/visualising in Flutter
+  Link: https://pub.dev/packages/audio_io
+  Homepage: https://www.wearemobilefirst.com
+  Diperbarui: 2026-08-14
+  Skor: 140/160 | Likes: 5 | Download 30 hari: 382
+  Tags: publisher:wearemobilefirst.com, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- on_audio_query_forked (2.9.1) - Flutter Plugin used to query audios/songs infos [title, artist, album, etc..] from device storage. This is not original plugin, this is a forked version.
+  Link: https://pub.dev/packages/on_audio_query_forked
+  Homepage: https://github.com/Sanjarbek17/on_audio_query/tree/main/packages/on_audio_query
+  Diperbarui: 2024-10-13
+  Skor: 140/160 | Likes: 5 | Download 30 hari: 375
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:darwin-legacy-native-build, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, topic:audio, topic:song, topic:audioquery, topic:on-audio-query, topic:storage
+- manual_speech_to_text (1.0.4) - A Flutter package that provides manual control over speech-to-text functionality, allowing continuous listening with custom start, pause, resume, and stop callbacks without automatic pauses during speech breaks.
+  Link: https://pub.dev/packages/manual_speech_to_text
+  Homepage: https://github.com/sagarkalel/manual_speech_to_text
+  Repository: https://github.com/sagarkalel/manual_speech_to_text
+  Diperbarui: 2025-03-27
+  Skor: 130/160 | Likes: 28 | Download 30 hari: 326
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:speech-to-text, topic:flutter, topic:voice-recognition, topic:text-processing, topic:audio
+- audio_in_app (5.0.1) - A Flutter package for playing audio files. Ideal for games or applications with sound.
+  Link: https://pub.dev/packages/audio_in_app
+  Homepage: https://github.com/Cubel89/audio_in_app
+  Repository: https://github.com/Cubel89/audio_in_app
+  Diperbarui: 2026-11-19
+  Skor: 160/160 | Likes: 10 | Download 30 hari: 291
+  Tags: publisher:cubel.dev, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- media_browser (1.3.1) - A Flutter plugin to browse and query local media files including audio, video, documents, and folders from device storage with filtering and sorting capabilities.
+  Link: https://pub.dev/packages/media_browser
+  Homepage: https://github.com/techpa1/media_browser.git
+  Diperbarui: 2026-09-28
+  Skor: 160/160 | Likes: 5 | Download 30 hari: 255
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved
+- minisound (3.0.1) - A high-level real-time audio library for playback, generation and recording, focusing on ease of use and performance. Based on miniaudio.
+  Link: https://pub.dev/packages/minisound
+  Repository: https://github.com/DaniilAlpha/minisound/tree/release/minisound
+  Diperbarui: 2026-02-03
+  Skor: 160/160 | Likes: 15 | Download 30 hari: 206
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:audio, topic:player, topic:recorder, topic:sound, topic:music
+- flutter_audio_visualizer (0.1.4) - Real-time audio visualization with customizable waveforms and spectrums
+  Link: https://pub.dev/packages/flutter_audio_visualizer
+  Homepage: https://github.com/Dhia-Bechattaoui/flutter_audio_visualizer
+  Repository: https://github.com/Dhia-Bechattaoui/flutter_audio_visualizer
+  Diperbarui: 2026-08-07
+  Skor: 150/160 | Likes: 8 | Download 30 hari: 200
+  Tags: publisher:bechattaoui.dev, has:funding-link, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:audio, topic:visualizer, topic:fft, topic:waveform, topic:multi-platform
+- assets_audio_player_plus (3.2.1) - Play music/audio stored in assets files directly from Flutter & Network, Radio, LiveStream, Local files. Compatible with Android, iOS, and macOS.
+  Link: https://pub.dev/packages/assets_audio_player_plus
+  Homepage: https://github.com/cyclone-pk/assets_audio_player_plus
+  Diperbarui: 2026-04-15
+  Skor: 130/160 | Likes: 3 | Download 30 hari: 187
+  Tags: publisher:zakriakhan.com, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:plugin, is:null-safe, is:darwin-legacy-native-build, is:dart3-compatible, license:apache-2.0, license:fsf-libre, license:osi-approved
+- flutter_gapless_loop (0.0.12) - True sample-accurate gapless audio looping on iOS, Android, macOS, Windows, and Linux. Zero-gap, zero-click loop playback for music production apps.
+  Link: https://pub.dev/packages/flutter_gapless_loop
+  Homepage: https://github.com/litcode-dev/flutter_gapless_loop
+  Repository: https://github.com/litecode-dev/flutter_gapless_loop
+  Diperbarui: 2026-05-23
+  Skor: 160/160 | Likes: 4 | Download 30 hari: 174
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:audio, topic:loop, topic:music, topic:player, topic:avaudiosession
+- audio_manager (1.0.0) - A flutter plugin for music playback, including notification handling.
+  Link: https://pub.dev/packages/audio_manager
+  Homepage: https://github.com/jeromexiong/audio_manager
+  Repository: https://github.com/jeromexiong/audio_manager
+  Diperbarui: 2026-08-15
+  Skor: 160/160 | Likes: 150 | Download 30 hari: 173
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- flutter_nnnoiseless (1.4.0) - Recurrent neural network for audio noise reduction .
+  Link: https://pub.dev/packages/flutter_nnnoiseless
+  Repository: https://github.com/sk3llo/flutter_nnnoiseless.git
+  Diperbarui: 2026-07-18
+  Skor: 150/160 | Likes: 9 | Download 30 hari: 169
+  Tags: publisher:antonkarpenko.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:built-in-kotlin, is:dart3-compatible, license:lgpl-3.0, license:fsf-libre, license:osi-approved, topic:audio, topic:noise, topic:recurrent-neural-network, topic:artificial-intelligence
+- haudiotagger_interface (0.3.0) - Shared contract/interface for haudiotagger. DTOs and backend registry - no native code, zero weight. Consumed by haudiotagger.
+  Link: https://pub.dev/packages/haudiotagger_interface
+  Homepage: https://github.com/Hirdaya-Shrestha/haudiotagger_interface
+  Repository: https://github.com/Hirdaya-Shrestha/haudiotagger_interface
+  Diperbarui: 2026-10-02
+  Skor: 150/160 | Likes: 17 | Download 30 hari: 168
+  Tags: publisher:hirdaya-shrestha.com.np, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- sound_library (2.2.0) - 39 free, categorized UI sounds bundled as assets, with a tiny SoundPlayer to play them (plus network, file and byte sources). No backend, no network needed.
+  Link: https://pub.dev/packages/sound_library
+  Homepage: https://sounds.library.misdevelop.com
+  Repository: https://github.com/misdevelop-org/sound_library
+  Diperbarui: 2026-10-15
+  Skor: 160/160 | Likes: 8 | Download 30 hari: 166
+  Tags: publisher:misdevelop.app, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, topic:audio, topic:sounds, topic:ui, topic:sfx
+- quran_with_tafsir (1.0.1) - Offline Quran package for Dart with Arabic text, English translation, Tafsir Al-Muyassar, page/juz navigation, search, and audio URLs.
+  Link: https://pub.dev/packages/quran_with_tafsir
+  Homepage: https://github.com/mo-amir99/quran_with_tafsir
+  Repository: https://github.com/mo-amir99/quran_with_tafsir
+  Diperbarui: 2026-02-23
+  Skor: 160/160 | Likes: 19 | Download 30 hari: 163
+  Tags: publisher:thebeastcode.com, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:quran, topic:islam, topic:tafsir, topic:arabic
+- audio_meta (2.0.1) - audio stream information extraction (duration, bitrate, sample rate, channels) from files
+  Link: https://pub.dev/packages/audio_meta
+  Repository: https://github.com/Milchkonsument/audio_meta
+  Diperbarui: 2026-04-01
+  Skor: 160/160 | Likes: 6 | Download 30 hari: 163
+  Tags: publisher:maximilian-domroese.dev, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- next_audio_recorder (1.0.1) - A versatile and user-friendly audio recording package for Dart and Flutter applications. Whether you're building a voice memo app, a language learning platform, or integrating audio recording features into your existing application, next_audio_recorder offers powerful functionality with simplicity in mind.
+  Link: https://pub.dev/packages/next_audio_recorder
+  Homepage: https://github.com/tranhuudang/next_audio_recoder
+  Diperbarui: 2024-05-03
+  Skor: 125/160 | Likes: 6 | Download 30 hari: 132
+  Tags: publisher:zrboy.net, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- voip_audio_route_manager (1.1.3) - Flutter package for VoIP audio routing and management. Switch output between speakerphone, earpiece, wired headsets, and Bluetooth devices for WebRTC, SIP, and calling apps.
+  Link: https://pub.dev/packages/voip_audio_route_manager
+  Homepage: https://github.com/NemiKardani/voip_audio_route_manager
+  Repository: https://github.com/NemiKardani/voip_audio_route_manager/tree/main/voip_audio_route_manager
+  Diperbarui: 2026-07-14
+  Skor: 160/160 | Likes: 4 | Download 30 hari: 130
+  Tags: publisher:nemikardani.duckdns.org, has:topic, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:plugin, is:null-safe, is:wasm-ready, is:swiftpm-plugin, is:built-in-kotlin, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:voip, topic:audio-routing, topic:webrtc, topic:bluetooth, topic:speakerphone
+- file_type_plus (1.1.0) - Categorize files into high-level types (image, audio, video, document, HTML, archive) from extensions, MIME types, paths, URLs, or magic-number bytes.
+  Link: https://pub.dev/packages/file_type_plus
+  Repository: https://github.com/balsm-health/file_type_plus.git
+  Diperbarui: 2026-07-13
+  Skor: 150/160 | Likes: 6 | Download 30 hari: 127
+  Tags: publisher:balsm.health, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:mime, topic:mimetype, topic:file-extensions, topic:file-type, topic:media-type
+- audio_flux (2.0.1) - Audio visualizer which uses flutter_soloud and flutter_recorder to acquire the audio data and display them using a CustomPainter or shader_buffer to render them to shaders.
+  Link: https://pub.dev/packages/audio_flux
+  Homepage: https://github.com/alnitak/audio_flux
+  Repository: https://github.com/alnitak/audio_flux
+  Diperbarui: 2026-09-30
+  Skor: 150/160 | Likes: 47 | Download 30 hari: 125
+  Tags: publisher:marcobavagnoli.com, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:screenshot, topic:audio, topic:visualizer, topic:shader
+- waveform_visualizer (1.0.0) - A beautiful animated waveform widget for Flutter with real-time visualization capabilities.
+  Link: https://pub.dev/packages/waveform_visualizer
+  Homepage: https://github.com/jbergloda1/flutter_waveform_visualizer
+  Repository: https://github.com/jbergloda1/flutter_waveform_visualizer
+  Diperbarui: 2025-07-03
+  Skor: 150/160 | Likes: 6 | Download 30 hari: 124
+  Tags: publisher:jbergloda.site, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:flutter, topic:waveform, topic:animation, topic:audio-visualization
+- flutter_voice_recorder_ui (0.2.2) - A WhatsApp-style hold-to-record voice button with live waveform animation. Outputs raw PCM bytes for streaming to voice-AI APIs (OpenAI, Gemini, Whisper).
+  Link: https://pub.dev/packages/flutter_voice_recorder_ui
+  Homepage: https://github.com/amirhameed/flutter_voice_recorder_ui
+  Repository: https://github.com/amirhameed/flutter_voice_recorder_ui
+  Diperbarui: 2026-05-18
+  Skor: 140/160 | Likes: 7 | Download 30 hari: 115
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:voice, topic:audio, topic:recorder, topic:waveform, topic:ai
+- al_quran (0.2.0) - A simple Quran package for flutter with arabic text, english translation, bangla language and pronunciation. Also available audio link, revelation type and other information.
+  Link: https://pub.dev/packages/al_quran
+  Homepage: https://github.com/Khalidhassan3011/al_quran
+  Diperbarui: 2026-02-17
+  Skor: 140/160 | Likes: 17 | Download 30 hari: 113
+  Tags: sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- easy_prank_call (26.0.1) - You can schedule a prank audio and video call with this package.
+  Link: https://pub.dev/packages/easy_prank_call
+  Homepage: https://github.com/nooralibutt/easy_prank_call
+  Repository: https://github.com/nooralibutt/easy_prank_call
+  Diperbarui: 2026-04-15
+  Skor: 140/160 | Likes: 6 | Download 30 hari: 98
+  Tags: publisher:nooralibutt.com, sdk:flutter, platform:android, platform:ios, platform:web, is:null-safe, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- iconscout_downloader (0.0.2) - Iconscout 3D illustration, vectors icons, Photos & Images, Video & Audio Downloader without watermark.
+  Link: https://pub.dev/packages/iconscout_downloader
+  Repository: https://github.com/thitlwincoder/iconscout_downloader/
+  Diperbarui: 2025-06-13
+  Skor: 150/160 | Likes: 3 | Download 30 hari: 97
+  Tags: has:funding-link, has:topic, sdk:dart, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, runtime:native-aot, runtime:native-jit, runtime:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, has:executable, topic:iconscout
+- audio_modulator (0.0.2) - The Audio Modulator package provides an easy way to play and modulate audio files in Flutter applications with the option to alter the pitch and speed.
+  Link: https://pub.dev/packages/audio_modulator
+  Homepage: https://github.com/pratikbaid3/audio_modulator
+  Diperbarui: 2025-02-01
+  Skor: 130/160 | Likes: 5 | Download 30 hari: 95
+  Tags: publisher:hustlecreatives.dev, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:plugin, is:null-safe, is:darwin-legacy-native-build, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved
+- call_ui_kit (0.6.0) - A ready-to-use Flutter call UI kit for personal audio, video, and group calls.
+  Link: https://pub.dev/packages/call_ui_kit
+  Homepage: https://github.com/aibekdv/call_ui_kit
+  Repository: https://github.com/aibekdv/call_ui_kit
+  Diperbarui: 2026-08-13
+  Skor: 150/160 | Likes: 4 | Download 30 hari: 87
+  Tags: publisher:aibekk.dev, has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:mit, license:fsf-libre, license:osi-approved, topic:call, topic:video-call, topic:ui-kit, topic:webrtc, topic:whatsapp
+- audio_helper (0.2.0) - Help you easier to add sounds and background music to your games or apps.
+  Link: https://pub.dev/packages/audio_helper
+  Homepage: https://github.com/lamnhan066/audio_helper
+  Diperbarui: 2025-12-12
+  Skor: 150/160 | Likes: 4 | Download 30 hari: 80
+  Tags: publisher:lamnhan.dev, sdk:flutter, platform:android, platform:ios, platform:macos, platform:web, is:null-safe, is:dart3-compatible, license:gpl-3.0, license:fsf-libre, license:osi-approved
+- tempo_estimator (0.1.0) - A tool to help finding the BPM (beats per minute) by tapping.
+  Link: https://pub.dev/packages/tempo_estimator
+  Repository: https://github.com/hyungtaecf/tempo_estimator
+  Diperbarui: 2023-12-05
+  Skor: 160/160 | Likes: 10 | Download 30 hari: 60
+  Tags: has:topic, sdk:flutter, platform:android, platform:ios, platform:windows, platform:linux, platform:macos, platform:web, is:null-safe, is:wasm-ready, is:dart3-compatible, license:bsd-3-clause, license:fsf-libre, license:osi-approved, has:screenshot, topic:metronome, topic:tempo, topic:music, topic:audio
