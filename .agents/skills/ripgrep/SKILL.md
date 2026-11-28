@@ -64,6 +64,10 @@ Menstandarkan penggunaan ripgrep (`rg`) untuk pencarian teks/kode di proyek ini 
 - Jangan gunakan `rg` untuk mengedit file.
 - Jangan jalankan pada binary tanpa kebutuhan; gunakan `-a` jika perlu.
 
+## Pemecahan masalah tool (Kilo)
+- Tool pencarian (glob/grep) mungkin memanggil binary `rg` di `~/.cache/kilo/bin/rg`; jika hilang, buat symlink: `mkdir -p ~/.cache/kilo/bin && ln -sf /usr/bin/rg ~/.cache/kilo/bin/rg`.
+- Jika tool tetap gagal, gunakan `rg` via bash atau fallback `grep`.
+
 ## Aturan wajib
 
 1. Selalu gunakan bahasa Indonesia dalam komunikasi.
