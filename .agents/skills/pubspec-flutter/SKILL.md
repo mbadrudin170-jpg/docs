@@ -41,6 +41,7 @@ Dev (dev_dependencies):
 - Jika memakai codegen (Freezed/Riverpod), tambahkan generator sebagai dev dependency via `flutter pub add --dev`.
 - Setelah menambah, pastikan `flutter pub get` berhasil (otomatis oleh pub add).
 - Susun ulang paket di `dependencies` dan `dev_dependencies` secara alfabetis (A-Z).
+- Hanya tambahkan paket yang tanggal pembaruannya kurang dari 3 tahun; abaikan paket yang lebih lama.
 - Untuk generate file, jalankan `dart run build_runner build`.
 
 
@@ -57,3 +58,4 @@ Gunakan skill ini saat:
 2. Jangan menambah dependensi tanpa kebutuhan yang jelas.
 3. Pastikan `flutter pub get` berhasil setelah perubahan.
 4. Jangan commit otomatis.
+5. Hanya tambahkan paket yang tanggal pembaruannya kurang dari 3 tahun; abaikan paket yang lebih lama.

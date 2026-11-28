@@ -192,7 +192,7 @@ if os.environ.get("FILTER_SDK_FLUTTER") == "1":
 if os.environ.get("FILTER_SDK_DART") == "1":
     filters.append("sdk:dart")
 
-search_query = " ".join([query] + filters).strip()
+search_query = " ".join(filters + [query]).strip()
 
 def t(key):
     return os.environ.get(key, "0") == "1"
