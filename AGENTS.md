@@ -7,6 +7,7 @@
 5. karena semua skill, aturan, dan commands saya ini bersifat nya global jadi anda harus menyesuaikan dengan tipe repo nya misalnya expo atau flutter.
 6. sebelum mengedit baca dhaulu file nya, karena takut menimpa hasil edit saya.
 7. dilarang menjalankan npx expos start tanpa tunnel karena saya tidak punya emulator nya jadi sebagai ganti nya saya pakai development build untuk melihat debuging nya.
+8. jangan pelit-pelit sama token orang yang bayar saya sendiri kok.
 
 # sebelum bekerja wajib ceklist ini dulu
 
