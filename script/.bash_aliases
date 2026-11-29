@@ -5,10 +5,11 @@
 # ============================================
 alias pencari_paket_npm="docs/script/pencari_paket_npm.sh"
 alias pencari_paket_react="docs/script/pencari_paket_react.sh"
+alias pencari_dokumen_expo="docs/script/pencari_dokumen_expo.sh"
 alias full_clean="script/full_clean"
 alias install_rg="sudo apt-get update && sudo apt-get install -y ripgrep"
 
-cprn() { pencari_paket_npm "$1" && pencari_paket_react "$1"; }
+cprn() { pencari_paket_npm "$1" && pencari_paket_react "$1" && pencari_dokumen_expo "$1"; }
 alias download="cloudshell download"
 # Install SKILLS (ke .agents/skills/bawaan)
 # Alias yang benar - jalankan dari root project
@@ -125,3 +126,4 @@ alias plsc='postgres-language-server check'
 alias sqlfmt='for f in $(find lib/fitur supabase/migrations -name "*.sql" -type f); do postgres-language-server format "$f" --write; done'
 
 alias formatmd="npx prettier --write "**/*.md""
+
