@@ -1197,526 +1197,653 @@ Total hasil: 72
   Download mingguan: 0
   Tags: candlestick, klinecharts, extension, overlay, indicator
 
-# modal
-Mencari paket npm: modal
-Sumber: https://www.npmjs.com/search?page=0&q=modal&sortBy=downloads_weekly
+# permission
+Mencari paket npm: permission
+Sumber: https://www.npmjs.com/search?page=0&q=permission&sortBy=downloads_weekly
 Halaman: 0
 Per halaman: 100
 Urutan: download
-Total hasil: 71
+Total hasil: 87
 
-- react-modal (3.16.3) - Accessible modal dialog component for React.JS
-  Link: https://www.npmjs.com/package/react-modal
-  Homepage: https://github.com/reactjs/react-modal
-  Repository: git+https://github.com/reactjs/react-modal.git
-  Diperbarui: 2024-12-17
-  Download mingguan: 3261254
-  Tags: react, react-component, modal, dialog
-
-- @faceless-ui/modal (3.0.2) - America's next top modal
-  Link: https://www.npmjs.com/package/@faceless-ui/modal
-  Homepage: https://github.com/faceless-ui/modal#readme
-  Repository: git+https://github.com/faceless-ui/modal.git
-  Diperbarui: 2026-10-06
-  Download mingguan: 1328831
-  Tags: react, react-component, modal, dialog, drawer, mega-menu, popup, light-box, accessibility, ui, ux
-
-- modal (0.11.2) - Modal SDK for JavaScript/TypeScript
-  Link: https://www.npmjs.com/package/modal
-  Homepage: https://modal.com/docs/guide/sdk-javascript-go
-  Repository: git+https://github.com/modal-labs/modal-client.git
+- @backstage/plugin-permission-node (0.11.6) - Common permission and authorization utilities for backend plugins
+  Link: https://www.npmjs.com/package/@backstage/plugin-permission-node
+  Homepage: https://backstage.io
+  Repository: https://github.com/backstage/backstage
   Diperbarui: 2026-11-17
-  Download mingguan: 1275534
+  Download mingguan: 739961
+  Tags: backstage, permissions
 
-- react-native-modal (14.0.0-rc.1) - An enhanced React Native modal
-  Link: https://www.npmjs.com/package/react-native-modal
-  Homepage: https://github.com/react-native-modal/react-native-modal
-  Repository: git+https://github.com/react-native-modal/react-native-modal.git
-  Diperbarui: 2025-03-15
-  Download mingguan: 926650
-  Tags: react-native, react, native, modal, android, ios, backdrop, simple, animated
+- @deepseek-ai/dsh-permission-presets (0.0.1-rc.3) - User-facing permission presets (ctx.permissionPresets) for the DeepSeek Harness: one product-level Permissions select bundling the sandbox-mode and approval-policy knobs, written through to their own session events
+  Link: https://www.npmjs.com/package/@deepseek-ai/dsh-permission-presets
+  Homepage: https://github.com/deepseek-ai/deepseek-harness#readme
+  Repository: git+https://github.com/deepseek-ai/deepseek-harness.git
+  Diperbarui: 2026-08-12
+  Download mingguan: 664261
 
-- react-native-date-picker (5.0.13) - A datetime picker for React Native. In-modal or inlined. Supports Android and iOS.
-  Link: https://www.npmjs.com/package/react-native-date-picker
-  Homepage: https://github.com/henninghall/react-native-date-picker
-  Repository: git+ssh://git@github.com/henninghall/react-native-date-picker.git
-  Diperbarui: 2025-06-05
-  Download mingguan: 351404
-  Tags: datepicker, date-picker, date picker, datepicker, react native, react native date picker, react native datepicker, react native datetimepicker, react native date time picker, react-native, react-native-date-picker
+- @deepseek-ai/dsh-experimental-auto-review (0.1.6-alpha.1) - Per-tool LLM authorization review for the DeepSeek Harness Auto permission preset
+  Link: https://www.npmjs.com/package/@deepseek-ai/dsh-experimental-auto-review
+  Homepage: https://github.com/deepseek-ai/deepseek-harness#readme
+  Repository: git+https://github.com/deepseek-ai/deepseek-harness.git
+  Diperbarui: 2026-09-15
+  Download mingguan: 528945
 
-- @heroui/use-aria-modal-overlay (2.2.21) - A custom implementation of react aria modal overlay, this removes the prevent scroll
-  Link: https://www.npmjs.com/package/@heroui/use-aria-modal-overlay
-  Homepage: https://heroui.com
-  Repository: git+https://github.com/heroui-inc/heroui.git
-  Diperbarui: 2026-03-07
-  Download mingguan: 324725
-  Tags: use-aria-modal-overlay
+- @liff/permission (2.32.0) - @liff/permission
+  Link: https://www.npmjs.com/package/@liff/permission
+  Diperbarui: 2026-11-09
+  Download mingguan: 343164
 
-- @contentful/f36-modal (6.34.0) - Forma 36: Modal component
-  Link: https://www.npmjs.com/package/@contentful/f36-modal
-  Homepage: https://github.com/contentful/forma-36#readme
-  Repository: git+https://github.com/contentful/forma-36.git
+- @deepseek-ai/dsh-cua-bundle (0.2.2-alpha.2) - Optional macOS Computer Use and permission setup
+  Link: https://www.npmjs.com/package/@deepseek-ai/dsh-cua-bundle
+  Homepage: https://github.com/deepseek-ai/deepseek-harness#readme
+  Repository: git+https://github.com/deepseek-ai/deepseek-harness.git
+  Diperbarui: 2026-10-27
+  Download mingguan: 248965
+
+- can-write-to-dir (2.0.0) - Returns true if the current process has permission to write to the specified directory
+  Link: https://www.npmjs.com/package/can-write-to-dir
+  Homepage: https://github.com/zkochan/packages/tree/main/can-write-to-dir#readme
+  Repository: https://github.com/zkochan/packages/tree/main/can-write-to-dir
+  Diperbarui: 2026-03-11
+  Download mingguan: 232879
+  Tags: access, permission, directory, folder
+
+- @salesforce/plugin-user (6.0.13) - Commands to interact with Users and Permission Sets
+  Link: https://www.npmjs.com/package/@salesforce/plugin-user
+  Homepage: https://github.com/salesforcecli/plugin-user
+  Repository: git+https://github.com/salesforcecli/plugin-user.git
+  Diperbarui: 2026-11-09
+  Download mingguan: 210605
+  Tags: force, salesforce, salesforcedx, sf, sf-plugin, sfdx, sfdx-plugin
+
+- ngx-permissions (19.0.0) - Permission and roles based access control for your angular(angular 2,4,5,6,7,8+) applications(AOT, lazy modules compatible)
+  Link: https://www.npmjs.com/package/ngx-permissions
+  Homepage: https://github.com/AlexKhymenko/ngx-permissions#readme
+  Repository: git+https://github.com/AlexKhymenko/ngx-permissions.git
+  Diperbarui: 2025-02-04
+  Download mingguan: 78426
+  Tags: angular, angular2, angular 2, angular4, angular 4, angular5, angular 5, angular 6, angular6, angular7, angular8, angular 8, angularx, angular-x, ng, ngx, ng2, ng4, ng5, permissions, permission, role, roles, guard, router, ngx-router, angular2-router, angular4-router, access-control, access, acl, rbac
+
+- @domicile-desktop/manganese-page-requests (1.3.0) - Manganese's prompts for a web page's permission, device and dialog requests.
+  Link: https://www.npmjs.com/package/@domicile-desktop/manganese-page-requests
+  Homepage: https://github.com/cprussin/domicile#readme
+  Repository: git+https://github.com/cprussin/domicile.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 51287
+
+- @metamask/eip1193-permission-middleware (3.1.0) - Implements the JSON-RPC methods for managing permissions as referenced in EIP-2255 and MIP-2 and inspired by MIP-5, but supporting chain-agnostic permission caveats in alignment with @metamask/multichain-api-middleware
+  Link: https://www.npmjs.com/package/@metamask/eip1193-permission-middleware
+  Homepage: https://github.com/MetaMask/core/tree/main/packages/eip1193-permission-middleware#readme
+  Repository: https://github.com/MetaMask/core.git
   Diperbarui: 2026-11-27
-  Download mingguan: 307761
+  Download mingguan: 47713
+  Tags: Ethereum, MetaMask
 
-- @metamask/multichain-ui (0.4.1) - MetaMask Connect Install Modal for Web
-  Link: https://www.npmjs.com/package/@metamask/multichain-ui
-  Homepage: https://github.com/MetaMask/connect-monorepo/tree/main/packages/multichain-ui#readme
-  Repository: https://github.com/MetaMask/connect-monorepo.git
-  Diperbarui: 2026-04-20
-  Download mingguan: 161839
+- @smthrs/capability (1.0.0-rc.3) - Capability values and permission failures: the leaf vocabulary of the Smithers permission kernel
+  Link: https://www.npmjs.com/package/@smthrs/capability
+  Homepage: https://github.com/smithersai/smithers
+  Repository: https://github.com/smithersai/smithers.git
+  Diperbarui: 2026-10-09
+  Download mingguan: 20839
+  Tags: typescript, effect, capability, permission
+
+- @smthrs/kernel (1.0.0-rc.3) - Capability kernel: effect tiers, monotone capability sets, grant store, and permission-decorating layers over the Host services
+  Link: https://www.npmjs.com/package/@smthrs/kernel
+  Homepage: https://github.com/smithersai/smithers
+  Repository: https://github.com/smithersai/smithers.git
+  Diperbarui: 2026-10-09
+  Download mingguan: 20637
+  Tags: typescript, effect, flow, capabilities
+
+- @gotgenes/pi-permission-system (46.1.0) - Permission enforcement extension for the Pi coding agent.
+  Link: https://www.npmjs.com/package/@gotgenes/pi-permission-system
+  Homepage: https://github.com/gotgenes/pi-packages/tree/main/packages/pi-permission-system#readme
+  Repository: git+https://github.com/gotgenes/pi-packages.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 15728
+  Tags: pi-package, pi, pi-extension, pi-coding-agent, coding-agent, permissions, policy, access-control, authorization, security
+
+- @onekeyfe/react-native-photo-library (6.8.0-52) - Add-only photo saving with version-scoped Android write permission
+  Link: https://www.npmjs.com/package/@onekeyfe/react-native-photo-library
+  Homepage: https://github.com/OneKeyHQ/app-modules/tree/main/native-modules/react-native-photo-library#readme
+  Repository: git+https://github.com/OneKeyHQ/app-modules.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 8578
+  Tags: react-native, ios, android
+
+- @onekeyfe/react-native-capture-protection (6.8.0-52) - Permission-minimal screenshot, recording and app-switcher protection
+  Link: https://www.npmjs.com/package/@onekeyfe/react-native-capture-protection
+  Homepage: https://github.com/OneKeyHQ/app-modules/tree/main/native-modules/react-native-capture-protection#readme
+  Repository: git+https://github.com/OneKeyHQ/app-modules.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 8547
+  Tags: react-native, ios, android
+
+- agent-permission-diff (0.3.0) - Audit and review coding-agent permission broadening across configuration layers.
+  Link: https://www.npmjs.com/package/agent-permission-diff
+  Homepage: https://github.com/DebadityaHait/agent-permission-diff#readme
+  Repository: git+https://github.com/DebadityaHait/agent-permission-diff.git
+  Diperbarui: 2026-08-19
+  Download mingguan: 7242
+
+- @nocobase/app-plugin-authorization (1.0.0-beta.42) - Authorization integration and permission management UI for NocoBase applications.
+  Link: https://www.npmjs.com/package/@nocobase/app-plugin-authorization
+  Diperbarui: 2026-11-27
+  Download mingguan: 6602
+
+- @metamask-previews/eip1193-permission-middleware (0.1.0-preview-b69c669) - Implements the JSON-RPC methods for managing permissions as referenced in EIP-2255 and MIP-2 and inspired by MIP-5, but supporting chain-agnostic permission caveats in alignment with @metamask/multichain-api-middleware
+  Link: https://www.npmjs.com/package/@metamask-previews/eip1193-permission-middleware
+  Homepage: https://github.com/MetaMask/core/tree/main/packages/eip1193-permission-middleware#readme
+  Repository: https://github.com/MetaMask/core.git
+  Diperbarui: 2025-03-19
+  Download mingguan: 4439
   Tags: MetaMask, Ethereum
 
-- react-native-country-picker-modal (3.0.0) - A searchable, themeable country picker modal for React Native — iOS, Android and Web.
-  Link: https://www.npmjs.com/package/react-native-country-picker-modal
-  Homepage: https://github.com/xcarpentier/react-native-country-picker-modal#readme
-  Repository: git+https://github.com/xcarpentier/react-native-country-picker-modal.git
-  Diperbarui: 2026-09-02
-  Download mingguan: 151505
-  Tags: react-native, react-native-web, expo, components, country-picker, country, country-code, calling-code, flag, emoji-flag, picker, modal, typescript
+- @metamask-previews/chain-agnostic-permission (0.1.0-preview-b69c669) - Defines a CAIP-25 based endowment permission and helpers for interfacing with it
+  Link: https://www.npmjs.com/package/@metamask-previews/chain-agnostic-permission
+  Homepage: https://github.com/MetaMask/core/tree/main/packages/chain-agnostic-permission#readme
+  Repository: https://github.com/MetaMask/core.git
+  Diperbarui: 2025-03-19
+  Download mingguan: 3515
+  Tags: MetaMask, Ethereum
 
-- @atlaskit/modal-dialog (17.3.4) - A modal dialog displays content that requires user interaction, in a layer above the page.
-  Link: https://www.npmjs.com/package/@atlaskit/modal-dialog
-  Homepage: https://atlassian.design/components/modal-dialog/
-  Repository: git+https://bitbucket.org/atlassian/atlassian-frontend-mirror.git
-  Diperbarui: 2026-11-27
-  Download mingguan: 133625
-  Tags: atlaskit, react, ui
-
-- @progress/kendo-react-dialogs (17.0.0) - React Dialogs provide modal and non-modal windows for showing additional information to the user. KendoReact Dialogs package
-  Link: https://www.npmjs.com/package/@progress/kendo-react-dialogs
-  Homepage: https://www.telerik.com/kendo-react-ui
-  Repository: git+https://github.com/telerik/kendo-react.git
-  Diperbarui: 2026-11-11
-  Download mingguan: 123530
-  Tags: Kendo UI, React, Progress, Dialogs, KendoReact, KendoReact Free, reactjs, UI, components, React component, free React component, window, Telerik
-
-- @cloudflare/component-modal (9.0.36) - Cloudflare Modal Component
-  Link: https://www.npmjs.com/package/@cloudflare/component-modal
-  Diperbarui: 2026-06-30
-  Download mingguan: 121146
-
-- @vibe/modal (4.0.7) - Vibe sub-package for modal components
-  Link: https://www.npmjs.com/package/@vibe/modal
-  Homepage: https://github.com/mondaycom/vibe#readme
-  Repository: git+https://github.com/mondaycom/vibe.git
-  Diperbarui: 2026-11-23
-  Download mingguan: 104414
-
-- @nextui-org/use-aria-modal-overlay (2.2.3) - A custom implementation of react aria modal overlay, this removes the prevent scroll
-  Link: https://www.npmjs.com/package/@nextui-org/use-aria-modal-overlay
-  Homepage: https://nextui.org
-  Repository: git+https://github.com/nextui-org/nextui.git
-  Diperbarui: 2024-12-10
-  Download mingguan: 96425
-  Tags: use-aria-modal-overlay
-
-- vue-final-modal (5.0.1) - The most powerful yet most light-weight modal library for Vue 3.
-  Link: https://www.npmjs.com/package/vue-final-modal
-  Homepage: https://vue-final-modal.org/
-  Repository: git+https://github.com/vue-final/vue-final-modal.git
-  Diperbarui: 2026-10-26
-  Download mingguan: 89104
-  Tags: vue, modal, dialog, popup
-
-- micromodal (0.7.0) - Tiny javascript library for creating accessible modal dialogs
-  Link: https://www.npmjs.com/package/micromodal
-  Repository: https://github.com/ghosh/micromodal
-  Diperbarui: 2026-06-03
-  Download mingguan: 84541
-  Tags: a11y, modal, accessible
-
-- react-responsive-modal (8.0.0) - A simple responsive and accessible react modal
-  Link: https://www.npmjs.com/package/react-responsive-modal
-  Homepage: https://react-responsive-modal.leopradel.com/
-  Repository: git+https://github.com/pradel/react-responsive-modal.git
-  Diperbarui: 2026-09-25
-  Download mingguan: 72774
-  Tags: flex, mobile, modal, react, responsive
-
-- @leafygreen-ui/modal (22.0.2) - LeafyGreen UI Kit Modal
-  Link: https://www.npmjs.com/package/@leafygreen-ui/modal
-  Homepage: https://github.com/mongodb/leafygreen-ui/tree/main/packages/modal
-  Repository: git+https://github.com/mongodb/leafygreen-ui.git
-  Diperbarui: 2026-10-02
-  Download mingguan: 59526
-
-- @schedule-x/event-modal (4.9.2) - Plugin for Schedule-X to show a modal when clicking on an event
-  Link: https://www.npmjs.com/package/@schedule-x/event-modal
-  Homepage: https://schedule-x.dev
-  Repository: https://github.com/schedule-x/schedule-x
+- dsh-permission-rules (0.8.8) - Declarative Claude Code-style permission rules plus a Codex-style process-level network policy for DeepSeek Harness: ordered allow/deny/ask rules with tool-name, argument (glob/regex), workspace-path, and network-target (domain/ip/port/scheme) matching on
+  Link: https://www.npmjs.com/package/dsh-permission-rules
+  Homepage: https://github.com/PerryLink/dsh-permission-rules#readme
+  Repository: git+https://github.com/PerryLink/dsh-permission-rules.git
   Diperbarui: 2026-11-25
-  Download mingguan: 50276
+  Download mingguan: 2615
+  Tags: dsh, dsh-plugin, deepseek-harness, permission, policy, allow-deny-ask, approval, safety, network, network-policy, proxy
 
-- @zendeskgarden/container-modal (2.0.0) - Containers relating to modal in the Garden Design System
-  Link: https://www.npmjs.com/package/@zendeskgarden/container-modal
-  Homepage: https://garden.zendesk.com/
-  Repository: https://github.com/zendeskgarden/react-containers
-  Diperbarui: 2026-04-28
-  Download mingguan: 47865
-  Tags: a11y, accessible, container, garden, headless, react, zendesk
-
-- mui-modal-provider (2.4.6) - [![codecov](https://codecov.io/gh/Quernest/mui-modal-provider/branch/master/graph/badge.svg?token=AL2WK480NF)](https://codecov.io/gh/Quernest/mui-modal-provider) [![package version](https://img.shields.io/npm/v/mui-modal-provider.svg?style=flat-square)](h
-  Link: https://www.npmjs.com/package/mui-modal-provider
-  Homepage: https://github.com/Quernest/mui-modal-provider#readme
-  Repository: https://github.com/Quernest/mui-modal-provider
-  Diperbarui: 2025-01-26
-  Download mingguan: 44798
-  Tags: context, context-api, context-api-react, react, reactjs, react-component, react-modal, react-hooks, react-typescript, react-modal-component, react-modal-dialog, react-material-ui, material-ui, material-ui-components, material-ui-react, modal, mui, hooks, typescript, dialog
-
-- @gluestack-ui/modal (0.1.41) - A universal headless modal component for React Native, Next.js & React
-  Link: https://www.npmjs.com/package/@gluestack-ui/modal
-  Homepage: https://github.com/gluestack/gluestack-ui/tree/main/packages/unstyled/modal#readme
-  Repository: git+https://github.com/gluestack/gluestack-ui.git
-  Diperbarui: 2025-03-11
-  Download mingguan: 43613
-  Tags: react, native, react-native, modal, gluestack-ui, universal, headless, typescript, component, android, ios, nextjs
-
-- @leafygreen-ui/marketing-modal (8.2.2) - leafyGreen UI Kit Marketing Modal
-  Link: https://www.npmjs.com/package/@leafygreen-ui/marketing-modal
-  Homepage: https://github.com/mongodb/leafygreen-ui/tree/main/packages/marketing-modal
-  Repository: git+https://github.com/mongodb/leafygreen-ui.git
-  Diperbarui: 2026-10-02
-  Download mingguan: 33490
-
-- react-modal-video (2.0.2) - Modal Video Viewer
-  Link: https://www.npmjs.com/package/react-modal-video
-  Homepage: https://github.com/appleple/react-modal-video#readme
-  Repository: git+https://github.com/appleple/react-modal-video.git
-  Diperbarui: 2024-05-21
-  Download mingguan: 28651
-
-- styled-react-modal (3.1.1) - A React modal built with styled-components.
-  Link: https://www.npmjs.com/package/styled-react-modal
-  Homepage: https://github.com/AlexanderRichey/styled-react-modal#readme
-  Repository: git+https://github.com/AlexanderRichey/styled-react-modal.git
-  Diperbarui: 2023-12-31
-  Download mingguan: 27355
-  Tags: react-modal, styled-components, modal, react
-
-- @lemonadejs/modal (5.8.4) - LemonadeJS modal is a JavaScript component to create floating modals.
-  Link: https://www.npmjs.com/package/@lemonadejs/modal
-  Diperbarui: 2026-10-30
-  Download mingguan: 22851
-  Tags: javascript modal, lemonadejs modal, js modal, modal js
-
-- @paperclipai/plugin-modal (2026.1117.0) - Modal sandbox provider plugin for Paperclip environments
-  Link: https://www.npmjs.com/package/@paperclipai/plugin-modal
-  Homepage: https://github.com/paperclipai/paperclip
-  Repository: git+https://github.com/paperclipai/paperclip.git
-  Diperbarui: 2026-11-18
-  Download mingguan: 20902
-  Tags: paperclip, plugin, sandbox, modal
-
-- ember-modal-dialog (5.0.0) - An ember-cli addon for implementing modal dialogs
-  Link: https://www.npmjs.com/package/ember-modal-dialog
-  Homepage: https://github.com/yapplabs/ember-modal-dialog#readme
-  Repository: git+https://github.com/yapplabs/ember-modal-dialog.git
-  Diperbarui: 2025-12-08
-  Download mingguan: 19064
-  Tags: ember-addon
-
-- @rhinestone/deposit-modal (0.21.0) - React modal for Rhinestone Deposits and withdrawals
-  Link: https://www.npmjs.com/package/@rhinestone/deposit-modal
-  Homepage: https://docs.rhinestone.dev/deposits/overview/widget/quickstart
-  Repository: git+https://github.com/rhinestonewtf/deposit-modal.git
-  Diperbarui: 2026-10-08
-  Download mingguan: 17815
-  Tags: rhinestone, deposit, modal, react, web3, viem, cross-chain
-
-- @spectrum-css/modal (7.2.0) - The Spectrum CSS modal component
-  Link: https://www.npmjs.com/package/@spectrum-css/modal
-  Homepage: https://opensource.adobe.com/spectrum-css/?path=/docs/components-modal--docs
-  Repository: git+https://github.com/adobe/spectrum-css.git
-  Diperbarui: 2025-09-15
-  Download mingguan: 16453
-  Tags: design-system, spectrum, spectrum-css, adobe, adobe-spectrum, component, css
-
-- @pinwheel/react-modal (4.0.3) - React package for Pinwheel modal
-  Link: https://www.npmjs.com/package/@pinwheel/react-modal
-  Homepage: https://github.com/underdog-tech/react-modal#readme
-  Repository: git+https://github.com/underdog-tech/react-modal.git
-  Diperbarui: 2026-07-22
-  Download mingguan: 15980
-
-- react-native-modalfy (3.7.4) - Modal citizen of React Native
-  Link: https://www.npmjs.com/package/react-native-modalfy
-  Homepage: https://colorfy-software.gitbook.io/react-native-modalfy
-  Repository: git+https://github.com/colorfy-software/react-native-modalfy.git
-  Diperbarui: 2026-10-14
-  Download mingguan: 13734
-  Tags: react, react native, react-native, modal, modals, mobile, ios, android
-
-- react-native-image-modal (3.0.14) - image full screen modal for react native
-  Link: https://www.npmjs.com/package/react-native-image-modal
-  Homepage: https://github.com/dev-yakuza/react-native-image-modal#readme
-  Repository: git+https://github.com/dev-yakuza/react-native-image-modal.git
-  Diperbarui: 2026-03-10
-  Download mingguan: 12089
-  Tags: react-native, react-component, react-native-component, react, ios, android, ui, image-box, image, gallery
-
-- ngx-smart-modal (14.1.0) - Smart modal handler to manage modals and data everywhere in Angular apps.
-  Link: https://www.npmjs.com/package/ngx-smart-modal
-  Homepage: https://github.com/maximelafarie/ngx-smart-modal
-  Repository: git+https://github.com/maximelafarie/ngx-smart-modal.git
-  Diperbarui: 2025-07-16
-  Download mingguan: 11524
-  Tags: ngx-smart-modal, ngxsm, nsm, ngx, smart, modal, typescript, angular
-
-- @types/styled-react-modal (3.1.0) - TypeScript definitions for styled-react-modal
-  Link: https://www.npmjs.com/package/@types/styled-react-modal
-  Homepage: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/styled-react-modal
-  Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
-  Diperbarui: 2024-10-30
-  Download mingguan: 10858
-
-- @types/react-modal-image (2.6.4) - TypeScript definitions for react-modal-image
-  Link: https://www.npmjs.com/package/@types/react-modal-image
-  Homepage: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-modal-image
-  Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
-  Diperbarui: 2024-12-27
-  Download mingguan: 10360
-
-- pcln-modal (6.2.9) - React component for modal
-  Link: https://www.npmjs.com/package/pcln-modal
-  Diperbarui: 2025-12-08
-  Download mingguan: 8952
-
-- @langchain/modal (0.1.7) - Modal Sandbox backend for deepagents
-  Link: https://www.npmjs.com/package/@langchain/modal
-  Homepage: https://github.com/langchain-ai/deepagentsjs#readme
-  Repository: git+https://github.com/langchain-ai/deepagentsjs.git
-  Diperbarui: 2026-09-09
-  Download mingguan: 7920
-  Tags: ai, agents, langgraph, langchain, typescript, llm, modal, sandbox
-
-- ez-modal-react (1.0.5) - a easy modal state manager for React.
-  Link: https://www.npmjs.com/package/ez-modal-react
-  Homepage: https://raotaohub.github.io/ez-modal-react-book/
-  Repository: git+https://github.com/raotaohub/ez-modal-react.git
-  Diperbarui: 2024-09-26
-  Download mingguan: 7688
-  Tags: react modal, modal store, modal manager, modal state manager
-
-- @semcore/modal (18.0.1) - Semrush Modal Component
-  Link: https://www.npmjs.com/package/@semcore/modal
-  Homepage: https://github.com/semrush/intergalactic#readme
-  Repository: git+https://github.com/semrush/intergalactic.git
-  Diperbarui: 2026-11-02
-  Download mingguan: 7519
-
-- svelte-simple-modal (2.0.0) - A small and simple modal for Svelte
-  Link: https://www.npmjs.com/package/svelte-simple-modal
-  Homepage: https://github.com/flekschas/svelte-simple-modal#readme
-  Repository: git+https://github.com/flekschas/svelte-simple-modal.git
-  Diperbarui: 2025-01-10
-  Download mingguan: 7484
-  Tags: svelte, modal, popup, dialog
-
-- @cleartrip/ct-design-modal (5.32.0) - Modal Component
-  Link: https://www.npmjs.com/package/@cleartrip/ct-design-modal
+- @entur-partner/permission-client-node (3.6.4) - Node client library for Permission Store
+  Link: https://www.npmjs.com/package/@entur-partner/permission-client-node
+  Homepage: https://github.com/entur/permission-client-node#readme
+  Repository: git+https://github.com/entur/permission-client-node.git
   Diperbarui: 2026-11-16
-  Download mingguan: 6875
+  Download mingguan: 2122
 
-- @entur/modal (2.1.3) - This package contains the different Modal components.
-  Link: https://www.npmjs.com/package/@entur/modal
-  Homepage: https://github.com/entur/design-system#readme
-  Repository: git+https://github.com/entur/design-system.git
+- @generac/react-native-local-network-permission (1.3.0) - A React Native / Expo module to request permission to access local network on iOS
+  Link: https://www.npmjs.com/package/@generac/react-native-local-network-permission
+  Homepage: https://github.com/neurio/react-native-local-network-permission#readme
+  Repository: git+https://github.com/neurio/react-native-local-network-permission.git
+  Diperbarui: 2026-06-01
+  Download mingguan: 1850
+  Tags: react-native, local-network-permission, expo, react-native-local-network-permission, ReactNativeLocalNetworkPermission
+
+- pi-sandbox (0.9.0) - OS-level sandboxing for pi with interactive permission prompts
+  Link: https://www.npmjs.com/package/pi-sandbox
+  Homepage: https://github.com/carderne/pi-sandbox
+  Repository: git+https://github.com/carderne/pi-sandbox.git
   Diperbarui: 2026-11-27
-  Download mingguan: 6842
+  Download mingguan: 1689
+  Tags: pi-package, pi-extension
 
-- @types/react-aria-modal (5.0.0) - TypeScript definitions for react-aria-modal
-  Link: https://www.npmjs.com/package/@types/react-aria-modal
-  Homepage: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-aria-modal
-  Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
-  Diperbarui: 2024-10-18
-  Download mingguan: 6484
+- @alienplatform/permissions (3.3.78) - Offline operation permission compilation using alien-permissions
+  Link: https://www.npmjs.com/package/@alienplatform/permissions
+  Diperbarui: 2026-11-25
+  Download mingguan: 1648
 
-- @dhis2-ui/modal (10.22.0) - UI Modal
-  Link: https://www.npmjs.com/package/@dhis2-ui/modal
-  Homepage: https://github.com/dhis2/ui#readme
-  Repository: git+https://github.com/dhis2/ui.git
-  Diperbarui: 2026-11-24
-  Download mingguan: 5020
+- webext-permission-toggle (7.1.1) - Browser-action context menu to request permission for the current tab. Chrome, Firefox, Safari.
+  Link: https://www.npmjs.com/package/webext-permission-toggle
+  Homepage: https://github.com/fregante/webext-permission-toggle#readme
+  Repository: git+https://github.com/fregante/webext-permission-toggle.git
+  Diperbarui: 2026-08-11
+  Download mingguan: 1402
+  Tags: browser, chrome, safari, extension, dynamic, register, firefox, permission, ui, webextension
 
-- @fluid-topics/ftds-modal (2.2.62) - The design system modal component
-  Link: https://www.npmjs.com/package/@fluid-topics/ftds-modal
-  Repository: ssh://git@scm.mrs.antidot.net:2222/fluidtopics/ft-web-components.git
+- pi-permission-system (0.8.0) - Permission enforcement extension for the Pi coding agent.
+  Link: https://www.npmjs.com/package/pi-permission-system
+  Homepage: https://github.com/MasuRii/pi-permission-system#readme
+  Repository: git+https://github.com/MasuRii/pi-permission-system.git
+  Diperbarui: 2026-07-03
+  Download mingguan: 1397
+  Tags: pi-package, pi, pi-extension, pi-coding-agent, coding-agent, permissions, policy, access-control, authorization, security
+
+- laravel-permission-to-vuejs (3.0.8) - Laravel Permission Package To Use it in VueJs
+  Link: https://www.npmjs.com/package/laravel-permission-to-vuejs
+  Diperbarui: 2024-09-27
+  Download mingguan: 1329
+  Tags: Laravel, Laravel-permission, Vuejs, Vuejs permission, Laravel permission to VueJs
+
+- @wcstack/permission (4.33.0) - Declarative permission-state component for Web Components. Framework-agnostic Permissions API monitor via wc-bindable-protocol.
+  Link: https://www.npmjs.com/package/@wcstack/permission
+  Homepage: https://wcstack.github.io
+  Repository: git+https://github.com/wcstack/wcstack.git
   Diperbarui: 2026-11-28
-  Download mingguan: 4971
-  Tags: Lit
+  Download mingguan: 1269
+  Tags: web-components, permissions, permission, permissions-api, custom-elements, wc-bindable, declarative, zero-dependencies, framework-agnostic
 
-- jenesius-vue-modal (1.11.9) - The progressive and simple modal system for Vue.js v3
-  Link: https://www.npmjs.com/package/jenesius-vue-modal
-  Homepage: https://modal.jenesius.com
-  Repository: git+https://github.com/Jenesius/vue-modal.git
-  Diperbarui: 2024-07-17
-  Download mingguan: 4265
-  Tags: vue, vue3, modal, dialog
-
-- @exodus/post-restore-modal (1.3.1) - The post-restore-modal feature
-  Link: https://www.npmjs.com/package/@exodus/post-restore-modal
-  Homepage: https://github.com/ExodusMovement/exodus/tree/master/libs/features/post-restore-modal
-  Repository: git+https://github.com/ExodusMovement/exodus.git
-  Diperbarui: 2026-10-09
-  Download mingguan: 4249
-
-- @umbraco-ui/uui-modal (1.18.1) - Umbraco UI modal component
-  Link: https://www.npmjs.com/package/@umbraco-ui/uui-modal
-  Homepage: https://uui.umbraco.com/?path=/story/uui-modal
-  Repository: git+https://github.com/umbraco/Umbraco.UI.git
-  Diperbarui: 2026-06-23
-  Download mingguan: 4126
-  Tags: Umbraco, Custom elements, Web components, UI, Lit, Modal
-
-- @fluid-topics/ft-modal (2.2.62) - Modal for Design System V2
-  Link: https://www.npmjs.com/package/@fluid-topics/ft-modal
-  Repository: ssh://git@scm.mrs.antidot.net:2222/fluidtopics/ft-web-components.git
-  Diperbarui: 2026-11-28
-  Download mingguan: 3868
-  Tags: Lit
-
-- @computesdk/modal (1.9.38) - Modal sandbox adapter for ComputeSDK. Run code in Modal sandboxes with optional GPU support.
-  Link: https://www.npmjs.com/package/@computesdk/modal
-  Homepage: https://github.com/computesdk/computesdk/tree/main/packages/modal#readme
-  Repository: git+https://github.com/computesdk/computesdk.git
-  Diperbarui: 2026-11-28
-  Download mingguan: 3579
-  Tags: computesdk, modal, sandbox, code-execution, python, cloud, compute, serverless, provider, gpu
-
-- @dfds-ui/modal (3.0.3) - Modal components
-  Link: https://www.npmjs.com/package/@dfds-ui/modal
-  Diperbarui: 2026-11-09
-  Download mingguan: 3236
-
-- @ecl/modal (5.5.0) - ECL Modal
-  Link: https://www.npmjs.com/package/@ecl/modal
-  Homepage: https://github.com/ec-europa/europa-component-library
-  Repository: git+https://github.com/ec-europa/europa-component-library.git
+- @subaud-tools/pi-permission-system (44.0.2-subaud-tools.1) - Permission enforcement extension for the Pi coding agent.
+  Link: https://www.npmjs.com/package/@subaud-tools/pi-permission-system
+  Homepage: https://github.com/subaud-tools/pi-permission-system/tree/publish/packages/pi-permission-system#readme
+  Repository: git+https://github.com/subaud-tools/pi-permission-system.git
   Diperbarui: 2026-11-26
-  Download mingguan: 1774
-  Tags: ecl, europa-component-library, design-system, twig
+  Download mingguan: 1238
+  Tags: pi-package, pi, pi-extension, pi-coding-agent, coding-agent, permissions, policy, access-control, authorization, security
 
-- @blockly/plugin-modal (13.5.0) - A Blockly plugin that creates a modal.
-  Link: https://www.npmjs.com/package/@blockly/plugin-modal
-  Homepage: https://github.com/RaspberryPiFoundation/blockly/tree/main/packages/plugins/modal#readme
-  Repository: git+https://github.com/RaspberryPiFoundation/blockly.git
-  Diperbarui: 2026-11-19
-  Download mingguan: 1113
-  Tags: blockly, blockly-plugin, modal
+- @object-ui/permissions (18.6.0) - RBAC permission system for ObjectUI with object/field/row-level access control, permission guards, and hooks.
+  Link: https://www.npmjs.com/package/@object-ui/permissions
+  Homepage: https://objectstack.ai/docs/frontend
+  Repository: git+https://github.com/objectstack-ai/objectstack.git
+  Diperbarui: 2026-11-18
+  Download mingguan: 1078
+  Tags: objectui, sdui, schema-driven-ui, react, tailwind, shadcn, objectstack, permissions, rbac, access-control, authorization
 
-- @lskjs/modal (2.9.0) - LSK ux subrepo: modal
-  Link: https://www.npmjs.com/package/@lskjs/modal
-  Homepage: https://github.com/lskjs/ux/tree/master#readme
-  Repository: git+https://github.com/lskjs/ux.git#master
-  Diperbarui: 2024-06-12
-  Download mingguan: 987
-
-- react-pure-modal (3.0.8) - React modal
-  Link: https://www.npmjs.com/package/react-pure-modal
-  Homepage: https://github.com/Memcrab/react-pure-modal#readme
-  Repository: git+https://github.com/Memcrab/react-pure-modal.git
-  Diperbarui: 2026-01-19
-  Download mingguan: 447
-  Tags: react, modal, dialog
-
-- billy-modal (0.3.14) - Modal client library for JavaScript
-  Link: https://www.npmjs.com/package/billy-modal
-  Homepage: https://modal.com/docs
-  Repository: git+https://github.com/modal-labs/libmodal.git
-  Diperbarui: 2025-07-18
-  Download mingguan: 398
-
-- @cloudflare/component-multistep-modal (6.0.43) - Multistep modal with a progress bar
-  Link: https://www.npmjs.com/package/@cloudflare/component-multistep-modal
-  Diperbarui: 2026-09-21
-  Download mingguan: 0
-
-- @leafygreen-ui/confirmation-modal (11.0.2) - leafyGreen UI Kit Confirmation Modal
-  Link: https://www.npmjs.com/package/@leafygreen-ui/confirmation-modal
-  Homepage: https://github.com/mongodb/leafygreen-ui/tree/main/packages/confirmation-modal
-  Repository: git+https://github.com/mongodb/leafygreen-ui.git
-  Diperbarui: 2026-10-02
-  Download mingguan: 0
-
-- @kouts/vue-modal (2.1.13) - A modal window component for Vue
-  Link: https://www.npmjs.com/package/@kouts/vue-modal
-  Homepage: https://github.com/kouts/vue-modal#readme
-  Repository: git+https://github.com/kouts/vue-modal.git
-  Diperbarui: 2025-11-02
-  Download mingguan: 0
-  Tags: vue, component, modal, popup
-
-- @mastra/modal (0.7.5) - Modal cloud sandbox provider for Mastra workspaces
-  Link: https://www.npmjs.com/package/@mastra/modal
-  Homepage: https://mastra.ai
-  Repository: git+https://github.com/mastra-ai/mastra.git
-  Diperbarui: 2026-11-25
-  Download mingguan: 0
-
-- @near-wallet-selector/modal-ui (10.1.4) - Modal UI package for NEAR wallet Selector
-  Link: https://www.npmjs.com/package/@near-wallet-selector/modal-ui
-  Homepage: https://github.com/near/wallet-selector/tree/main/packages/modal-ui
-  Repository: git+https://github.com/near/wallet-selector.git
-  Diperbarui: 2025-12-04
-  Download mingguan: 0
-  Tags: near, blockchain, wallets, dapps, near-protocol, near-blockchain, wallet selector
-
-- @kyper/modal (2.4.0) - Package of modal components
-  Link: https://www.npmjs.com/package/@kyper/modal
-  Repository: git@gitlab.mx.com:mx/kyper-react.git
-  Diperbarui: 2026-02-04
-  Download mingguan: 0
-
-- @gemeente-denhaag/modal (3.2.0) - The Modal component
-  Link: https://www.npmjs.com/package/@gemeente-denhaag/modal
-  Homepage: https://github.com/nl-design-system/denhaag#readme
-  Repository: https://github.com/nl-design-system/denhaag.git
-  Diperbarui: 2026-10-05
-  Download mingguan: 0
-
-- @gridui/modal (3.1.1) - GridUI React modal
-  Link: https://www.npmjs.com/package/@gridui/modal
-  Diperbarui: 2026-11-25
-  Download mingguan: 0
-
-- @mekari/pixel3-modal (0.0.30) - Modal component for mekari pixel 3
-  Link: https://www.npmjs.com/package/@mekari/pixel3-modal
-  Diperbarui: 2026-10-13
-  Download mingguan: 0
-
-- @sps-woodland/modal (8.56.23) - SPS Woodland Design System modal component
-  Link: https://www.npmjs.com/package/@sps-woodland/modal
-  Homepage: https://github.com/SPSCommerce/woodland/tree/master/packages/@sps-woodland/modal#readme
-  Repository: git+https://github.com/SPSCommerce/woodland.git#main
-  Diperbarui: 2026-11-03
-  Download mingguan: 0
-
-- @tickernelz/wardmote-plugin-modal (2026.1128.1) - Modal sandbox provider plugin for Wardmote environments
-  Link: https://www.npmjs.com/package/@tickernelz/wardmote-plugin-modal
-  Homepage: https://github.com/tickernelz/wardmote
-  Repository: git+https://github.com/tickernelz/wardmote.git
+- @vinhnt-sdk/permission (0.26.7) - Permission kernel primitive for VNT Agent - rule types, permission matching/checking, risk rules, and approval stores, decoupled from core
+  Link: https://www.npmjs.com/package/@vinhnt-sdk/permission
+  Homepage: https://github.com/vinhnt-develop/vinhnt-sdk/tree/main/packages/permission
+  Repository: git+https://github.com/vinhnt-develop/vinhnt-sdk.git
   Diperbarui: 2026-11-28
-  Download mingguan: 0
-  Tags: wardmote, plugin, sandbox, modal
+  Download mingguan: 1038
+  Tags: vnt, permission, approval, policy, agent
 
-- @alfalab/core-components-modal (11.0.23) - Modal component
-  Link: https://www.npmjs.com/package/@alfalab/core-components-modal
+- @flighthq/permissions (0.6.0) - Explicit-Host permission query/request facade over capability-owned permission seams
+  Link: https://www.npmjs.com/package/@flighthq/permissions
+  Homepage: https://github.com/flighthq/flight#readme
+  Repository: git+https://github.com/flighthq/flight.git
+  Diperbarui: 2026-11-10
+  Download mingguan: 854
+
+- auto-permission-system (7.2.1) - Security for the Pi coding agent: zero-trust permission system, OS sandbox, tool guard, secret scanning and a Claude-style tool view. Pi permissions, Claude auto mode.
+  Link: https://www.npmjs.com/package/auto-permission-system
+  Homepage: https://github.com/Navin009/auto-permission-system#readme
+  Repository: git+https://github.com/Navin009/auto-permission-system.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 759
+  Tags: pi-package, pi, pi-coding-agent, claude-auto-mode-for-pi, pi-extension, pi-permission, pi-permissions, pi-permission-system, pi-security, pi-coding-agent-security, pi-security-extension, pi-security-plugin, pi-agent-permissions, pi-agent-sandbox, coding-agent-security, agent-permissions, secret-scanning, credential-redaction, mcp-security, security-for-pi, permission-system-for-pi, permissions-for-pi, pi-tool-view, tool-view, tool-view-for-pi, claude-tool-view, claude-tool-view-for-pi, claude-code-tool-view, compact-tool-view, pi-tool-rows, pi-tool-guard, pi-sandbox, pi-session-monitor, pypi, pypi-security, pypi-permission-system, pypi-secure-it, python-security, secure-pi, claude-auto-mode, pi-claude-auto-mode, claude-code, claude-code-security, claude-code-permissions, claude-code-alternative, auto-permission-system, auto-secure, secure, secure-it, auto-mode, safe-auto-mode, data-breach-prevention, content-scan, claude, claude-security, permission, permissions, permission-system, security, sandbox, tool-guard, secret-detection, audit-log, bubblewrap, sandbox-exec, ai-agent, ai-coding-agent, zero-trust
+
+- @golemio/permission-common (1.3.2) - Golemio Permission Common Module
+  Link: https://www.npmjs.com/package/@golemio/permission-common
+  Homepage: https://gitlab.com/operator-ict/golemio/code/permission-services/permission-common#readme
+  Repository: git+https://gitlab.com/operator-ict/golemio/code/permission-services/permission-common.git
+  Diperbarui: 2026-11-25
+  Download mingguan: 749
+  Tags: golemio
+
+- @solid-primitives/permission (2.0.0) - Primitive that wraps permission queries
+  Link: https://www.npmjs.com/package/@solid-primitives/permission
+  Homepage: https://primitives.solidjs.community/package/permission
+  Repository: git+https://github.com/solidjs-community/solid-primitives.git
+  Diperbarui: 2026-11-17
+  Download mingguan: 740
+  Tags: permission, query, solid, primitives
+
+- @restranger/repi-permission-system-modes (0.0.1-3df8046) - Permission modes (manual, bypass, deny) and /permission-mode command for pi-coding-agent
+  Link: https://www.npmjs.com/package/@restranger/repi-permission-system-modes
+  Homepage: https://github.com/ReStranger/repi-mono#readme
+  Repository: git+https://github.com/ReStranger/repi-mono.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 576
+  Tags: pi-package, pi-coding-agent, permissions, security, modes
+
+- @restranger/repi-permission-system-core (0.0.1-3df8046) - Security-hardened permission gateway, bash analysis, and path access control for pi-coding-agent
+  Link: https://www.npmjs.com/package/@restranger/repi-permission-system-core
+  Homepage: https://github.com/ReStranger/repi-mono#readme
+  Repository: git+https://github.com/ReStranger/repi-mono.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 548
+  Tags: pi-package, pi-coding-agent, permissions, security, bash-analysis, guard
+
+- @zhushanwen/pi-permission (1.6.15) - Pi permission extension — four permission modes (yolo/auto/approve/strict) with three-layer pipeline (AST + rules + AI classifier).
+  Link: https://www.npmjs.com/package/@zhushanwen/pi-permission
+  Diperbarui: 2026-11-28
+  Download mingguan: 503
+  Tags: pi-package, permission, security, approval, bash, sandbox
+
+- @veecore/tauri-plugin-permission-flow-api (0.1.40) - JavaScript bindings for tauri-plugin-permission-flow
+  Link: https://www.npmjs.com/package/@veecore/tauri-plugin-permission-flow-api
+  Homepage: https://github.com/veecore/permission-flow
+  Repository: git+https://github.com/veecore/permission-flow.git
+  Diperbarui: 2026-05-03
+  Download mingguan: 492
+
+- @mlola/browser-policy (0.20.0) - Deterministic permission, provenance, injection-quarantine and risk policy.
+  Link: https://www.npmjs.com/package/@mlola/browser-policy
+  Homepage: https://mlola.com/prove
+  Repository: git+https://github.com/mlolahq/browser-runtime.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 443
+  Tags: browser-automation, browser-agent, runtime, playwright, agent, jev, llm, automation
+
+- opencode-permission-reviewer (2.5.4) - Policy-aware permission reviewer for OpenCode V1 and V2
+  Link: https://www.npmjs.com/package/opencode-permission-reviewer
+  Homepage: https://github.com/warc0s/opencode-permission-reviewer
+  Repository: git+https://github.com/warc0s/opencode-permission-reviewer.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 393
+  Tags: opencode, opencode-plugin, ai-agent, agent-safety, auto-approval, permission-management, llm, codex-guardian, policy-as-code, typescript, bun
+
+- react-native-schedule-exact-alarm-permission (0.1.5) - Request schedule-exact-alarm permission in android
+  Link: https://www.npmjs.com/package/react-native-schedule-exact-alarm-permission
+  Homepage: https://github.com/mybeon/react-native-schedule-exact-alarm-permission#readme
+  Repository: git+https://github.com/mybeon/react-native-schedule-exact-alarm-permission.git
+  Diperbarui: 2024-05-17
+  Download mingguan: 294
+  Tags: react-native, schedule-exact-alarm, permission, android
+
+- @openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy (1.3.3) - OpenChoreo permission policy module for the Backstage permission backend.
+  Link: https://www.npmjs.com/package/@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy
+  Homepage: https://github.com/openchoreo/backstage-plugins#readme
+  Repository: git+https://github.com/openchoreo/backstage-plugins.git
+  Diperbarui: 2026-10-29
+  Download mingguan: 287
+
+- @bsv/btms-permission-module (1.2.5) - BTMS Permission Module for wallet integration
+  Link: https://www.npmjs.com/package/@bsv/btms-permission-module
+  Homepage: https://github.com/bsv-blockchain/ts-stack/tree/main/packages/wallet/btms-permission-module#readme
+  Repository: git+https://github.com/bsv-blockchain/ts-stack.git
+  Diperbarui: 2026-11-20
+  Download mingguan: 233
+  Tags: btms, tokens, permissions, wallet, BSV
+
+- @pactor-app/permission (1.72.0) - Pactor permission: permission code store, runtime permission adapter, menu/page guards and expression function
+  Link: https://www.npmjs.com/package/@pactor-app/permission
+  Homepage: https://github.com/innospots/pactor/tree/main/packages/permission
+  Repository: git+https://github.com/innospots/pactor.git
+  Diperbarui: 2026-11-19
+  Download mingguan: 228
+  Tags: pactor, dsl, server-driven-ui, permission, access-control
+
+- @anievo-id/rbac-evolution-cli (1.8.0) - Command-line tool for rbac-evolution — create roles & permissions, assign roles, show the permission matrix (like `php artisan permission:*`).
+  Link: https://www.npmjs.com/package/@anievo-id/rbac-evolution-cli
+  Homepage: https://creation.anievo.id/rbac-evolution/basic-usage/cli
+  Repository: git+https://github.com/AniEvo-ID/rbac-evolution.git
+  Diperbarui: 2026-11-20
+  Download mingguan: 226
+  Tags: rbac, permissions, roles, authorization, cli, artisan
+
+- @cordova-ohos/cordova-plugin-permission (0.1.1) - Cordova Permission Plugin
+  Link: https://www.npmjs.com/package/@cordova-ohos/cordova-plugin-permission
+  Repository: gitcode:CPF-Cordova/cordova-plugin-permission
+  Diperbarui: 2026-07-27
+  Download mingguan: 213
+  Tags: cordova, permission, ecosystem:cordova, cordova-openharmony
+
+- @feedmepos/hrm-permission (1.2.6) - Permission types, enums, and access checking for FeedMe services.
+  Link: https://www.npmjs.com/package/@feedmepos/hrm-permission
+  Diperbarui: 2026-11-18
+  Download mingguan: 207
+
+- pi-permission-system-lean (44.0.2) - Lean wrapper of @gotgenes/pi-permission-system: same permission-system command with trimmed startup description.
+  Link: https://www.npmjs.com/package/pi-permission-system-lean
+  Homepage: https://github.com/loxoron218/my-lean-pi-setup/tree/main/packages/pi-permission-system-lean
+  Repository: git+https://github.com/loxoron218/my-lean-pi-setup.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 198
+
+- @twinfinity/permission (6.2.0) - Twinfinity Permission Service client
+  Link: https://www.npmjs.com/package/@twinfinity/permission
+  Homepage: https://docs.twinfinity.com/api/twinfinity-permission
+  Repository: git+https://bitbucket.org/projektstruktur/ps-bim.git
+  Diperbarui: 2026-10-22
+  Download mingguan: 179
+  Tags: twinfinity, permission, bim
+
+- @crewhaus/tool-permission-matcher (0.8.3) - Pattern matchers for permission rules (Bash(git *), Read, Write(**/src/**))
+  Link: https://www.npmjs.com/package/@crewhaus/tool-permission-matcher
+  Homepage: https://github.com/crewhaus/factory/tree/main/packages/tool-permission-matcher#readme
+  Repository: git+https://github.com/crewhaus/factory.git
+  Diperbarui: 2026-11-18
+  Download mingguan: 154
+
+- @crewhaus/permission-engine (0.8.3) - Permission decisions: modes (default/plan/auto/bypass) over a 5-source RuleSet, built on @crewhaus/tool-permission-matcher
+  Link: https://www.npmjs.com/package/@crewhaus/permission-engine
+  Homepage: https://github.com/crewhaus/factory/tree/main/packages/permission-engine#readme
+  Repository: git+https://github.com/crewhaus/factory.git
+  Diperbarui: 2026-11-18
+  Download mingguan: 147
+
+- permission-mcp (7.1.1) - Cross-agent permission policy specification for AI coding agents
+  Link: https://www.npmjs.com/package/permission-mcp
+  Homepage: https://github.com/ExaDev/agent-permissions#readme
+  Repository: git+https://github.com/ExaDev/agent-permissions.git
+  Diperbarui: 2026-11-14
+  Download mingguan: 137
+  Tags: agents, permissions, ai, coding-agent, claude-code, codex, opencode, crush, cross-agent, mcp, mcp-server, policy, sync, zod
+
+- nuxt-permission-check (1.0.3) - Nuxt 3 module for permission based access control
+  Link: https://www.npmjs.com/package/nuxt-permission-check
+  Homepage: https://github.com/ilkerdurmaz/nuxt-permission-check
+  Repository: git+https://github.com/ilkerdurmaz/nuxt-permission-check.git
+  Diperbarui: 2025-01-28
+  Download mingguan: 137
+  Tags: nuxt, nuxt3, nuxt module, permission, access-control, roles
+
+- @xzzpig/pi-permission-system (1.8.2) - Permission enforcement extension for the Pi coding agent. Fork of @gotgenes/pi-permission-system (v42.0.0) with configurable wrapper-floor behavior.
+  Link: https://www.npmjs.com/package/@xzzpig/pi-permission-system
+  Homepage: https://github.com/xzzpig/pi-extensions/tree/master/packages/pi-permission-system#readme
+  Repository: git+https://github.com/xzzpig/pi-extensions.git
+  Diperbarui: 2026-11-20
+  Download mingguan: 133
+  Tags: pi-package, pi, pi-extension, pi-coding-agent, coding-agent, permissions, policy, access-control, authorization, security
+
+- @diister/quick-permission (0.9.0-beta.5) - Declarative, type-safe permission rules with MongoDB query generation
+  Link: https://www.npmjs.com/package/@diister/quick-permission
+  Homepage: https://github.com/diister-dev/quick-permission#readme
+  Repository: git+https://github.com/diister-dev/quick-permission.git
+  Diperbarui: 2026-09-09
+  Download mingguan: 131
+  Tags: permissions, authorization, access-control, mongodb, typescript
+
+- cordova-plugin-notifications-permission (0.0.32) - Plugin that asks permission for showing notifications on Android, including a dialog which explains why the permission is needed.
+  Link: https://www.npmjs.com/package/cordova-plugin-notifications-permission
+  Homepage: https://github.com/KlaasVanDerLinden/cordova-plugin-notifications-permission#readme
+  Repository: git+https://github.com/KlaasVanDerLinden/cordova-plugin-notifications-permission.git
+  Diperbarui: 2024-10-16
+  Download mingguan: 125
+  Tags: ecosystem:cordova, cordova, permissions, notification, ecosystem:cordova, cordova-android
+
+- rn-android-overlay-permission (1.0.6) - Overlay Permission for Android apps
+  Link: https://www.npmjs.com/package/rn-android-overlay-permission
+  Homepage: https://github.com/0x1bitcrack3r/rn-android-overlay-permission#readme
+  Repository: git+https://github.com/0x1bitcrack3r/rn-android-overlay-permission.git
+  Diperbarui: 2025-07-26
+  Download mingguan: 124
+  Tags: Android, Overlay Permission, Permissions
+
+- @hesed/permission (0.3.1) - Permission management plugin
+  Link: https://www.npmjs.com/package/@hesed/permission
+  Homepage: https://github.com/hesedcasa/permission
+  Repository: git+https://github.com/hesedcasa/permission.git
+  Diperbarui: 2026-08-14
+  Download mingguan: 114
+  Tags: oclif
+
+- @xprnvd/pi-permission-system (42.2.0) - Permission enforcement extension for the Pi coding agent.
+  Link: https://www.npmjs.com/package/@xprnvd/pi-permission-system
+  Homepage: https://github.com/xprnvd/pi-permission-system
+  Repository: git+https://github.com/xprnvd/pi-permission-system.git
+  Diperbarui: 2026-11-19
+  Download mingguan: 102
+  Tags: pi-package, pi, pi-extension, pi-coding-agent, coding-agent, permissions, policy, access-control, authorization, security
+
+- pi-permission-ai-guard (0.15.0) - Token-optimized LLM permission reviewer — a pi-permission-system Authorizer chain link
+  Link: https://www.npmjs.com/package/pi-permission-ai-guard
+  Homepage: https://github.com/kuoruan/pi-mono#readme
+  Repository: git+https://github.com/kuoruan/pi-mono.git
+  Diperbarui: 2026-10-12
+  Download mingguan: 96
+  Tags: access-control, ai-guard, authorizer, permissions, pi, pi-coding-agent, pi-extension, pi-package, policy
+
+- @salesforce/plugin-license-management (1.1.44) - Manage Permission Set Licenses
+  Link: https://www.npmjs.com/package/@salesforce/plugin-license-management
+  Homepage: https://github.com/salesforcecli/plugin-license-management
+  Repository: git+https://github.com/salesforcecli/plugin-license-management.git
+  Diperbarui: 2026-11-15
+  Download mingguan: 93
+  Tags: force, salesforce, salesforcedx, sf, sf-plugin, sfdx, sfdx-plugin
+
+- @fyhax1ki/pi-permission-explain (0.1.2) - On-demand, UI-only explanations for Pi permission prompts
+  Link: https://www.npmjs.com/package/@fyhax1ki/pi-permission-explain
+  Homepage: https://github.com/Fyhax1ki/pi-permission-explain#readme
+  Repository: git+https://github.com/Fyhax1ki/pi-permission-explain.git
+  Diperbarui: 2026-10-26
+  Download mingguan: 46
+  Tags: pi-package, pi-extension, permissions, command-explanation
+
+- @qilin-agent/client-ui-permission-presets (3.1.12) - Permission surfaces: a new-session default in General settings and a current-session /permission popup over the permissions projection
+  Link: https://www.npmjs.com/package/@qilin-agent/client-ui-permission-presets
+  Homepage: https://github.com/kkutysllb/QiLin#readme
+  Repository: git+https://github.com/kkutysllb/QiLin.git
+  Diperbarui: 2026-11-19
+  Download mingguan: 45
+
+- mcp-permission-gate-next (0.1.0) - Next.js App Router adapter for mcp-permission-gate with permission-filtered tools.
+  Link: https://www.npmjs.com/package/mcp-permission-gate-next
+  Homepage: https://github.com/Kolade-dotcom/mcp-permission-gate#readme
+  Repository: git+https://github.com/Kolade-dotcom/mcp-permission-gate.git
+  Diperbarui: 2026-11-18
+  Download mingguan: 37
+  Tags: mcp, model-context-protocol, nextjs, next, authorization, permissions, security
+
+- opencode-permission-ui (0.1.3) - TUI screen for reviewing and pruning OpenCode's saved "Allow always" permission rules
+  Link: https://www.npmjs.com/package/opencode-permission-ui
+  Homepage: https://github.com/mhrafin/opencode-permission-ui#readme
+  Repository: git+https://github.com/mhrafin/opencode-permission-ui.git
+  Diperbarui: 2026-11-13
+  Download mingguan: 28
+  Tags: opencode, tui, plugin, permissions
+
+- @deepseek-ai/dsh-client-ui-permission-presets (0.0.1-rc.3) - Permission surfaces: a new-session default in General settings and a current-session /permission popup over the permissions projection
+  Link: https://www.npmjs.com/package/@deepseek-ai/dsh-client-ui-permission-presets
+  Homepage: https://github.com/deepseek-ai/deepseek-harness#readme
+  Repository: git+https://github.com/deepseek-ai/deepseek-harness.git
+  Diperbarui: 2026-08-12
+  Download mingguan: 0
+
+- @metamask/7715-permission-types (2.0.0) - Permission types for the ERC-7715
+  Link: https://www.npmjs.com/package/@metamask/7715-permission-types
+  Homepage: https://github.com/MetaMask/smart-accounts-kit/tree/main/packages/7715-permission-types#readme
+  Repository: https://github.com/MetaMask/smart-accounts-kit.git
+  Diperbarui: 2026-08-13
+  Download mingguan: 0
+  Tags: MetaMask, Ethereum
+
+- @strapi/permissions (5.64.0) - Strapi's permission layer.
+  Link: https://www.npmjs.com/package/@strapi/permissions
+  Homepage: https://strapi.io
+  Repository: git+https://github.com/strapi/strapi.git
+  Diperbarui: 2026-11-25
+  Download mingguan: 0
+
+- @backstage/plugin-permission-backend-module-allow-all-policy (0.2.25) - Allow all policy backend module for the permission plugin.
+  Link: https://www.npmjs.com/package/@backstage/plugin-permission-backend-module-allow-all-policy
+  Repository: https://github.com/backstage/backstage
+  Diperbarui: 2026-11-17
+  Download mingguan: 0
+
+- @metamask/chain-agnostic-permission (3.0.0) - Defines a CAIP-25 based endowment permission and helpers for interfacing with it
+  Link: https://www.npmjs.com/package/@metamask/chain-agnostic-permission
+  Homepage: https://github.com/MetaMask/core/tree/main/packages/chain-agnostic-permission#readme
+  Repository: https://github.com/MetaMask/core.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 0
+  Tags: Ethereum, MetaMask
+
+- @simplysf/simply-permissions-core (0.10.11) - Permission set generation, permission set XML, and permissions report rendering — the library layer behind @simplysf/simply-permissions, published separately for direct consumption (e.g. editor tooling, CI scripts) without the CLI framework
+  Link: https://www.npmjs.com/package/@simplysf/simply-permissions-core
+  Homepage: https://github.com/SimplySF/simply-plugins-core
+  Repository: git+https://github.com/SimplySF/simply-plugins-core.git
+  Diperbarui: 2026-11-18
+  Download mingguan: 0
+  Tags: force, salesforce, sfdx, salesforcedx, sfdx-plugin, sf-plugin, sf, permissions
+
+- @typescript-agent-harness/permissions (1.7.5) - Tool permission policy
+  Link: https://www.npmjs.com/package/@typescript-agent-harness/permissions
+  Homepage: https://MichaelVendor.github.io/typescript-agent-harness/
+  Repository: git+https://github.com/MichaelVendor/typescript-agent-harness.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 0
+
+- @mzwing/pi-permission-auto-review (1.0.2) - Codex- and Claude Code-style automatic approval reviews for @gotgenes/pi-permission-system
+  Link: https://www.npmjs.com/package/@mzwing/pi-permission-auto-review
+  Homepage: https://github.com/mzwing/pi-packages/tree/main/packages/pi-permission-auto-review#readme
+  Repository: git+https://github.com/mzwing/pi-packages.git
+  Diperbarui: 2026-11-17
+  Download mingguan: 0
+  Tags: authorizer, auto-mode, auto-review, claude-code, codex, permissions, pi, pi-coding-agent, pi-extension, pi-package
+
+- @unisat/permission-service (1.3.2) - Cross-platform permission management service for web3 applications
+  Link: https://www.npmjs.com/package/@unisat/permission-service
+  Diperbarui: 2026-10-27
+  Download mingguan: 0
+  Tags: bitcoin, permission, web3, wallet, browser-extension, dapp, connected-sites
+
+- @davisliu2006/pi-permission-system (0.4.0) - Permission enforcement extension for the Pi coding agent.
+  Link: https://www.npmjs.com/package/@davisliu2006/pi-permission-system
+  Homepage: https://github.com/davisliu2006/pi-permission-system#readme
+  Repository: git+https://github.com/davisliu2006/pi-permission-system.git
+  Diperbarui: 2026-11-12
+  Download mingguan: 0
+  Tags: pi-package, pi, pi-extension, permissions, pi-permissions
+
+- @shivaedev/access (0.7.1) - Browser-safe role declarations and permission checks for Effect applications
+  Link: https://www.npmjs.com/package/@shivaedev/access
+  Homepage: https://github.com/ShivaeDev/platform/tree/main/packages/access#readme
+  Repository: git+https://github.com/ShivaeDev/platform.git
+  Diperbarui: 2026-11-22
+  Download mingguan: 0
+
+- @1sat/permission-module-ui (0.1.5) - React component for the 1Sat permission module's prompt UX
+  Link: https://www.npmjs.com/package/@1sat/permission-module-ui
+  Diperbarui: 2026-11-12
+  Download mingguan: 0
+  Tags: 1sat, bsv, wallet, permissions, react
+
+- @dbp-toolkit/grant-permission-dialog (0.1.3) - Grant permission modal
+  Link: https://www.npmjs.com/package/@dbp-toolkit/grant-permission-dialog
+  Homepage: https://github.com/digital-blueprint/toolkit/tree/main/packages/grant-permission-dialog
+  Repository: git+https://github.com/digital-blueprint/toolkit.git
+  Diperbarui: 2026-11-17
+  Download mingguan: 0
+
+- @shuffl/api-contracts (0.13.0) - Public oRPC contract, permission catalog and OpenAPI document for the Shuffl API.
+  Link: https://www.npmjs.com/package/@shuffl/api-contracts
+  Homepage: https://shuffl.ai/docs/sdk
+  Diperbarui: 2026-11-15
+  Download mingguan: 0
+  Tags: shuffl, orpc, openapi, hr
+
+- @dsh-cc/bundle-permissions (0.9.6) - Claude Code permission parity layer for dsh profiles: five-level settings cascade + CC permission-rule engine
+  Link: https://www.npmjs.com/package/@dsh-cc/bundle-permissions
+  Repository: git+https://github.com/dsh-cc/dsh-cc.git
+  Diperbarui: 2026-11-22
+  Download mingguan: 0
+
+- @codeverse-gp/plugin-adoption-analytics-common (1.1.2) - Shared types and permission definitions for the Backstage adoption analytics plugins.
+  Link: https://www.npmjs.com/package/@codeverse-gp/plugin-adoption-analytics-common
+  Homepage: https://github.com/CodeVerse-GP/adoption-analytics/tree/main/plugins/adoption-analytics-common#readme
+  Repository: git+https://github.com/CodeVerse-GP/adoption-analytics.git
+  Diperbarui: 2026-11-20
+  Download mingguan: 0
+  Tags: backstage, backstage-plugin, analytics, adoption
+
+- @flighthq/geolocation (0.6.0) - Device geolocation (current position, watch, permission) over a swappable web/native backend
+  Link: https://www.npmjs.com/package/@flighthq/geolocation
+  Homepage: https://github.com/flighthq/flight#readme
+  Repository: git+https://github.com/flighthq/flight.git
+  Diperbarui: 2026-11-10
+  Download mingguan: 0
+
+- @quickpipeaiab/rbac (0.10.0) - Permission catalog, access-rule compiler and permission checks of QuickPipe
+  Link: https://www.npmjs.com/package/@quickpipeaiab/rbac
+  Diperbarui: 2026-11-20
+  Download mingguan: 0
+
+- @1sat/permission-module (0.1.5) - 1Sat permission module for WalletPermissionsManager — gates createSignature with hashOutputs commitments captured at createAction time
+  Link: https://www.npmjs.com/package/@1sat/permission-module
+  Diperbarui: 2026-11-12
+  Download mingguan: 0
+  Tags: 1sat, bsv, wallet, permissions, brc-0098
+
+- @sparkelf/dsh-client-ui-permission-presets (0.2.3-alpha.2) - Permission surfaces: a new-session default in General settings and a current-session /permission popup over the permissions projection
+  Link: https://www.npmjs.com/package/@sparkelf/dsh-client-ui-permission-presets
+  Homepage: https://github.com/SparkElf/deepseek-harness-plus#readme
+  Repository: git+https://github.com/SparkElf/deepseek-harness-plus.git
   Diperbarui: 2026-11-23
   Download mingguan: 0
 
-- @justeattakeaway/pie-modal (1.27.19) - PIE design system modal built using web components
-  Link: https://www.npmjs.com/package/@justeattakeaway/pie-modal
-  Homepage: https://webc.pie.design/?path=/docs/components-modal--overview
-  Repository: git+https://github.com/justeattakeaway/pie.git
-  Diperbarui: 2026-11-27
+- @web-seven/backstage-module-openfga-permission-policy (0.2.0) - The permission-policy backend module for the permission plugin.
+  Link: https://www.npmjs.com/package/@web-seven/backstage-module-openfga-permission-policy
+  Diperbarui: 2026-11-10
   Download mingguan: 0
-
-- @superkoders/modal (2.2.0) - Fancybox like modal
-  Link: https://www.npmjs.com/package/@superkoders/modal
-  Homepage: https://bitbucket.org/superkoders/sk-modal#readme
-  Repository: git+ssh://git@bitbucket.org/superkoders/sk-modal.git
-  Diperbarui: 2025-09-12
-  Download mingguan: 0
-  Tags: modal, popup
 

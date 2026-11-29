@@ -14,6 +14,8 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 
 ## Bug dan Perbaikan
 - [2026-11-27] Stray quote pada `InstalledAppsModule.kt` baris `"apkFiles" to ...map { ... },` menyebabkan kompilasi Kotlin gagal — hapus tanda kutip; judul section Permissions dipulihkan di `detail-apk.tsx`.
+- [2026-11-29] Build Android gagal pada `react-native-track-player` karena `Arguments.fromBundle` menerima `Bundle?` (nullable) padahal non-null di Kotlin — tambahkan `!!` pada `originalItem` di `MusicModule.kt` via `scripts/patch-track-player.js` postinstall.
+- [2026-11-29] `expo-permissions` ^14.4.0 tidak kompatibel dengan Expo SDK 58 (referensi `ExportedModule`/`ExpoMethod` tidak ada) — hapus dependensi; tidak dipakai di `src`.
 
 ## Konfigurasi
 - [2026-11-27] Memori proyek disimpan di `docs/MEMORI.md`; skill `memori-proyek` mengaturnya.

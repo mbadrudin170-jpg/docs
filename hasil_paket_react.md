@@ -252,72 +252,39 @@ Total hasil: 44
   Link: https://reactnative.dev/docs/next/sectionlist#keyextractor
 - Striking on Performance Pain Points​ - Startup time of applications is critical to the success of many apps, and we are continuously pushing the boundary for React Native. For any new JavaScript feature we implement in Hermes, we carefully monitor their impact on production performance and ensure that they don’t regress metrics. At Facebook, we are currently experimenting with a dedicated Babel transform profile for Hermes in Metro to replace a dozen Babel transforms with Hermes’s native ESNext implementations. We were able to observe 18-25% TTI improvements on many surfaces and overall bytecode size decreases and we expect to see similar results for OSS.
   Link: https://reactnative.dev/blog/2021/10/26/toward-hermes-being-the-default#striking-on-performance-pain-points
-# modal
-Mencari dokumentasi: modal
-Sumber: https://reactnative.dev/search?q=modal
+# permission
+Mencari dokumentasi: permission
+Sumber: https://reactnative.dev/search?q=permission
 Jumlah halaman: semua
 Urutan: relevance
-Total hasil: 31
+Total hasil: 14
 
-- Modal (next)
-  Link: https://reactnative.dev/docs/next/modal
-- Turbo Native Modules: iOS (next)
-  Link: https://reactnative.dev/docs/next/turbo-native-modules-ios
-- Native Modules (next)
-  Link: https://reactnative.dev/docs/next/turbo-native-modules-introduction?platforms=ios
-- Turbo Native Modules: Android (next)
-  Link: https://reactnative.dev/docs/next/turbo-native-modules-android
-- iOS - Using Swift in Your Native Modules (next)
-  Link: https://reactnative.dev/docs/next/the-new-architecture/turbo-modules-with-swift
-- Cross-Platform Native Modules (C++) (next)
-  Link: https://reactnative.dev/docs/next/the-new-architecture/pure-cxx-modules
-- Native Modules Lifecycle (next)
-  Link: https://reactnative.dev/docs/next/the-new-architecture/native-modules-lifecycle
-- Emitting Events in Native Modules (next)
-  Link: https://reactnative.dev/docs/next/the-new-architecture/native-modules-custom-events
-- Create a Library for Your Module (next)
-  Link: https://reactnative.dev/docs/next/the-new-architecture/create-module-library
-- Advanced Topics on Native Modules Development (next)
-  Link: https://reactnative.dev/docs/next/the-new-architecture/advanced-topics-modules
-- Advanced Topics on Native Modules Development (next)
-  Link: https://reactnative.dev/docs/next/the-new-architecture/advanced-topics-components
-- Native Modules NPM Package Setup (next)
-  Link: https://reactnative.dev/docs/next/legacy/native-modules-setup
-- iOS Native Modules (next)
-  Link: https://reactnative.dev/docs/next/legacy/native-modules-ios
-- Native Modules Intro (next)
-  Link: https://reactnative.dev/docs/next/legacy/native-modules-intro
-- Android Native Modules (next)
-  Link: https://reactnative.dev/docs/next/legacy/native-modules-android
-- Fabric Native Modules: Android (next)
-  Link: https://reactnative.dev/docs/next/fabric-native-components-android
-- Native Modules (current)
-  Link: https://reactnative.dev/docs/turbo-native-modules-introduction
-- Threading Model
-  Link: https://reactnative.dev/architecture/threading-model
-- Local libraries setup (next)
-  Link: https://reactnative.dev/docs/next/legacy/local-library-setup
-- Platform module​ (next)
-  Link: https://reactnative.dev/docs/next/platform-specific-code#platform-module
-- Native Modules are now Autolinked​
-  Link: https://reactnative.dev/blog/2019/07/03/version-60#native-modules-are-now-autolinked
-- Other ways of cross-language interaction (events and native modules)​ (next)
-  Link: https://reactnative.dev/docs/next/communication-ios#other-ways-of-cross-language-interaction-events-and-native-modules
-- Other ways of cross-language interaction (events and native modules)​ (next)
-  Link: https://reactnative.dev/docs/next/communication-android#other-ways-of-cross-language-interaction-events-and-native-modules
-- Advanced: Use random access module bundles (non-Hermes)​ (next)
-  Link: https://reactnative.dev/docs/next/optimizing-javascript-loading#advanced-use-random-access-module-bundles-non-hermes
-- Web APIs for Native Modules​
-  Link: https://reactnative.dev/blog/2025/02/03/react-native-core-contributor-summit-2024#web-apis-for-native-modules
-- Find, make, and share your own Native Components and TurboModules​ (next)
-  Link: https://reactnative.dev/docs/next/more-resources#find-make-and-share-your-own-native-components-and-turbomodules
-- ArrayBuffer for Java TurboModules​
-  Link: https://reactnative.dev/blog/2026/10/19/react-native-0.88#arraybuffer-for-java-turbomodules
-- Modal (next)
-  Link: https://reactnative.dev/docs/next/components-and-apis#others
-- aria-modal iOS​ (next)
-  Link: https://reactnative.dev/docs/next/touchablewithoutfeedback#aria-modal-ios
-- aria-modal iOS​ (0.77)
-  Link: https://reactnative.dev/docs/0.77/view#aria-modal-ios
-- aria-modal iOS​ (0.77)
-  Link: https://reactnative.dev/docs/0.77/accessibility#aria-modal-ios
+- PermissionsAndroid (next)
+  Link: https://reactnative.dev/docs/next/permissionsandroid
+- Default Permissions​ (next)
+  Link: https://reactnative.dev/docs/next/signed-apk-android#default-permissions
+- New Bluetooth Permissions on Android​
+  Link: https://reactnative.dev/blog/2021/10/01/version-066#new-bluetooth-permissions-on-android
+- PermissionsAndroid (next)
+  Link: https://reactnative.dev/docs/next/components-and-apis#android-components-and-apis
+- Permissions and device capabilities​
+  Link: https://reactnative.dev/blog/2026/02/24/react-native-comes-to-meta-quest#permissions-and-device-capabilities
+- requestPermissions()​ (0.87)
+  Link: https://reactnative.dev/docs/0.87/pushnotificationios#requestpermissions
+- Permission Updates​
+  Link: https://reactnative.dev/blog/2021/09/01/preparing-your-app-for-iOS-15-and-android-12#permission-updates
+- Removal of *Static types​ (0.86) - PermissionsAndroidStatic
+  Link: https://reactnative.dev/docs/0.86/strict-typescript-api#removal-of-static-types
+- Example​ (next) - Android apps should request the android.permission.VIBRATE permission by adding <uses-permission android:name="android.permission.VIBRATE"/> to AndroidManifest.xml.
+  Link: https://reactnative.dev/docs/next/vibration#example
+- Configuring your manifest​ (next) - First, make sure you have the Internet permission in your AndroidManifest.xml:
+  Link: https://reactnative.dev/docs/next/integration-with-existing-apps?language=apple#configuring-your-manifest
+- Configuring your manifest​ (current) - First, make sure you have the Internet permission in your AndroidManifest.xml:
+  Link: https://reactnative.dev/docs/integration-with-existing-apps#configuring-your-manifest
+- Facebook​ - We are unsure what the best approach is to handle this while keeping the community satisfied. Some (but not all!) options include closing stale issues, giving significantly more people permissions to manage issues, and automatically closing issues that do not follow the issue template. We wrote a "What to Expect from Maintainers" guide to set expectations and avoid surprises. If you have ideas on how we can make this experience better for maintainers as well as ensuring people opening issues and pull requests feel heard and valued, please let us know!
+  Link: https://reactnative.dev/blog/2017/07/28/react-native-monthly-2#facebook
+- Ways to Contribute​ - If you are eager to start contributing code right away, we have a list of good first issues that contain bugs which have a relatively limited scope.
+As you gain more experience and demonstrate a commitment to evolving React Native, you may be granted issue management permissions in the repository.
+  Link: https://reactnative.dev/contributing/overview#ways-to-contribute
+- Grant partial access to photos and videos​ - Selected Photos Access allows Android 14 users to grant apps access to specific items in their media library, rather than access to all media. In 0.73, React Native apps now support this capability, by using the READ_MEDIA_VISUAL_USER_SELECTED permission in the PermissionsAndroid API.
+  Link: https://reactnative.dev/blog/2023/12/06/0.73-debugging-improvements-stable-symlinks#grant-partial-access-to-photos-and-videos
