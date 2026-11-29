@@ -1847,3 +1847,1024 @@ Total hasil: 87
   Diperbarui: 2026-11-10
   Download mingguan: 0
 
+# Permissions
+Mencari paket npm: Permissions
+Sumber: https://www.npmjs.com/search?page=0&q=Permissions&sortBy=downloads_weekly
+Halaman: 0
+Per halaman: 100
+Urutan: download
+Total hasil: 75
+
+- expo-tracking-transparency (58.1.0) - A library for tracking app users and managing tracking permissions
+  Link: https://www.npmjs.com/package/expo-tracking-transparency
+  Homepage: https://docs.expo.dev/versions/latest/sdk/tracking-transparency
+  Repository: https://github.com/expo/expo.git
+  Diperbarui: 2026-11-11
+  Download mingguan: 1363890
+  Tags: expo, expo-tracking-transparency, react-native
+
+- react-native-permissions (5.7.0) - An unified permissions API for React Native on iOS, Android and Windows
+  Link: https://www.npmjs.com/package/react-native-permissions
+  Homepage: https://github.com/zoontek/react-native-permissions#readme
+  Repository: git+https://github.com/zoontek/react-native-permissions.git
+  Diperbarui: 2026-11-23
+  Download mingguan: 1037339
+  Tags: react-native, react native, react-native-windows, permission, authorization
+
+- @deepseek-ai/dsh-atomic-write (0.0.1-rc.1) - Zero-dependency atomic file replacement: exclusive-create random-suffix temp + rename carrying the caller-stated permissions (writeFileAtomic)
+  Link: https://www.npmjs.com/package/@deepseek-ai/dsh-atomic-write
+  Homepage: https://github.com/deepseek-ai/deepseek-harness#readme
+  Repository: git+https://github.com/deepseek-ai/deepseek-harness.git
+  Diperbarui: 2026-08-10
+  Download mingguan: 805267
+
+- @deepseek-ai/dsh-client-ui-permission-presets (0.0.1-rc.3) - Permission surfaces: a new-session default in General settings and a current-session /permission popup over the permissions projection
+  Link: https://www.npmjs.com/package/@deepseek-ai/dsh-client-ui-permission-presets
+  Homepage: https://github.com/deepseek-ai/deepseek-harness#readme
+  Repository: git+https://github.com/deepseek-ai/deepseek-harness.git
+  Diperbarui: 2026-08-12
+  Download mingguan: 646657
+
+- @casl/react (7.1.0) - React component for CASL which makes it easy to add permissions in any React application
+  Link: https://www.npmjs.com/package/@casl/react
+  Homepage: https://casl.js.org
+  Repository: https://github.com/stalniy/casl.git
+  Diperbarui: 2026-10-28
+  Download mingguan: 637147
+  Tags: casl, react, authorization, acl, permissions
+
+- @casl/vue (3.1.0) - Vue plugin for CASL which makes it easy to add permissions in any Vue application
+  Link: https://www.npmjs.com/package/@casl/vue
+  Homepage: https://casl.js.org
+  Repository: https://github.com/stalniy/casl.git
+  Diperbarui: 2026-10-28
+  Download mingguan: 96523
+  Tags: casl, vue, authorization, acl, permissions
+
+- @metamask/gator-permissions-controller (6.1.2) - Controller for managing gator permissions with profile sync integration
+  Link: https://www.npmjs.com/package/@metamask/gator-permissions-controller
+  Homepage: https://github.com/MetaMask/core/tree/main/packages/gator-permissions-controller#readme
+  Repository: https://github.com/MetaMask/core.git
+  Diperbarui: 2026-11-13
+  Download mingguan: 57519
+  Tags: Ethereum, MetaMask
+
+- @joe-broadhead/opencode-artifacts (0.8.0) - OpenCode plugin for toqan artifacts: Studio's tools, skill and default permissions in one install
+  Link: https://www.npmjs.com/package/@joe-broadhead/opencode-artifacts
+  Homepage: https://github.com/we-the-rebel-alliance/artifacts#readme
+  Repository: git+https://github.com/we-the-rebel-alliance/artifacts.git
+  Diperbarui: 2026-11-23
+  Download mingguan: 55544
+  Tags: opencode, opencode-plugin, toqan, artifacts
+
+- tauri-plugin-macos-permissions-api (2.3.0) - Support for checking and requesting macos system permissions.
+  Link: https://www.npmjs.com/package/tauri-plugin-macos-permissions-api
+  Homepage: https://github.com/ayangweb/tauri-plugin-macos-permissions#readme
+  Repository: git+https://github.com/ayangweb/tauri-plugin-macos-permissions.git
+  Diperbarui: 2025-05-06
+  Download mingguan: 48869
+  Tags: tauri, tauri-plugin, macos-permissions, accessibility, full-disk-access, screen-recording, microphone, camera, input-monitoring
+
+- haraka-plugin-relay (1.0.3) - Haraka plugin for managing relay permissions
+  Link: https://www.npmjs.com/package/haraka-plugin-relay
+  Homepage: https://github.com/haraka/haraka-plugin-relay#readme
+  Repository: git+https://github.com/haraka/haraka-plugin-relay.git
+  Diperbarui: 2026-11-22
+  Download mingguan: 38038
+  Tags: haraka-plugin, relay
+
+- webpack-permissions-plugin (1.0.10) - A webpack plugin to set permissions for your output files and folders
+  Link: https://www.npmjs.com/package/webpack-permissions-plugin
+  Homepage: https://github.com/GeKorm/webpack-permissions-plugin
+  Repository: git+https://github.com/GeKorm/webpack-permissions-plugin.git
+  Diperbarui: 2024-07-08
+  Download mingguan: 35377
+  Tags: webpack, plugin, permissions, node, chmod
+
+- permitio (2.7.7) - Node.js client library for the Permit.io full-stack permissions platform
+  Link: https://www.npmjs.com/package/permitio
+  Homepage: https://github.com/permitio/permit-node#readme
+  Repository: git+https://github.com/permitio/permit-node.git
+  Diperbarui: 2026-10-30
+  Download mingguan: 11348
+
+- @awesome-cordova-plugins/android-permissions (9.7.0) - Android Permissions plugin for Cordova and Ionic. This plugin is designed to support Android new permissions checking mechanism. You can find all permissions…
+  Link: https://www.npmjs.com/package/@awesome-cordova-plugins/android-permissions
+  Homepage: https://awesome-cordova-plugins.com
+  Repository: git+https://github.com/danielsogl/awesome-cordova-plugins.git
+  Diperbarui: 2026-10-20
+  Download mingguan: 11226
+  Tags: cordova, ionic, angular, native, mobile, plugin, android-permissions
+
+- @cdklabs/cdk-verified-permissions (0.3.5) - L2 AWS CDK Constructs for Amazon Verified Permissions
+  Link: https://www.npmjs.com/package/@cdklabs/cdk-verified-permissions
+  Homepage: https://github.com/cdklabs/cdk-verified-permissions#readme
+  Repository: git+https://github.com/cdklabs/cdk-verified-permissions.git
+  Diperbarui: 2026-06-19
+  Download mingguan: 9667
+  Tags: authorization, aws, aws-cdk, awscdk, cdk, verified-permissions, verifiedpermissions
+
+- @metamask/permissions-kernel-snap (1.3.0) - Manage onchain 7715 permissions
+  Link: https://www.npmjs.com/package/@metamask/permissions-kernel-snap
+  Homepage: https://github.com/MetaMask/snap-7715-permissions/tree/main/packages/permissions-kernel-snap#readme
+  Repository: https://github.com/MetaMask/snap-7715-permissions.git
+  Diperbarui: 2026-05-12
+  Download mingguan: 8986
+
+- node-mac-permissions (2.5.0) - A native node module to manage system permissions on macOS
+  Link: https://www.npmjs.com/package/node-mac-permissions
+  Homepage: https://github.com/codebytere/node-mac-permissions#readme
+  Repository: git+https://github.com/codebytere/node-mac-permissions.git
+  Diperbarui: 2025-03-15
+  Download mingguan: 8064
+  Tags: permissions, macos, node, napi, native
+
+- @nativescript-community/perms (3.0.12) - An unified permissions API for NativeScript on iOS and Android.
+  Link: https://www.npmjs.com/package/@nativescript-community/perms
+  Homepage: https://github.com/nativescript-community/perms
+  Repository: git+https://github.com/nativescript-community/perms.git
+  Diperbarui: 2026-10-01
+  Download mingguan: 7351
+  Tags: NativeScript, JavaScript, Android, iOS, Vue
+
+- @ng-web-apis/permissions (5.5.0) - A library for comfortable use of Permissions API in Angular applications
+  Link: https://www.npmjs.com/package/@ng-web-apis/permissions
+  Homepage: https://github.com/taiga-family/ng-web-apis/blob/main/libs/permissions/README.md
+  Repository: git+https://github.com/taiga-family/ng-web-apis.git
+  Diperbarui: 2026-11-25
+  Download mingguan: 7056
+  Tags: angular, ng, api, permissions, permission, native, geolocation, midi, camera, microphone
+
+- @computer-use/node-mac-permissions (2.2.2) - A native node module to manage system permissions on macOS
+  Link: https://www.npmjs.com/package/@computer-use/node-mac-permissions
+  Homepage: https://github.com/nut-tree/node-mac-permissions#readme
+  Repository: git+https://github.com/nut-tree/node-mac-permissions.git
+  Diperbarui: 2025-01-08
+  Download mingguan: 6808
+  Tags: permissions, macos, node, napi, native
+
+- @simplysf/simply-permissions-core (0.10.11) - Permission set generation, permission set XML, and permissions report rendering — the library layer behind @simplysf/simply-permissions, published separately for direct consumption (e.g. editor tooling, CI scripts) without the CLI framework
+  Link: https://www.npmjs.com/package/@simplysf/simply-permissions-core
+  Homepage: https://github.com/SimplySF/simply-plugins-core
+  Repository: git+https://github.com/SimplySF/simply-plugins-core.git
+  Diperbarui: 2026-11-18
+  Download mingguan: 6627
+  Tags: force, salesforce, sfdx, salesforcedx, sfdx-plugin, sf-plugin, sf, permissions
+
+- @nocobase/plugin-acl (2.2.53) - Based on roles, resources, and actions, access control can precisely manage interface configuration permissions, data operation permissions, menu access permissions, and plugin permissions.
+  Link: https://www.npmjs.com/package/@nocobase/plugin-acl
+  Homepage: https://docs.nocobase.com/handbook/acl
+  Repository: git+https://github.com/nocobase/nocobase.git
+  Diperbarui: 2026-11-25
+  Download mingguan: 6537
+  Tags: Users & permissions
+
+- @agentic-kit/permissions (0.2.2) - harness-neutral permissions for a coding agent — tool-call classification, workspace boundary, bash risk signals, modes, grants, and secret redaction
+  Link: https://www.npmjs.com/package/@agentic-kit/permissions
+  Homepage: https://github.com/constructive-io/constructive
+  Repository: git+https://github.com/constructive-io/constructive.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 6452
+  Tags: agentic-kit, permissions, approval, sandbox, secrets, constructive
+
+- trpc-shield (3.0.0) - tRPC permissions as another layer of abstraction!
+  Link: https://www.npmjs.com/package/trpc-shield
+  Homepage: https://github.com/omar-dulaimi/trpc-shield#readme
+  Repository: git+https://github.com/omar-dulaimi/trpc-shield.git
+  Diperbarui: 2026-07-28
+  Download mingguan: 5845
+  Tags: trpc, trpc-shield
+
+- unix-permissions (6.0.2) - Swiss Army knife for Unix permissions
+  Link: https://www.npmjs.com/package/unix-permissions
+  Homepage: https://www.github.com/ehmicky/unix-permissions
+  Repository: git+https://github.com/ehmicky/unix-permissions.git
+  Diperbarui: 2026-08-28
+  Download mingguan: 5833
+  Tags: access-control, acl, chmod, cli, javascript, library, nodejs, octal, permissions, posix, setgid, setuid, shell, stat, sticky, symbolic, terminal, typescript, umask, unix
+
+- zodiac-roles-sdk (4.2.0) - A library for managing role permissions on Zodiac Roles Modifier
+  Link: https://www.npmjs.com/package/zodiac-roles-sdk
+  Homepage: https://github.com/zodiaceco/zodiac-modifier-roles-v2/tree/main/packages/sdk
+  Repository: git+https://github.com/zodiaceco/zodiac-modifier-roles-v2.git
+  Diperbarui: 2026-11-25
+  Download mingguan: 5119
+
+- @nut-tree-fork/node-mac-permissions (2.2.1) - A native node module to manage system permissions on macOS
+  Link: https://www.npmjs.com/package/@nut-tree-fork/node-mac-permissions
+  Homepage: https://github.com/ZachJW34/node-mac-permissions#readme
+  Repository: git+https://github.com/ZachJW34/node-mac-permissions.git
+  Diperbarui: 2024-05-05
+  Download mingguan: 4764
+  Tags: permissions, macos, node, napi, native
+
+- @imbue-ai/detent (1.18.0) - Fine-grained HTTP permissions for AI agents.
+  Link: https://www.npmjs.com/package/@imbue-ai/detent
+  Homepage: https://github.com/imbue-ai/detent#readme
+  Repository: git+https://github.com/imbue-ai/detent.git
+  Diperbarui: 2026-10-30
+  Download mingguan: 4527
+  Tags: cli, curl, api, permission, check, agents, imbue
+
+- @metamask-previews/gator-permissions-controller (0.0.0-preview-541d905c) - Controller for managing gator permissions with profile sync integration
+  Link: https://www.npmjs.com/package/@metamask-previews/gator-permissions-controller
+  Homepage: https://github.com/MetaMask/core/tree/main/packages/gator-permissions-controller#readme
+  Repository: https://github.com/MetaMask/core.git
+  Diperbarui: 2025-08-21
+  Download mingguan: 3505
+  Tags: MetaMask, Ethereum
+
+- webext-permissions (6.0.0) - WebExtensions module: Get any optional permissions that users have granted you + other utilities.
+  Link: https://www.npmjs.com/package/webext-permissions
+  Homepage: https://github.com/fregante/webext-permissions#readme
+  Repository: git+https://github.com/fregante/webext-permissions.git
+  Diperbarui: 2026-10-23
+  Download mingguan: 3033
+  Tags: permissions, optional_permissions, manifest, granted, request, requested, added, extra, chrome, firefox, browser, extension
+
+- @verii/contract-permissions (1.4.0) - Package allows interacting with the permissions smart contracts, based on ethers.js
+  Link: https://www.npmjs.com/package/@verii/contract-permissions
+  Homepage: https://github.com/LFDT-Verii/core#readme
+  Repository: git+https://github.com/LFDT-Verii/core.git
+  Diperbarui: 2026-11-17
+  Download mingguan: 2912
+
+- @foundrykit/permissions-plugin (0.2.4) - Granular permissions for Payload CMS 3: area.action permissions, editable roles, per-user overrides and an audit log
+  Link: https://www.npmjs.com/package/@foundrykit/permissions-plugin
+  Homepage: https://github.com/umi-labs/foundry/tree/prod/packages/payload/permissions-plugin#readme
+  Repository: git+https://github.com/umi-labs/foundry.git
+  Diperbarui: 2026-11-23
+  Download mingguan: 2640
+
+- @capawesome/capacitor-permissions (0.1.2) - Capacitor plugin to check and request device permissions with a unified API on Android, iOS, and Web.
+  Link: https://www.npmjs.com/package/@capawesome/capacitor-permissions
+  Homepage: https://capawesome.io/docs/sdks/capacitor/permissions/
+  Repository: git+https://github.com/capawesome-team/capacitor-plugins.git
+  Diperbarui: 2026-09-02
+  Download mingguan: 2480
+  Tags: capacitor, plugin, native, permissions, permission, runtime permissions, authorization, request permission, capacitor-plugin, check permission, permission status, camera permission, location permission, notification permission, microphone permission, background location
+
+- @speechmatics/browser-audio-input-react (2.0.4) - React hooks for managing audio inputs and permissions across browsers
+  Link: https://www.npmjs.com/package/@speechmatics/browser-audio-input-react
+  Homepage: https://github.com/speechmatics/speechmatics-js-sdk/tree/main#readme
+  Repository: git+https://github.com/speechmatics/speechmatics-js-sdk.git#main
+  Diperbarui: 2026-07-20
+  Download mingguan: 2424
+  Tags: Flow, API, React, hooks, transcription, speech, intelligence
+
+- @octokit/app-permissions (2.1.0) - machine-readable, always up-to-date GitHub App permissions
+  Link: https://www.npmjs.com/package/@octokit/app-permissions
+  Homepage: https://github.com/octokit/app-permissions#readme
+  Repository: git+https://github.com/octokit/app-permissions.git
+  Diperbarui: 2024-04-03
+  Download mingguan: 1976
+  Tags: github app
+
+- @bondsports/permissions (0.2.31) - Bondsports internal permissions strings package
+  Link: https://www.npmjs.com/package/@bondsports/permissions
+  Homepage: https://github.com/Bond-Sports/bondUtils/tree/main/packages/permissions#readme
+  Repository: git+https://github.com/Bond-Sports/bondUtils.git#main
+  Diperbarui: 2026-11-23
+  Download mingguan: 1843
+
+- @alienplatform/permissions (3.3.78) - Offline operation permission compilation using alien-permissions
+  Link: https://www.npmjs.com/package/@alienplatform/permissions
+  Diperbarui: 2026-11-25
+  Download mingguan: 1648
+
+- @memberjunction/ng-resource-permissions (6.2.3) - MemberJunction: Generic Angular components for displaying/editing permissions for a resource
+  Link: https://www.npmjs.com/package/@memberjunction/ng-resource-permissions
+  Homepage: https://github.com/MemberJunction/MJ#readme
+  Repository: git+https://github.com/MemberJunction/MJ.git
+  Diperbarui: 2026-11-25
+  Download mingguan: 1593
+
+- @intuitionrobotics/permissions (2.4.13) - Permissions
+  Link: https://www.npmjs.com/package/@intuitionrobotics/permissions
+  Homepage: https://github.com/intuition-robotics/permissions
+  Repository: git+ssh://git@github.com/intuition-robotics/permissions.git
+  Diperbarui: 2026-11-04
+  Download mingguan: 1364
+  Tags: IR, create account, express, infra, login, nu-art, permissions, saml, thunderstorm, typescript, user-account
+
+- @maroonedsoftware/permissions-dsl (0.6.1) - A surface-syntax DSL and compiler (pdsl CLI) for @maroonedsoftware/permissions — author Zanzibar-style namespaces in .perm files and generate TypeScript that drives the runtime authorization model.
+  Link: https://www.npmjs.com/package/@maroonedsoftware/permissions-dsl
+  Homepage: https://github.com/MaroonedSoftware/serverkit/packages/permissions-dsl#readme
+  Repository: git+https://github.com/MaroonedSoftware/serverkit.git
+  Diperbarui: 2026-11-05
+  Download mingguan: 1238
+  Tags: authorization, permissions, rebac, serverkit, typescript, zanzibar
+
+- @spaceblocks/permissions-client (4.0.2) - Client-SDK for Space Blocks Permissions
+  Link: https://www.npmjs.com/package/@spaceblocks/permissions-client
+  Diperbarui: 2025-10-21
+  Download mingguan: 1198
+
+- @spaceblocks/permissions-react (4.0.2) - React-SDK for Space Blocks Permissions
+  Link: https://www.npmjs.com/package/@spaceblocks/permissions-react
+  Diperbarui: 2025-10-21
+  Download mingguan: 1197
+
+- @rh-support/user-permissions (2.6.50) - For managing user permissions 
+  Link: https://www.npmjs.com/package/@rh-support/user-permissions
+  Repository: git@gitlab.cee.redhat.com:gss-engineering/rh-support.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 1194
+
+- @verifiedpermissions/authorization-clients-js (0.2.0) - Verified permissions clients to interact with AWS Verified Permissions more seamlessly, using Cedar framework integrations
+  Link: https://www.npmjs.com/package/@verifiedpermissions/authorization-clients-js
+  Homepage: https://github.com/verifiedpermissions/authorization-clients-js#readme
+  Repository: git+https://github.com/verifiedpermissions/authorization-clients-js.git
+  Diperbarui: 2026-03-27
+  Download mingguan: 1140
+  Tags: verified permissions, authorization
+
+- @computer-use/mac-screen-capture-permissions (1.0.2) - Check and request permission to capture the screen, fork from karaggeorge/mac-screen-capture-permissions
+  Link: https://www.npmjs.com/package/@computer-use/mac-screen-capture-permissions
+  Homepage: https://github.com/karaggeorge/mac-screen-capture-permissions#readme
+  Repository: git+https://github.com/karaggeorge/mac-screen-capture-permissions.git
+  Diperbarui: 2025-01-24
+  Download mingguan: 844
+  Tags: macos, swift, screen, recording, permission, permissions, system, preferences, screen recording, catalina, electron
+
+- @holoyan/adonisjs-permissions (2.0.2) - AdonisJs roles and permissions system
+  Link: https://www.npmjs.com/package/@holoyan/adonisjs-permissions
+  Diperbarui: 2026-05-12
+  Download mingguan: 805
+
+- @aws-mdaa/lakeformation-tagbased-permissions-l3-construct (1.10.1) - MDAA LakeFormation Tag-Based Permissions L3 Construct
+  Link: https://www.npmjs.com/package/@aws-mdaa/lakeformation-tagbased-permissions-l3-construct
+  Homepage: https://github.com/aws/modern-data-architecture-accelerator#readme
+  Repository: git+https://github.com/aws/modern-data-architecture-accelerator.git
+  Diperbarui: 2026-11-20
+  Download mingguan: 776
+
+- @simplysf/simply-permissions (5.0.10) - Utilities for working with permissions
+  Link: https://www.npmjs.com/package/@simplysf/simply-permissions
+  Homepage: https://github.com/SimplySF/simply-plugins
+  Repository: git+https://github.com/SimplySF/simply-plugins.git
+  Diperbarui: 2026-11-19
+  Download mingguan: 667
+  Tags: force, salesforce, sfdx, salesforcedx, sfdx-plugin, sf-plugin, sf
+
+- @wildix/wms-permissions-client (4.0.5) - @wildix/wms-permissions-client client
+  Link: https://www.npmjs.com/package/@wildix/wms-permissions-client
+  Diperbarui: 2026-10-28
+  Download mingguan: 565
+
+- @cedarjs/permissions (8.0.0-canary.3570) - Permissions for a Cedar app: who may do what, defined in one place. A role is a named bundle of permissions. Fields, services and components check a permission, never a role, so a role can do exactly what its list says, and a field added later is closed t
+  Link: https://www.npmjs.com/package/@cedarjs/permissions
+  Homepage: https://github.com/cedarjs/cedar#readme
+  Repository: git+https://github.com/cedarjs/cedar.git
+  Diperbarui: 2026-10-30
+  Download mingguan: 505
+
+- @telos-dev-team/dealernode-permissions (1.1.73) - Shared permissions constants for dealernode projects
+  Link: https://www.npmjs.com/package/@telos-dev-team/dealernode-permissions
+  Homepage: https://github.com/Telos-Dev-Team/dealernode-permissions#readme
+  Repository: git+https://github.com/Telos-Dev-Team/dealernode-permissions.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 482
+
+- @hank-warren/pi-auto-permissions (0.29.3) - Fork of @ogulcancelik/pi-auto-permissions with dialog-answer user evidence: context-aware Bash permissions for Pi with automated guardian review.
+  Link: https://www.npmjs.com/package/@hank-warren/pi-auto-permissions
+  Homepage: https://github.com/fezcodev/pi-extensions/tree/main/packages/pi-auto-permissions#readme
+  Repository: git+https://github.com/fezcodev/pi-extensions.git
+  Diperbarui: 2026-11-25
+  Download mingguan: 443
+  Tags: pi-package, pi-extension, safety, permissions, auto-approval, command-review
+
+- @edular/permissions (13.18.0) - ![current npm version](https://img.shields.io/npm/v/@edular/permissions?label=%40edular%2Fpermissions)
+  Link: https://www.npmjs.com/package/@edular/permissions
+  Diperbarui: 2026-11-02
+  Download mingguan: 350
+
+- @terasky/backstage-plugin-kubernetes-resources-permissions-backend (0.16.0) - Welcome to the kubernetes-resources-permissions backend plugin!
+  Link: https://www.npmjs.com/package/@terasky/backstage-plugin-kubernetes-resources-permissions-backend
+  Homepage: https://terasky.com
+  Repository: git+https://github.com/TeraSky-OSS/backstage-plugins.git
+  Diperbarui: 2026-10-21
+  Download mingguan: 311
+
+- @mahiframework/permissions (0.2.5) - Permissions — roles, permissions, and cached authorization checks for Mahi.
+  Link: https://www.npmjs.com/package/@mahiframework/permissions
+  Homepage: https://github.com/mahiframework/mahi#readme
+  Repository: git+https://github.com/mahiframework/mahi.git
+  Diperbarui: 2026-11-21
+  Download mingguan: 249
+  Tags: mahi, permissions, roles, authorization, acl
+
+- node-electron-permissions (1.1.1) - A native node module to manage system permissions on macOS
+  Link: https://www.npmjs.com/package/node-electron-permissions
+  Homepage: https://github.com/jonluca/node-mac-permissions#readme
+  Repository: git+https://github.com/jonluca/node-mac-permissions.git
+  Diperbarui: 2026-10-23
+  Download mingguan: 221
+  Tags: permissions, macos, node, napi, native
+
+- @guardian/permissions-client (0.0.4) - Client for Guardian's permissions service
+  Link: https://www.npmjs.com/package/@guardian/permissions-client
+  Repository: https://github.com/guardian/permissions
+  Diperbarui: 2026-08-03
+  Download mingguan: 101
+
+- @givanov95/vue-roles-permissions-crud (7.1.2) - Vue 3 + Inertia roles & permissions CRUD components for givanov95/laravel-roles-permissions-crud.
+  Link: https://www.npmjs.com/package/@givanov95/vue-roles-permissions-crud
+  Homepage: https://github.com/givanov95/laravel-roles-permissions-crud#readme
+  Repository: git+https://github.com/givanov95/laravel-roles-permissions-crud.git
+  Diperbarui: 2026-10-28
+  Download mingguan: 47
+  Tags: vue, vue3, inertia, laravel, roles, permissions, rbac
+
+- @forgeron/permissions (0.6.0) - The Forgeron permissions engine: subjects, teams and atomic platform permissions.
+  Link: https://www.npmjs.com/package/@forgeron/permissions
+  Homepage: https://github.com/forgeron-sh/monorepo/tree/main/packages/permissions#readme
+  Repository: git+https://github.com/forgeron-sh/monorepo.git
+  Diperbarui: 2026-11-13
+  Download mingguan: 29
+
+- @velocitycareerlabs/contract-permissions (1.26.8) - Package allows interacting with the permissions smart contracts, based on ethers.js
+  Link: https://www.npmjs.com/package/@velocitycareerlabs/contract-permissions
+  Homepage: https://github.com/velocitycareerlabs/packages#readme
+  Repository: https://github.com/velocitycareerlabs/velocitycore
+  Diperbarui: 2025-07-09
+  Download mingguan: 15
+
+- @epilot/permissions-client (0.17.0) - Client library for epilot Permissions API
+  Link: https://www.npmjs.com/package/@epilot/permissions-client
+  Homepage: https://github.com/epilot-dev/sdk-js/tree/main/clients/organization-client#readme
+  Repository: git+https://github.com/epilot-dev/sdk-js.git
+  Diperbarui: 2026-08-25
+  Download mingguan: 0
+  Tags: epilot, sdk, permissions, roles
+
+- @backstage/plugin-permission-common (0.9.13) - Isomorphic types and client for Backstage permissions and authorization
+  Link: https://www.npmjs.com/package/@backstage/plugin-permission-common
+  Homepage: https://backstage.io
+  Repository: https://github.com/backstage/backstage
+  Diperbarui: 2026-11-17
+  Download mingguan: 0
+  Tags: backstage, permissions
+
+- @capgo/capacitor-permissions (8.2.10) - Capacitor plugin for checking and requesting app permissions.
+  Link: https://www.npmjs.com/package/@capgo/capacitor-permissions
+  Homepage: https://capgo.app/docs/plugins/permissions/
+  Repository: git+https://github.com/Cap-go/capacitor-permissions.git
+  Diperbarui: 2026-11-12
+  Download mingguan: 0
+  Tags: capacitor, permissions, privacy, runtime-permissions, settings, plugin, native
+
+- @commercetools-frontend/permissions (27.17.1) - React components to declaratively handle MC permissions
+  Link: https://www.npmjs.com/package/@commercetools-frontend/permissions
+  Homepage: https://docs.commercetools.com/merchant-center-customizations/api-reference/commercetools-frontend-permissions
+  Repository: https://github.com/commercetools/merchant-center-application-kit.git
+  Diperbarui: 2026-11-10
+  Download mingguan: 0
+  Tags: javascript, frontend, react, toolkit
+
+- @metamask/gator-permissions-snap (2.5.0) - Grants 7715 permissions from a DeleGator smart account
+  Link: https://www.npmjs.com/package/@metamask/gator-permissions-snap
+  Homepage: https://github.com/MetaMask/snap-7715-permissions/tree/main/packages/permissions-kernel-snap#readme
+  Repository: https://github.com/MetaMask/snap-7715-permissions.git
+  Diperbarui: 2026-09-04
+  Download mingguan: 0
+
+- @atlaskit/teams-app-internal-product-permissions (2.2.1) - Fetches a user's product permissions, with support for permissions scoped to specific resources.
+  Link: https://www.npmjs.com/package/@atlaskit/teams-app-internal-product-permissions
+  Homepage: https://bitbucket.org/atlassian/atlassian-frontend-monorepo#readme
+  Repository: git+https://bitbucket.org/atlassian/atlassian-frontend-monorepo.git
+  Diperbarui: 2026-08-12
+  Download mingguan: 0
+
+- @pyreon/permissions (0.54.0) - Reactive permissions for Pyreon — type-safe, signal-driven, universal
+  Link: https://www.npmjs.com/package/@pyreon/permissions
+  Homepage: https://github.com/pyreon/pyreon/tree/main/packages/fundamentals/permissions#readme
+  Repository: git+https://github.com/pyreon/pyreon.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 0
+
+- @memberjunction/ng-entity-permissions (6.2.3) - MemberJunction: Angular components for displaying/editing permissions for an entity, and related components.
+  Link: https://www.npmjs.com/package/@memberjunction/ng-entity-permissions
+  Homepage: https://github.com/MemberJunction/MJ#readme
+  Repository: git+https://github.com/MemberJunction/MJ.git
+  Diperbarui: 2026-11-25
+  Download mingguan: 0
+
+- @brandingbrand/code-plugin-permissions (3.0.0) - plugin for Flagship Code for react-native-permissions
+  Link: https://www.npmjs.com/package/@brandingbrand/code-plugin-permissions
+  Diperbarui: 2025-03-25
+  Download mingguan: 0
+
+- @antelopejs/interface-dms (0.17.3) - Public AntelopeJS interfaces of the DMS: pages, components, permissions, tenancy, auth, notifications and HTML rendering.
+  Link: https://www.npmjs.com/package/@antelopejs/interface-dms
+  Homepage: https://dms.antelopejs.com/docs/interfaces
+  Repository: git+https://github.com/AntelopeJS/dms.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 0
+  Tags: antelopejs, dms, interface
+
+- @cordova-ohos/cordova-plugin-android-permissions (1.1.6) - Cordova android-permissions Plugin
+  Link: https://www.npmjs.com/package/@cordova-ohos/cordova-plugin-android-permissions
+  Repository: gitcode:CPF-Cordova/cordova-plugin-android-permissions
+  Diperbarui: 2026-07-27
+  Download mingguan: 0
+  Tags: cordova, android-permissions, ecosystem:cordova, cordova-openharmony
+
+- @flipdish/authorization (1.0.3) - APIs for checking and managing users permissions, authentication and authorization.
+  Link: https://www.npmjs.com/package/@flipdish/authorization
+  Homepage: https://github.com/flipdishbytes/client-sdk-generation#readme
+  Repository: git+https://github.com/flipdishbytes/client-sdk-generation.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 0
+  Tags: flipdish, typescript, openapi-client, @flipdish/authorization
+
+- @enso-ui/permissions (5.1.3) - Basic permissions package
+  Link: https://www.npmjs.com/package/@enso-ui/permissions
+  Homepage: https://github.com/enso-ui/permissions#readme
+  Repository: git+https://github.com/enso-ui/permissions.git
+  Diperbarui: 2026-04-12
+  Download mingguan: 0
+  Tags: permissions, vue
+
+- @metamask/permission-log-controller (6.0.0) - Controller with middleware for logging requests and responses to restricted and permissions-related methods
+  Link: https://www.npmjs.com/package/@metamask/permission-log-controller
+  Homepage: https://github.com/MetaMask/core/tree/main/packages/permission-log-controller#readme
+  Repository: https://github.com/MetaMask/core.git
+  Diperbarui: 2026-09-09
+  Download mingguan: 0
+  Tags: Ethereum, MetaMask
+
+- @strapi-community/plugin-api-permissions (1.0.0) - Content API RBAC for Strapi — auth-provider agnostic roles and permissions
+  Link: https://www.npmjs.com/package/@strapi-community/plugin-api-permissions
+  Homepage: https://github.com/strapi-community/plugin-better-auth
+  Repository: git+https://github.com/strapi-community/plugin-better-auth.git
+  Diperbarui: 2026-11-04
+  Download mingguan: 0
+  Tags: strapi, plugin, rbac, permissions, roles
+
+- @humano/frontend-permissions (0.2.1) - React hooks and small UI helpers for view/action permissions. No data layer included.
+  Link: https://www.npmjs.com/package/@humano/frontend-permissions
+  Diperbarui: 2026-04-23
+  Download mingguan: 0
+  Tags: react, permissions, authorization, access-control
+
+# request
+Mencari paket npm: request
+Sumber: https://www.npmjs.com/search?page=0&q=request&sortBy=downloads_weekly
+Halaman: 0
+Per halaman: 100
+Urutan: download
+Total hasil: 60
+
+- type-is (3.0.0) - Infer the content-type of a request.
+  Link: https://www.npmjs.com/package/type-is
+  Homepage: https://github.com/jshttp/type-is#readme
+  Repository: git+https://github.com/jshttp/type-is.git
+  Diperbarui: 2026-09-21
+  Download mingguan: 215356942
+  Tags: content, type, checking
+
+- on-finished (2.4.2) - Execute a callback when a request closes, finishes, or errors
+  Link: https://www.npmjs.com/package/on-finished
+  Homepage: https://github.com/jshttp/on-finished#readme
+  Repository: git+https://github.com/jshttp/on-finished.git
+  Diperbarui: 2026-10-22
+  Download mingguan: 212036921
+
+- proxy-addr (2.0.8) - Determine address of proxied request
+  Link: https://www.npmjs.com/package/proxy-addr
+  Homepage: https://github.com/jshttp/proxy-addr#readme
+  Repository: git+https://github.com/jshttp/proxy-addr.git
+  Diperbarui: 2026-09-15
+  Download mingguan: 159642541
+  Tags: ip, proxy, x-forwarded-for
+
+- retry-request (9.1.0) - Retry a request.
+  Link: https://www.npmjs.com/package/retry-request
+  Homepage: https://github.com/googleapis/google-cloud-node/tree/main/core/packages/retry-request
+  Repository: git+https://github.com/googleapis/google-cloud-node.git
+  Diperbarui: 2026-10-12
+  Download mingguan: 56242882
+  Tags: request, retry, stream
+
+- teeny-request (11.1.1) - Like request, but smaller.
+  Link: https://www.npmjs.com/package/teeny-request
+  Homepage: https://github.com/googleapis/google-cloud-node/tree/main/core/packages/teeny-request
+  Repository: git+https://github.com/googleapis/google-cloud-node.git
+  Diperbarui: 2026-10-15
+  Download mingguan: 51747053
+  Tags: request, node-fetch, fetch
+
+- @octokit/request-error (7.1.2) - Error class for Octokit request errors
+  Link: https://www.npmjs.com/package/@octokit/request-error
+  Homepage: https://github.com/octokit/request-error.js#readme
+  Repository: git+https://github.com/octokit/request-error.js.git
+  Diperbarui: 2026-08-30
+  Download mingguan: 51467885
+  Tags: octokit, github, api, error
+
+- @octokit/endpoint (11.0.6) - Turns REST API endpoints into generic request options
+  Link: https://www.npmjs.com/package/@octokit/endpoint
+  Homepage: https://github.com/octokit/endpoint.js#readme
+  Repository: git+https://github.com/octokit/endpoint.js.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 49546703
+  Tags: octokit, github, api, rest
+
+- got (16.2.0) - Human-friendly and powerful HTTP request library for Node.js
+  Link: https://www.npmjs.com/package/got
+  Homepage: https://github.com/sindresorhus/got#readme
+  Repository: git+https://github.com/sindresorhus/got.git
+  Diperbarui: 2026-10-30
+  Download mingguan: 49268132
+  Tags: http, https, http2, get, url, uri, request, simple, curl, wget, fetch, net, network, gzip, brotli, zstd, zstandard, requests, human-friendly, axios, superagent, node-fetch, ky
+
+- @smithy/util-body-length-browser (4.5.2) - Determines the length of a request body in browsers
+  Link: https://www.npmjs.com/package/@smithy/util-body-length-browser
+  Homepage: https://github.com/smithy-lang/smithy-typescript/tree/main/packages/util-body-length-browser
+  Repository: https://github.com/smithy-lang/smithy-typescript.git
+  Diperbarui: 2026-08-15
+  Download mingguan: 39324579
+
+- @smithy/util-body-length-node (4.5.2) - Determines the length of a request body in node.js
+  Link: https://www.npmjs.com/package/@smithy/util-body-length-node
+  Homepage: https://github.com/smithy-lang/smithy-typescript/tree/main/packages/util-body-length-node
+  Repository: https://github.com/smithy-lang/smithy-typescript.git
+  Diperbarui: 2026-08-15
+  Download mingguan: 38218236
+
+- @aws-sdk/s3-request-presigner (3.1179.0) - [![NPM version](https://img.shields.io/npm/v/@aws-sdk/s3-request-presigner/latest.svg)](https://www.npmjs.com/package/@aws-sdk/s3-request-presigner) [![NPM downloads](https://img.shields.io/npm/dm/@aws-sdk/s3-request-presigner.svg)](https://www.npmjs.com/
+  Link: https://www.npmjs.com/package/@aws-sdk/s3-request-presigner
+  Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages/s3-request-presigner
+  Repository: git+https://github.com/aws/aws-sdk-js-v3.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 35981273
+
+- @octokit/plugin-request-log (6.0.0) - Log all requests and request errors
+  Link: https://www.npmjs.com/package/@octokit/plugin-request-log
+  Homepage: https://github.com/octokit/plugin-request-log.js#readme
+  Repository: git+https://github.com/octokit/plugin-request-log.js.git
+  Diperbarui: 2025-05-20
+  Download mingguan: 25887352
+  Tags: github, api, sdk, toolkit
+
+- @types/request (2.48.13) - TypeScript definitions for request
+  Link: https://www.npmjs.com/package/@types/request
+  Homepage: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/request
+  Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+  Diperbarui: 2025-07-28
+  Download mingguan: 23721254
+
+- caniuse-api (4.0.0) - request the caniuse data to check browsers compatibilities
+  Link: https://www.npmjs.com/package/caniuse-api
+  Homepage: https://github.com/MoOx/caniuse-api#readme
+  Repository: git+https://github.com/MoOx/caniuse-api.git
+  Diperbarui: 2026-06-02
+  Download mingguan: 20502143
+  Tags: caniuse, browserslist
+
+- @fastify/proxy-addr (5.1.3) - Determine the address of a proxied request
+  Link: https://www.npmjs.com/package/@fastify/proxy-addr
+  Homepage: https://github.com/fastify/proxy-addr#readme
+  Repository: git+https://github.com/fastify/proxy-addr.git
+  Diperbarui: 2026-11-15
+  Download mingguan: 20484082
+  Tags: ip, proxy, x-forwarded-for
+
+- morgan (1.12.1) - HTTP request logger middleware for node.js
+  Link: https://www.npmjs.com/package/morgan
+  Homepage: https://github.com/expressjs/morgan#readme
+  Repository: git+https://github.com/expressjs/morgan.git
+  Diperbarui: 2026-09-11
+  Download mingguan: 16854462
+  Tags: express, http, logger, middleware
+
+- cookie-parser (1.4.7) - Parse HTTP request cookies
+  Link: https://www.npmjs.com/package/cookie-parser
+  Homepage: https://github.com/expressjs/cookie-parser#readme
+  Repository: git+https://github.com/expressjs/cookie-parser.git
+  Diperbarui: 2024-10-08
+  Download mingguan: 15070664
+  Tags: cookie, middleware
+
+- request-light (0.8.0) - Lightweight request library. Promise based, with proxy support.
+  Link: https://www.npmjs.com/package/request-light
+  Homepage: https://github.com/microsoft/node-request-light#readme
+  Repository: git+https://github.com/microsoft/node-request-light.git
+  Diperbarui: 2024-07-02
+  Download mingguan: 12307704
+
+- @octokit/plugin-throttling (11.0.5) - Octokit plugin for GitHub's recommended request throttling
+  Link: https://www.npmjs.com/package/@octokit/plugin-throttling
+  Homepage: https://github.com/octokit/plugin-throttling.js#readme
+  Repository: git+https://github.com/octokit/plugin-throttling.js.git
+  Diperbarui: 2026-08-01
+  Download mingguan: 8648234
+
+- @algolia/requester-fetch (5.65.0) - Promise-based request library using Fetch.
+  Link: https://www.npmjs.com/package/@algolia/requester-fetch
+  Homepage: https://github.com/algolia/algoliasearch-client-javascript#readme
+  Repository: git+https://github.com/algolia/algoliasearch-client-javascript.git
+  Diperbarui: 2026-11-17
+  Download mingguan: 7542114
+
+- @smithy/middleware-compression (4.6.2) - Middleware and Plugin for request compression.
+  Link: https://www.npmjs.com/package/@smithy/middleware-compression
+  Homepage: https://github.com/smithy-lang/smithy-typescript/tree/main/packages/middleware-compression
+  Repository: https://github.com/smithy-lang/smithy-typescript.git
+  Diperbarui: 2026-08-15
+  Download mingguan: 7526546
+  Tags: compression, gzip, middleware
+
+- get-it (9.7.0) - Generic HTTP request library for node, browsers and workers
+  Link: https://www.npmjs.com/package/get-it
+  Homepage: https://github.com/sanity-io/get-it#readme
+  Repository: git+https://github.com/sanity-io/get-it.git
+  Diperbarui: 2026-11-06
+  Download mingguan: 4752079
+  Tags: fetch, http, request
+
+- co-body (6.2.0) - request body parsing for co
+  Link: https://www.npmjs.com/package/co-body
+  Homepage: https://github.com/cojs/co-body#readme
+  Repository: git+https://github.com/cojs/co-body.git
+  Diperbarui: 2024-06-05
+  Download mingguan: 2792934
+  Tags: request, parse, parser, json, co, generators, urlencoded
+
+- vega-loader (5.1.3) - Network request and file loading utilities.
+  Link: https://www.npmjs.com/package/vega-loader
+  Homepage: https://github.com/vega/vega/tree/main/packages/vega-loader#readme
+  Repository: git+https://github.com/vega/vega.git
+  Diperbarui: 2026-08-14
+  Download mingguan: 2336249
+  Tags: vega, loader, file, http, fetch, json, csv, tsv, topojson, parse, type, inference
+
+- @react-router/express (8.5.3) - Express server request handler for React Router
+  Link: https://www.npmjs.com/package/@react-router/express
+  Homepage: https://github.com/remix-run/react-router#readme
+  Repository: https://github.com/remix-run/react-router
+  Diperbarui: 2026-11-24
+  Download mingguan: 2247357
+
+- postman-request (2.88.1-postman.53) - Simplified HTTP request client.
+  Link: https://www.npmjs.com/package/postman-request
+  Homepage: https://github.com/postmanlabs/postman-request#readme
+  Repository: git+https://github.com/postmanlabs/postman-request.git
+  Diperbarui: 2026-11-17
+  Download mingguan: 1739479
+  Tags: http, simple, util, utility
+
+- @svta/cml-request (1.0.22) - Common Media Request and Response types
+  Link: https://www.npmjs.com/package/@svta/cml-request
+  Homepage: https://github.com/streaming-video-technology-alliance/common-media-library/tree/main/libs/request
+  Repository: git+https://github.com/streaming-video-technology-alliance/common-media-library.git
+  Diperbarui: 2026-10-18
+  Download mingguan: 1037109
+  Tags: Common Media Library, CML, Common Media Request, Common Media Response
+
+- @sanity/access-ui (6.25.0) - Shared request-access screen and access-request logic for Sanity applications
+  Link: https://www.npmjs.com/package/@sanity/access-ui
+  Homepage: https://www.sanity.io/
+  Repository: git+https://github.com/sanity-io/sanity.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 708995
+  Tags: access, request-access, sanity, ui
+
+- fastify-raw-body (6.0.3) - Request raw body
+  Link: https://www.npmjs.com/package/fastify-raw-body
+  Homepage: https://github.com/Eomm/fastify-raw-body#readme
+  Repository: git+https://github.com/Eomm/fastify-raw-body.git
+  Diperbarui: 2026-10-18
+  Download mingguan: 651067
+  Tags: raw-body, body, request, fastify, fastify-plugin, fastify-raw-body
+
+- @tinyhttp/req (2.2.11) - request extensions for tinyhttp
+  Link: https://www.npmjs.com/package/@tinyhttp/req
+  Homepage: https://tinyhttp.v1rtl.site
+  Repository: https://github.com/tinyhttp/tinyhttp.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 633808
+  Tags: tinyhttp, node.js, web framework, web, backend, req, request
+
+- @fastify/request-context (7.0.5) - Request-scoped storage support, based on Asynchronous Local Storage, with fallback to cls-hooked for older Node versions
+  Link: https://www.npmjs.com/package/@fastify/request-context
+  Homepage: https://github.com/fastify/fastify-request-context
+  Repository: git+https://github.com/fastify/fastify-request-context.git
+  Diperbarui: 2026-10-20
+  Download mingguan: 477921
+  Tags: fastify, plugin, request, context, http-context, request-context, fastify-http-context, fastify-request-context, asynchronouslocalstorage, asynchronous-local-storage
+
+- express-http-context (2.0.1) - Get and set request-scoped context anywhere
+  Link: https://www.npmjs.com/package/express-http-context
+  Homepage: https://github.com/skonves/express-http-context#readme
+  Repository: git+https://github.com/skonves/express-http-context.git
+  Diperbarui: 2025-04-19
+  Download mingguan: 399651
+  Tags: express, http, request, context
+
+- request-filtering-agent (3.3.1) - An http(s).Agent implementation that block request Private IP address.
+  Link: https://www.npmjs.com/package/request-filtering-agent
+  Homepage: https://github.com/azu/request-filtering-agent
+  Repository: git+https://github.com/azu/request-filtering-agent.git
+  Diperbarui: 2026-11-21
+  Download mingguan: 351035
+  Tags: http, https, proxy, agent, ssrf, security
+
+- @liff/request-friendship (2.32.0) - @liff/request-friendship
+  Link: https://www.npmjs.com/package/@liff/request-friendship
+  Diperbarui: 2026-11-09
+  Download mingguan: 322874
+
+- cos-request (1.3.3) - Simplified HTTP request client.
+  Link: https://www.npmjs.com/package/cos-request
+  Diperbarui: 2026-07-10
+  Download mingguan: 228782
+  Tags: http, simple, util, utility
+
+- octokit-plugin-create-pull-request (6.0.1) - Octokit plugin to create a pull request with multiple file changes
+  Link: https://www.npmjs.com/package/octokit-plugin-create-pull-request
+  Homepage: https://github.com/gr2m/octokit-plugin-create-pull-request#readme
+  Repository: git+https://github.com/gr2m/octokit-plugin-create-pull-request.git
+  Diperbarui: 2025-04-14
+  Download mingguan: 166413
+  Tags: github, octokit, plugin, pull-request
+
+- @vouchington/request-contract-validation (0.0.3) - Bundle-injected runtime validation of request contract carriers.
+  Link: https://www.npmjs.com/package/@vouchington/request-contract-validation
+  Homepage: https://github.com/vouchington/vouchington-platform/tree/main/packages/request-contract-validation#readme
+  Repository: git+https://github.com/vouchington/vouchington-platform.git
+  Diperbarui: 2026-10-17
+  Download mingguan: 104314
+
+- @bugsnag/request-tracker-performance (4.0.0) - BugSnag performance request tracker for monitoring XHR and fetch requests
+  Link: https://www.npmjs.com/package/@bugsnag/request-tracker-performance
+  Homepage: https://www.bugsnag.com/
+  Repository: git+https://github.com/bugsnag/bugsnag-js-performance.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 101933
+
+- @siafoundation/request (0.5.2) - Core library for building request APIs.
+  Link: https://www.npmjs.com/package/@siafoundation/request
+  Homepage: https://github.com/SiaFoundation/web#readme
+  Repository: git+https://github.com/SiaFoundation/web.git
+  Diperbarui: 2026-10-19
+  Download mingguan: 92913
+
+- @elastic/request-converter (9.6.1) - Elasticsearch request converter
+  Link: https://www.npmjs.com/package/@elastic/request-converter
+  Homepage: https://github.com/elastic/request-converter#readme
+  Repository: git+https://github.com/elastic/request-converter.git
+  Diperbarui: 2026-11-05
+  Download mingguan: 82590
+
+- nestjs-request-context (4.0.0) - Helper library for accessing request from singleton services
+  Link: https://www.npmjs.com/package/nestjs-request-context
+  Repository: https://github.com/abonifacio/nestjs-request-context.git
+  Diperbarui: 2025-03-16
+  Download mingguan: 77125
+
+- @urql/exchange-request-policy (2.0.0) - An exchange for operation request-policy upgrading in urql
+  Link: https://www.npmjs.com/package/@urql/exchange-request-policy
+  Homepage: https://formidable.com/open-source/urql/docs/
+  Repository: git+https://github.com/urql-graphql/urql.git
+  Diperbarui: 2025-08-09
+  Download mingguan: 50054
+  Tags: urql, graphql client, graphql, exchanges, request-policy
+
+- ag-request (1.1.0) - Asyngular request object.
+  Link: https://www.npmjs.com/package/ag-request
+  Homepage: https://github.com/SocketCluster/ag-request#readme
+  Repository: git+https://github.com/SocketCluster/ag-request.git
+  Diperbarui: 2024-04-29
+  Download mingguan: 47484
+  Tags: asyngular, request
+
+- @elastic/request-crypto (2.0.4) - Request Cryptography
+  Link: https://www.npmjs.com/package/@elastic/request-crypto
+  Homepage: https://github.com/elastic/request-crypto#readme
+  Repository: git+https://github.com/elastic/request-crypto.git
+  Diperbarui: 2026-07-30
+  Download mingguan: 45726
+
+- @dataui/crud-request (5.3.4) - NestJs CRUD for RESTful APIs - request query builder
+  Link: https://www.npmjs.com/package/@dataui/crud-request
+  Homepage: https://github.com/gid-oss/dataui-nestjs-crud#readme
+  Repository: git+https://github.com/gid-oss/dataui-nestjs-crud.git
+  Diperbarui: 2024-04-09
+  Download mingguan: 36181
+  Tags: typescript, typeorm, nest, nestjs, rest, restful, api, crud, crud-generator, http, request, request-query, requestquery, get, query, query-string, querystring, query-builder, querybuilder
+
+- @tryghost/request (4.1.0) - `npm install @tryghost/request --save`
+  Link: https://www.npmjs.com/package/@tryghost/request
+  Homepage: https://github.com/TryGhost/framework#readme
+  Repository: git+https://github.com/TryGhost/framework.git
+  Diperbarui: 2026-11-16
+  Download mingguan: 33999
+
+- sl-request (1.0.9) - Simplified HTTP request client.
+  Link: https://www.npmjs.com/package/sl-request
+  Homepage: https://github.com/Sealights/request#readme
+  Repository: git+https://github.com/Sealights/request.git
+  Diperbarui: 2026-05-04
+  Download mingguan: 26076
+  Tags: http, simple, util, utility
+
+- @theia/request (1.77.0) - Theia Proxy-Aware Request Service
+  Link: https://www.npmjs.com/package/@theia/request
+  Homepage: https://github.com/eclipse-theia/theia
+  Repository: git+https://github.com/eclipse-theia/theia.git
+  Diperbarui: 2026-11-05
+  Download mingguan: 24527
+
+- @golevelup/nestjs-graphql-request (5.0.0) - Badass utilities for integrating graphql-request and NestJS
+  Link: https://www.npmjs.com/package/@golevelup/nestjs-graphql-request
+  Homepage: https://github.com/golevelup/nestjs#readme
+  Repository: git+https://github.com/golevelup/nestjs.git
+  Diperbarui: 2026-03-18
+  Download mingguan: 23623
+  Tags: NestJS, graphql-request, sdk, codegen, graphql, gql
+
+- @uphold/request-logger (3.0.0) - A wrapper for the request module that logs all request events
+  Link: https://www.npmjs.com/package/@uphold/request-logger
+  Homepage: https://github.com/uphold/request-logger
+  Repository: git+https://github.com/uphold/request-logger.git
+  Diperbarui: 2024-04-08
+  Download mingguan: 22254
+  Tags: http, https, logger, request
+
+- @nlpjs/request (5.0.0-alpha.5) - Request
+  Link: https://www.npmjs.com/package/@nlpjs/request
+  Homepage: https://github.com/axa-group/nlp.js#readme
+  Repository: git+https://github.com/axa-group/nlp.js.git
+  Diperbarui: 2025-01-23
+  Download mingguan: 19434
+
+- @types/ag-request (1.0.0) - TypeScript definitions for ag-request
+  Link: https://www.npmjs.com/package/@types/ag-request
+  Homepage: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/ag-request
+  Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+  Diperbarui: 2023-12-30
+  Download mingguan: 11637
+
+- web-request-rpc (3.0.1) - Web Request RPC
+  Link: https://www.npmjs.com/package/web-request-rpc
+  Homepage: https://github.com/digitalbazaar/web-request-rpc
+  Repository: git+https://github.com/digitalbazaar/web-request-rpc.git
+  Diperbarui: 2025-12-16
+  Download mingguan: 4314
+
+- @cypress/request (4.0.1) - Cypress's fork of a simplified HTTP request client.
+  Link: https://www.npmjs.com/package/@cypress/request
+  Homepage: https://github.com/cypress-io/request#readme
+  Repository: git+https://github.com/cypress-io/request.git
+  Diperbarui: 2026-05-28
+  Download mingguan: 0
+  Tags: http, simple, util, utility
+
+- @ember-data/request-utils (5.9.1) - (Legacy) Request Building Utilities for use with EmberData
+  Link: https://www.npmjs.com/package/@ember-data/request-utils
+  Homepage: https://github.com/warp-drive-data/warp-drive
+  Repository: git+ssh://git@github.com:warp-drive-data/warp-drive.git
+  Diperbarui: 2026-09-05
+  Download mingguan: 0
+  Tags: ember-addon
+
+- @aws-sdk/util-create-request (3.972.50) - [![NPM version](https://img.shields.io/npm/v/@aws-sdk/util-create-request/latest.svg)](https://www.npmjs.com/package/@aws-sdk/util-create-request) [![NPM downloads](https://img.shields.io/npm/dm/@aws-sdk/util-create-request.svg)](https://www.npmjs.com/pac
+  Link: https://www.npmjs.com/package/@aws-sdk/util-create-request
+  Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/util-create-request
+  Repository: git+https://github.com/aws/aws-sdk-js-v3.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 0
+
+- @search-dump/request (3.0.10) - Cypress's fork of a simplified HTTP request client.
+  Link: https://www.npmjs.com/package/@search-dump/request
+  Homepage: https://github.com/elasticsearch-dump/request#readme
+  Repository: git+https://github.com/elasticsearch-dump/request.git
+  Diperbarui: 2026-01-20
+  Download mingguan: 0
+  Tags: http, simple, util, utility
+
+- @applitools/req (1.11.10) - Applitools fetch-based request library
+  Link: https://www.npmjs.com/package/@applitools/req
+  Homepage: https://applitools.com
+  Repository: git://github.com/applitools/eyes.sdk.javascript1.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 0
+  Tags: applitools, fetch, request, proxy
+
+- @smithy/signature-v4 (5.7.5) - A standalone implementation of the AWS Signature V4 request signing algorithm
+  Link: https://www.npmjs.com/package/@smithy/signature-v4
+  Homepage: https://github.com/smithy-lang/smithy-typescript/tree/main/packages/signature-v4
+  Repository: https://github.com/smithy-lang/smithy-typescript.git
+  Diperbarui: 2026-10-29
+  Download mingguan: 0
+
+- @microsoft/kiota-http-fetchlibrary (1.0.0-preview.115) - Kiota request adapter implementation with fetch
+  Link: https://www.npmjs.com/package/@microsoft/kiota-http-fetchlibrary
+  Homepage: https://github.com/microsoft/kiota-typescript#readme
+  Repository: git://github.com/microsoft/kiota-typescript.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 0
+  Tags: Kiota, OpenAPI, HTTP, fetch
+

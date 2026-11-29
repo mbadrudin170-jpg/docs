@@ -288,3 +288,256 @@ As you gain more experience and demonstrate a commitment to evolving React Nativ
   Link: https://reactnative.dev/contributing/overview#ways-to-contribute
 - Grant partial access to photos and videos​ - Selected Photos Access allows Android 14 users to grant apps access to specific items in their media library, rather than access to all media. In 0.73, React Native apps now support this capability, by using the READ_MEDIA_VISUAL_USER_SELECTED permission in the PermissionsAndroid API.
   Link: https://reactnative.dev/blog/2023/12/06/0.73-debugging-improvements-stable-symlinks#grant-partial-access-to-photos-and-videos
+# Permissions
+Mencari dokumentasi: Permissions
+Sumber: https://reactnative.dev/search?q=Permissions
+Jumlah halaman: semua
+Urutan: relevance
+Total hasil: 14
+
+- PermissionsAndroid (next)
+  Link: https://reactnative.dev/docs/next/permissionsandroid
+- Default Permissions​ (next)
+  Link: https://reactnative.dev/docs/next/signed-apk-android#default-permissions
+- New Bluetooth Permissions on Android​
+  Link: https://reactnative.dev/blog/2021/10/01/version-066#new-bluetooth-permissions-on-android
+- PermissionsAndroid (next)
+  Link: https://reactnative.dev/docs/next/components-and-apis#android-components-and-apis
+- Permissions and device capabilities​
+  Link: https://reactnative.dev/blog/2026/02/24/react-native-comes-to-meta-quest#permissions-and-device-capabilities
+- requestPermissions()​ (0.87)
+  Link: https://reactnative.dev/docs/0.87/pushnotificationios#requestpermissions
+- Permission Updates​
+  Link: https://reactnative.dev/blog/2021/09/01/preparing-your-app-for-iOS-15-and-android-12#permission-updates
+- Removal of *Static types​ (0.86) - PermissionsAndroidStatic
+  Link: https://reactnative.dev/docs/0.86/strict-typescript-api#removal-of-static-types
+- Example​ (next) - Android apps should request the android.permission.VIBRATE permission by adding <uses-permission android:name="android.permission.VIBRATE"/> to AndroidManifest.xml.
+  Link: https://reactnative.dev/docs/next/vibration#example
+- Configuring your manifest​ (next) - First, make sure you have the Internet permission in your AndroidManifest.xml:
+  Link: https://reactnative.dev/docs/next/integration-with-existing-apps?language=apple#configuring-your-manifest
+- Configuring your manifest​ (current) - First, make sure you have the Internet permission in your AndroidManifest.xml:
+  Link: https://reactnative.dev/docs/integration-with-existing-apps#configuring-your-manifest
+- Facebook​ - We are unsure what the best approach is to handle this while keeping the community satisfied. Some (but not all!) options include closing stale issues, giving significantly more people permissions to manage issues, and automatically closing issues that do not follow the issue template. We wrote a "What to Expect from Maintainers" guide to set expectations and avoid surprises. If you have ideas on how we can make this experience better for maintainers as well as ensuring people opening issues and pull requests feel heard and valued, please let us know!
+  Link: https://reactnative.dev/blog/2017/07/28/react-native-monthly-2#facebook
+- Ways to Contribute​ - If you are eager to start contributing code right away, we have a list of good first issues that contain bugs which have a relatively limited scope.
+As you gain more experience and demonstrate a commitment to evolving React Native, you may be granted issue management permissions in the repository.
+  Link: https://reactnative.dev/contributing/overview#ways-to-contribute
+- Grant partial access to photos and videos​ - Selected Photos Access allows Android 14 users to grant apps access to specific items in their media library, rather than access to all media. In 0.73, React Native apps now support this capability, by using the READ_MEDIA_VISUAL_USER_SELECTED permission in the PermissionsAndroid API.
+  Link: https://reactnative.dev/blog/2023/12/06/0.73-debugging-improvements-stable-symlinks#grant-partial-access-to-photos-and-videos
+# request
+Mencari dokumentasi: request
+Sumber: https://reactnative.dev/search?q=request
+Jumlah halaman: semua
+Urutan: relevance
+Total hasil: 102
+
+- Request (next)
+  Link: https://reactnative.dev/docs/next/global-Request
+- requestIdleCallback (next)
+  Link: https://reactnative.dev/docs/next/global-requestIdleCallback
+- requestAnimationFrame (next)
+  Link: https://reactnative.dev/docs/next/global-requestAnimationFrame
+- Managing Pull Requests
+  Link: https://reactnative.dev/contributing/managing-pull-requests
+- How to Open a Pull Request
+  Link: https://reactnative.dev/contributing/how-to-open-a-pull-request
+- Changelogs in Pull Requests
+  Link: https://reactnative.dev/contributing/changelogs-in-pull-requests
+- XMLHttpRequest (next)
+  Link: https://reactnative.dev/docs/next/global-XMLHttpRequest
+- React Native Comes to Meta Quest
+  Link: https://reactnative.dev/blog/2026/02/24/react-native-comes-to-meta-quest
+- Closed Pull Requests 🎉​
+  Link: https://reactnative.dev/blog/2021/04/08/GAAD-March-Accessibility-Issue-Update#closed-pull-requests-
+- Sending a Pull Request​
+  Link: https://reactnative.dev/contributing/how-to-contribute-code#sending-a-pull-request
+- Questions? Feedback?​
+  Link: https://reactnative.dev/blog/2017/03/13/introducing-create-react-native-app#questions-feedback
+- React Native Comes to Meta Quest
+  Link: https://reactnative.dev/blog#breaking-changes
+- request()​ (next)
+  Link: https://reactnative.dev/docs/next/permissionsandroid#request
+- Making requests​ (next)
+  Link: https://reactnative.dev/docs/next/network#making-requests
+- Pull Requests​
+  Link: https://reactnative.dev/blog/2019/03/01/react-native-open-source-update#pull-requests
+- Network Requests for Images​ (0.86)
+  Link: https://reactnative.dev/docs/0.86/images#network-requests-for-images
+- Merged Pull Requests​
+  Link: https://reactnative.dev/blog/2021/05/20/GAAD-One-Year-Later#merged-pull-requests
+- requestAnimationFrame​ (next)
+  Link: https://reactnative.dev/docs/next/animations#requestanimationframe
+- requestPermissions()​ (0.87)
+  Link: https://reactnative.dev/docs/0.87/pushnotificationios#requestpermissions
+- onRequestClose​ (0.80)
+  Link: https://reactnative.dev/docs/0.80/modal#onrequestclose
+- flushGetRequests()​ (0.81)
+  Link: https://reactnative.dev/docs/0.81/asyncstorage#flushgetrequests
+- onResponderTerminationRequest​ (current)
+  Link: https://reactnative.dev/docs/text#onresponderterminationrequest
+- onResponderTerminationRequest​ (0.77)
+  Link: https://reactnative.dev/docs/0.77/view#onresponderterminationrequest
+- 1. Supporting new types that are currently unsupported by Codegen. One of the highly requested ones was the string union types in TypeScript.​
+  Link: https://reactnative.dev/blog/2022/11/22/react-native-core-contributor-summit-2022#1-supporting-new-types-that-are-currently-unsupported-by-codegen-one-of-the-highly-requested-ones-was-the-string-union-types-in-typescript
+- requestId Required (0.81)
+  Link: https://reactnative.dev/docs/0.81/image#abortprefetch-android
+- PerformanceResourceTiming (next) - requestStart
+  Link: https://reactnative.dev/docs/next/global-PerformanceResourceTiming
+- InteractionManager (0.79) - requestAnimationFrame() for code that animates a view over time.
+  Link: https://reactnative.dev/docs/0.79/interactionmanager
+- Timers​ (next) - requestAnimationFrame and cancelAnimationFrame
+  Link: https://reactnative.dev/docs/next/timers#timers
+- React Native DevTools Improvements​ - Request payload previews: After being disabled due to a regression, request body previews in the Network Panel are now restored on Android.
+  Link: https://reactnative.dev/blog/2026/04/07/react-native-0.85#react-native-devtools-improvements
+- focus()​ (next) - Requests focus for the given input or view. The exact behavior triggered will depend on the platform and type of view.
+  Link: https://reactnative.dev/docs/next/legacy/direct-manipulation#focus
+- Network Since 0.83​ (next) - Network requests are recorded automatically when DevTools is open. We support most features from Chrome, with some exceptions. See more below.
+  Link: https://reactnative.dev/docs/next/react-native-devtools#network-since-083
+- Network and Performance panels​ - No request initiator support.
+  Link: https://reactnative.dev/blog/2025/12/10/react-native-0.83#network-and-performance-panels
+- pull-bot​ - This pull request linter bot performs basic sanity checks whenever a pull request is created. It might leave a comment on a pull request if it is unable to find a test plan or a changelog in the description, or if it notices that the pull request was not opened against the main branch. This bot uses Danger, and its configuration can be found in the dangerfile.js.
+  Link: https://reactnative.dev/contributing/bots-reference#pull-bot
+- Microsoft​ - A pull request has been started to migrate the core React Native Windows bridge to .NET Standard, making it effectively OS-agnostic. The hope is that many other .NET Core platforms can extend the bridge with their own threading models, JavaScript runtimes, and UIManagers (think JavaScriptCore, Xamarin.Mac, Linux Gtk#, and Samsung Tizen options).
+  Link: https://reactnative.dev/blog/2018/01/09/react-native-monthly-6#microsoft
+- Ways to Contribute​ - Reviewing pull requests for the docs.
+Reviewing documentation updates can be as simple as checking for spelling and grammar.
+If you encounter situations that can be explained better in the docs, click Edit at the top of most docs pages to get started with your own contribution.
+  Link: https://reactnative.dev/contributing/overview#ways-to-contribute
+- Contributor highlight​ - His pull requests have been very high quality, well documented, and include thorough test cases. Well done Fabrizio! The React Native Accessibility community thanks you for your many outstanding contributions.
+  Link: https://reactnative.dev/blog/2022/05/19/GAAD-2022-update#contributor-highlight
+- Callstack​ - Blob pull request they have been working on has been merged, subsequent pull requests coming up.
+  Link: https://reactnative.dev/blog/2017/06/21/react-native-monthly-1#callstack
+- Expo​ - Initial pull request: #14993
+  Link: https://reactnative.dev/blog/2017/07/28/react-native-monthly-2#expo
+- Browser​ (next) - XMLHttpRequest, fetch
+  Link: https://reactnative.dev/docs/next/javascript-environment#browser
+- ImageBackground (0.86) - A common feature request from developers familiar with the web is background-image. To handle this use case, you can use the <ImageBackground> component, which has the same props as <Image>, and add whatever children to it you would like to layer on top of it.
+  Link: https://reactnative.dev/docs/0.86/imagebackground
+- Triaging GitHub Issues - Is this a request for code-level help with an individual app? Would this be a better fit for Stack Overflow? If so, apply the "Resolution: For Stack Overflow" label.
+  Link: https://reactnative.dev/contributing/triaging-github-issues
+- Example​ (next) - Android apps should request the android.permission.VIBRATE permission by adding <uses-permission android:name="android.permission.VIBRATE"/> to AndroidManifest.xml.
+  Link: https://reactnative.dev/docs/next/vibration#example
+- Contribution License Agreement - When your pull request is created, it is classified by the Facebook GitHub bot. If you have not signed a CLA, the bot will provide instructions for signing a CLA before your pull request can be considered eligible for merging. Once you have done so, the current and all future pull requests will be labelled as "CLA Signed".
+  Link: https://reactnative.dev/contributing/contribution-license-agreement
+- TypeScript &amp; JavaScript API​ - Added declarations for requestIdleCallback/cancelIdleCallback, LogBox.isInstalled()/clearAllLogs(), FlatList's strictMode prop and VirtualizedList's ListItemComponent.
+  Link: https://reactnative.dev/blog/2026/10/19/react-native-0.88#typescript--javascript-api
+- label (0.77) - To handle action requests, a component must implement an onAccessibilityAction function. The only argument to this function is an event containing the name of the action to perform. The below example from RNTester shows how to create a component that defines and handles several custom actions.
+  Link: https://reactnative.dev/docs/0.77/accessibility#accessibility-actions
+- Meet Doctor, a new React Native command - After over 20 pull requests from 6 contributors in the React Native Community, we're excited to launch react-native doctor, a new command to help you out with getting started, troubleshooting and automatically fixing errors with your development environment. The doctor command is heavily inspired by Expo and Homebrew's own doctor command with a pinch of UI inspired by Jest.
+  Link: https://reactnative.dev/blog/2019/11/18/react-native-doctor
+- React Native 0.72 - Symlink Support, Better Errors, and more - This release adds highly requested features for Metro, better error handling, and other developer experience improvements. So much of this work was prioritized from your feedback on the 2022 community survey -- thank you to all those that participated!
+  Link: https://reactnative.dev/blog/2023/06/21/0.72-metro-package-exports-symlinks
+- Yoga 3.1 and Layout Improvements​ - One notable and highly requested feature is the support for % values in various places, such as gaps and translation
+  Link: https://reactnative.dev/blog/2024/08/12/release-0.75#yoga-31-and-layout-improvements
+- Continuous Integration​ - Facebook merges all Pull Requests and internal changes directly into Facebook’s repository first and then syncs all commits back to GitHub. Facebook’s infrastructure is different from common continuous integration services and not all open source tests were run inside of Facebook. This means that commits that sync out to GitHub frequently break tests in open source which take a lot of time to fix.
+  Link: https://reactnative.dev/blog/2019/06/12/react-native-open-source-update#continuous-integration
+- config Required (next) - onPanResponderTerminationRequest: (e, gestureState) => {...}
+  Link: https://reactnative.dev/docs/next/panresponder#create
+- OAuth2 and Redirects​ (next) - During the initial /authorize request, the client also sends the code_challenge for the code_verifier it keeps in memory. After the authorize request has returned correctly, the client also sends the code_verifier that was used to generate the code_challenge. The IDP will then calculate the code_challenge, see if it matches what was set on the very first /authorize request, and only send the access token if the values match.
+  Link: https://reactnative.dev/docs/next/security#oauth2-and-redirects
+- API removals​ - Removed InteractionManager — use requestIdleCallback instead.
+  Link: https://reactnative.dev/blog/2026/08/11/react-native-0.87#api-removals
+- .focus()​ (0.78) - Makes the native input request focus.
+  Link: https://reactnative.dev/docs/0.78/textinput#focus
+- How does it work?​ - JS: The animation driver uses requestAnimationFrame to execute on every frame and update the value it drives using the new value it calculates based on the animation curve.
+  Link: https://reactnative.dev/blog/2017/02/14/using-native-driver-for-animated#how-does-it-work
+- Simplifying layouts with Flexbox gap​ - These properties have been long requested in React Native, and 0.71 adds initial support for gaps defined using pixel values. In future versions, we will add support for more values, such as percentages.
+  Link: https://reactnative.dev/blog/2023/01/12/version-071#simplifying-layouts-with-flexbox-gap
+- Responder Lifecycle​ (next) - View.props.onResponderTerminationRequest: evt => true - Something else wants to become responder. Should this view release the responder? Returning true allows release
+  Link: https://reactnative.dev/docs/next/gesture-responder-system#responder-lifecycle
+- Metro: Better support for advanced configuration in Community CLI projects​ - Metro now respects the resolveRequest and getModulesRunBeforeMainModule options if specified in the metro.config.js file of a React Native Community CLI project. Previously, setting them would have no effect. If you have custom values for these options in your metro.config.js file, you may need to delete them in order to restore the previous behavior.
+  Link: https://reactnative.dev/blog/2025/08/12/react-native-0.81#metro-better-support-for-advanced-configuration-in-community-cli-projects
+- Labeling GitHub Issues - These generally denote issues and pull requests related to an API or Component in the core React Native library. It helps us understand, at a glance, which components are in dire need of documentation or support.
+  Link: https://reactnative.dev/contributing/labeling-github-issues
+- Handle taps on child views outside parent boundaries on Android​ - Find more details on the pull request.
+  Link: https://reactnative.dev/blog/2021/10/01/version-066#handle-taps-on-child-views-outside-parent-boundaries-on-android
+- Configuring Codegen​ (0.79) - ios.modulesConformingToProtocol.RCTURLRequestHandler: list of iOS native module that implements the RCTURLRequestHandler protocol. You need to pass the class names of iOS classes that implements the RCTURLRequestHandler. They must be Native Modules.
+  Link: https://reactnative.dev/docs/0.79/the-new-architecture/using-codegen#configuring-codegen
+- Flipper by default​ - Network Inspector: View all of the network requests made by device applications.
+  Link: https://reactnative.dev/blog/2020/03/26/version-0.62#flipper-by-default
+- Open Source Roadmap - A healthy GitHub repository. Issues and pull requests get handled within a reasonable period of time. Increased test coverage.
+Commits that sync out from the Facebook code repository should not break open source tests.
+A higher scale of meaningful community contributions.
+  Link: https://reactnative.dev/blog/2018/11/01/oss-roadmap
+- Upgrade support​ - upgrade support is a community-driven repository to request and give help when upgrading your app.
+  Link: https://reactnative.dev/community/support#upgrade-support
+- Providing a Reproducers​ - For majority of bugs: send us a Pull Request with the RNTesterPlayground.js edited to reproduce your bug.
+  Link: https://reactnative.dev/contributing/how-to-report-a-bug#providing-a-reproducers
+- Ongoing Work​ - Adding support for BigInt, a long-standing request from the community that may block some developers from using Hermes as it can’t be polyfilled.
+  Link: https://reactnative.dev/blog/2022/07/08/hermes-as-the-default#ongoing-work
+- Removal of Flipper React Native Plugin​ - Use of Flipper for inspecting React Native layouts, network requests, and other React Native plugin features, is now unsupported. In 0.74, we have removed the native Flipper libraries and setup code from new React Native projects. This means fewer dependencies and quicker local setup (see original RFC).
+  Link: https://reactnative.dev/blog/2024/04/22/release-0.74#removal-of-flipper-react-native-plugin
+- The JS API​ (next) - You can do anything in your task such as network requests, timers and so on, as long as it doesn't touch UI. Once your task completes (i.e. the promise is resolved), React Native will go into "paused" mode (unless there are other tasks running, or there is a foreground app).
+  Link: https://reactnative.dev/docs/next/headless-js-android#the-js-api
+- Phase 2. Commit​ - When performing a C++ State update, a block of code requests an update of a ShadowNode (N) to set C++ State to value S. React Native renderer will repeatedly attempt to get the latest committed version of N, clone it with a new state S, and commit N’ to the tree. If React, or another C++ State update, has performed another commit during this time, the C++ State commit will fail and the renderer will retry the C++ State update many times until a commit succeeds. This prevents source-of-truth collisions and races.
+  Link: https://reactnative.dev/architecture/render-pipeline#phase-2-commit-2
+- Expo​ - Experimenting with JSC debugging protocol, working on a bunch of feature requests on Canny.
+  Link: https://reactnative.dev/blog/2017/08/30/react-native-monthly-3#expo
+- taskCancelProviderRequired (next) - a void returning function that takes no arguments; when a cancellation is requested, the function being executed by taskProvider should wrap up and return ASAP.
+  Link: https://reactnative.dev/docs/next/appregistry#registercancellableheadlesstask
+- Mocking​ (next) - It could make the tests slow and unstable (because of the network requests involved)
+  Link: https://reactnative.dev/docs/next/testing-overview#mocking
+- Supporting our Community​ - ECMAScript Internationalization API Specification (ECMA-402, or Intl) was the second most requested feature. Intl is a huge set of APIs and often requires the implementation to include 6MB worth of Unicode CLDR data. This is why polyfills like FormatJS (a.k.a. react-intl) and JS engines like the international variant build of community JSC are so huge. To avoid substantially increasing the binary size of Hermes, we decided to implement it with another strategy by consuming and mapping the ICU facilities provided by the libraries included in the operating systems, at the cost of some (often minor) variance in behaviors across platforms. Microsoft collaborated to build support on Android. It covers almost everything from ECMA-402 up to ES2020, with only a size impact as small as 3% (57-62K per ABI). We ran a poll on Twitter and the results were strongly in favor of including Intl by default, so that’s what we did and it’s available starting from release v0.8.
+Facebook has sponsored Major League Hacking to launch a remote open source fellowship program. Last year, we launched the Hermes sampling profiler. This year, our fellows will be working with members from Hermes, React Native, and Callstack, to add support for Hermes Intl on iOS. Stayed tuned!
+  Link: https://reactnative.dev/blog/2021/10/26/toward-hermes-being-the-default#supporting-our-community
+- iOS Snapshot Tests​ - If you make a change that affects a snapshot test in a pull request, such as adding a new example case to one of the examples that is snapshotted, you'll need to re-record the snapshot reference image.
+  Link: https://reactnative.dev/contributing/how-to-run-and-write-tests#ios-snapshot-tests
+- The 3rd-party Libraries Ecosystem​ - If instead you’re a library user, you can post a message here to request a migration of a library. If we identify a library that becomes a blocker for a number of users, we will try to reach out to the maintainer and understand why they haven’t migrated yet.
+  Link: https://reactnative.dev/blog/2022/03/15/an-update-on-the-new-architecture-rollout#the-3rd-party-libraries-ecosystem
+- Release channels​ (0.85) - React Native relies on a thriving open source community to file bug reports, open pull requests, and submit RFCs. To encourage feedback we do support several release channels.
+  Link: https://reactnative.dev/docs/0.85/releases/versioning-policy#release-channels
+- Facebook​ - We're still looking for additional contributors who would like to help triage issues and pull requests.
+  Link: https://reactnative.dev/blog/2017/09/21/react-native-monthly-4#facebook
+- News​ - Twitter is one of the main communication channels used by the team to communicate updates, news and request for participation: follow the React Native account to stay up to date - the ReactJS account covers both React and React Native.
+  Link: https://reactnative.dev/community/staying-updated#news
+- Callstack​ - We’ve organised Hacktoberfest - React Native edition where, together with attendees, we tried to submit many pull requests to open source projects.
+  Link: https://reactnative.dev/blog/2017/11/06/react-native-monthly-5#callstack
+- Hello React Native Community,​ - To recognize contributors for their effort, when an accessibility issue is closed and attached to a pull request, contributors will get a shout out on Twitter from our community manager. Contributors whose pull requests are accepted into the codebase will be highlighted in our monthly issues update on the React Native blog.
+  Link: https://reactnative.dev/blog/2021/03/08/GAAD-React-Native-Accessibility#hello-react-native-community
+- Permission Updates​ - Android 12 allows users of your app to only provide access to the approximate location if you request it with ACCESS_FINE_LOCATION permission. Learn more about it here.
+  Link: https://reactnative.dev/blog/2021/09/01/preparing-your-app-for-iOS-15-and-android-12#permission-updates
+- React 19​ - useOptimistic: a new hook that simplifies showing the final state of an update optimistically while the async request is underway. If the request errors, React will switch back to the previous value automatically.
+  Link: https://reactnative.dev/blog/2025/02/19/react-native-0.78#react-19
+- Rationale​ - The build from source approach should be used to end-to-end test a fix before submitting a pull request to React Native, and we're not encouraging its usages in the long run. Especially forking React Native or switching your setup to always use a build from source, will result in projects that are harder to update and generally a worse developer experience.
+  Link: https://reactnative.dev/contributing/how-to-build-from-source#rationale
+- Documentation​ - If you are interested in the evolution of this guide, or have feedback, you can follow along on this pull request.
+  Link: https://reactnative.dev/blog/2022/06/16/resources-migrating-your-react-native-library-to-the-new-architecture#documentation
+- Try it out and provide feedback​ - As a conclusion, I would say, enjoy the feature and feel free to suggest improvements, report issues and especially send pull requests. Each environment is a bit different and each React Native project is different, and we need your feedback to make this work well for everyone.
+  Link: https://reactnative.dev/blog/2016/12/05/easier-upgrades#try-it-out-and-provide-feedback
+- onPressIn​ (next) - Called as soon as the touchable element is pressed and invoked even before onPress. This can be useful when making network requests. The first function argument is an event in form of PressEvent.
+  Link: https://reactnative.dev/docs/next/touchablewithoutfeedback#onpressin
+- Repository Health​ - When developers evaluate a technology, an essential signal is the health of its repository. This impression is informed by signals such as pull request throughput, stars, age of last commit, and others. The React Native repository has historically lacked a process to ensure that issues and pull requests are reviewed in a timely manner. Our work this half is two-fold: we need to resolve a large backlog of contributions, and we need to build sustainable practices for handling incoming contributions. We hope this work will also set us up for success for more engagement from the community via issues and PRs as the community starts using the new architecture. You can follow our progress on the backlog using this project board.
+  Link: https://reactnative.dev/blog/2021/08/19/h2-2021#repository-health
+- onAccessibilityAction​ (next) - Invoked when the user performs an accessibility action. The event includes the action name. For the Android setProgress action, it may also include the requested numeric value.
+  Link: https://reactnative.dev/docs/next/button#onaccessibilityaction
+- Repository Health​ - In H2 2021, we invested in tackling some of the OSS debt that our repository built up over the years. Specifically, most of our focus was around pull requests. We built an internal process to make sure all the new pull requests are addressed in a timely manner.
+  Link: https://reactnative.dev/blog/2022/01/21/react-native-h2-2021-recap#repository-health
+- Dropping JS thread FPS because of doing a lot of work on the JavaScript thread at the same time​ (next) - "Slow Navigator transitions" is the most common manifestation of this, but there are other times this can happen. Deferring work until the JS thread is idle (for example, with requestIdleCallback) can be a good approach, but if the user experience cost is too high to delay work during an animation, then you might want to consider LayoutAnimation.
+  Link: https://reactnative.dev/docs/next/performance#dropping-js-thread-fps-because-of-doing-a-lot-of-work-on-the-javascript-thread-at-the-same-time
+- Bridging the Gap, Using React Native in Existing Codebases​ - This does come with some drawbacks, mainly they could not ship atomic updates. Changes that require a combination of native and JavaScript code would require three separate pull requests, all of which had to be carefully landed. In order to avoid conflicts, CI will fail to land changes back to the Android and iOS repos if master has changed since the build started. This would cause long delays during high commit frequency days (such as when new releases are cut).
+  Link: https://reactnative.dev/blog/2016/08/12/react-native-meetup-san-francisco#bridging-the-gap-using-react-native-in-existing-codebases
+- Highlights from the podcast:​ - We are on track to remove multiple modules as part of the Lean Core effort. Many modules like WebView and the React Native CLI have received more than 100 Pull Requests since they were extracted.
+  Link: https://reactnative.dev/blog/2019/05/01/react-native-at-f8-and-podcast#highlights-from-the-podcast
+- Hermes as default engine​ - This is the result of collaborative effort between the Hermes team and the React Native team, alongside with the priceless contributions from the community. We worked to improve and fine tune Hermes to make it more performant and deliver highly requested features by the community.
+  Link: https://reactnative.dev/blog/2022/09/05/version-070#hermes-as-default-engine
+- 0.77.x (0.85) - A version in this support bracket will receive less patches, unless some important regressions need to be addressed. Once a next version becomes the new latest stable, before the version in EoC moves over into Unsupported one last patch released will be produced with the latest receive pick requests.
+  Link: https://reactnative.dev/docs/0.85/releases/
+- 0.77.x (0.85) - A version in this support bracket will receive less patches, unless some important regressions need to be addressed. Once a next version becomes the new latest stable, before the version in EoC moves over into Unsupported one last patch released will be produced with the latest receive pick requests.
+  Link: https://reactnative.dev/docs/0.85/releases
+- Support definitions​ - A version in this support bracket will receive less patches, unless some important regressions need to be addressed. Once a next version becomes the new latest stable, before the version in EoC moves over into Unsupported one last patch released will be produced with the latest receive pick requests.
+  Link: https://reactnative.dev/releases/overview#support-definitions
+- A Monthly Release Cadence: Releasing December and January RC - We frequently hear feedback from the community that the release rate is hard to keep up with. Tools like Expo had to skip every other release in order to manage the rapid change in version. So it seems clear that the bi-weekly releases did not serve the community well.
+  Link: https://reactnative.dev/blog/2017/01/07/monthly-release-cadence
+- Number (next) - Cons: Less frequent batches may cause blank areas, More frequent batches may cause responsiveness issues.
+  Link: https://reactnative.dev/docs/next/optimizing-flatlist-configuration#updatecellsbatchingperiod
+- Automatic Batching​ - Before: rendering frequent state updates with legacy
+renderer.
+  Link: https://reactnative.dev/blog/2024/10/23/the-new-architecture-is-here#automatic-batching
+- AppState (next) - AppState is frequently used to determine the intent and proper behavior when handling push notifications.
+  Link: https://reactnative.dev/docs/next/appstate
+- LogBox​ - We’ve heard frequent feedback from the community that errors and warnings are difficult to debug in React Native. To address these issues we took a look at the entire error, warning, and log system in React Native and redesigned it from the ground up.
+  Link: https://reactnative.dev/blog/2020/07/06/version-0.63#logbox
+- Use a compiler cache​ (0.77) - If you're running frequent native builds (either C++ or Objective-C), you might benefit from using a compiler cache.
+  Link: https://reactnative.dev/docs/0.77/build-speed#use-a-compiler-cache
+- Direct Manipulation (next) - Use setNativeProps when frequent re-rendering creates a performance bottleneck!
+  Link: https://reactnative.dev/docs/next/the-new-architecture/direct-manipulation-new-architecture
