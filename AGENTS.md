@@ -6,7 +6,9 @@
 4. baca dahulu semua file yang ada di `.agents/rules` dan patuhi semua yang ada disana.
 5. karena semua skill, aturan, dan commands saya ini bersifat nya global jadi anda harus menyesuaikan dengan tipe repo nya misalnya expo atau flutter.
 6. sebelum mengedit baca dhaulu file nya, karena takut menimpa hasil edit saya.
+7. dilarang menjalankan npx expos start tanpa tunnel karena saya tidak punya emulator nya jadi sebagai ganti nya saya pakai development build untuk melihat debuging nya.
 
-sebelum bekerja wajib ceklist ini dulu
+# sebelum bekerja wajib ceklist ini dulu
+
 [] baca semua aturan yang ada.
 [] tanyakan pekerjaan ke saya.

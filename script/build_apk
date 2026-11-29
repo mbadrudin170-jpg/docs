@@ -54,7 +54,7 @@ echo "Mengunduh artefak '$ARTIFACT' ke $OUTPUT_DIR/..."
 gh run download "$RUN_ID" --repo "$REPO" -n "$ARTIFACT" -D "$OUTPUT_DIR"
 
 # Sertakan tanggal pada nama file APK hasil unduhan agar build berbeda tidak saling menimpa
-TANGGAL="$(date +%Y%m%d-%H%M%S)"
+TANGGAL="$(TZ=Asia/Jakarta date +%Y%m%d-%H%M%S)"
 while IFS= read -r -d '' apk; do
   [ -e "$apk" ] || continue
   mv -n "$apk" "${apk%.apk}-${TANGGAL}.apk"
