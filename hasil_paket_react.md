@@ -252,3 +252,39 @@ Total hasil: 44
   Link: https://reactnative.dev/docs/next/sectionlist#keyextractor
 - Striking on Performance Pain Points​ - Startup time of applications is critical to the success of many apps, and we are continuously pushing the boundary for React Native. For any new JavaScript feature we implement in Hermes, we carefully monitor their impact on production performance and ensure that they don’t regress metrics. At Facebook, we are currently experimenting with a dedicated Babel transform profile for Hermes in Metro to replace a dozen Babel transforms with Hermes’s native ESNext implementations. We were able to observe 18-25% TTI improvements on many surfaces and overall bytecode size decreases and we expect to see similar results for OSS.
   Link: https://reactnative.dev/blog/2021/10/26/toward-hermes-being-the-default#striking-on-performance-pain-points
+# permission
+Mencari dokumentasi: permission
+Sumber: https://reactnative.dev/search?q=permission
+Jumlah halaman: semua
+Urutan: relevance
+Total hasil: 14
+
+- PermissionsAndroid (next)
+  Link: https://reactnative.dev/docs/next/permissionsandroid
+- Default Permissions​ (next)
+  Link: https://reactnative.dev/docs/next/signed-apk-android#default-permissions
+- New Bluetooth Permissions on Android​
+  Link: https://reactnative.dev/blog/2021/10/01/version-066#new-bluetooth-permissions-on-android
+- PermissionsAndroid (next)
+  Link: https://reactnative.dev/docs/next/components-and-apis#android-components-and-apis
+- Permissions and device capabilities​
+  Link: https://reactnative.dev/blog/2026/02/24/react-native-comes-to-meta-quest#permissions-and-device-capabilities
+- requestPermissions()​ (0.87)
+  Link: https://reactnative.dev/docs/0.87/pushnotificationios#requestpermissions
+- Permission Updates​
+  Link: https://reactnative.dev/blog/2021/09/01/preparing-your-app-for-iOS-15-and-android-12#permission-updates
+- Removal of *Static types​ (0.86) - PermissionsAndroidStatic
+  Link: https://reactnative.dev/docs/0.86/strict-typescript-api#removal-of-static-types
+- Example​ (next) - Android apps should request the android.permission.VIBRATE permission by adding <uses-permission android:name="android.permission.VIBRATE"/> to AndroidManifest.xml.
+  Link: https://reactnative.dev/docs/next/vibration#example
+- Configuring your manifest​ (next) - First, make sure you have the Internet permission in your AndroidManifest.xml:
+  Link: https://reactnative.dev/docs/next/integration-with-existing-apps?language=apple#configuring-your-manifest
+- Configuring your manifest​ (current) - First, make sure you have the Internet permission in your AndroidManifest.xml:
+  Link: https://reactnative.dev/docs/integration-with-existing-apps#configuring-your-manifest
+- Facebook​ - We are unsure what the best approach is to handle this while keeping the community satisfied. Some (but not all!) options include closing stale issues, giving significantly more people permissions to manage issues, and automatically closing issues that do not follow the issue template. We wrote a "What to Expect from Maintainers" guide to set expectations and avoid surprises. If you have ideas on how we can make this experience better for maintainers as well as ensuring people opening issues and pull requests feel heard and valued, please let us know!
+  Link: https://reactnative.dev/blog/2017/07/28/react-native-monthly-2#facebook
+- Ways to Contribute​ - If you are eager to start contributing code right away, we have a list of good first issues that contain bugs which have a relatively limited scope.
+As you gain more experience and demonstrate a commitment to evolving React Native, you may be granted issue management permissions in the repository.
+  Link: https://reactnative.dev/contributing/overview#ways-to-contribute
+- Grant partial access to photos and videos​ - Selected Photos Access allows Android 14 users to grant apps access to specific items in their media library, rather than access to all media. In 0.73, React Native apps now support this capability, by using the READ_MEDIA_VISUAL_USER_SELECTED permission in the PermissionsAndroid API.
+  Link: https://reactnative.dev/blog/2023/12/06/0.73-debugging-improvements-stable-symlinks#grant-partial-access-to-photos-and-videos
