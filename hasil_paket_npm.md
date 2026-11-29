@@ -662,3 +662,538 @@ Total hasil: 70
   Download mingguan: 0
   Tags: state, store, data, management
 
+# overlay
+Mencari paket npm: overlay
+Sumber: https://www.npmjs.com/search?page=0&q=overlay&sortBy=downloads_weekly
+Halaman: 0
+Per halaman: 100
+Urutan: download
+Total hasil: 72
+
+- react-error-overlay (6.1.0) - An overlay for displaying stack frames.
+  Link: https://www.npmjs.com/package/react-error-overlay
+  Homepage: https://github.com/facebook/create-react-app#readme
+  Repository: git+https://github.com/facebook/create-react-app.git
+  Diperbarui: 2025-02-15
+  Download mingguan: 5248960
+  Tags: overlay, syntax, error, red, box, redbox, crash, warning
+
+- @restart/ui (1.9.4) - Utilities for creating robust overlay components
+  Link: https://www.npmjs.com/package/@restart/ui
+  Homepage: https://github.com/react-restart/ui#readme
+  Repository: git+https://github.com/react-restart/ui.git
+  Diperbarui: 2025-01-30
+  Download mingguan: 1150609
+  Tags: react-overlays, react-component, react, overlay, react-component, tooltip, bootstrap, popover, modal
+
+- overlayscrollbars (2.17.1) - A javascript scrollbar plugin that hides the native scrollbars, provides custom styleable overlay scrollbars, and preserves the native functionality and feel.
+  Link: https://www.npmjs.com/package/overlayscrollbars
+  Homepage: https://kingsora.github.io/OverlayScrollbars
+  Repository: git+https://github.com/KingSora/OverlayScrollbars.git
+  Diperbarui: 2026-11-17
+  Download mingguan: 998589
+  Tags: overlayscrollbars, custom, styleable, scrollbar, scrollbars, scroll, frontend, browser
+
+- @deck.gl/google-maps (9.4.2) - Use deck.gl as a custom Google Maps overlay
+  Link: https://www.npmjs.com/package/@deck.gl/google-maps
+  Homepage: https://deck.gl
+  Repository: git+https://github.com/visgl/deck.gl.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 571489
+  Tags: webgl, visualization, overlay, google maps
+
+- @atlaskit/popup (11.0.5) - A popup displays brief content in an overlay.
+  Link: https://www.npmjs.com/package/@atlaskit/popup
+  Homepage: https://atlassian.design/components/popup/
+  Repository: git+https://bitbucket.org/atlassian/atlassian-frontend-mirror.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 162126
+  Tags: atlaskit, react, ui
+
+- @vaadin/overlay (25.3.7) - vaadin-overlay
+  Link: https://www.npmjs.com/package/@vaadin/overlay
+  Homepage: https://vaadin.com/components
+  Repository: git+https://github.com/vaadin/web-components.git
+  Diperbarui: 2026-11-19
+  Download mingguan: 158399
+  Tags: Vaadin, vaadin-overlay, overlay, web-components, web-component
+
+- @react-native-aria/overlays (0.3.15) - Overlay utilities. Part of react-native-aria
+  Link: https://www.npmjs.com/package/@react-native-aria/overlays
+  Homepage: https://github.com/gluestack/gluestack-ui/tree/main/packages/react-native-aria/overlays#readme
+  Repository: git+https://github.com/gluestack/gluestack-ui.git
+  Diperbarui: 2025-03-11
+  Download mingguan: 118777
+  Tags: react-native, ios, android
+
+- @next/react-dev-overlay (14.1.4) - A development-only overlay for developing React applications.
+  Link: https://www.npmjs.com/package/@next/react-dev-overlay
+  Homepage: https://github.com/vercel/next.js#readme
+  Repository: git+https://github.com/vercel/next.js.git
+  Diperbarui: 2024-03-20
+  Download mingguan: 118662
+
+- @visulima/vite-overlay (2.0.42) - Improved Vite error overlay that shows readable, source-mapped errors in the browser for React, Vue and Svelte.
+  Link: https://www.npmjs.com/package/@visulima/vite-overlay
+  Homepage: https://visulima.com/packages/vite-overlay
+  Repository: git+https://github.com/visulima/visulima.git
+  Diperbarui: 2026-11-11
+  Download mingguan: 97752
+  Tags: error-handling, error-overlay, overlay, react, source-map, svelte, typescript, visulima, vite, vite-error-overlay, vite-overlay, vite-plugin, vue
+
+- @nextui-org/use-aria-modal-overlay (2.2.3) - A custom implementation of react aria modal overlay, this removes the prevent scroll
+  Link: https://www.npmjs.com/package/@nextui-org/use-aria-modal-overlay
+  Homepage: https://nextui.org
+  Repository: git+https://github.com/nextui-org/nextui.git
+  Diperbarui: 2024-12-10
+  Download mingguan: 96425
+  Tags: use-aria-modal-overlay
+
+- @spectrum-web-components/overlay (1.12.6) - An `<sp-overlay>` element is used to decorate content that you would like to present to your visitors as "overlaid" on the rest of the application. This includes dialogs (modal and not), pickers, tooltips, context menus, et al.
+  Link: https://www.npmjs.com/package/@spectrum-web-components/overlay
+  Homepage: https://opensource.adobe.com/spectrum-web-components/components/overlay
+  Repository: git+https://github.com/adobe/spectrum-web-components.git
+  Diperbarui: 2026-11-09
+  Download mingguan: 69459
+  Tags: design-system, spectrum, adobe, adobe-spectrum, web components, web-components, lit-element, lit-html, component, css
+
+- @speclynx/apidom-parser-adapter-overlay-json-1 (7.1.1) - Parser adapter for parsing JSON documents into Overlay 1.x.y namespace.
+  Link: https://www.npmjs.com/package/@speclynx/apidom-parser-adapter-overlay-json-1
+  Homepage: https://github.com/speclynx/apidom#readme
+  Repository: git+https://github.com/speclynx/apidom.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 60346
+  Tags: apidom, api, overlay, openapi, json, parser, parse, tree-sitter, ast, spec, specification, typescript, javascript
+
+- @speclynx/apidom-ns-overlay-1 (7.1.1) - Overlay Specification 1.x.y namespace for ApiDOM.
+  Link: https://www.npmjs.com/package/@speclynx/apidom-ns-overlay-1
+  Homepage: https://github.com/speclynx/apidom#readme
+  Repository: git+https://github.com/speclynx/apidom.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 60307
+  Tags: apidom, api, overlay, openapi, types, spec, specification, typescript, javascript
+
+- @speclynx/apidom-parser-adapter-overlay-yaml-1 (7.1.1) - Parser adapter for parsing YAML documents into Overlay 1.x.y namespace.
+  Link: https://www.npmjs.com/package/@speclynx/apidom-parser-adapter-overlay-yaml-1
+  Homepage: https://github.com/speclynx/apidom#readme
+  Repository: git+https://github.com/speclynx/apidom.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 60269
+  Tags: apidom, api, overlay, openapi, yaml, parser, parse, tree-sitter, ast, spec, specification, typescript, javascript
+
+- @domscribe/overlay (0.7.0) - Framework-agnostic overlay UI for Domscribe pixel-to-code workflows
+  Link: https://www.npmjs.com/package/@domscribe/overlay
+  Homepage: https://github.com/patchorbit/domscribe#readme
+  Repository: git+https://github.com/patchorbit/domscribe.git
+  Diperbarui: 2026-10-27
+  Download mingguan: 46808
+
+- @foldkit/devtools (0.171.0) - In-browser DevTools overlay for Foldkit applications
+  Link: https://www.npmjs.com/package/@foldkit/devtools
+  Homepage: https://github.com/foldkit/foldkit#readme
+  Repository: git+https://github.com/foldkit/foldkit.git
+  Diperbarui: 2026-11-17
+  Download mingguan: 34955
+  Tags: foldkit, devtools, time-travel, debugging
+
+- @rozenite/overlay-plugin (2.8.0) - Grid and image overlay plugin for Rozenite.
+  Link: https://www.npmjs.com/package/@rozenite/overlay-plugin
+  Homepage: https://github.com/callstackincubator/rozenite#readme
+  Repository: https://github.com/callstackincubator/rozenite.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 27990
+
+- @spotlightjs/overlay (4.5.0) - The overlay of Spotlight to add debug interface to your web app.
+  Link: https://www.npmjs.com/package/@spotlightjs/overlay
+  Diperbarui: 2025-11-05
+  Download mingguan: 22395
+
+- dodopayments-checkout (2.2.0) - A TypeScript library for embedding Dodo Payments checkout (overlay and inline).
+  Link: https://www.npmjs.com/package/dodopayments-checkout
+  Homepage: https://docs.dodopayments.com/api-reference/overlay-checkout
+  Repository: git+https://github.com/dodopayments/dodopayments-checkout.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 22328
+  Tags: checkout, payments, iframe, node, inline, dodopayments, typescript
+
+- @swup/overlay-theme (2.0.2) - A swup theme for showing an overlay during animations
+  Link: https://www.npmjs.com/package/@swup/overlay-theme
+  Homepage: https://github.com/swup/overlay-theme#readme
+  Repository: git+https://github.com/swup/overlay-theme.git
+  Diperbarui: 2025-08-04
+  Download mingguan: 20768
+
+- @file-services/overlay (11.1.1) - Overlay files and directories from one file system on top of another.
+  Link: https://www.npmjs.com/package/@file-services/overlay
+  Homepage: https://github.com/dazl-dev/file-services
+  Repository: git+https://github.com/dazl-dev/file-services.git
+  Diperbarui: 2026-07-09
+  Download mingguan: 16398
+
+- @genesislcap/foundation-progress-overlay (15.111.5) - Genesis Foundation Progress Overlay
+  Link: https://www.npmjs.com/package/@genesislcap/foundation-progress-overlay
+  Homepage: https://github.com/genesislcap/foundation-ui#readme
+  Repository: git+https://github.com/genesislcap/foundation-ui.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 15649
+
+- sgmf-scripts (4.0.0) - Scripts for sgmf overlay cartridges
+  Link: https://www.npmjs.com/package/sgmf-scripts
+  Diperbarui: 2025-12-18
+  Download mingguan: 14783
+
+- @onekeyfe/react-native-native-overlay (6.8.0-52) - Native and Web overlay hosts with ordered levels, page scope and Fabric measurement
+  Link: https://www.npmjs.com/package/@onekeyfe/react-native-native-overlay
+  Homepage: https://github.com/OneKeyHQ/app-modules/tree/main/native-views/react-native-native-overlay#readme
+  Repository: git+https://github.com/OneKeyHQ/app-modules.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 9093
+  Tags: react-native, ios, android
+
+- @blocksuite/affine-widget-viewport-overlay (0.22.4) - Affine viewport overlay widget.
+  Link: https://www.npmjs.com/package/@blocksuite/affine-widget-viewport-overlay
+  Diperbarui: 2025-07-01
+  Download mingguan: 8713
+
+- @solid-devtools/overlay (0.33.5) - On-page Devtools Overlay for SolidJS Applications.
+  Link: https://www.npmjs.com/package/@solid-devtools/overlay
+  Homepage: https://github.com/thetarnav/solid-devtools/tree/main/packages/overlay#readme
+  Repository: git+https://github.com/thetarnav/solid-devtools.git
+  Diperbarui: 2025-07-01
+  Download mingguan: 8702
+  Tags: solid, devtools
+
+- @cleartrip/ct-design-overlay (5.32.0) - Overlay Component
+  Link: https://www.npmjs.com/package/@cleartrip/ct-design-overlay
+  Diperbarui: 2026-11-16
+  Download mingguan: 6750
+
+- @paprika/overlay (1.1.0) - Overlay component
+  Link: https://www.npmjs.com/package/@paprika/overlay
+  Homepage: https://github.com/acl-services/paprika#readme
+  Repository: git+https://github.com/acl-services/paprika.git
+  Diperbarui: 2026-08-14
+  Download mingguan: 6262
+
+- @lynx-js/lynx-ui-overlay (3.143.0) - An Overlay component for ReactLynx. It renders content in a native overlay layer above the main view tree.
+  Link: https://www.npmjs.com/package/@lynx-js/lynx-ui-overlay
+  Homepage: https://github.com/lynx-family/lynx-ui#readme
+  Repository: git+https://github.com/lynx-family/lynx-ui.git
+  Diperbarui: 2026-11-16
+  Download mingguan: 6211
+
+- @confirmo/overlay (4.6.0) - Confirmo overlay library
+  Link: https://www.npmjs.com/package/@confirmo/overlay
+  Diperbarui: 2026-09-01
+  Download mingguan: 5102
+
+- @alifd/overlay (0.3.7) - overlay base component
+  Link: https://www.npmjs.com/package/@alifd/overlay
+  Homepage: https://unpkg.com/@alifd/overlay@0.3.7/build/index.html
+  Repository: git+https://github.com/alibaba-fusion/overlay.git
+  Diperbarui: 2025-03-06
+  Download mingguan: 4679
+  Tags: ice, react, component
+
+- leaflet-pixi-overlay (1.9.5) - Leaflet Plugin: Pixi.js Overlay
+  Link: https://www.npmjs.com/package/leaflet-pixi-overlay
+  Homepage: https://github.com/manubb/Leaflet.PixiOverlay#readme
+  Repository: git+https://github.com/manubb/Leaflet.PixiOverlay.git
+  Diperbarui: 2025-11-04
+  Download mingguan: 4203
+  Tags: leaflet, pixi.js, overlay
+
+- @epam/ai-dial-overlay (0.49.0) - Package for opening dial in overlay
+  Link: https://www.npmjs.com/package/@epam/ai-dial-overlay
+  Homepage: https://dialx.ai
+  Repository: git+https://github.com/epam/ai-dial-chat.git
+  Diperbarui: 2026-08-26
+  Download mingguan: 3171
+
+- @bsv/overlay (2.8.1) - BSV Blockchain Overlay Services Engine
+  Link: https://www.npmjs.com/package/@bsv/overlay
+  Homepage: https://github.com/bsv-blockchain/ts-stack/tree/main/packages/overlays/overlay#readme
+  Repository: git+https://github.com/bsv-blockchain/ts-stack.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 3034
+  Tags: BSV, Blockchain, Overlay, Bitcoin, SV
+
+- @hiogawa/vite-plugin-error-overlay (0.0.1) - Vite plugin to show client runtime error via builtin error overlay.
+  Link: https://www.npmjs.com/package/@hiogawa/vite-plugin-error-overlay
+  Homepage: https://github.com/hi-ogawa/vite-plugins/tree/main/packages/error-overlay
+  Repository: git+https://github.com/hi-ogawa/vite-plugins.git
+  Diperbarui: 2024-04-13
+  Download mingguan: 2792
+
+- @bimetal/overlay-headless (0.43.0) - Canonical, framework-agnostic overlay controller (open/close + dismiss policy) shared by Dialog/Popover/Tooltip/Menu/Drawer.
+  Link: https://www.npmjs.com/package/@bimetal/overlay-headless
+  Homepage: https://github.com/bimetal/bimetal#readme
+  Repository: git+https://github.com/bimetal/bimetal.git
+  Diperbarui: 2026-11-18
+  Download mingguan: 2238
+  Tags: overlay, dialog, modal, popover, tooltip, menu, drawer, headless, controller, framework-agnostic, a11y
+
+- @uiw/react-overlay (4.22.6) - Overlay component
+  Link: https://www.npmjs.com/package/@uiw/react-overlay
+  Homepage: https://uiwjs.github.io/#/components/overlay
+  Repository: git+https://github.com/uiwjs/uiw.git
+  Diperbarui: 2026-11-18
+  Download mingguan: 1812
+  Tags: overlay, react-overlay, design, uiw, uiw-react, react.js, react, react-component, component, components, ui, css, uikit, react-ui, framework, front-end, frontend
+
+- storybook-addon-grid-overlay (1.0.1) - Storybook addon that enhances the visual layout of Storybook stories by providing a grid overlay
+  Link: https://www.npmjs.com/package/storybook-addon-grid-overlay
+  Homepage: https://github.com/davidbepa/storybook-addon-grid-overlay#readme
+  Repository: git+https://github.com/davidbepa/storybook-addon-grid-overlay.git
+  Diperbarui: 2025-08-05
+  Download mingguan: 1728
+  Tags: storybook-addons, grid, design, layout, columns, storybook-addons
+
+- electron-overlay-window (5.0.1) - [![](https://img.shields.io/npm/v/electron-overlay-window/latest?color=CC3534&label=electron-overlay-window&logo=npm&labelColor=212121)](https://www.npmjs.com/package/electron-overlay-window)
+  Link: https://www.npmjs.com/package/electron-overlay-window
+  Homepage: https://github.com/SnosMe/electron-overlay-window#readme
+  Repository: git+https://github.com/SnosMe/electron-overlay-window.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 1635
+  Tags: window, overlay, electron, event, watch, foreground
+
+- @bsv/overlay-express (2.9.1) - BSV Blockchain Overlay Express
+  Link: https://www.npmjs.com/package/@bsv/overlay-express
+  Homepage: https://github.com/bsv-blockchain/ts-stack/tree/main/packages/overlays/overlay-express#readme
+  Repository: git+https://github.com/bsv-blockchain/ts-stack.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 1498
+  Tags: BSV, Blockchain, Overlay, Bitcoin, SV
+
+- @bsv/overlay-discovery-services (2.2.10) - BSV Blockchain Overlay Services Engine
+  Link: https://www.npmjs.com/package/@bsv/overlay-discovery-services
+  Homepage: https://github.com/bsv-blockchain/ts-stack/tree/main/packages/overlays/overlay-discovery-services#readme
+  Repository: git+https://github.com/bsv-blockchain/ts-stack.git
+  Diperbarui: 2026-11-20
+  Download mingguan: 1300
+  Tags: BSV, Blockchain, Overlay, Bitcoin, SV
+
+- @bimetal/overlay-react-components (0.43.0) - React render layer for the BIMETAL overlay family — Dialog over the canonical overlay controller.
+  Link: https://www.npmjs.com/package/@bimetal/overlay-react-components
+  Homepage: https://github.com/bimetal/bimetal#readme
+  Repository: git+https://github.com/bimetal/bimetal.git
+  Diperbarui: 2026-11-18
+  Download mingguan: 958
+  Tags: overlay, dialog, modal, react, headless, a11y
+
+- react-leaflet-pixi-overlay (4.0.3) - High-performance React Leaflet marker overlay rendered with PixiJS (Leaflet.PixiOverlay).
+  Link: https://www.npmjs.com/package/react-leaflet-pixi-overlay
+  Homepage: https://github.com/knapcio/react-leaflet-pixi-overlay#readme
+  Repository: git+https://github.com/knapcio/react-leaflet-pixi-overlay.git
+  Diperbarui: 2026-07-05
+  Download mingguan: 873
+  Tags: leaflet, pixi.js, react, react-leaflet, map, overlay, markers, cluster, webgl
+
+- vite-joylo-runtime-overlay (1.1.45) - A runtime error overlay for Vite (with optional backend reporting).
+  Link: https://www.npmjs.com/package/vite-joylo-runtime-overlay
+  Diperbarui: 2026-06-04
+  Download mingguan: 517
+  Tags: vite, plugin, overlay, runtime, error, joylo
+
+- terra-overlay (3.84.0) - The Overlay component is a component that creates an semi-transparent overlay screen that blocks interactions with the elements underneath the display. There are two types of overlays: fullscreen and relative to its container.
+  Link: https://www.npmjs.com/package/terra-overlay
+  Homepage: https://github.com/cerner/terra-core#readme
+  Repository: git+https://github.com/cerner/terra-core.git
+  Diperbarui: 2024-05-24
+  Download mingguan: 381
+  Tags: Cerner, Overlay, Terra, terra-overlay, UI
+
+- @racelink/create-overlay (2.19.0) - Create a Racelink overlay project: npm create @racelink/overlay@latest my-overlay
+  Link: https://www.npmjs.com/package/@racelink/create-overlay
+  Diperbarui: 2026-11-27
+  Download mingguan: 378
+
+- @gridui/overlay (2.6.1) - GridUI React overlay
+  Link: https://www.npmjs.com/package/@gridui/overlay
+  Diperbarui: 2026-11-28
+  Download mingguan: 356
+
+- openseadragon-fabric-overlay (2.0.0) - OpenSeadragon plugin for adding a Fabric.js overlay with drawing and annotation support.
+  Link: https://www.npmjs.com/package/openseadragon-fabric-overlay
+  Homepage: https://rssaini01.github.io/openseadragon-fabric-overlay/
+  Repository: git+https://github.com/rssaini01/openseadragon-fabric-overlay.git
+  Diperbarui: 2026-03-26
+  Download mingguan: 300
+  Tags: openseadragon, fabricjs, canvas, overlay, annotations, annotation, drawing, shapes, zoomable, image-viewer, deepzoom, tilesource, interactive, fabric, plugin
+
+- anypack-overlay (0.1.0) - Overlay for anypack-plugin-serve
+  Link: https://www.npmjs.com/package/anypack-overlay
+  Homepage: https://github.com/onigoetz/anypack-plugin-serve
+  Repository: onigoetz/anypack-plugin-serve
+  Diperbarui: 2026-04-02
+  Download mingguan: 284
+
+- @vue/cli-overlay (5.0.9) - error overlay & dev server middleware for vue-cli
+  Link: https://www.npmjs.com/package/@vue/cli-overlay
+  Homepage: https://github.com/vuejs/vue-cli/tree/dev/packages/@vue/cli-overlay#readme
+  Repository: git+https://github.com/vuejs/vue-cli.git
+  Diperbarui: 2025-08-21
+  Download mingguan: 0
+  Tags: vue, cli, cli-overlay
+
+- @heroui/use-aria-overlay (2.0.6) - A custom implementation of react aria overlay
+  Link: https://www.npmjs.com/package/@heroui/use-aria-overlay
+  Homepage: https://heroui.com
+  Repository: git+https://github.com/heroui-inc/heroui.git
+  Diperbarui: 2026-03-07
+  Download mingguan: 0
+  Tags: use-aria-overlay
+
+- @vaadin/vaadin-overlay (23.6.8) - vaadin-overlay
+  Link: https://www.npmjs.com/package/@vaadin/vaadin-overlay
+  Homepage: https://vaadin.com/components
+  Repository: git+https://github.com/vaadin/web-components.git
+  Diperbarui: 2026-10-29
+  Download mingguan: 0
+  Tags: Vaadin, vaadin-overlay, overlay, web-components, web-component, polymer
+
+- @expo/log-box (58.0.15) - Error overlay for universal Expo apps.
+  Link: https://www.npmjs.com/package/@expo/log-box
+  Homepage: https://github.com/expo/expo/tree/main/packages/@expo/log-box
+  Repository: https://github.com/expo/expo.git
+  Diperbarui: 2026-11-03
+  Download mingguan: 0
+
+- @speclynx/apidom-overlay (7.1.1) - Apply Overlay 1.x.y documents to API definitions.
+  Link: https://www.npmjs.com/package/@speclynx/apidom-overlay
+  Homepage: https://github.com/speclynx/apidom#readme
+  Repository: git+https://github.com/speclynx/apidom.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 0
+  Tags: apidom, api, overlay, openapi-overlay, openapi, jsonpath, rfc9535, spec, specification, typescript, javascript
+
+- @gluestack-ui/overlay (0.1.22) - A universal headless overlay component for React Native, Next.js & React
+  Link: https://www.npmjs.com/package/@gluestack-ui/overlay
+  Homepage: https://github.com/gluestack/gluestack-ui/tree/main/packages/unstyled/overlay#readme
+  Repository: git+https://github.com/gluestack/gluestack-ui.git
+  Diperbarui: 2025-03-11
+  Download mingguan: 0
+  Tags: react, native, react-native, overlay, gluestack-ui, universal, headless, typescript, component, android, ios, nextjs
+
+- @heroui/use-aria-modal-overlay (2.2.21) - A custom implementation of react aria modal overlay, this removes the prevent scroll
+  Link: https://www.npmjs.com/package/@heroui/use-aria-modal-overlay
+  Homepage: https://heroui.com
+  Repository: git+https://github.com/heroui-inc/heroui.git
+  Diperbarui: 2026-03-07
+  Download mingguan: 0
+  Tags: use-aria-modal-overlay
+
+- @bimetal/overlay-themes (0.43.0) - Design tokens + component CSS for the BIMETAL overlay family (Dialog/Popover/Tooltip/Menu/Drawer).
+  Link: https://www.npmjs.com/package/@bimetal/overlay-themes
+  Homepage: https://github.com/bimetal/bimetal#readme
+  Repository: git+https://github.com/bimetal/bimetal.git
+  Diperbarui: 2026-11-18
+  Download mingguan: 0
+  Tags: overlay, dialog, modal, themes, css, design-tokens
+
+- @ms-cloudpack/overlay (0.19.97) - The Cloudpack overlay UX
+  Link: https://www.npmjs.com/package/@ms-cloudpack/overlay
+  Diperbarui: 2026-11-19
+  Download mingguan: 0
+
+- @elliemae/ds-overlay (3.70.2) - ICE MT - Dimsum - Overlay
+  Link: https://www.npmjs.com/package/@elliemae/ds-overlay
+  Homepage: https://github.com/intcx/PLATFORM-UI.dimsum#readme
+  Repository: git+https://github.com/intcx/PLATFORM-UI.dimsum.git
+  Diperbarui: 2026-09-10
+  Download mingguan: 0
+
+- @buoy-gg/image-overlay (7.0.107) - Overlay a design mockup on a running React Native app and adjust opacity to compare spacing and alignment.
+  Link: https://www.npmjs.com/package/@buoy-gg/image-overlay
+  Homepage: https://buoy.gg/buoy/latest/docs/tools/image-overlay
+  Repository: git+https://github.com/Buoy-gg/buoy.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 0
+  Tags: react-native, expo, devtools, debugging, react-native-devtools, flipper-alternative, design-overlay, pixel-perfect, ui-review
+
+- @financial-times/o-overlay (5.0.3) - Configurable custom overlay box that can be used to show overlay windows. The overlays can also be switched to display differently on small screens
+  Link: https://www.npmjs.com/package/@financial-times/o-overlay
+  Homepage: https://registry.origami.ft.com/components/o-overlay
+  Diperbarui: 2025-12-05
+  Download mingguan: 0
+  Tags: overlay, modal, interstitial, messaging, popover, notification, hover
+
+- @impulse-ui-native/overlay (21.0.0) - Overlay management components for overlays and stacked interfaces in ImpulseUI Native.
+  Link: https://www.npmjs.com/package/@impulse-ui-native/overlay
+  Diperbarui: 2026-11-23
+  Download mingguan: 0
+  Tags: react-native, overlay, components, impulse-ui-native
+
+- @heroui/popover (2.3.32) - A popover is an overlay element positioned relative to a trigger.
+  Link: https://www.npmjs.com/package/@heroui/popover
+  Homepage: https://heroui.com
+  Repository: git+https://github.com/heroui-inc/heroui.git
+  Diperbarui: 2026-03-07
+  Download mingguan: 0
+  Tags: popover
+
+- @swc-uxp-wrappers/overlay (2.0.0) - UXP wrapper of the @spectrum-web-components/overlay component
+  Link: https://www.npmjs.com/package/@swc-uxp-wrappers/overlay
+  Repository: https://git.corp.adobe.com/torq/swc-uxp-wrappers.git
+  Diperbarui: 2024-06-06
+  Download mingguan: 0
+  Tags: UXP, Spectrum Web Components, @spectrum-web-components/overlay
+
+- @returnflows/shop-overlay (1.1.10) - Returnflows Shop Overlay Widget - Modular exchange/return widget with programmatic API
+  Link: https://www.npmjs.com/package/@returnflows/shop-overlay
+  Diperbarui: 2026-11-20
+  Download mingguan: 0
+
+- @elliemae/ds-legacy-overlay (1.2.0) - ICE MT - Dimsum - Overlay
+  Link: https://www.npmjs.com/package/@elliemae/ds-legacy-overlay
+  Repository: https://git.elliemae.io/platform-ui/dimsum-legacy.git
+  Diperbarui: 2026-10-16
+  Download mingguan: 0
+
+- @opensumi/ide-overlay (3.9.0) - --- id: overlay title: 浮层模块 ---
+  Link: https://www.npmjs.com/package/@opensumi/ide-overlay
+  Homepage: https://github.com/opensumi/core#readme
+  Repository: git+ssh://git@github.com/opensumi/core.git
+  Diperbarui: 2025-05-20
+  Download mingguan: 0
+
+- @arcanea/overlay-gemini (1.2.1) - Google Gemini overlay for the Arcanea Intelligence OS
+  Link: https://www.npmjs.com/package/@arcanea/overlay-gemini
+  Homepage: https://github.com/frankxai/arcanea#readme
+  Repository: git+https://github.com/frankxai/arcanea.git
+  Diperbarui: 2026-02-25
+  Download mingguan: 0
+  Tags: arcanea, gemini, google, overlay, ai
+
+- @cainiaofe/overlay (0.0.2) - overlay base component
+  Link: https://www.npmjs.com/package/@cainiaofe/overlay
+  Homepage: https://unpkg.com/@cainiaofe/overlay@0.0.2/build/index.html
+  Repository: git@gitlab.alibaba-inc.com:cn-ui/overlay.git
+  Diperbarui: 2024-07-30
+  Download mingguan: 0
+  Tags: react, component
+
+- @scoped-vaadin/overlay (24.8.7) - vaadin-overlay
+  Link: https://www.npmjs.com/package/@scoped-vaadin/overlay
+  Homepage: https://vaadin.com/components
+  Repository: git+https://github.com/robrez/scoped-vaadin.git
+  Diperbarui: 2025-09-05
+  Download mingguan: 0
+  Tags: Vaadin, vaadin-overlay, overlay, web-components, web-component, polymer
+
+- @swc-react/overlay (1.12.6) - React and Next.js wrapper of the @spectrum-web-components/overlay component
+  Link: https://www.npmjs.com/package/@swc-react/overlay
+  Homepage: https://github.com/adobe/spectrum-web-components#readme
+  Repository: git+https://github.com/adobe/spectrum-web-components.git
+  Diperbarui: 2026-11-09
+  Download mingguan: 0
+  Tags: React, Spectrum Web Components, @spectrum-web-components/overlay
+
+- @klinecharts/extension (0.1.0) - Indicator and overlay extension for KLineChart.
+  Link: https://www.npmjs.com/package/@klinecharts/extension
+  Homepage: https://github.com/klinecharts/extension#readme
+  Repository: git+https://github.com/klinecharts/extension.git
+  Diperbarui: 2026-07-24
+  Download mingguan: 0
+  Tags: candlestick, klinecharts, extension, overlay, indicator
+

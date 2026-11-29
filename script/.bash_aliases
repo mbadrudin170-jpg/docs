@@ -3,9 +3,12 @@
 # ============================================
 # BUILD SCRIPTS ALIASES
 # ============================================
+alias pencari_paket_npm="docs/script/pencari_paket_npm.sh"
+alias pencari_paket_react="docs/script/pencari_paket_react.sh"
 alias full_clean="script/full_clean"
 alias install_rg="sudo apt-get update && sudo apt-get install -y ripgrep"
 
+cprn() { pencari_paket_npm "$1" && pencari_paket_react "$1"; }
 alias download="cloudshell download"
 # Install SKILLS (ke .agents/skills/bawaan)
 # Alias yang benar - jalankan dari root project
