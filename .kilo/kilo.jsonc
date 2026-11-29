@@ -8,6 +8,7 @@
     ".agents/rules/skill_index.md",
     "MEMORI.md",
     "README.md",
+    ".agents/skills",
   ],
   "reasoning_display": "headline",
   "terminal_command_display": "collapsed",
@@ -16,9 +17,9 @@
     "maxAgeDays": 7,
   },
   // "indexing": {
-    // "searchMinScore": 0.2,
-    // "searchMaxResults": 100,
-    // "embeddingBatchSize": 100,
+  // "searchMinScore": 0.2,
+  // "searchMaxResults": 100,
+  // "embeddingBatchSize": 100,
   // },
   "experimental": {
     "batch_tool": true,

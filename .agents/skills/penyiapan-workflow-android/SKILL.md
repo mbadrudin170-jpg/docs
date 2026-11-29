@@ -371,6 +371,8 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 
 - `expo-permissions` ^14.4.0 tidak kompatibel dengan Expo SDK 58 (`ExportedModule`/`ExpoMethod` tidak ada) — hapus dependensi jika tidak dipakai di `src`.
 
+- `build_apk` gagal ekstraksi artefak dengan "file exists" karena APK lama di subfolder (`apk/debug/`) tidak terhapus — gunakan `find "$OUTPUT_DIR" -type f -name '*.apk' -delete` sebelum `gh run download`, serta pencarian rekursif untuk rename/download/cloudshell.
+
 ## Helper script build APK
 
 - Script `docs/script/build_apk` memicu workflow GitHub Actions lalu mengunduh artefak.

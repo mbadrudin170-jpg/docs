@@ -16,9 +16,14 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-27] Stray quote pada `InstalledAppsModule.kt` baris `"apkFiles" to ...map { ... },` menyebabkan kompilasi Kotlin gagal — hapus tanda kutip; judul section Permissions dipulihkan di `detail-apk.tsx`.
 - [2026-11-29] Build Android gagal pada `react-native-track-player` karena `Arguments.fromBundle` menerima `Bundle?` (nullable) padahal non-null di Kotlin — tambahkan `!!` pada `originalItem` di `MusicModule.kt` via `scripts/patch-track-player.js` postinstall.
 - [2026-11-29] `expo-permissions` ^14.4.0 tidak kompatibel dengan Expo SDK 58 (referensi `ExportedModule`/`ExpoMethod` tidak ada) — hapus dependensi; tidak dipakai di `src`.
+- [2026-11-29] `build_apk` gagal ekstraksi artefak dengan "file exists" karena APK lama di subfolder tidak terhapus — gunakan `find "$OUTPUT_DIR" -type f -name '*.apk' -delete` dan pencarian rekursif untuk rename/download.
+- [2026-11-29] `VectorIcon` dari `expo-router` tidak merender ikon di komponen biasa (null) — gunakan `@expo/vector-icons` langsung.
+- [2026-11-29] `expo-navigation-bar` versi baru tidak menyediakan `setBackgroundColorAsync`/`setButtonStyleAsync` — background via `expo-system-ui`, style via komponen `<NavigationBar style="light" />`.
+- [2026-11-29] Aturan ESLint `@typescript-eslint/no-deprecated` diaktifkan untuk mendeteksi API deprecated.
 
 ## Konfigurasi
 - [2026-11-29] Script `docs/script/build_apk` memicu workflow `android.yml` repo `music-r`; repo diturunkan dinamis dari git remote origin agar tidak salah target.
+- [2026-11-29] Pemutar musik memakai `react-native-track-player` + `expo-media-library`; album art Android dibentuk dari `content://media/external/audio/albumart/<albumId>` setelah `Asset.getAlbums()`.
 
 ## Referensi
 - [2026-11-27] Expo docs — https://docs.expo.dev/
