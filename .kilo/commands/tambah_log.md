@@ -1,0 +1,1 @@
+tambahkan log dulu di semua titik untuk mengetahui akar masalah nya dari mana, tidak apa apa walaupun kebanyakan log juga
