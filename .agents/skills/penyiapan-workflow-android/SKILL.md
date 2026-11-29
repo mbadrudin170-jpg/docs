@@ -368,3 +368,5 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 ## Kegagalan umum Expo/React Native
 
 - `react-native-track-player` 4.1.2 gagal compile Kotlin dengan error `Arguments.fromBundle` menerima `Bundle?` padahal `Bundle` non-null. Perbaikan: tambahkan `!!` pada `originalItem` di `MusicModule.kt` melalui script `scripts/patch-track-player.js` yang dijalankan oleh `postinstall`.
+
+- `expo-permissions` ^14.4.0 tidak kompatibel dengan Expo SDK 58 (`ExportedModule`/`ExpoMethod` tidak ada) — hapus dependensi jika tidak dipakai di `src`.
