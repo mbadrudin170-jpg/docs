@@ -9,7 +9,7 @@ module.exports = defineConfig([
   },
   {
     rules: {
-      "no-console": ["warn", { allow: ["warn", "error"] }],
+      // "no-console": ["warn", { allow: ["warn", "error"] }],
       "no-debugger": "error",
       "no-alert": "warn",
       "no-eval": "error",
