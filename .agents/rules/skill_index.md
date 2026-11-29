@@ -62,6 +62,13 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 - Tindakan: ikuti pola perintah dan batasan output.
 - Rujukan: `.agents/skills/ripgrep/SKILL.md`.
 
+### musik-artwork
+
+- Path: `.agents/skills/musik-artwork/SKILL.md`
+- Pemicu: menangani artwork/cover album pada pemutar musik React Native Expo, termasuk ekstraksi embedded cover, cache file, fallback placeholder, dan batasan expo-media-library bucket id.
+- Tindakan: ikuti pola ekstraksi, cache, dan fallback yang terstandar.
+- Rujukan: `src/store/musik-store.ts`, `src/app/(tabs)/index.tsx`, `src/app/pemutar-musik.tsx`.
+
 ## Menambah skill baru
 
 1. Buat direktori `.agents/skills/<slug>/` dan file `SKILL.md` dengan frontmatter `name` dan `description`.
