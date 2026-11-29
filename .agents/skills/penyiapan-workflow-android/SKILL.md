@@ -370,3 +370,12 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 - `react-native-track-player` 4.1.2 gagal compile Kotlin dengan error `Arguments.fromBundle` menerima `Bundle?` padahal `Bundle` non-null. Perbaikan: tambahkan `!!` pada `originalItem` di `MusicModule.kt` melalui script `scripts/patch-track-player.js` yang dijalankan oleh `postinstall`.
 
 - `expo-permissions` ^14.4.0 tidak kompatibel dengan Expo SDK 58 (`ExportedModule`/`ExpoMethod` tidak ada) — hapus dependensi jika tidak dipakai di `src`.
+
+## Helper script build APK
+
+- Script `docs/script/build_apk` memicu workflow GitHub Actions lalu mengunduh artefak.
+- Repo dan workflow harus sesuai proyek target; jangan salin nilai dari proyek lain. Untuk proyek ini: repo `music-r`, workflow `android.yml`.
+- Agar tidak salah target, derivasi `REPO` dari `git remote origin` dan `ROOT` dari nama repo; jangan hardcode repo lain.
+- Artefak harus sama dengan `name` pada `upload-artifact` (mis. `apk-development-arm64`).
+- `expo-dev-client` sudah terpasang lewat `npm ci`; tidak perlu step instalasi terpisah.
+- Batasan ABI memakai `-PreactNativeArchitectures=arm64-v8a` dan harus diverifikasi dari isi APK (`lib/arm64-v8a/` saja).

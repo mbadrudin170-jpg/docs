@@ -18,7 +18,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-29] `expo-permissions` ^14.4.0 tidak kompatibel dengan Expo SDK 58 (referensi `ExportedModule`/`ExpoMethod` tidak ada) — hapus dependensi; tidak dipakai di `src`.
 
 ## Konfigurasi
-- [2026-11-27] Memori proyek disimpan di `docs/MEMORI.md`; skill `memori-proyek` mengaturnya.
+- [2026-11-29] Script `docs/script/build_apk` memicu workflow `android.yml` repo `music-r`; repo diturunkan dinamis dari git remote origin agar tidak salah target.
 
 ## Referensi
 - [2026-11-27] Expo docs — https://docs.expo.dev/
