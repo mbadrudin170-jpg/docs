@@ -18,7 +18,7 @@ tampil_tags=1
 tampil_tanggal=1
 
 page=0
-per_page=100
+per_page=200
 query_args=()
 
 while [ $# -gt 0 ]; do
@@ -267,12 +267,12 @@ for h, pkg, name in pkg_map:
         "downloads": downloads_map.get(name, 0),
     })
 
-# Hanya paket yang diperbarui kurang dari 3 tahun
+# Hanya paket yang diperbarui kurang dari 2 tahun
 today = datetime.now().date()
 try:
-    cutoff = today.replace(year=today.year - 3)
+    cutoff = today.replace(year=today.year - 2)
 except ValueError:
-    cutoff = today.replace(year=today.year - 3, day=28)
+    cutoff = today.replace(year=today.year - 2, day=28)
 filtered_items = []
 for item in items:
     published = (item.get("date") or "").strip()
