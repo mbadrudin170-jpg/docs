@@ -55,10 +55,10 @@ gh run download "$RUN_ID" --repo "$REPO" -n "$ARTIFACT" -D "$OUTPUT_DIR"
 
 # Sertakan tanggal pada nama file APK hasil unduhan agar build berbeda tidak saling menimpa
 TANGGAL="$(date +%Y%m%d-%H%M%S)"
-for apk in "$OUTPUT_DIR"/*.apk; do
+while IFS= read -r -d '' apk; do
   [ -e "$apk" ] || continue
   mv -n "$apk" "${apk%.apk}-${TANGGAL}.apk"
-done
+done < <(find "$OUTPUT_DIR" -type f -name '*.apk' -print0)
 
 # Hapus artefak dari GitHub setelah berhasil diunduh (hemat storage)
 ARTIFACT_ID="$(gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[] | select(.name=="'"$ARTIFACT"'") | .id' | head -n1)"
@@ -69,8 +69,11 @@ fi
 
 # Opsional: picu unduhan via Google Cloud Shell bila tersedia (agar APK mudah diunduh ke komputer lokal)
 if command -v cloudshell >/dev/null 2>&1; then
-  APK_FILES=("$OUTPUT_DIR"/*.apk)
-  if [ -e "${APK_FILES[0]}" ]; then
+  APK_FILES=()
+  while IFS= read -r -d '' f; do
+    APK_FILES+=("$f")
+  done < <(find "$OUTPUT_DIR" -type f -name '*.apk' -print0)
+  if [ "${#APK_FILES[@]}" -gt 0 ]; then
     echo "Memicu unduhan Cloud Shell untuk APK..."
     cloudshell download "${APK_FILES[@]}" || echo "Gagal memicu unduhan Cloud Shell (dilewati)."
   fi
