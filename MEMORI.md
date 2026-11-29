@@ -13,6 +13,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-27] APK adalah input tidak tepercaya; analisis harus terisolasi dengan batas resource.
 
 ## Bug dan Perbaikan
+- [2026-11-29] `react-native-track-player` MusicModule Kotlin memakai expression body `= scope.launch { ... }` sehingga TurboModule (New Arch) membaca return type `Job` (bukan `Unit`) dan gagal parse `@ReactMethod` ("returnType == void iff synchronous") — ubah ke block body `{ scope.launch { ... } }` via `scripts/patch-track-player.js`.
 - [2026-11-27] Stray quote pada `InstalledAppsModule.kt` baris `"apkFiles" to ...map { ... },` menyebabkan kompilasi Kotlin gagal — hapus tanda kutip; judul section Permissions dipulihkan di `detail-apk.tsx`.
 - [2026-11-29] Build Android gagal pada `react-native-track-player` karena `Arguments.fromBundle` menerima `Bundle?` (nullable) padahal non-null di Kotlin — tambahkan `!!` pada `originalItem` di `MusicModule.kt` via `scripts/patch-track-player.js` postinstall.
 - [2026-11-29] `expo-permissions` ^14.4.0 tidak kompatibel dengan Expo SDK 58 (referensi `ExportedModule`/`ExpoMethod` tidak ada) — hapus dependensi; tidak dipakai di `src`.
