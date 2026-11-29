@@ -28,3 +28,5 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 
 ## Referensi
 - [2026-11-27] Expo docs — https://docs.expo.dev/
+
+- [2026-11-29] Cover album diekstrak via local Expo module `modules/album-art` (MediaMetadataRetriever), cache di cacheDir/albumart dengan SHA-256; store memakai getEmbeddedArtwork, concurrency 4; komponen `src/components/artwork.tsx` fallback.
