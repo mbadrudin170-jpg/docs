@@ -8,16 +8,16 @@
 # ============================================================
 
 set -euo pipefail
-ROOT="apk_scope"
-REPO="mbadrudin170-jpg/$ROOT"
-WORKFLOW_FILE="build-apk-dev.yml"
-REF="main"
-ARTIFACT="apk-development-arm64"   # samakan dengan 'name' di step upload-artifact
-
 # Pastikan output masuk ke folder repo, bukan cwd pemanggil
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 OUTPUT_DIR="$PROJECT_DIR/apk"
+
+REPO="$(git -C "$PROJECT_DIR" remote get-url origin 2>/dev/null | sed -E 's#(https?://[^/]+/|git@[^:]+:)##; s#\.git$##')"
+ROOT="${REPO##*/}"
+WORKFLOW_FILE="android.yml"
+REF="main"
+ARTIFACT="apk-development-arm64"   # samakan dengan 'name' di step upload-artifact
 
 latest_run_id() {
   gh run list --repo "$REPO" --workflow "$WORKFLOW_FILE" --limit 1 \
