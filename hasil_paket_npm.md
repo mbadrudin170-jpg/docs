@@ -800,3 +800,864 @@ Total hasil: 56
   Download mingguan: 0
   Tags: js, machine, xstate, statechart, component, chakra-ui, angle-slider
 
+# cart
+Mencari paket npm: cart
+Sumber: https://www.npmjs.com/search?page=0&q=cart&sortBy=downloads_weekly
+Halaman: 0
+Per halaman: 100
+Urutan: download
+Total hasil: 69
+
+- @medusajs/cart (2.23.1) - Medusa Cart module
+  Link: https://www.npmjs.com/package/@medusajs/cart
+  Homepage: https://github.com/medusajs/medusa#readme
+  Repository: git+https://github.com/medusajs/medusa.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 318449
+
+- @wix/headless-ecom (0.0.46) - E-commerce headless components for building cart, checkout, and commerce functionality in Wix-powered applications.
+  Link: https://www.npmjs.com/package/@wix/headless-ecom
+  Diperbarui: 2026-09-01
+  Download mingguan: 46612
+
+- @merchi/cart (1.4.108) - Merchi's cart
+  Link: https://www.npmjs.com/package/@merchi/cart
+  Homepage: https://github.com/merchisdk/merchi_ts/tree/main/packages/cart#readme
+  Repository: git+https://github.com/merchisdk/merchi_ts.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 5564
+  Tags: react, merchi, component, merch, merchandise, library, stripe
+
+- react-use-cart (1.14.0) - React hook library for managing cart state.
+  Link: https://www.npmjs.com/package/react-use-cart
+  Homepage: https://github.com/notrab/react-use-cart#readme
+  Repository: git+https://github.com/notrab/react-use-cart.git
+  Diperbarui: 2024-07-22
+  Download mingguan: 3707
+  Tags: react, commerce, ecommerce, cart, hooks
+
+- @replohq/sdk (2.36.1) - Replo SDK — cart, analytics, and data loaders for agent-built Next.js sites.
+  Link: https://www.npmjs.com/package/@replohq/sdk
+  Homepage: https://docs.replo.app/sdk
+  Repository: git+https://github.com/replohq/andytown.git
+  Diperbarui: 2026-11-19
+  Download mingguan: 3342
+
+- @ecomplus/storefront-app (2.0.0-beta.230) - Vue.js ecommerce app with cart, checkout and account pages
+  Link: https://www.npmjs.com/package/@ecomplus/storefront-app
+  Homepage: https://github.com/ecomplus/storefront/tree/master/@ecomplus/storefront-app#readme
+  Repository: git+https://github.com/ecomplus/storefront.git
+  Diperbarui: 2026-10-12
+  Download mingguan: 1468
+  Tags: ecomplus, storefront, jamstack-ecommerce, vuejs-ecommerce, store-app, ecommerce-app, checkout
+
+- @automattic/shopping-cart (2.0.2) - A library to use the WordPress.com shopping cart.
+  Link: https://www.npmjs.com/package/@automattic/shopping-cart
+  Homepage: https://github.com/Automattic/wp-calypso/tree/HEAD/packages/shopping-cart#readme
+  Repository: git+https://github.com/Automattic/wp-calypso.git
+  Diperbarui: 2026-06-22
+  Download mingguan: 1363
+  Tags: checkout, payments, automattic
+
+- use-shopping-cart (3.2.0) - Shopping cart state and logic for Stripe
+  Link: https://www.npmjs.com/package/use-shopping-cart
+  Homepage: https://github.com/dayhaysoos/use-shopping-cart#readme
+  Repository: git+https://github.com/dayhaysoos/use-shopping-cart.git
+  Diperbarui: 2024-01-01
+  Download mingguan: 1342
+
+- liquid-ajax-cart (2.2.1) - Build a Shopify Ajax-cart without JavaScript coding
+  Link: https://www.npmjs.com/package/liquid-ajax-cart
+  Homepage: https://liquid-ajax-cart.js.org
+  Repository: git+https://github.com/EvgeniyMukhamedjanov/liquid-ajax-cart.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 1064
+  Tags: shopify, liquid, ajax, cart
+
+- @commercetools-test-data/cart (10.18.2) - Data model for commercetools API Cart
+  Link: https://www.npmjs.com/package/@commercetools-test-data/cart
+  Homepage: https://github.com/commercetools/test-data#readme
+  Repository: git+https://github.com/commercetools/test-data.git
+  Diperbarui: 2025-05-08
+  Download mingguan: 830
+  Tags: javascript, typescript, test-data
+
+- @usethrottle/cart (3.21.0) - Typed REST client for the Throttle Cart API.
+  Link: https://www.npmjs.com/package/@usethrottle/cart
+  Diperbarui: 2026-11-28
+  Download mingguan: 678
+
+- @jay-framework/wix-cart (0.26.7) - Wix Cart/Ecom shared package for Jay Framework
+  Link: https://www.npmjs.com/package/@jay-framework/wix-cart
+  Diperbarui: 2026-11-26
+  Download mingguan: 533
+
+- @assaabloy/amarr-wc-shopping-cart (5.7.13) - Web component - Shopping-cart
+  Link: https://www.npmjs.com/package/@assaabloy/amarr-wc-shopping-cart
+  Homepage: https://github.com/ASSAABLOY/amarr-frontend-components#readme
+  Repository: git+https://github.com/ASSAABLOY/amarr-frontend-components.git
+  Diperbarui: 2026-05-05
+  Download mingguan: 434
+
+- @neuron-cart/sdk (0.9.20) - Typed server-side client for the Neuron Cart headless commerce API — carts, checkout, orders.
+  Link: https://www.npmjs.com/package/@neuron-cart/sdk
+  Homepage: https://neuroncommerce.com/developers
+  Diperbarui: 2026-11-23
+  Download mingguan: 369
+  Tags: neuron-cart, headless, cart, checkout, ecommerce
+
+- merchi_cart (1.4.9) - Merchi's cart
+  Link: https://www.npmjs.com/package/merchi_cart
+  Homepage: https://github.com/merchisdk/merchi_cart#readme
+  Repository: git+https://github.com/merchisdk/merchi_cart.git
+  Diperbarui: 2026-10-12
+  Download mingguan: 355
+  Tags: react, merchi, component, merch, merchandise, library, stripe
+
+- @newageerp/node-cart (1.0.24) - ```bash npm install @newageerp/node-cart ```
+  Link: https://www.npmjs.com/package/@newageerp/node-cart
+  Diperbarui: 2025-09-16
+  Download mingguan: 319
+
+- @springmicro/cart (0.11.3) - A package for eCommerce sites that provides shopping cart functionality.
+  Link: https://www.npmjs.com/package/@springmicro/cart
+  Diperbarui: 2026-11-29
+  Download mingguan: 197
+
+- @nuskin/ns-common-angularjs (5.0.1) - Common AngularJs code used in Cart and Checkout
+  Link: https://www.npmjs.com/package/@nuskin/ns-common-angularjs
+  Homepage: https://code.tls.nuskin.io/ns-am/nu-skin-aem/wm/ns-common-angularjs/blob/master/README.md
+  Repository: git@code.tls.nuskin.io:ns-am/nu-skin-aem/wm/ns-common-angularjs.git
+  Diperbarui: 2024-06-17
+  Download mingguan: 177
+
+- @patternslib/pat-shopping-cart (3.0.1) - A pattern for adding items to a cart, and performing an action on them
+  Link: https://www.npmjs.com/package/@patternslib/pat-shopping-cart
+  Homepage: https://github.com/patternslib/pat-shopping-cart
+  Repository: git+https://github.com/patternslib/pat-shopping-cart.git
+  Diperbarui: 2026-11-06
+  Download mingguan: 171
+  Tags: patternslib
+
+- @deckweiss/cart (2.1.0) - This is a shopping cart implementation for SvelteKit applications at Deckweiss.
+  Link: https://www.npmjs.com/package/@deckweiss/cart
+  Homepage: https://github.com/deckweiss/cart
+  Repository: git+https://github.com/deckweiss/cart.git
+  Diperbarui: 2025-04-01
+  Download mingguan: 170
+
+- @tiledev/sdk-apptile-cart-sync (0.7.1) - Shared-cart sync ("Cart Assist") for TilePacket apps — reports which cart a device is on and adopts the customer's shared cart across devices and the web store. Coordinates with @tiledev/sdk-shopify and @tiledev/sdk-apptile-cart-hold.
+  Link: https://www.npmjs.com/package/@tiledev/sdk-apptile-cart-sync
+  Diperbarui: 2026-11-14
+  Download mingguan: 152
+  Tags: tile, tilepacket, shopify, cart, cart-assist, cart-sync, shared-cart, react-native
+
+- foodbot-cart-calculations (1.3.3) - Package for cart calculations in which it performs discount distribution and tax distribution on order
+  Link: https://www.npmjs.com/package/foodbot-cart-calculations
+  Diperbarui: 2026-11-04
+  Download mingguan: 141
+
+- @nuskin/cart-sdk (2.2.1) - Cart SDK for native cart/checkout
+  Link: https://www.npmjs.com/package/@nuskin/cart-sdk
+  Repository: git@code.tls.nuskin.io:ns-am/cart/npm/cart-sdk.git
+  Diperbarui: 2024-08-01
+  Download mingguan: 118
+
+- @tiledev/sdk-apptile-cart-hold (0.6.0) - Reservation-backed cart holds for TilePacket apps — claims stock behind a cart line, stamps its expiry, and reports to the Cart Hold ledger. Plugs into @tiledev/sdk-shopify as a CartLineGuard.
+  Link: https://www.npmjs.com/package/@tiledev/sdk-apptile-cart-hold
+  Diperbarui: 2026-10-13
+  Download mingguan: 110
+  Tags: tile, tilepacket, shopify, cart, cart-hold, inventory, reservation, react-native
+
+- @eetech-commerce/cart-react (0.16.3) - React hooks and provider for interacting with the EETech Commerce Cart API.
+  Link: https://www.npmjs.com/package/@eetech-commerce/cart-react
+  Diperbarui: 2026-11-10
+  Download mingguan: 102
+
+- @pinelab/vendure-plugin-validate-cart (1.3.1) - Vendure plugin for validating the cart before checkout
+  Link: https://www.npmjs.com/package/@pinelab/vendure-plugin-validate-cart
+  Homepage: https://plugins.pinelab.studio/
+  Repository: git+https://github.com/Pinelab-studio/pinelab-vendure-plugins.git
+  Diperbarui: 2026-07-01
+  Download mingguan: 101
+
+- @brytdesigns/shopify-ajax-cart-api (3.4.2) - An AJAX cart that integrates with the AJAX Cart API
+  Link: https://www.npmjs.com/package/@brytdesigns/shopify-ajax-cart-api
+  Diperbarui: 2026-11-05
+  Download mingguan: 93
+
+- @xross-dev/medusa-cart-rules (0.1.1) - Medusa v2 plugin: cart & per-product quantity rules scoped by customer group, sales channel, product, variant, collection or category.
+  Link: https://www.npmjs.com/package/@xross-dev/medusa-cart-rules
+  Diperbarui: 2026-10-29
+  Download mingguan: 91
+  Tags: medusa-plugin, medusa-plugin-integration, medusa-v2, cart, limits
+
+- @molecule/api-resource-cart (1.0.5) - Shopping cart resource with item management, coupon support, and computed totals.
+  Link: https://www.npmjs.com/package/@molecule/api-resource-cart
+  Homepage: https://www.molecule.dev/packages/api-resource-cart
+  Repository: git+https://github.com/molecule-dev/molecule.git
+  Diperbarui: 2026-11-05
+  Download mingguan: 71
+  Tags: molecule, cart, shopping, resource
+
+- golf-cart-wrap-models (1.0.0) - Public reference data for 34 golf cart models, body configurations, wrap finishes and panels with lookup helpers.
+  Link: https://www.npmjs.com/package/golf-cart-wrap-models
+  Homepage: https://golfcart-wraps.com
+  Repository: git+https://github.com/dirt-bike-graphics/golf-cart-wraps.git
+  Diperbarui: 2026-11-21
+  Download mingguan: 67
+  Tags: golf-cart, golf-cart-wraps, cart-models, club-car, ezgo, yamaha, wrap-finishes
+
+- @getnori/commerce (0.1.11) - Nori Commerce SDK: shoppable product cards for Nori reels, with add to cart through your own cart.
+  Link: https://www.npmjs.com/package/@getnori/commerce
+  Homepage: https://github.com/ad-yuta/nori-sdk#readme
+  Repository: git+https://github.com/ad-yuta/nori-sdk.git
+  Diperbarui: 2026-11-20
+  Download mingguan: 66
+
+- shein-cart (0.1.1) - See what is in a shared SHEIN cart from the terminal, or open it in any browser
+  Link: https://www.npmjs.com/package/shein-cart
+  Homepage: https://cart-viewer.ibrahimwithi.com
+  Repository: git+https://github.com/ibrahimhajjaj/shein-cart.git
+  Diperbarui: 2026-09-26
+  Download mingguan: 60
+  Tags: shein, cart, share, cli
+
+- medusa-plugin-abandoned-cart (0.1.0) - Abandoned cart detection, multi-stage recovery notifications, and recovery analytics for Medusa v2.
+  Link: https://www.npmjs.com/package/medusa-plugin-abandoned-cart
+  Homepage: https://github.com/luluhoc/medusa-abandoned-cart-plugin#readme
+  Repository: git+https://github.com/luluhoc/medusa-abandoned-cart-plugin.git
+  Diperbarui: 2026-08-16
+  Download mingguan: 58
+  Tags: medusa, medusa-v2, medusa-plugin, medusa-plugin-other, abandoned-cart, cart-recovery
+
+- @paypal/commerce-cart-zod (1.15.0) - Zod validation schemas for PayPal Cart API v1
+  Link: https://www.npmjs.com/package/@paypal/commerce-cart-zod
+  Homepage: https://github.com/paypal/agent-commerce#readme
+  Repository: git+https://github.com/paypal/agent-commerce.git
+  Diperbarui: 2026-10-27
+  Download mingguan: 55
+  Tags: paypal, cart, api, zod, validation, schema, typescript, ecommerce
+
+- @shopkit/cart (0.1.4) - Cart state management, hooks, and services for e-commerce storefronts
+  Link: https://www.npmjs.com/package/@shopkit/cart
+  Diperbarui: 2026-04-01
+  Download mingguan: 54
+  Tags: cart, e-commerce, storefront, react, zustand, shopkit
+
+- @mealio/react-native-cart (0.6.1) - Mealio Cart SDK for React Native: put an Add to my grocery cart button in your app.
+  Link: https://www.npmjs.com/package/@mealio/react-native-cart
+  Homepage: https://developers.mealio.co
+  Repository: git+https://github.com/stephengreer97/mealio_sdk.git
+  Diperbarui: 2026-11-10
+  Download mingguan: 52
+
+- @weareconceptstudio/cart (0.1.5) - Concept Studio Cart
+  Link: https://www.npmjs.com/package/@weareconceptstudio/cart
+  Diperbarui: 2026-09-28
+  Download mingguan: 44
+  Tags: react, cart, ecommerce, zustand, state-management, concept-studio
+
+- @8medusa/cart (2.7.0) - Medusa Cart module
+  Link: https://www.npmjs.com/package/@8medusa/cart
+  Homepage: https://github.com/medusajs/medusa#readme
+  Repository: git+https://github.com/medusajs/medusa.git
+  Diperbarui: 2025-04-18
+  Download mingguan: 41
+
+- @thoughtindustries/cart (2.1.0) - A base component for cart
+  Link: https://www.npmjs.com/package/@thoughtindustries/cart
+  Homepage: https://github.com/thoughtindustries/helium#readme
+  Repository: git+https://github.com/thoughtindustries/helium.git
+  Diperbarui: 2026-02-11
+  Download mingguan: 40
+
+- @archival/cart (1.0.0) - TypeScript types for the archival cart
+  Link: https://www.npmjs.com/package/@archival/cart
+  Diperbarui: 2026-11-12
+  Download mingguan: 24
+
+- snappycart (1.2.6) - A lightweight, embeddable React cart component with context support
+  Link: https://www.npmjs.com/package/snappycart
+  Homepage: https://github.com/idncod/snappycart#readme
+  Repository: git+https://github.com/idncod/snappycart.git
+  Diperbarui: 2026-04-19
+  Download mingguan: 20
+  Tags: react, cart, shopping, context, checkout
+
+- @automattic/mini-cart (1.1.0) - A simple wp.com shopping-cart interface.
+  Link: https://www.npmjs.com/package/@automattic/mini-cart
+  Homepage: https://github.com/Automattic/wp-calypso/tree/HEAD/packages/mini-cart#readme
+  Repository: git+https://github.com/Automattic/wp-calypso.git
+  Diperbarui: 2026-07-16
+  Download mingguan: 17
+  Tags: checkout, payments, cart, shopping, payments, automattic
+
+- @arcteryx/components-cart (29.11.2) - Arcteryx Cart
+  Link: https://www.npmjs.com/package/@arcteryx/components-cart
+  Diperbarui: 2024-10-31
+  Download mingguan: 11
+
+- @arcteryx/container-cart (9.0.0) - Arc'teryx Cart Container
+  Link: https://www.npmjs.com/package/@arcteryx/container-cart
+  Repository: git+ssh://git@bitbucket.org/arcteryx/arcteryx-js-helpers.git
+  Diperbarui: 2024-10-25
+  Download mingguan: 10
+
+- @ecomplus/widget-minicart (1.0.0-beta.194) - Storefront plugin with Vue component for shopping cart quickview E-Com Plus stores
+  Link: https://www.npmjs.com/package/@ecomplus/widget-minicart
+  Homepage: https://github.com/ecomplus/storefront/tree/master/@ecomplus/widget-minicart#readme
+  Repository: git+https://github.com/ecomplus/storefront.git
+  Diperbarui: 2026-06-17
+  Download mingguan: 0
+  Tags: ecomplus, storefront, widget, minicart, shopping-cart, cart-quickview
+
+- @wearejh/m2-pwa-cart (0.77.0) - m2 cart
+  Link: https://www.npmjs.com/package/@wearejh/m2-pwa-cart
+  Diperbarui: 2026-07-21
+  Download mingguan: 0
+
+- @brytdesigns/shopify-ajax-cart-components (3.4.2) - Headless web components for the Ajax Cart Library
+  Link: https://www.npmjs.com/package/@brytdesigns/shopify-ajax-cart-components
+  Diperbarui: 2026-11-05
+  Download mingguan: 0
+
+- @luluhoc/medusa-plugin-abandoned-cart (0.3.1) - Abandoned cart detection, multi-stage recovery notifications, and recovery analytics for Medusa v2.
+  Link: https://www.npmjs.com/package/@luluhoc/medusa-plugin-abandoned-cart
+  Homepage: https://github.com/luluhoc/medusa-abandoned-cart-plugin#readme
+  Repository: git+https://github.com/luluhoc/medusa-abandoned-cart-plugin.git
+  Diperbarui: 2026-10-30
+  Download mingguan: 0
+  Tags: medusa, medusa-v2, medusa-plugin, medusa-plugin-other, abandoned-cart, cart-recovery
+
+- @redeemid/emdash (0.0.40) - Shopify commerce for EmDash sites: storefront, cart, checkout, customer accounts, memberships and paywalls. Shopify runs commerce; EmDash runs content.
+  Link: https://www.npmjs.com/package/@redeemid/emdash
+  Homepage: https://www.redeemid.com/
+  Repository: git+https://github.com/webmultipliers/redeemid-emdash.git
+  Diperbarui: 2026-11-23
+  Download mingguan: 0
+  Tags: emdash, emdash-plugin, shopify, headless-commerce, ecommerce, storefront, cart, checkout, astro, cloudflare-workers, paywall, membership, customer-accounts
+
+- @wearejh/m2-pwa-cart-gql (0.77.0) - m2 cart
+  Link: https://www.npmjs.com/package/@wearejh/m2-pwa-cart-gql
+  Diperbarui: 2026-07-21
+  Download mingguan: 0
+
+- @brytdesigns/shopify-ajax-cart (3.4.2) - Reactive state management solution for the Ajax Cart API library
+  Link: https://www.npmjs.com/package/@brytdesigns/shopify-ajax-cart
+  Diperbarui: 2026-11-05
+  Download mingguan: 0
+
+- @absolutejs/commerce (0.40.1-beta.2) - Provider-agnostic commerce primitives (cart, orders, fulfillment, shipping) for AbsoluteJS
+  Link: https://www.npmjs.com/package/@absolutejs/commerce
+  Homepage: https://github.com/absolutejs/commerce
+  Repository: git+https://github.com/absolutejs/commerce.git
+  Diperbarui: 2026-07-23
+  Download mingguan: 0
+
+- @gratify-eu/cart (0.14.0-alpha.11) - Cart Library for @gratify-eu
+  Link: https://www.npmjs.com/package/@gratify-eu/cart
+  Repository: https://github.com/gratify-eu/gratify/tree/master/packages/@gratify-eu/cart
+  Diperbarui: 2025-07-18
+  Download mingguan: 0
+  Tags: ecommerce
+
+- @g9tm/lynxcontrols-commerce (2.6.7) - Commerce controls for G9LynxControls: money and cart model, G9PriceTag, G9QuantityControl, G9ProductTile and G9MiniCartBar (ShopManager, SAC menu, Hub store).
+  Link: https://www.npmjs.com/package/@g9tm/lynxcontrols-commerce
+  Diperbarui: 2026-11-29
+  Download mingguan: 0
+
+- @behindthescenes/cart (0.0.36) - Browser cart SDK for BTS external-site checkout links.
+  Link: https://www.npmjs.com/package/@behindthescenes/cart
+  Homepage: https://github.com/gwop-company/bts-backend#readme
+  Repository: git+https://github.com/gwop-company/bts-backend.git
+  Diperbarui: 2026-06-10
+  Download mingguan: 0
+  Tags: cart, checkout, browser, sdk
+
+- @zircon-labs/cart-core (0.1.0-beta.1) - Pure TypeScript cart domain: safe minor-unit amounts, commands, selectors and structured results.
+  Link: https://www.npmjs.com/package/@zircon-labs/cart-core
+  Homepage: https://zircon-cart-playground.vercel.app/guide/
+  Repository: git+https://github.com/GeorgeValle/zircon-cart.git
+  Diperbarui: 2026-11-15
+  Download mingguan: 0
+
+- @agilo/medusa-order-cart-widget (0.1.1) - Medusa plugin that adds an order cart widget to the admin order details page.
+  Link: https://www.npmjs.com/package/@agilo/medusa-order-cart-widget
+  Homepage: https://github.com/Agilo/medusa-order-cart-widget
+  Repository: git+https://github.com/Agilo/medusa-order-cart-widget.git
+  Diperbarui: 2026-10-26
+  Download mingguan: 0
+  Tags: medusa, medusa-plugin, medusa-admin, order-cart, orders, commerce
+
+- @alepha/commerce (0.40.0) - Headless commerce for Alepha apps: catalog, cart, checkout. Extended by product-kind handlers.
+  Link: https://www.npmjs.com/package/@alepha/commerce
+  Homepage: https://alepha.dev
+  Repository: git+https://github.com/alepha-dev/alepha.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 0
+  Tags: alepha, cart, catalog, checkout, commerce, ecommerce, typescript
+
+- @newthink/shopify-cart (0.0.9) - Utilities for interacting with the Shopify Cart
+  Link: https://www.npmjs.com/package/@newthink/shopify-cart
+  Homepage: https://github.com/Newthnk/shopify-theme-dev#readme
+  Repository: git+https://github.com/Newthnk/shopify-theme-dev.git
+  Diperbarui: 2026-10-14
+  Download mingguan: 0
+  Tags: utilities
+
+- @zircon-labs/cart (0.1.0-beta.1) - Explicit pure, React, visual and optional integration entrypoints for Zircon Cart.
+  Link: https://www.npmjs.com/package/@zircon-labs/cart
+  Homepage: https://zircon-cart-playground.vercel.app/guide/
+  Repository: git+https://github.com/GeorgeValle/zircon-cart.git
+  Diperbarui: 2026-11-15
+  Download mingguan: 0
+
+- @biryanihouse/cart (2.4.21) - Medusa Cart module
+  Link: https://www.npmjs.com/package/@biryanihouse/cart
+  Homepage: https://github.com/medusajs/medusa#readme
+  Repository: git+https://github.com/medusajs/medusa.git
+  Diperbarui: 2025-02-27
+  Download mingguan: 0
+
+- @endora-commerce/mod-carts (0.112.0) - Shopping cart aggregation, pricing, lifecycle, and approval gate.
+  Link: https://www.npmjs.com/package/@endora-commerce/mod-carts
+  Homepage: https://github.com/endora-commerce/endora-commerce#readme
+  Repository: git+https://github.com/endora-commerce/endora-commerce.git
+  Diperbarui: 2026-11-23
+  Download mingguan: 0
+
+- @ecomweb/storefront-kit (0.15.0) - Headless storefront logic for ecomweb: auth, cart, checkout, API proxy
+  Link: https://www.npmjs.com/package/@ecomweb/storefront-kit
+  Homepage: https://github.com/ecomwebai/ecomweb-storefront-sdk/tree/main/packages/storefront-kit#readme
+  Repository: https://github.com/ecomwebai/ecomweb-storefront-sdk.git
+  Diperbarui: 2026-11-17
+  Download mingguan: 0
+
+- @zircon-labs/cart-react (0.1.0-beta.1) - Controlled headless React bindings and optional host integration gates for Zircon Cart.
+  Link: https://www.npmjs.com/package/@zircon-labs/cart-react
+  Homepage: https://zircon-cart-playground.vercel.app/guide/
+  Repository: git+https://github.com/GeorgeValle/zircon-cart.git
+  Diperbarui: 2026-11-15
+  Download mingguan: 0
+
+- @zjedene-medusa/cart (2.16.1) - Medusa Cart module
+  Link: https://www.npmjs.com/package/@zjedene-medusa/cart
+  Homepage: https://github.com/medusajs/medusa#readme
+  Repository: git+https://github.com/medusajs/medusa.git
+  Diperbarui: 2026-06-25
+  Download mingguan: 0
+
+- @behivetech/icons.cart (1.1.1) - The cart icon: a 24 by 24 stroke glyph that takes its color from the text around it.
+  Link: https://www.npmjs.com/package/@behivetech/icons.cart
+  Homepage: https://platform.behivetech.com/behivetech/icons/cart
+  Repository: https://github.com/behivetech/bht-galaxy.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 0
+
+- @storesynk/core (0.1.0-beta.19) - Storesynk core: typed Storefront client, cart store, and the client-side standard events/actions runtime.
+  Link: https://www.npmjs.com/package/@storesynk/core
+  Homepage: https://github.com/storesynk/storesynk/tree/main/packages/core#readme
+  Repository: git+https://github.com/storesynk/storesynk.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 0
+  Tags: shopify, storefront, headless, commerce, cart, hydrogen
+
+- @protega-post-care/care-sdk (0.3.0) - Protega protection widgets (PDP + cart) for React web storefronts
+  Link: https://www.npmjs.com/package/@protega-post-care/care-sdk
+  Diperbarui: 2026-11-14
+  Download mingguan: 0
+
+- @daffodil/cart-customer (0.95.1) - Platform-agnostic state management and drivers for customer-specific cart functionality like billing and shipping addresses. Part of the Daffodil ecommerce framework.
+  Link: https://www.npmjs.com/package/@daffodil/cart-customer
+  Homepage: https://github.com/graycoreio/daffodil
+  Repository: git+https://github.com/graycoreio/daffodil.git
+  Diperbarui: 2026-11-20
+  Download mingguan: 0
+
+# progress
+Mencari paket npm: progress
+Sumber: https://www.npmjs.com/search?page=0&q=progress&sortBy=downloads_weekly
+Halaman: 0
+Per halaman: 100
+Urutan: download
+Total hasil: 50
+
+- log-update (8.0.0) - Log by overwriting the previous output in the terminal. Useful for rendering progress bars, animations, etc.
+  Link: https://www.npmjs.com/package/log-update
+  Homepage: https://github.com/sindresorhus/log-update#readme
+  Repository: git+https://github.com/sindresorhus/log-update.git
+  Diperbarui: 2026-04-05
+  Download mingguan: 54274732
+  Tags: log, logger, logging, cli, terminal, term, console, shell, update, refresh, overwrite, output, stdout, progress, bar, animation
+
+- @radix-ui/react-progress (1.2.1) - View docs [here](https://radix-ui.com/primitives/docs/components/progress).
+  Link: https://www.npmjs.com/package/@radix-ui/react-progress
+  Homepage: https://radix-ui.com/primitives
+  Repository: git+https://github.com/radix-ui/primitives.git
+  Diperbarui: 2026-10-12
+  Download mingguan: 53609265
+
+- proggy (5.0.0) - Progress bar updates at a distance
+  Link: https://www.npmjs.com/package/proggy
+  Homepage: https://github.com/npm/proggy#readme
+  Repository: git+https://github.com/npm/proggy.git
+  Diperbarui: 2026-05-08
+  Download mingguan: 7188475
+
+- @types/cli-progress (3.11.6) - TypeScript definitions for cli-progress
+  Link: https://www.npmjs.com/package/@types/cli-progress
+  Homepage: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/cli-progress
+  Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+  Diperbarui: 2024-07-06
+  Download mingguan: 5042649
+
+- rc-progress (4.0.0) - progress ui component for react
+  Link: https://www.npmjs.com/package/rc-progress
+  Homepage: http://github.com/react-component/progress
+  Repository: git+ssh://git@github.com/react-component/progress.git
+  Diperbarui: 2024-03-22
+  Download mingguan: 3232282
+  Tags: react, react-component, react-progress, progress
+
+- @zag-js/progress (1.49.0) - Core logic for the progress widget implemented as a state machine
+  Link: https://www.npmjs.com/package/@zag-js/progress
+  Homepage: https://github.com/chakra-ui/zag#readme
+  Repository: https://github.com/chakra-ui/zag/tree/main/packages/progress
+  Diperbarui: 2026-11-22
+  Download mingguan: 1708506
+  Tags: js, machine, xstate, statechart, component, chakra-ui, progress
+
+- react-circular-progressbar (2.2.0) - A circular progress indicator component
+  Link: https://www.npmjs.com/package/react-circular-progressbar
+  Homepage: https://github.com/kevinsqi/react-circular-progressbar#readme
+  Repository: git+https://github.com/kevinsqi/react-circular-progressbar.git
+  Diperbarui: 2025-02-23
+  Download mingguan: 711245
+  Tags: progressbar, react, react-component, svg
+
+- @allurereport/plugin-progress (3.33.0) - Allure Plugin to show generation progress in console
+  Link: https://www.npmjs.com/package/@allurereport/plugin-progress
+  Repository: https://github.com/allure-framework/allure3
+  Diperbarui: 2026-11-05
+  Download mingguan: 689320
+  Tags: allure, cli, plugin, report, stdout, testing
+
+- @fluentui/react-progress (9.5.8) - Progress component for FluentUI v9
+  Link: https://www.npmjs.com/package/@fluentui/react-progress
+  Homepage: https://github.com/microsoft/fluentui#readme
+  Repository: git+https://github.com/microsoft/fluentui.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 569370
+
+- @rn-primitives/progress (1.5.2) - Primitive progress
+  Link: https://www.npmjs.com/package/@rn-primitives/progress
+  Diperbarui: 2026-07-02
+  Download mingguan: 365155
+
+- @tanem/react-nprogress (7.1.13) - A React primitive for building slim progress bars.
+  Link: https://www.npmjs.com/package/@tanem/react-nprogress
+  Homepage: github:tanem/react-nprogress
+  Repository: git+https://github.com/tanem/react-nprogress.git
+  Diperbarui: 2026-11-23
+  Download mingguan: 351956
+  Tags: animation, component, hook, hooks, javascript, loading, nprogress, progress, react, render-props, spinner, typescript
+
+- @uppy/progress-bar (4.3.2) - A progress bar UI for Uppy
+  Link: https://www.npmjs.com/package/@uppy/progress-bar
+  Homepage: https://uppy.io
+  Repository: git+https://github.com/transloadit/uppy.git
+  Diperbarui: 2025-08-01
+  Download mingguan: 345979
+  Tags: file uploader, uppy, uppy-plugin, progress, progress bar, upload progress
+
+- progress-events (1.1.0) - Progress events and types
+  Link: https://www.npmjs.com/package/progress-events
+  Homepage: https://github.com/achingbrain/progress-events#readme
+  Repository: git+https://github.com/achingbrain/progress-events.git
+  Diperbarui: 2026-04-01
+  Download mingguan: 308906
+
+- @php-wasm/progress (3.1.66) - PHP.wasm – loading progress monitoring
+  Link: https://www.npmjs.com/package/@php-wasm/progress
+  Homepage: https://developer.wordpress.org/playground
+  Repository: git+https://github.com/WordPress/wordpress-playground.git
+  Diperbarui: 2026-11-23
+  Download mingguan: 275376
+
+- osc-progress (0.3.4) - Tiny TypeScript helper for OSC 9;4 terminal progress sequences.
+  Link: https://www.npmjs.com/package/osc-progress
+  Homepage: https://github.com/steipete/osc-progress#readme
+  Repository: git+https://github.com/steipete/osc-progress.git
+  Diperbarui: 2026-09-14
+  Download mingguan: 219717
+  Tags: cli, ghostty, osc, progress, terminal, wezterm, windows-terminal
+
+- eslint-plugin-file-progress (4.0.0-beta.1) - Eslint plugin to print file progress
+  Link: https://www.npmjs.com/package/eslint-plugin-file-progress
+  Homepage: https://github.com/sibiraj-s/eslint-plugin-file-progress#readme
+  Repository: git+https://github.com/sibiraj-s/eslint-plugin-file-progress.git
+  Diperbarui: 2026-03-30
+  Download mingguan: 164676
+  Tags: eslint, eslint-plugin, eslint-plugin-file-progress, eslint-progress, eslintplugin, progress
+
+- react-native-circular-progress (1.4.1) - React Native component for creating animated, circular progress with react-native-svg
+  Link: https://www.npmjs.com/package/react-native-circular-progress
+  Homepage: https://github.com/bgryszko/react-native-circular-progress
+  Repository: git+ssh://git@github.com/bgryszko/react-native-circular-progress.git
+  Diperbarui: 2024-10-26
+  Download mingguan: 152351
+  Tags: react, react-native, react-component, progress, chart, react-svg
+
+- @mantine/nprogress (9.8.3) - Navigation progress bar
+  Link: https://www.npmjs.com/package/@mantine/nprogress
+  Homepage: https://mantine.dev/x/nprogress/
+  Repository: git+https://github.com/mantinedev/mantine.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 133646
+  Tags: components, frontend, library, next, nextjs, nprogress, progress, react, ui, ui-kit
+
+- @cloudflare/component-progress (10.0.42) - Cloudflare Progress Component
+  Link: https://www.npmjs.com/package/@cloudflare/component-progress
+  Diperbarui: 2026-11-17
+  Download mingguan: 121243
+
+- @progress/kendo-react-progressbars (17.0.0) - React ProgressBars offer a customizable interface for users to track and display the progress of a task. KendoReact ProgressBars package
+  Link: https://www.npmjs.com/package/@progress/kendo-react-progressbars
+  Homepage: https://www.telerik.com/kendo-react-ui
+  Repository: git+https://github.com/telerik/kendo-react.git
+  Diperbarui: 2026-11-11
+  Download mingguan: 119688
+  Tags: Kendo UI, React, Progress, ProgressBars, ProgressBar, ChunkProgressBar, KendoReact, KendoReact Free, reactjs, UI, components, React component, free React component, Telerik
+
+- topbar (3.0.1) - Tiny & beautiful site-wide progress indicator
+  Link: https://www.npmjs.com/package/topbar
+  Homepage: http://buunguyen.github.io/topbar
+  Repository: git+ssh://git@github.com/buunguyen/topbar.git
+  Diperbarui: 2026-02-23
+  Download mingguan: 98047
+  Tags: progress, indicator, loading, responsive, loading
+
+- @vaadin/progress-bar (25.3.7) - vaadin-progress-bar
+  Link: https://www.npmjs.com/package/@vaadin/progress-bar
+  Homepage: https://vaadin.com/components
+  Repository: git+https://github.com/vaadin/web-components.git
+  Diperbarui: 2026-11-19
+  Download mingguan: 95135
+  Tags: Vaadin, vaadin-progress, vaadin-progress-bar, web-components, web-component
+
+- @atlaskit/progress-bar (5.3.7) - A progress bar communicates the status of a system process.
+  Link: https://www.npmjs.com/package/@atlaskit/progress-bar
+  Homepage: https://atlassian.design/components/progress-bar/
+  Repository: git+https://bitbucket.org/atlassian/atlassian-frontend-mirror.git
+  Diperbarui: 2026-09-24
+  Download mingguan: 91251
+  Tags: atlaskit, react, ui
+
+- @atlaskit/progress-tracker (11.4.4) - A progress tracker displays the steps and progress through a journey.
+  Link: https://www.npmjs.com/package/@atlaskit/progress-tracker
+  Homepage: https://atlassian.design/components/progress-tracker/
+  Repository: git+https://bitbucket.org/atlassian/atlassian-frontend-mirror.git
+  Diperbarui: 2026-09-24
+  Download mingguan: 81269
+
+- @xterm/addon-progress (0.2.0) - An xterm.js addon providing an interface for ConEmu's progress sequence. See https://conemu.github.io/en/AnsiEscapeCodes.html#ConEmu_specific_OSC for sequence details.
+  Link: https://www.npmjs.com/package/@xterm/addon-progress
+  Homepage: https://github.com/xtermjs/xterm.js/tree/master#readme
+  Repository: git+https://github.com/xtermjs/xterm.js.git#master
+  Diperbarui: 2025-12-22
+  Download mingguan: 77502
+  Tags: terminal, xterm, xterm.js
+
+- @spectrum-web-components/progress-circle (1.12.6) - An `<sp-progress-circle>` shows the progression of a system operation such as downloading, uploading, processing, etc. in a visual way. It can represent both determinate and indeterminate progress, helping users understand the status of ongoing operations
+  Link: https://www.npmjs.com/package/@spectrum-web-components/progress-circle
+  Homepage: https://opensource.adobe.com/spectrum-web-components/components/progress-circle
+  Repository: git+https://github.com/adobe/spectrum-web-components.git
+  Diperbarui: 2026-11-09
+  Download mingguan: 67288
+  Tags: design-system, spectrum, adobe, adobe-spectrum, web components, web-components, lit-element, lit-html, component, css
+
+- @gluestack-ui/progress (0.1.18) - A universal headless progress component for React Native, Next.js & React
+  Link: https://www.npmjs.com/package/@gluestack-ui/progress
+  Homepage: https://github.com/gluestack/gluestack-ui/tree/main/packages/unstyled/progress#readme
+  Repository: git+https://github.com/gluestack/gluestack-ui.git
+  Diperbarui: 2024-11-11
+  Download mingguan: 46206
+  Tags: react, native, react-native, progress, gluestack-ui, universal, headless, typescript, component, android, ios, nextjs
+
+- @ramonak/react-progress-bar (5.4.0) - > Progress Bar React Component
+  Link: https://www.npmjs.com/package/@ramonak/react-progress-bar
+  Homepage: https://katerinalupacheva.github.io/react-progress-bar/
+  Repository: git+https://github.com/KaterinaLupacheva/react-progress-bar.git
+  Diperbarui: 2025-05-07
+  Download mingguan: 34944
+  Tags: react, react-component, progress bar, progress-bar
+
+- @leafygreen-ui/progress-bar (1.0.9) - LeafyGreen UI Kit Progress Bar
+  Link: https://www.npmjs.com/package/@leafygreen-ui/progress-bar
+  Homepage: https://github.com/mongodb/leafygreen-ui/tree/main/packages/progress-bar
+  Repository: git+https://github.com/mongodb/leafygreen-ui.git
+  Diperbarui: 2026-10-02
+  Download mingguan: 23801
+
+- @swup/progress-plugin (3.2.0) - A swup plugin for displaying a progress bar
+  Link: https://www.npmjs.com/package/@swup/progress-plugin
+  Homepage: https://github.com/swup/progress-plugin#readme
+  Repository: git+https://github.com/swup/progress-plugin.git
+  Diperbarui: 2024-04-04
+  Download mingguan: 22632
+
+- @spectrum-web-components/progress-bar (1.12.6) - An `<sp-progress-bar>` is used to visually show the progression of a system operation such as downloading, uploading, processing, etc. By default, progress bars have a blue fill that shows the progress.
+  Link: https://www.npmjs.com/package/@spectrum-web-components/progress-bar
+  Homepage: https://opensource.adobe.com/spectrum-web-components/components/progress-bar
+  Repository: git+https://github.com/adobe/spectrum-web-components.git
+  Diperbarui: 2026-11-09
+  Download mingguan: 20162
+  Tags: design-system, spectrum, adobe, adobe-spectrum, web components, web-components, lit-element, lit-html, component, css
+
+- @genesislcap/foundation-progress-overlay (15.111.5) - Genesis Foundation Progress Overlay
+  Link: https://www.npmjs.com/package/@genesislcap/foundation-progress-overlay
+  Homepage: https://github.com/genesislcap/foundation-ui#readme
+  Repository: git+https://github.com/genesislcap/foundation-ui.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 15849
+
+- @putout/formatter-progress-bar (6.0.1) - 🐊Putout formatter shows progress and shows result at the end
+  Link: https://www.npmjs.com/package/@putout/formatter-progress-bar
+  Homepage: https://github.com/coderaiser/putout/tree/master/packages/formatter-progress-bar#readme
+  Repository: git+https://github.com/coderaiser/putout.git
+  Diperbarui: 2026-09-11
+  Download mingguan: 15536
+  Tags: putout, putout-formatter, formatter, progress-bar
+
+- @putout/formatter-progress (7.0.0) - 🐊Putout formatter shows progress and shows result at the end
+  Link: https://www.npmjs.com/package/@putout/formatter-progress
+  Homepage: https://github.com/coderaiser/putout/tree/master/packages/formatter-progress#readme
+  Repository: git+https://github.com/coderaiser/putout.git
+  Diperbarui: 2026-02-28
+  Download mingguan: 15501
+  Tags: putout, putout-formatter, formatter, progress
+
+- @instructure/ui-progress (11.7.10) - Styled HTML <progress /> elements for showing completion of a task
+  Link: https://www.npmjs.com/package/@instructure/ui-progress
+  Homepage: https://instructure.github.io/instructure-ui/
+  Repository: https://github.com/instructure/instructure-ui.git
+  Diperbarui: 2026-10-14
+  Download mingguan: 15467
+
+- vue-ellipse-progress (2.2.0) - A Vue.js component to create beautiful animated circle progress bars
+  Link: https://www.npmjs.com/package/vue-ellipse-progress
+  Homepage: https://vue-ellipse-progress-demo.netlify.app/#/
+  Repository: git+https://github.com/setaman/vue-ellipse-progress.git
+  Diperbarui: 2024-10-03
+  Download mingguan: 13197
+  Tags: vue, vue2, vue3, circle, half circle, oval, elipse, chart, animated, progress, bar
+
+- @smui/linear-progress (9.0.6) - Svelte Material UI - Linear Progress
+  Link: https://www.npmjs.com/package/@smui/linear-progress
+  Homepage: https://github.com/hperrin/svelte-material-ui#readme
+  Repository: git+https://github.com/hperrin/svelte-material-ui.git
+  Diperbarui: 2026-10-14
+  Download mingguan: 12278
+  Tags: svelte, svelte3, material-ui, material-design, material, svelte-components, sveltejs
+
+- @vaadin/vaadin-progress-bar (23.6.8) - vaadin-progress-bar
+  Link: https://www.npmjs.com/package/@vaadin/vaadin-progress-bar
+  Homepage: https://vaadin.com/components
+  Repository: git+https://github.com/vaadin/web-components.git
+  Diperbarui: 2026-10-29
+  Download mingguan: 11841
+  Tags: Vaadin, vaadin-progress, vaadin-progress-bar, web-components, web-component, polymer
+
+- @react-native-community/progress-view (2.0.2) - React Native Progress View iOS Library
+  Link: https://www.npmjs.com/package/@react-native-community/progress-view
+  Homepage: https://github.com/react-native-progress-view/progress-view#readme
+  Repository: git+https://github.com/react-native-progress-view/progress-view.git
+  Diperbarui: 2026-11-25
+  Download mingguan: 10010
+  Tags: ProgressViewIOS, progress, progress view, react native, react-native
+
+- @smui/circular-progress (9.0.6) - Svelte Material UI - Circular Progress
+  Link: https://www.npmjs.com/package/@smui/circular-progress
+  Homepage: https://github.com/hperrin/svelte-material-ui#readme
+  Repository: git+https://github.com/hperrin/svelte-material-ui.git
+  Diperbarui: 2026-10-14
+  Download mingguan: 9609
+  Tags: svelte, svelte3, material-ui, material-design, material, svelte-components, sveltejs
+
+- ts-progress (0.1.9) - Flexible node progress bar for Windows/macOS/Linux.
+  Link: https://www.npmjs.com/package/ts-progress
+  Homepage: https://github.com/agracio/ts-progress#readme
+  Repository: git+https://github.com/agracio/ts-progress.git
+  Diperbarui: 2024-05-17
+  Download mingguan: 8837
+  Tags: node-progress, node progress, node progress bar, node-progress-bar, progress, progress bar, progress-bar, status bar, statusbar, cli, cli progress, cli progress bar, terminal, terminal progress, terminal progress bar, console, console progress, console progress bar
+
+- react-transition-progress (0.0.4) - Show a progress bar while a React transition is in progress.
+  Link: https://www.npmjs.com/package/react-transition-progress
+  Diperbarui: 2024-06-07
+  Download mingguan: 7316
+
+- @progress/telerik-jquery-report-viewer (32.26.1125) - Progress® Telerik® Report Viewer for jQuery
+  Link: https://www.npmjs.com/package/@progress/telerik-jquery-report-viewer
+  Homepage: https://www.telerik.com/reporting
+  Repository: git+https://github.com/telerik/reporting.git
+  Diperbarui: 2026-11-25
+  Download mingguan: 7281
+  Tags: Progress, Telerik, report, reports, reporting, ReportViewer, Report Viewer, jQuery
+
+- @prgm/sveltekit-progress-bar (3.0.2) - A Svelte progress bar that hooks to SvelteKit navigation.
+  Link: https://www.npmjs.com/package/@prgm/sveltekit-progress-bar
+  Homepage: https://github.com/prgm-dev/sveltekit-progress-bar#readme
+  Repository: git+https://github.com/prgm-dev/sveltekit-progress-bar.git
+  Diperbarui: 2025-02-18
+  Download mingguan: 6535
+  Tags: svelte, kit, progress, load
+
+- eslint-plugin-file-progress-2 (5.1.9) - ESLint plugin to print file progress
+  Link: https://www.npmjs.com/package/eslint-plugin-file-progress-2
+  Homepage: https://github.com/Nick2bad4u/eslint-plugin-file-progress-2#readme
+  Repository: git+https://github.com/Nick2bad4u/eslint-plugin-file-progress-2.git
+  Diperbarui: 2026-08-25
+  Download mingguan: 6279
+  Tags: eslint, eslintplugin, eslint-plugin, eslint-plugin-file-progress, eslint-plugin-file-progress-2, eslint-progress, progress
+
+- @stevecastaneda/paseo-progress (1.19.1) - A live progress dashboard per Paseo workspace, drawn from a file agents write with the Progress tools or the paseo-progress command.
+  Link: https://www.npmjs.com/package/@stevecastaneda/paseo-progress
+  Homepage: https://github.com/stevecastaneda/paseo-plugins/tree/main/progress#readme
+  Repository: git+https://github.com/stevecastaneda/paseo-plugins.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 6190
+  Tags: coding-agents, dashboard, paseo, paseo-plugin, progress
+
+- @badrap/bar-of-progress (0.3.0) - A small, easy & zero-dependency progress bar component.
+  Link: https://www.npmjs.com/package/@badrap/bar-of-progress
+  Homepage: https://github.com/badrap/bar-of-progress#readme
+  Repository: git+https://github.com/badrap/bar-of-progress.git
+  Diperbarui: 2025-08-04
+  Download mingguan: 5587
+
+- @umbraco-ui/uui-progress-bar (1.18.1) - Umbraco UI progress-bar component
+  Link: https://www.npmjs.com/package/@umbraco-ui/uui-progress-bar
+  Homepage: https://uui.umbraco.com/?path=/story/uui-progress-bar
+  Repository: git+https://github.com/umbraco/Umbraco.UI.git
+  Diperbarui: 2026-06-23
+  Download mingguan: 4293
+  Tags: Umbraco, Custom elements, Web components, UI, Lit, Progress Bar
+
+- @rc-component/progress (1.1.0) - progress ui component for react
+  Link: https://www.npmjs.com/package/@rc-component/progress
+  Homepage: https://react-component.github.io/progress
+  Repository: git+https://github.com/react-component/progress.git
+  Diperbarui: 2026-10-22
+  Download mingguan: 0
+  Tags: react, react-component, react-progress, progress
+
+- @heroui/progress (2.2.25) - Progress bars show either determinate or indeterminate progress of an operation over time.
+  Link: https://www.npmjs.com/package/@heroui/progress
+  Homepage: https://heroui.com
+  Repository: git+https://github.com/heroui-inc/heroui.git
+  Diperbarui: 2026-03-07
+  Download mingguan: 0
+  Tags: progress
+
