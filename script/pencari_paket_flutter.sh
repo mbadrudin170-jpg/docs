@@ -116,7 +116,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-# Dukung bentuk: pencari_paket.sh music 2
+# Dukung bentuk: pencari_paket_flutter.sh music 2
 if [ "${#query_args[@]}" -gt 1 ]; then
   last="${query_args[-1]}"
   if [[ "$last" =~ ^[0-9]+$ ]]; then

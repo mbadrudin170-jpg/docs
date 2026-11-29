@@ -1197,3 +1197,526 @@ Total hasil: 72
   Download mingguan: 0
   Tags: candlestick, klinecharts, extension, overlay, indicator
 
+# modal
+Mencari paket npm: modal
+Sumber: https://www.npmjs.com/search?page=0&q=modal&sortBy=downloads_weekly
+Halaman: 0
+Per halaman: 100
+Urutan: download
+Total hasil: 71
+
+- react-modal (3.16.3) - Accessible modal dialog component for React.JS
+  Link: https://www.npmjs.com/package/react-modal
+  Homepage: https://github.com/reactjs/react-modal
+  Repository: git+https://github.com/reactjs/react-modal.git
+  Diperbarui: 2024-12-17
+  Download mingguan: 3261254
+  Tags: react, react-component, modal, dialog
+
+- @faceless-ui/modal (3.0.2) - America's next top modal
+  Link: https://www.npmjs.com/package/@faceless-ui/modal
+  Homepage: https://github.com/faceless-ui/modal#readme
+  Repository: git+https://github.com/faceless-ui/modal.git
+  Diperbarui: 2026-10-06
+  Download mingguan: 1328831
+  Tags: react, react-component, modal, dialog, drawer, mega-menu, popup, light-box, accessibility, ui, ux
+
+- modal (0.11.2) - Modal SDK for JavaScript/TypeScript
+  Link: https://www.npmjs.com/package/modal
+  Homepage: https://modal.com/docs/guide/sdk-javascript-go
+  Repository: git+https://github.com/modal-labs/modal-client.git
+  Diperbarui: 2026-11-17
+  Download mingguan: 1275534
+
+- react-native-modal (14.0.0-rc.1) - An enhanced React Native modal
+  Link: https://www.npmjs.com/package/react-native-modal
+  Homepage: https://github.com/react-native-modal/react-native-modal
+  Repository: git+https://github.com/react-native-modal/react-native-modal.git
+  Diperbarui: 2025-03-15
+  Download mingguan: 926650
+  Tags: react-native, react, native, modal, android, ios, backdrop, simple, animated
+
+- react-native-date-picker (5.0.13) - A datetime picker for React Native. In-modal or inlined. Supports Android and iOS.
+  Link: https://www.npmjs.com/package/react-native-date-picker
+  Homepage: https://github.com/henninghall/react-native-date-picker
+  Repository: git+ssh://git@github.com/henninghall/react-native-date-picker.git
+  Diperbarui: 2025-06-05
+  Download mingguan: 351404
+  Tags: datepicker, date-picker, date picker, datepicker, react native, react native date picker, react native datepicker, react native datetimepicker, react native date time picker, react-native, react-native-date-picker
+
+- @heroui/use-aria-modal-overlay (2.2.21) - A custom implementation of react aria modal overlay, this removes the prevent scroll
+  Link: https://www.npmjs.com/package/@heroui/use-aria-modal-overlay
+  Homepage: https://heroui.com
+  Repository: git+https://github.com/heroui-inc/heroui.git
+  Diperbarui: 2026-03-07
+  Download mingguan: 324725
+  Tags: use-aria-modal-overlay
+
+- @contentful/f36-modal (6.34.0) - Forma 36: Modal component
+  Link: https://www.npmjs.com/package/@contentful/f36-modal
+  Homepage: https://github.com/contentful/forma-36#readme
+  Repository: git+https://github.com/contentful/forma-36.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 307761
+
+- @metamask/multichain-ui (0.4.1) - MetaMask Connect Install Modal for Web
+  Link: https://www.npmjs.com/package/@metamask/multichain-ui
+  Homepage: https://github.com/MetaMask/connect-monorepo/tree/main/packages/multichain-ui#readme
+  Repository: https://github.com/MetaMask/connect-monorepo.git
+  Diperbarui: 2026-04-20
+  Download mingguan: 161839
+  Tags: MetaMask, Ethereum
+
+- react-native-country-picker-modal (3.0.0) - A searchable, themeable country picker modal for React Native — iOS, Android and Web.
+  Link: https://www.npmjs.com/package/react-native-country-picker-modal
+  Homepage: https://github.com/xcarpentier/react-native-country-picker-modal#readme
+  Repository: git+https://github.com/xcarpentier/react-native-country-picker-modal.git
+  Diperbarui: 2026-09-02
+  Download mingguan: 151505
+  Tags: react-native, react-native-web, expo, components, country-picker, country, country-code, calling-code, flag, emoji-flag, picker, modal, typescript
+
+- @atlaskit/modal-dialog (17.3.4) - A modal dialog displays content that requires user interaction, in a layer above the page.
+  Link: https://www.npmjs.com/package/@atlaskit/modal-dialog
+  Homepage: https://atlassian.design/components/modal-dialog/
+  Repository: git+https://bitbucket.org/atlassian/atlassian-frontend-mirror.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 133625
+  Tags: atlaskit, react, ui
+
+- @progress/kendo-react-dialogs (17.0.0) - React Dialogs provide modal and non-modal windows for showing additional information to the user. KendoReact Dialogs package
+  Link: https://www.npmjs.com/package/@progress/kendo-react-dialogs
+  Homepage: https://www.telerik.com/kendo-react-ui
+  Repository: git+https://github.com/telerik/kendo-react.git
+  Diperbarui: 2026-11-11
+  Download mingguan: 123530
+  Tags: Kendo UI, React, Progress, Dialogs, KendoReact, KendoReact Free, reactjs, UI, components, React component, free React component, window, Telerik
+
+- @cloudflare/component-modal (9.0.36) - Cloudflare Modal Component
+  Link: https://www.npmjs.com/package/@cloudflare/component-modal
+  Diperbarui: 2026-06-30
+  Download mingguan: 121146
+
+- @vibe/modal (4.0.7) - Vibe sub-package for modal components
+  Link: https://www.npmjs.com/package/@vibe/modal
+  Homepage: https://github.com/mondaycom/vibe#readme
+  Repository: git+https://github.com/mondaycom/vibe.git
+  Diperbarui: 2026-11-23
+  Download mingguan: 104414
+
+- @nextui-org/use-aria-modal-overlay (2.2.3) - A custom implementation of react aria modal overlay, this removes the prevent scroll
+  Link: https://www.npmjs.com/package/@nextui-org/use-aria-modal-overlay
+  Homepage: https://nextui.org
+  Repository: git+https://github.com/nextui-org/nextui.git
+  Diperbarui: 2024-12-10
+  Download mingguan: 96425
+  Tags: use-aria-modal-overlay
+
+- vue-final-modal (5.0.1) - The most powerful yet most light-weight modal library for Vue 3.
+  Link: https://www.npmjs.com/package/vue-final-modal
+  Homepage: https://vue-final-modal.org/
+  Repository: git+https://github.com/vue-final/vue-final-modal.git
+  Diperbarui: 2026-10-26
+  Download mingguan: 89104
+  Tags: vue, modal, dialog, popup
+
+- micromodal (0.7.0) - Tiny javascript library for creating accessible modal dialogs
+  Link: https://www.npmjs.com/package/micromodal
+  Repository: https://github.com/ghosh/micromodal
+  Diperbarui: 2026-06-03
+  Download mingguan: 84541
+  Tags: a11y, modal, accessible
+
+- react-responsive-modal (8.0.0) - A simple responsive and accessible react modal
+  Link: https://www.npmjs.com/package/react-responsive-modal
+  Homepage: https://react-responsive-modal.leopradel.com/
+  Repository: git+https://github.com/pradel/react-responsive-modal.git
+  Diperbarui: 2026-09-25
+  Download mingguan: 72774
+  Tags: flex, mobile, modal, react, responsive
+
+- @leafygreen-ui/modal (22.0.2) - LeafyGreen UI Kit Modal
+  Link: https://www.npmjs.com/package/@leafygreen-ui/modal
+  Homepage: https://github.com/mongodb/leafygreen-ui/tree/main/packages/modal
+  Repository: git+https://github.com/mongodb/leafygreen-ui.git
+  Diperbarui: 2026-10-02
+  Download mingguan: 59526
+
+- @schedule-x/event-modal (4.9.2) - Plugin for Schedule-X to show a modal when clicking on an event
+  Link: https://www.npmjs.com/package/@schedule-x/event-modal
+  Homepage: https://schedule-x.dev
+  Repository: https://github.com/schedule-x/schedule-x
+  Diperbarui: 2026-11-25
+  Download mingguan: 50276
+
+- @zendeskgarden/container-modal (2.0.0) - Containers relating to modal in the Garden Design System
+  Link: https://www.npmjs.com/package/@zendeskgarden/container-modal
+  Homepage: https://garden.zendesk.com/
+  Repository: https://github.com/zendeskgarden/react-containers
+  Diperbarui: 2026-04-28
+  Download mingguan: 47865
+  Tags: a11y, accessible, container, garden, headless, react, zendesk
+
+- mui-modal-provider (2.4.6) - [![codecov](https://codecov.io/gh/Quernest/mui-modal-provider/branch/master/graph/badge.svg?token=AL2WK480NF)](https://codecov.io/gh/Quernest/mui-modal-provider) [![package version](https://img.shields.io/npm/v/mui-modal-provider.svg?style=flat-square)](h
+  Link: https://www.npmjs.com/package/mui-modal-provider
+  Homepage: https://github.com/Quernest/mui-modal-provider#readme
+  Repository: https://github.com/Quernest/mui-modal-provider
+  Diperbarui: 2025-01-26
+  Download mingguan: 44798
+  Tags: context, context-api, context-api-react, react, reactjs, react-component, react-modal, react-hooks, react-typescript, react-modal-component, react-modal-dialog, react-material-ui, material-ui, material-ui-components, material-ui-react, modal, mui, hooks, typescript, dialog
+
+- @gluestack-ui/modal (0.1.41) - A universal headless modal component for React Native, Next.js & React
+  Link: https://www.npmjs.com/package/@gluestack-ui/modal
+  Homepage: https://github.com/gluestack/gluestack-ui/tree/main/packages/unstyled/modal#readme
+  Repository: git+https://github.com/gluestack/gluestack-ui.git
+  Diperbarui: 2025-03-11
+  Download mingguan: 43613
+  Tags: react, native, react-native, modal, gluestack-ui, universal, headless, typescript, component, android, ios, nextjs
+
+- @leafygreen-ui/marketing-modal (8.2.2) - leafyGreen UI Kit Marketing Modal
+  Link: https://www.npmjs.com/package/@leafygreen-ui/marketing-modal
+  Homepage: https://github.com/mongodb/leafygreen-ui/tree/main/packages/marketing-modal
+  Repository: git+https://github.com/mongodb/leafygreen-ui.git
+  Diperbarui: 2026-10-02
+  Download mingguan: 33490
+
+- react-modal-video (2.0.2) - Modal Video Viewer
+  Link: https://www.npmjs.com/package/react-modal-video
+  Homepage: https://github.com/appleple/react-modal-video#readme
+  Repository: git+https://github.com/appleple/react-modal-video.git
+  Diperbarui: 2024-05-21
+  Download mingguan: 28651
+
+- styled-react-modal (3.1.1) - A React modal built with styled-components.
+  Link: https://www.npmjs.com/package/styled-react-modal
+  Homepage: https://github.com/AlexanderRichey/styled-react-modal#readme
+  Repository: git+https://github.com/AlexanderRichey/styled-react-modal.git
+  Diperbarui: 2023-12-31
+  Download mingguan: 27355
+  Tags: react-modal, styled-components, modal, react
+
+- @lemonadejs/modal (5.8.4) - LemonadeJS modal is a JavaScript component to create floating modals.
+  Link: https://www.npmjs.com/package/@lemonadejs/modal
+  Diperbarui: 2026-10-30
+  Download mingguan: 22851
+  Tags: javascript modal, lemonadejs modal, js modal, modal js
+
+- @paperclipai/plugin-modal (2026.1117.0) - Modal sandbox provider plugin for Paperclip environments
+  Link: https://www.npmjs.com/package/@paperclipai/plugin-modal
+  Homepage: https://github.com/paperclipai/paperclip
+  Repository: git+https://github.com/paperclipai/paperclip.git
+  Diperbarui: 2026-11-18
+  Download mingguan: 20902
+  Tags: paperclip, plugin, sandbox, modal
+
+- ember-modal-dialog (5.0.0) - An ember-cli addon for implementing modal dialogs
+  Link: https://www.npmjs.com/package/ember-modal-dialog
+  Homepage: https://github.com/yapplabs/ember-modal-dialog#readme
+  Repository: git+https://github.com/yapplabs/ember-modal-dialog.git
+  Diperbarui: 2025-12-08
+  Download mingguan: 19064
+  Tags: ember-addon
+
+- @rhinestone/deposit-modal (0.21.0) - React modal for Rhinestone Deposits and withdrawals
+  Link: https://www.npmjs.com/package/@rhinestone/deposit-modal
+  Homepage: https://docs.rhinestone.dev/deposits/overview/widget/quickstart
+  Repository: git+https://github.com/rhinestonewtf/deposit-modal.git
+  Diperbarui: 2026-10-08
+  Download mingguan: 17815
+  Tags: rhinestone, deposit, modal, react, web3, viem, cross-chain
+
+- @spectrum-css/modal (7.2.0) - The Spectrum CSS modal component
+  Link: https://www.npmjs.com/package/@spectrum-css/modal
+  Homepage: https://opensource.adobe.com/spectrum-css/?path=/docs/components-modal--docs
+  Repository: git+https://github.com/adobe/spectrum-css.git
+  Diperbarui: 2025-09-15
+  Download mingguan: 16453
+  Tags: design-system, spectrum, spectrum-css, adobe, adobe-spectrum, component, css
+
+- @pinwheel/react-modal (4.0.3) - React package for Pinwheel modal
+  Link: https://www.npmjs.com/package/@pinwheel/react-modal
+  Homepage: https://github.com/underdog-tech/react-modal#readme
+  Repository: git+https://github.com/underdog-tech/react-modal.git
+  Diperbarui: 2026-07-22
+  Download mingguan: 15980
+
+- react-native-modalfy (3.7.4) - Modal citizen of React Native
+  Link: https://www.npmjs.com/package/react-native-modalfy
+  Homepage: https://colorfy-software.gitbook.io/react-native-modalfy
+  Repository: git+https://github.com/colorfy-software/react-native-modalfy.git
+  Diperbarui: 2026-10-14
+  Download mingguan: 13734
+  Tags: react, react native, react-native, modal, modals, mobile, ios, android
+
+- react-native-image-modal (3.0.14) - image full screen modal for react native
+  Link: https://www.npmjs.com/package/react-native-image-modal
+  Homepage: https://github.com/dev-yakuza/react-native-image-modal#readme
+  Repository: git+https://github.com/dev-yakuza/react-native-image-modal.git
+  Diperbarui: 2026-03-10
+  Download mingguan: 12089
+  Tags: react-native, react-component, react-native-component, react, ios, android, ui, image-box, image, gallery
+
+- ngx-smart-modal (14.1.0) - Smart modal handler to manage modals and data everywhere in Angular apps.
+  Link: https://www.npmjs.com/package/ngx-smart-modal
+  Homepage: https://github.com/maximelafarie/ngx-smart-modal
+  Repository: git+https://github.com/maximelafarie/ngx-smart-modal.git
+  Diperbarui: 2025-07-16
+  Download mingguan: 11524
+  Tags: ngx-smart-modal, ngxsm, nsm, ngx, smart, modal, typescript, angular
+
+- @types/styled-react-modal (3.1.0) - TypeScript definitions for styled-react-modal
+  Link: https://www.npmjs.com/package/@types/styled-react-modal
+  Homepage: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/styled-react-modal
+  Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+  Diperbarui: 2024-10-30
+  Download mingguan: 10858
+
+- @types/react-modal-image (2.6.4) - TypeScript definitions for react-modal-image
+  Link: https://www.npmjs.com/package/@types/react-modal-image
+  Homepage: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-modal-image
+  Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+  Diperbarui: 2024-12-27
+  Download mingguan: 10360
+
+- pcln-modal (6.2.9) - React component for modal
+  Link: https://www.npmjs.com/package/pcln-modal
+  Diperbarui: 2025-12-08
+  Download mingguan: 8952
+
+- @langchain/modal (0.1.7) - Modal Sandbox backend for deepagents
+  Link: https://www.npmjs.com/package/@langchain/modal
+  Homepage: https://github.com/langchain-ai/deepagentsjs#readme
+  Repository: git+https://github.com/langchain-ai/deepagentsjs.git
+  Diperbarui: 2026-09-09
+  Download mingguan: 7920
+  Tags: ai, agents, langgraph, langchain, typescript, llm, modal, sandbox
+
+- ez-modal-react (1.0.5) - a easy modal state manager for React.
+  Link: https://www.npmjs.com/package/ez-modal-react
+  Homepage: https://raotaohub.github.io/ez-modal-react-book/
+  Repository: git+https://github.com/raotaohub/ez-modal-react.git
+  Diperbarui: 2024-09-26
+  Download mingguan: 7688
+  Tags: react modal, modal store, modal manager, modal state manager
+
+- @semcore/modal (18.0.1) - Semrush Modal Component
+  Link: https://www.npmjs.com/package/@semcore/modal
+  Homepage: https://github.com/semrush/intergalactic#readme
+  Repository: git+https://github.com/semrush/intergalactic.git
+  Diperbarui: 2026-11-02
+  Download mingguan: 7519
+
+- svelte-simple-modal (2.0.0) - A small and simple modal for Svelte
+  Link: https://www.npmjs.com/package/svelte-simple-modal
+  Homepage: https://github.com/flekschas/svelte-simple-modal#readme
+  Repository: git+https://github.com/flekschas/svelte-simple-modal.git
+  Diperbarui: 2025-01-10
+  Download mingguan: 7484
+  Tags: svelte, modal, popup, dialog
+
+- @cleartrip/ct-design-modal (5.32.0) - Modal Component
+  Link: https://www.npmjs.com/package/@cleartrip/ct-design-modal
+  Diperbarui: 2026-11-16
+  Download mingguan: 6875
+
+- @entur/modal (2.1.3) - This package contains the different Modal components.
+  Link: https://www.npmjs.com/package/@entur/modal
+  Homepage: https://github.com/entur/design-system#readme
+  Repository: git+https://github.com/entur/design-system.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 6842
+
+- @types/react-aria-modal (5.0.0) - TypeScript definitions for react-aria-modal
+  Link: https://www.npmjs.com/package/@types/react-aria-modal
+  Homepage: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-aria-modal
+  Repository: https://github.com/DefinitelyTyped/DefinitelyTyped.git
+  Diperbarui: 2024-10-18
+  Download mingguan: 6484
+
+- @dhis2-ui/modal (10.22.0) - UI Modal
+  Link: https://www.npmjs.com/package/@dhis2-ui/modal
+  Homepage: https://github.com/dhis2/ui#readme
+  Repository: git+https://github.com/dhis2/ui.git
+  Diperbarui: 2026-11-24
+  Download mingguan: 5020
+
+- @fluid-topics/ftds-modal (2.2.62) - The design system modal component
+  Link: https://www.npmjs.com/package/@fluid-topics/ftds-modal
+  Repository: ssh://git@scm.mrs.antidot.net:2222/fluidtopics/ft-web-components.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 4971
+  Tags: Lit
+
+- jenesius-vue-modal (1.11.9) - The progressive and simple modal system for Vue.js v3
+  Link: https://www.npmjs.com/package/jenesius-vue-modal
+  Homepage: https://modal.jenesius.com
+  Repository: git+https://github.com/Jenesius/vue-modal.git
+  Diperbarui: 2024-07-17
+  Download mingguan: 4265
+  Tags: vue, vue3, modal, dialog
+
+- @exodus/post-restore-modal (1.3.1) - The post-restore-modal feature
+  Link: https://www.npmjs.com/package/@exodus/post-restore-modal
+  Homepage: https://github.com/ExodusMovement/exodus/tree/master/libs/features/post-restore-modal
+  Repository: git+https://github.com/ExodusMovement/exodus.git
+  Diperbarui: 2026-10-09
+  Download mingguan: 4249
+
+- @umbraco-ui/uui-modal (1.18.1) - Umbraco UI modal component
+  Link: https://www.npmjs.com/package/@umbraco-ui/uui-modal
+  Homepage: https://uui.umbraco.com/?path=/story/uui-modal
+  Repository: git+https://github.com/umbraco/Umbraco.UI.git
+  Diperbarui: 2026-06-23
+  Download mingguan: 4126
+  Tags: Umbraco, Custom elements, Web components, UI, Lit, Modal
+
+- @fluid-topics/ft-modal (2.2.62) - Modal for Design System V2
+  Link: https://www.npmjs.com/package/@fluid-topics/ft-modal
+  Repository: ssh://git@scm.mrs.antidot.net:2222/fluidtopics/ft-web-components.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 3868
+  Tags: Lit
+
+- @computesdk/modal (1.9.38) - Modal sandbox adapter for ComputeSDK. Run code in Modal sandboxes with optional GPU support.
+  Link: https://www.npmjs.com/package/@computesdk/modal
+  Homepage: https://github.com/computesdk/computesdk/tree/main/packages/modal#readme
+  Repository: git+https://github.com/computesdk/computesdk.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 3579
+  Tags: computesdk, modal, sandbox, code-execution, python, cloud, compute, serverless, provider, gpu
+
+- @dfds-ui/modal (3.0.3) - Modal components
+  Link: https://www.npmjs.com/package/@dfds-ui/modal
+  Diperbarui: 2026-11-09
+  Download mingguan: 3236
+
+- @ecl/modal (5.5.0) - ECL Modal
+  Link: https://www.npmjs.com/package/@ecl/modal
+  Homepage: https://github.com/ec-europa/europa-component-library
+  Repository: git+https://github.com/ec-europa/europa-component-library.git
+  Diperbarui: 2026-11-26
+  Download mingguan: 1774
+  Tags: ecl, europa-component-library, design-system, twig
+
+- @blockly/plugin-modal (13.5.0) - A Blockly plugin that creates a modal.
+  Link: https://www.npmjs.com/package/@blockly/plugin-modal
+  Homepage: https://github.com/RaspberryPiFoundation/blockly/tree/main/packages/plugins/modal#readme
+  Repository: git+https://github.com/RaspberryPiFoundation/blockly.git
+  Diperbarui: 2026-11-19
+  Download mingguan: 1113
+  Tags: blockly, blockly-plugin, modal
+
+- @lskjs/modal (2.9.0) - LSK ux subrepo: modal
+  Link: https://www.npmjs.com/package/@lskjs/modal
+  Homepage: https://github.com/lskjs/ux/tree/master#readme
+  Repository: git+https://github.com/lskjs/ux.git#master
+  Diperbarui: 2024-06-12
+  Download mingguan: 987
+
+- react-pure-modal (3.0.8) - React modal
+  Link: https://www.npmjs.com/package/react-pure-modal
+  Homepage: https://github.com/Memcrab/react-pure-modal#readme
+  Repository: git+https://github.com/Memcrab/react-pure-modal.git
+  Diperbarui: 2026-01-19
+  Download mingguan: 447
+  Tags: react, modal, dialog
+
+- billy-modal (0.3.14) - Modal client library for JavaScript
+  Link: https://www.npmjs.com/package/billy-modal
+  Homepage: https://modal.com/docs
+  Repository: git+https://github.com/modal-labs/libmodal.git
+  Diperbarui: 2025-07-18
+  Download mingguan: 398
+
+- @cloudflare/component-multistep-modal (6.0.43) - Multistep modal with a progress bar
+  Link: https://www.npmjs.com/package/@cloudflare/component-multistep-modal
+  Diperbarui: 2026-09-21
+  Download mingguan: 0
+
+- @leafygreen-ui/confirmation-modal (11.0.2) - leafyGreen UI Kit Confirmation Modal
+  Link: https://www.npmjs.com/package/@leafygreen-ui/confirmation-modal
+  Homepage: https://github.com/mongodb/leafygreen-ui/tree/main/packages/confirmation-modal
+  Repository: git+https://github.com/mongodb/leafygreen-ui.git
+  Diperbarui: 2026-10-02
+  Download mingguan: 0
+
+- @kouts/vue-modal (2.1.13) - A modal window component for Vue
+  Link: https://www.npmjs.com/package/@kouts/vue-modal
+  Homepage: https://github.com/kouts/vue-modal#readme
+  Repository: git+https://github.com/kouts/vue-modal.git
+  Diperbarui: 2025-11-02
+  Download mingguan: 0
+  Tags: vue, component, modal, popup
+
+- @mastra/modal (0.7.5) - Modal cloud sandbox provider for Mastra workspaces
+  Link: https://www.npmjs.com/package/@mastra/modal
+  Homepage: https://mastra.ai
+  Repository: git+https://github.com/mastra-ai/mastra.git
+  Diperbarui: 2026-11-25
+  Download mingguan: 0
+
+- @near-wallet-selector/modal-ui (10.1.4) - Modal UI package for NEAR wallet Selector
+  Link: https://www.npmjs.com/package/@near-wallet-selector/modal-ui
+  Homepage: https://github.com/near/wallet-selector/tree/main/packages/modal-ui
+  Repository: git+https://github.com/near/wallet-selector.git
+  Diperbarui: 2025-12-04
+  Download mingguan: 0
+  Tags: near, blockchain, wallets, dapps, near-protocol, near-blockchain, wallet selector
+
+- @kyper/modal (2.4.0) - Package of modal components
+  Link: https://www.npmjs.com/package/@kyper/modal
+  Repository: git@gitlab.mx.com:mx/kyper-react.git
+  Diperbarui: 2026-02-04
+  Download mingguan: 0
+
+- @gemeente-denhaag/modal (3.2.0) - The Modal component
+  Link: https://www.npmjs.com/package/@gemeente-denhaag/modal
+  Homepage: https://github.com/nl-design-system/denhaag#readme
+  Repository: https://github.com/nl-design-system/denhaag.git
+  Diperbarui: 2026-10-05
+  Download mingguan: 0
+
+- @gridui/modal (3.1.1) - GridUI React modal
+  Link: https://www.npmjs.com/package/@gridui/modal
+  Diperbarui: 2026-11-25
+  Download mingguan: 0
+
+- @mekari/pixel3-modal (0.0.30) - Modal component for mekari pixel 3
+  Link: https://www.npmjs.com/package/@mekari/pixel3-modal
+  Diperbarui: 2026-10-13
+  Download mingguan: 0
+
+- @sps-woodland/modal (8.56.23) - SPS Woodland Design System modal component
+  Link: https://www.npmjs.com/package/@sps-woodland/modal
+  Homepage: https://github.com/SPSCommerce/woodland/tree/master/packages/@sps-woodland/modal#readme
+  Repository: git+https://github.com/SPSCommerce/woodland.git#main
+  Diperbarui: 2026-11-03
+  Download mingguan: 0
+
+- @tickernelz/wardmote-plugin-modal (2026.1128.1) - Modal sandbox provider plugin for Wardmote environments
+  Link: https://www.npmjs.com/package/@tickernelz/wardmote-plugin-modal
+  Homepage: https://github.com/tickernelz/wardmote
+  Repository: git+https://github.com/tickernelz/wardmote.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 0
+  Tags: wardmote, plugin, sandbox, modal
+
+- @alfalab/core-components-modal (11.0.23) - Modal component
+  Link: https://www.npmjs.com/package/@alfalab/core-components-modal
+  Diperbarui: 2026-11-23
+  Download mingguan: 0
+
+- @justeattakeaway/pie-modal (1.27.19) - PIE design system modal built using web components
+  Link: https://www.npmjs.com/package/@justeattakeaway/pie-modal
+  Homepage: https://webc.pie.design/?path=/docs/components-modal--overview
+  Repository: git+https://github.com/justeattakeaway/pie.git
+  Diperbarui: 2026-11-27
+  Download mingguan: 0
+
+- @superkoders/modal (2.2.0) - Fancybox like modal
+  Link: https://www.npmjs.com/package/@superkoders/modal
+  Homepage: https://bitbucket.org/superkoders/sk-modal#readme
+  Repository: git+ssh://git@bitbucket.org/superkoders/sk-modal.git
+  Diperbarui: 2025-09-12
+  Download mingguan: 0
+  Tags: modal, popup
+

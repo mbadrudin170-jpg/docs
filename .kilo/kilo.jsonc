@@ -15,21 +15,20 @@
     "enabled": true,
     "maxAgeDays": 7,
   },
-  "indexing": {
-    "searchMinScore": 0.2,
-    "searchMaxResults": 100,
-    "embeddingBatchSize": 100,
-  },
+  // "indexing": {
+    // "searchMinScore": 0.2,
+    // "searchMaxResults": 100,
+    // "embeddingBatchSize": 100,
+  // },
   "experimental": {
     "batch_tool": true,
     "continue_loop_on_deny": true,
   },
   "remote_control": true,
-    "agent": {
+  "agent": {
     "code": {
       "model": "kilo/reflection/beam-free",
-      "variant": "max"
-    }
+      "variant": "max",
+    },
   },
-
 }
