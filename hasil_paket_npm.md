@@ -1661,3 +1661,548 @@ Total hasil: 50
   Download mingguan: 0
   Tags: progress
 
+# progressing
+Mencari paket npm: progressing
+Sumber: https://www.npmjs.com/search?page=0&q=progressing&sortBy=downloads_weekly
+Halaman: 0
+Per halaman: 100
+Urutan: download
+Total hasil: 74
+
+- @heroui/use-image (2.1.14) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@heroui/use-image
+  Homepage: https://heroui.com
+  Repository: git+https://github.com/heroui-inc/heroui.git
+  Diperbarui: 2026-01-29
+  Download mingguan: 301951
+  Tags: use-image
+
+- schema-stream (4.2.0) - Progressively parse streamed JSON into typed, schema-shaped snapshots
+  Link: https://www.npmjs.com/package/schema-stream
+  Homepage: https://schema.stream
+  Repository: git+https://github.com/hack-dance/schema-stream.git
+  Diperbarui: 2026-07-12
+  Download mingguan: 105469
+  Tags: ai, json, llm, streaming, structured-output, web-streams, zod
+
+- @nextui-org/use-image (2.1.2) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@nextui-org/use-image
+  Homepage: https://nextui.org
+  Repository: git+https://github.com/nextui-org/nextui.git
+  Diperbarui: 2025-01-05
+  Download mingguan: 90981
+  Tags: use-image
+
+- overcrank (0.4.2) - Render any web page to video, faster than real-time
+  Link: https://www.npmjs.com/package/overcrank
+  Homepage: https://github.com/upspawn/overcrank
+  Repository: git+https://github.com/upspawn/overcrank.git
+  Diperbarui: 2026-04-09
+  Download mingguan: 6801
+  Tags: video, rendering, playwright, puppeteer, cdp, ffmpeg, screenshot, animation, web-to-video, overcranking
+
+- @xsolla/xui-progress-bar (0.238.0) - A cross-platform React linear progress bar with optional label, status icon, helper text, and error state. <!-- BEGIN:xui-mcp-instructions:progress-bar --> A visual indicator that communicates how far along a process is. Displays a filled track proportion
+  Link: https://www.npmjs.com/package/@xsolla/xui-progress-bar
+  Diperbarui: 2026-11-25
+  Download mingguan: 4566
+
+- @xsolla/xui-progress-line (0.238.0) - A cross-platform React linear progress bar component for displaying completion status horizontally. <!-- BEGIN:xui-mcp-instructions:progress-line --> A thin, full-width track that communicates progress or a semantic state through fill and colour alone. Un
+  Link: https://www.npmjs.com/package/@xsolla/xui-progress-line
+  Diperbarui: 2026-11-25
+  Download mingguan: 3986
+
+- @agentscope-ai/chat (1.1.72) - a free and open-source chat framework for building excellent LLM-powered chat experiences
+  Link: https://www.npmjs.com/package/@agentscope-ai/chat
+  Diperbarui: 2026-08-24
+  Download mingguan: 3420
+
+- create-validator-ts (6.0.1) - Create JSON Schema validator from TypeScript.
+  Link: https://www.npmjs.com/package/create-validator-ts
+  Homepage: https://github.com/azu/create-validator-ts
+  Repository: git+https://github.com/azu/create-validator-ts.git
+  Diperbarui: 2025-07-03
+  Download mingguan: 2138
+  Tags: typescript, json-schema, validator, runtime, check
+
+- dsh-maoying (0.1.40) - 毛颖 — DSH 网文创作辅助插件：主编 + 五帮手编排（大纲/写手/审校/设定/考据），novel/ 结构化文件为数据库
+  Link: https://www.npmjs.com/package/dsh-maoying
+  Homepage: https://github.com/lifangjin/dsh-maoying#readme
+  Repository: git+https://github.com/lifangjin/dsh-maoying.git
+  Diperbarui: 2026-11-20
+  Download mingguan: 963
+  Tags: dsh, deepseek-harness, novel-writing, web-novel, orchestrator
+
+- ds-dot (0.5.1) - Dorothy (dot): an always-on coordinator for DeepSeek Harness. Talk to Dorothy in her dedicated panel to manage workspaces, dispatch and verify tasks across sessions, handle routine approvals and questions, and get concise reports.
+  Link: https://www.npmjs.com/package/ds-dot
+  Homepage: https://klarkxy.github.io/ds-dot/
+  Repository: git+https://github.com/klarkxy/ds-dot.git
+  Diperbarui: 2026-11-28
+  Download mingguan: 942
+  Tags: dsh, dsh-plugin, dsh-plugins, deepseek-harness, deepseek-harness-plugin, coordinator, agent-orchestration, session-manager, task-board
+
+- functional-promises (3.0.0-rc.1) - Fluent Functional-Composition & Pipelining API - Built with Promises. See Docs: https://fpromises.io/
+  Link: https://www.npmjs.com/package/functional-promises
+  Homepage: https://fpromises.io/
+  Repository: git+https://github.com/functional-promises/functional-promises.git
+  Diperbarui: 2026-03-24
+  Download mingguan: 902
+
+- dsh-coding (0.1.1-rc4) - DSH 编程智能体插件，工程化任务编排机制，Codex 五段式契约层层推进，默认三个子代理跟随主代理当前模型（auto），可分别指定 planner/implement/verify 的模型，确保任务交付质量和 Token 价值最大化。DSH programming intelligent agent plugin, engineering task orchestration mechanism, Codex five-stage contract progressing layer by layer;
+  Link: https://www.npmjs.com/package/dsh-coding
+  Homepage: https://github.com/ygzhang-lab/dsh-coding#readme
+  Repository: git+https://github.com/ygzhang-lab/dsh-coding.git
+  Diperbarui: 2026-11-25
+  Download mingguan: 893
+  Tags: deepseek-harness, dsh, dsh-plugin, dsh-preset, dsh-coding, coding-agent
+
+- @hanzo/cd (0.1.2) - Hanzo GitOps — a presentational, data-prop-driven React surface for a full CD/GitOps console: an applications list, an app detail shell, a health/sync color-coded resource-tree topology (reusing @hanzo/canvas's deterministic layout), resource node info (l
+  Link: https://www.npmjs.com/package/@hanzo/cd
+  Homepage: https://github.com/hanzoai/ui#readme
+  Repository: git+https://github.com/hanzoai/ui.git
+  Diperbarui: 2026-08-24
+  Download mingguan: 737
+  Tags: gitops, cd, continuous-delivery, argocd, kubernetes, resource-tree, health, sync, diff, hanzo, hanzo-ai, hanzoai, react
+
+- effect-rstest (1.0.0) - Effect test helpers for Rstest
+  Link: https://www.npmjs.com/package/effect-rstest
+  Homepage: https://github.com/Nsttt/effect-rstest#readme
+  Repository: git+https://github.com/Nsttt/effect-rstest.git
+  Diperbarui: 2026-11-14
+  Download mingguan: 286
+  Tags: effect, rstest, testing, typescript
+
+- @semantic-ui/utils (0.18.0) - Utility functions for arrays, objects, strings, type checking and more
+  Link: https://www.npmjs.com/package/@semantic-ui/utils
+  Homepage: https://next.semantic-ui.com
+  Diperbarui: 2026-11-05
+  Download mingguan: 284
+
+- anbaric-cli (1.85.0) - The Anbaric platform CLI: deploy and operate state-machine apps on Anbaric Cloud
+  Link: https://www.npmjs.com/package/anbaric-cli
+  Diperbarui: 2026-11-16
+  Download mingguan: 190
+
+- bossmode (0.29.1) - Discord-style AI team chat room
+  Link: https://www.npmjs.com/package/bossmode
+  Homepage: https://github.com/AzzzGoodFish/bossmode#readme
+  Repository: git+https://github.com/AzzzGoodFish/bossmode.git
+  Diperbarui: 2026-09-24
+  Download mingguan: 149
+  Tags: ai, agent, team, chat, bossmode
+
+- @jcendal/opencode-digital-pet (0.20.0) - An OpenCode virtual-pet plugin with /digital-pet-spawn, /digital-pet-freeze, /digital-pet-unfreeze, /digital-pet-set, /digital-pet-dex, and /digital-pet-history commands.
+  Link: https://www.npmjs.com/package/@jcendal/opencode-digital-pet
+  Homepage: https://github.com/jcendal/digital-pet#readme
+  Repository: git+https://github.com/jcendal/digital-pet.git
+  Diperbarui: 2026-11-06
+  Download mingguan: 121
+  Tags: opencode, plugin, virtual-pet, digital-pet, tui, digimon, game, games, entertainment, vpet
+
+- @sanity/workflow-mcp (0.38.0) - Typed Workflows operations that agent hosts wrap as tools: operate running workflow instances and author new definitions.
+  Link: https://www.npmjs.com/package/@sanity/workflow-mcp
+  Homepage: https://github.com/sanity-io/workflows/tree/main/packages/workflow-mcp#readme
+  Repository: git+https://github.com/sanity-io/workflows.git
+  Diperbarui: 2026-11-10
+  Download mingguan: 110
+  Tags: agent, groq, sanity, sanity-io, workflow, workflows
+
+- argocd-axi (0.1.16) - Agent-ergonomic Argo CD CLI with opt-in writes - AXI-compliant argocd wrapper with token-efficient TOON output
+  Link: https://www.npmjs.com/package/argocd-axi
+  Homepage: https://github.com/Dematom1/argocd-axi#readme
+  Repository: git+https://github.com/Dematom1/argocd-axi.git
+  Diperbarui: 2026-11-15
+  Download mingguan: 102
+  Tags: argocd, argo-cd, gitops, cli, agent, axi, toon
+
+- @pi-unipi/watchdog (3.0.3) - Jev watchdog for long-running tool calls and background tasks — judges stuck work via TypeSafe System One and kills or warns
+  Link: https://www.npmjs.com/package/@pi-unipi/watchdog
+  Homepage: https://github.com/Neuron-Mr-White/unipi#readme
+  Repository: git+https://github.com/Neuron-Mr-White/unipi.git
+  Diperbarui: 2026-11-04
+  Download mingguan: 102
+  Tags: pi-package, pi-extension, pi-coding-agent, unipi, watchdog, jev, timeout
+
+- @aztec/l1-contracts (0.76.4) - Aztec contracts for the Ethereum mainnet and testnets
+  Link: https://www.npmjs.com/package/@aztec/l1-contracts
+  Diperbarui: 2025-02-16
+  Download mingguan: 94
+
+- pi-muselinn-harness (0.9.23) - Kimi Code-style agent orchestration harness for Pi coding agent — Swarm (concurrent subagents + braille TUI), Goal (lifecycle + budget + queue), Plan (plan mode + tool restrictions), Permission (18-level policy chain: auto/yolo/manual), Task (background +
+  Link: https://www.npmjs.com/package/pi-muselinn-harness
+  Homepage: https://github.com/MuseLinn/pi-muselinn-harness#readme
+  Repository: git+https://github.com/MuseLinn/pi-muselinn-harness.git
+  Diperbarui: 2026-11-03
+  Download mingguan: 93
+  Tags: pi-package, pi-extension, pi, swarm, goal, plan, permission, hooks, subagent, agent, concurrent, batch, parallel, orchestration, kimi-code, auto-mode, yolo-mode, braille, tui, lifecycle
+
+- @jahia/agentic (0.10.1) - A CLI to bootstrap an agentic harness for Jahia
+  Link: https://www.npmjs.com/package/@jahia/agentic
+  Repository: git+https://github.com/Jahia/agentic.git
+  Diperbarui: 2026-11-16
+  Download mingguan: 93
+
+- @vhsys-ui/use-image (0.0.64) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@vhsys-ui/use-image
+  Homepage: https://vhsys.com.br
+  Repository: git@git.vhsys.com.br:front/frontend-core.git
+  Diperbarui: 2024-08-28
+  Download mingguan: 87
+  Tags: use-image
+
+- openshifter (0.2.0) - OpenShift-specific views for Lens: cluster operators, routes, projects, SCCs, machines, builds, image streams and OLM operators.
+  Link: https://www.npmjs.com/package/openshifter
+  Diperbarui: 2026-11-13
+  Download mingguan: 83
+  Tags: lens-extension
+
+- @yishan-io/pi-task (0.3.12) - Pi tools and workflow skills for SQLite-backed Local Tasks.
+  Link: https://www.npmjs.com/package/@yishan-io/pi-task
+  Homepage: https://github.com/yishan-io/yishan-mono#readme
+  Repository: git+https://github.com/yishan-io/yishan-mono.git
+  Diperbarui: 2026-11-15
+  Download mingguan: 82
+  Tags: pi-package, local-task, sqlite
+
+- claude-symphony (1.2.0) - One command. Production-grade software. From idea to deployment, automatically.
+  Link: https://www.npmjs.com/package/claude-symphony
+  Homepage: https://github.com/znehraks/claude-symphony#readme
+  Repository: git+https://github.com/znehraks/claude-symphony.git
+  Diperbarui: 2026-02-03
+  Download mingguan: 71
+  Tags: ai, auto-pilot, pipeline, claude, claude-code, code-generation, development-automation, orchestration, production, symphony
+
+- @oas-tools/oas-telemetry (0.8.0) - Automatically collects and stores telemetry data in memory using OpenTelemetry. Just import the Express middleware to access it through the built-in REST API or web UI—no extra setup required.
+  Link: https://www.npmjs.com/package/@oas-tools/oas-telemetry
+  Diperbarui: 2026-09-22
+  Download mingguan: 65
+
+- net.dreditor.progressing.handling (0.1.11) - The beta for DREditor. A tool to create death game style projects without having to code.
+  Link: https://www.npmjs.com/package/net.dreditor.progressing.handling
+  Homepage: https://github.com/CertifiedSharp/DREditor#readme
+  Repository: git+https://github.com/CertifiedSharp/DREditor.git
+  Diperbarui: 2026-11-09
+  Download mingguan: 62
+  Tags: editor, tool, dreditor
+
+- ououoyou (2.0.3) - Exercism exercises in Javascript
+  Link: https://www.npmjs.com/package/ououoyou
+  Homepage: https://github.com/niuhaolai/ououoyou
+  Repository: git+https://github.com/niuhaolai/ououoyou.git
+  Diperbarui: 2024-03-22
+  Download mingguan: 58
+
+- woshinidada (2.1.7) - Exercism exercises in Javascript
+  Link: https://www.npmjs.com/package/woshinidada
+  Homepage: https://github.com/niuhaolai/woshinidada
+  Repository: git+https://github.com/niuhaolai/woshinidada.git
+  Diperbarui: 2024-03-22
+  Download mingguan: 57
+
+- cc-discipline (2.16.1) - Discipline framework for Claude Code — rules, hooks, and agents that keep AI on track
+  Link: https://www.npmjs.com/package/cc-discipline
+  Homepage: https://github.com/TechHU-GS/cc-discipline#readme
+  Repository: git+https://github.com/TechHU-GS/cc-discipline.git
+  Diperbarui: 2026-09-27
+  Download mingguan: 55
+  Tags: claude, claude-code, ai-discipline, hooks, rules, agents, code-quality, developer-tools
+
+- scratch-box (0.0.15) - Web component wrapper around custom animated checkbox (from codepen)
+  Link: https://www.npmjs.com/package/scratch-box
+  Homepage: https://github.com/bahrus/scratch-box#readme
+  Repository: git+https://github.com/bahrus/scratch-box.git
+  Diperbarui: 2026-08-11
+  Download mingguan: 52
+
+- @permaweb/aos (2.0.16) - <picture>   <source media="(prefers-color-scheme: dark)" srcset="./logos/aOS_darkmode.svg">   <source media="(prefers-color-scheme: light)" srcset="./logos/aOS.svg">   <img alt="logo"> </picture>
+  Link: https://www.npmjs.com/package/@permaweb/aos
+  Homepage: https://github.com/permaweb/aos#readme
+  Repository: git+https://github.com/permaweb/aos.git
+  Diperbarui: 2026-06-24
+  Download mingguan: 47
+
+- opencode-agents-watcher (0.2.1) - OpenCode TUI plugin - watch sub-agent status and recovery in the sidebar
+  Link: https://www.npmjs.com/package/opencode-agents-watcher
+  Homepage: https://github.com/RainingDaemons/opencode-agents-watcher
+  Repository: git+https://github.com/RainingDaemons/opencode-agents-watcher.git
+  Diperbarui: 2026-11-17
+  Download mingguan: 38
+  Tags: opencode, opencode-plugin, tui, subagent, sidebar
+
+- @vx-oss/heroui-v2-use-image (2.2.0-beta.1) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@vx-oss/heroui-v2-use-image
+  Homepage: https://vezham.com
+  Repository: git+https://github.com/vezham/heroui-v2.git
+  Diperbarui: 2026-04-08
+  Download mingguan: 36
+  Tags: use-image
+
+- @crewhaus/tool-flow (0.8.3) - Deterministic control-flow tools: branching, decision tables, error classification, deadlines, consensus, stall detection, rule scoring, record routing and sequence planning
+  Link: https://www.npmjs.com/package/@crewhaus/tool-flow
+  Homepage: https://github.com/crewhaus/factory/tree/main/packages/tool-flow#readme
+  Repository: git+https://github.com/crewhaus/factory.git
+  Diperbarui: 2026-11-18
+  Download mingguan: 34
+
+- @cephalization/phoenix-insight (1.3.0) - A CLI for Arize AI Phoenix data analysis with AI agents
+  Link: https://www.npmjs.com/package/@cephalization/phoenix-insight
+  Homepage: https://github.com/cephalization/phoenix-insight/tree/main/packages/cli#readme
+  Repository: git+https://github.com/cephalization/phoenix-insight.git
+  Diperbarui: 2026-01-23
+  Download mingguan: 31
+  Tags: phoenix, cli, insight, arize, llmops, ai
+
+- @stilero/bankan (1.3.1) - Run AI coding agents like a Kanban board. Plan, implement, review and ship code using parallel AI agents across your local repositories.
+  Link: https://www.npmjs.com/package/@stilero/bankan
+  Homepage: https://github.com/stilero/bankan#readme
+  Repository: git+https://github.com/stilero/bankan.git
+  Diperbarui: 2026-09-20
+  Download mingguan: 31
+  Tags: ai, ai-agents, coding-agents, ai-development, developer-tools, kanban, agile, cli, automation, developer-workflow, agents, dashboard, orchestration
+
+- @ryuziii/discord-rpc (1.0.1-rc.1) - A modern, type-safe, and extensible Discord Rich Presence (RPC) library for Node.js and TypeScript. Includes activity templates, progress helpers, animation, multi-client, and more.
+  Link: https://www.npmjs.com/package/@ryuziii/discord-rpc
+  Homepage: https://github.com/ryuzii/discord-rpc#readme
+  Repository: git+https://github.com/ryuzii/discord-rpc.git
+  Diperbarui: 2025-07-07
+  Download mingguan: 25
+  Tags: discord, rpc, rich presence, typescript, nodejs, activity, presence, gaming, automation
+
+- flamefront (0.1.10) - Typed centralized route manifests for Octane.
+  Link: https://www.npmjs.com/package/flamefront
+  Homepage: https://github.com/aleclarson/flamefront#readme
+  Repository: git+https://github.com/aleclarson/flamefront.git
+  Diperbarui: 2026-11-06
+  Download mingguan: 24
+
+- @crewhaus/tool-approvals (0.8.3) - Deterministic approval inspection: what is parked waiting for a human, what has been asked before, and the permission rules that would stop the asking
+  Link: https://www.npmjs.com/package/@crewhaus/tool-approvals
+  Homepage: https://github.com/crewhaus/factory/tree/main/packages/tool-approvals#readme
+  Repository: git+https://github.com/crewhaus/factory.git
+  Diperbarui: 2026-11-18
+  Download mingguan: 23
+
+- @openboard/start (1.0.40) - A unified board to orchestrate AI agents that plan, code, review, and test.
+  Link: https://www.npmjs.com/package/@openboard/start
+  Diperbarui: 2026-03-14
+  Download mingguan: 23
+
+- @m0xoo/openboard (1.0.20) - This is a work on progress, contribuations are welcome.
+  Link: https://www.npmjs.com/package/@m0xoo/openboard
+  Diperbarui: 2026-03-12
+  Download mingguan: 23
+
+- pi-session-todo (0.1.3) - Session-local live todo checklists for the Pi coding agent
+  Link: https://www.npmjs.com/package/pi-session-todo
+  Homepage: https://github.com/kungfusaini/pi-session-todo#readme
+  Repository: git+https://github.com/kungfusaini/pi-session-todo.git
+  Diperbarui: 2026-07-21
+  Download mingguan: 23
+  Tags: pi-package, pi, todo, checklist, coding-agent, terminal
+
+- @event-driven-platform/use-case-executor (0.1.3) - Durable UseCase invocation executor for the event-driven platform.
+  Link: https://www.npmjs.com/package/@event-driven-platform/use-case-executor
+  Homepage: https://github.com/sanshan/event-driven-platform#readme
+  Repository: git+https://github.com/sanshan/event-driven-platform.git
+  Diperbarui: 2026-09-12
+  Download mingguan: 21
+
+- @lenardangeloolajay/len-toolkit (1.2.0) - Len's personal GPT-to-Antigravity workflow: organized specs, explicit approval, safe startup, verified phase commits, and bounded recovery.
+  Link: https://www.npmjs.com/package/@lenardangeloolajay/len-toolkit
+  Diperbarui: 2026-09-21
+  Download mingguan: 21
+  Tags: antigravity, ai-agent, vibe-coding, skills, ponytail, claude-council, scaffold, cli
+
+- @bazariodev/caliper (1.0.1) - WebRTC statistics, call quality, diagnostic dumps, and audio and video measurements.
+  Link: https://www.npmjs.com/package/@bazariodev/caliper
+  Homepage: https://github.com/Bazariodev/bazario-labs/tree/main/packages/caliper#readme
+  Repository: git+https://github.com/Bazariodev/bazario-labs.git
+  Diperbarui: 2026-10-30
+  Download mingguan: 20
+  Tags: webrtc, statistics, call-quality, diagnostics, audio, video
+
+- @sbugallo/pokecode (0.3.1) - A Pokémon-inspired virtual companion plugin for OpenCode.
+  Link: https://www.npmjs.com/package/@sbugallo/pokecode
+  Homepage: https://github.com/sbugallo/pokecode#readme
+  Repository: git+https://github.com/sbugallo/pokecode.git
+  Diperbarui: 2026-10-22
+  Download mingguan: 16
+
+- @jala-banyu/use-image (1.1.0) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@jala-banyu/use-image
+  Homepage: http://#
+  Repository: git+https://github.com/Atnic/banyu.git
+  Diperbarui: 2024-03-05
+  Download mingguan: 15
+  Tags: use-image
+
+- @opencentra-ai/chat (1.1.52) - a free and open-source chat framework for building excellent LLM-powered chat experiences
+  Link: https://www.npmjs.com/package/@opencentra-ai/chat
+  Diperbarui: 2026-03-15
+  Download mingguan: 15
+
+- @varpulis/agent-runtime (0.4.0) - Real-time behavioral guardrails for AI agents. Detect retry storms, circular reasoning, budget overruns, and failure spirals — as they happen.
+  Link: https://www.npmjs.com/package/@varpulis/agent-runtime
+  Homepage: https://github.com/varpulis/varpulis-agent-runtime
+  Repository: git+https://github.com/varpulis/varpulis-agent-runtime.git
+  Diperbarui: 2026-03-22
+  Download mingguan: 15
+  Tags: ai, agent, guardrails, monitoring, langchain, mcp, openai, behavioral-patterns, wasm, rust
+
+- @olaoluwanhs/tourney (1.0.6) - This is a library that is used for managing tournaments
+  Link: https://www.npmjs.com/package/@olaoluwanhs/tourney
+  Homepage: https://github.com/olaoluwanhs/Tourney#readme
+  Repository: git+https://github.com/olaoluwanhs/Tourney.git
+  Diperbarui: 2026-08-27
+  Download mingguan: 13
+  Tags: Tournament Management, Tournaments, Games, Draws, WASM, WebAssembly
+
+- progressive-value (1.0.11) - Library for values that progress over time, for animation or other progressively changing values.
+  Link: https://www.npmjs.com/package/progressive-value
+  Homepage: https://jacklehamster.github.io/progressive-value/
+  Repository: git+ssh://git@github.com/jacklehamster/progressive-value.git
+  Diperbarui: 2024-06-08
+  Download mingguan: 13
+  Tags: bun, bunjs, typescript, template, npm, np, publish, git
+
+- ccverdict (0.4.2) - ccverdict: a small Claude Code status line that says when to continue, slow down, or stop.
+  Link: https://www.npmjs.com/package/ccverdict
+  Homepage: https://github.com/softcane/ccverdict#readme
+  Repository: git+https://github.com/softcane/ccverdict.git
+  Diperbarui: 2026-06-12
+  Download mingguan: 13
+  Tags: behavior-gauge, verdict, claude-code, claude, statusline, litellm, cli
+
+- algoframe (5.2.3) - A TypeScript comprehensive and modulated libary for doing algebraic animation with requestAnimatioFrame natively, even with Bezier and Sequences
+  Link: https://www.npmjs.com/package/algoframe
+  Homepage: https://github.com/acalasanzs/AlgoFrame#readme
+  Repository: git+https://github.com/acalasanzs/AlgoFrame.git
+  Diperbarui: 2024-02-06
+  Download mingguan: 13
+  Tags: Bezier, requestAnimationFrame, callback, TypeScript, Sequence
+
+- @flexi-ui/use-image (2.0.3) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@flexi-ui/use-image
+  Homepage: https://github.com/awalsolution
+  Repository: git+https://github.com/flexi-ui/flexi-ui.git
+  Diperbarui: 2026-04-19
+  Download mingguan: 12
+  Tags: use-image
+
+- com.echo.melodyquest (1.1.1) - Daily Mission & Check-in event module for Echo games. Players complete missions to earn Sound Waves that fill stage chests, progressing toward a Grand Prize. Supports duration and weekly-schedule modes, auto/manual start, pluggable mission-type evaluators
+  Link: https://www.npmjs.com/package/com.echo.melodyquest
+  Diperbarui: 2026-09-08
+  Download mingguan: 11
+  Tags: melodyquest, mission, event, echo
+
+- @morui/use-image (2.1.0) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@morui/use-image
+  Homepage: https://morphism.xyz
+  Repository: git+https://github.com/dannyfi/morui.git
+  Diperbarui: 2024-01-12
+  Download mingguan: 10
+  Tags: use-image
+
+- image-duplicate-remover (0.5.0) - Remove duplicate images from the two given directories recursively
+  Link: https://www.npmjs.com/package/image-duplicate-remover
+  Homepage: https://github.com/paazmaya/image-duplicate-remover
+  Repository: git+ssh://git@github.com/paazmaya/image-duplicate-remover.git
+  Diperbarui: 2024-12-21
+  Download mingguan: 10
+  Tags: image, files, dublicate, reduce, remove, organize
+
+- @cogstream/surfaces (0.1.0) - Framework-neutral surface contracts for CogStream.
+  Link: https://www.npmjs.com/package/@cogstream/surfaces
+  Diperbarui: 2026-05-05
+  Download mingguan: 9
+
+- jsigma (0.0.5) - A barebones javascript code formatter and linter
+  Link: https://www.npmjs.com/package/jsigma
+  Diperbarui: 2024-07-11
+  Download mingguan: 8
+
+- @vezham/use-image (0.1.7) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@vezham/use-image
+  Homepage: https://vezham.com
+  Repository: git+https://github.com/vezham/heroui.git
+  Diperbarui: 2025-02-26
+  Download mingguan: 7
+  Tags: use-image
+
+- @fluidui-org/use-image (2.1.7) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@fluidui-org/use-image
+  Homepage: https://fluidui.com
+  Repository: git+https://github.com/fluidui-inc/fluidui.git
+  Diperbarui: 2025-03-19
+  Download mingguan: 7
+  Tags: use-image
+
+- @sytechui/use-image (2.1.14) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@sytechui/use-image
+  Homepage: https://heroui.com
+  Repository: git+https://github.com/heroui-inc/heroui.git
+  Diperbarui: 2026-07-12
+  Download mingguan: 7
+  Tags: use-image
+
+- sequence-heap (0.0.9) - A non-tree heap implementation using sorted linked lists. Has typescript support.
+  Link: https://www.npmjs.com/package/sequence-heap
+  Homepage: https://codeberg.org/MegaJ/sequence-heap.js
+  Repository: git+https://codeberg.org/MegaJ/sequence-heap.js.git
+  Diperbarui: 2024-08-04
+  Download mingguan: 7
+  Tags: heap, data, structures, algorthms, priority, queue
+
+- @banyu/use-image (1.0.3) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@banyu/use-image
+  Homepage: http://#
+  Repository: git+https://github.com/Atnic/banyu.git
+  Diperbarui: 2024-02-13
+  Download mingguan: 6
+  Tags: use-image
+
+- @vx-oss/use-image (0.1.8) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@vx-oss/use-image
+  Homepage: https://vezham.com
+  Repository: git+https://github.com/vezham/heroui.git
+  Diperbarui: 2025-09-01
+  Download mingguan: 6
+  Tags: use-image
+
+- zerocracy-mcp-server (0.0.5) - MCP Server for Zerocracy
+  Link: https://www.npmjs.com/package/zerocracy-mcp-server
+  Homepage: https://github.com/zerocracy/zerocracy-mcp-server
+  Repository: git+https://github.com/zerocracy/zerocracy-mcp-server.git
+  Diperbarui: 2025-05-01
+  Download mingguan: 6
+  Tags: mcp, zerocracy, ai
+
+- pilotage (0.0.1) - Help your software projects with SDD which you need
+  Link: https://www.npmjs.com/package/pilotage
+  Diperbarui: 2025-09-30
+  Download mingguan: 3
+  Tags: SDD, SPEC DRIVEN DEVELOPMENT, engineering, development, ai, prd, workflow
+
+- @v0xoss/use-image (0.0.9) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@v0xoss/use-image
+  Homepage: https://vezham.com
+  Repository: git+https://github.com/vezham/heroui.git
+  Diperbarui: 2025-07-26
+  Download mingguan: 0
+  Tags: use-image
+
+- @magitch/use-image (2.1.16) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@magitch/use-image
+  Homepage: https://heroui.com
+  Repository: git+https://github.com/heroui-inc/heroui.git
+  Diperbarui: 2026-07-06
+  Download mingguan: 0
+  Tags: use-image
+
+- @tera-ui/use-image (1.3.3) - React hook for progressing image loading
+  Link: https://www.npmjs.com/package/@tera-ui/use-image
+  Homepage: https://tera-ui-storybook.vercel.app
+  Repository: git+https://github.com/hieumau12/tera-ui.git
+  Diperbarui: 2024-01-30
+  Download mingguan: 0
+  Tags: use-image
+

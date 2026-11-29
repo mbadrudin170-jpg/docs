@@ -536,3 +536,12 @@ Total hasil: 104
   Link: https://reactnative.dev/docs/next/legacy/native-components-android#events
 - react-native-bot​ - The React Native bot is a tool that helps us automate several processes described in this wiki. Configured in hramos/react-native-bot.
   Link: https://reactnative.dev/contributing/bots-reference#react-native-bot
+# progressing
+Mencari dokumentasi: progressing
+Sumber: https://reactnative.dev/search?q=progressing
+Jumlah halaman: semua
+Urutan: relevance
+Total hasil: 1
+
+- Future Plans​ (next) - With the new React Native architecture progressing, there will be future iterations to RootTag, with the intention to keep the RootTag type opaque and prevent thrash in React Native codebases. Please do not rely on the fact that RootTag currently aliases to a number! If your app relies on RootTags, keep an eye on our version change logs, which you can find here.
+  Link: https://reactnative.dev/docs/next/roottag#future-plans
