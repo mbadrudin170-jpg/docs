@@ -77,6 +77,14 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 - Rujukan: `.agents/skills/pencari-paket/SKILL.md`.
 
 
+### setup-tabs-expo-router
+
+- Path: `.agents/skills/setup-tabs-expo-router/SKILL.md`
+- Pemicu: menyiapkan/mengkonfigurasi bottom tab navigation dengan Expo Router (React Native Expo), termasuk pilihan komponen, ikon, opsi valid/invalid, dan custom tab bar button tanpa efek press.
+- Tindakan: gunakan `Tabs` dari `expo-router` (bukan `NativeTabs`); ikon dari `@expo/vector-icons` langsung; hindari opsi `tabBarPressOpacity`, `tabBarPressColor`, `tabBarPressedColor`, `tabBarPressColorAndroid`, `unloadOnBlur` (tidak valid); gunakan `tabBarButton` dengan `Pressable` untuk tombol kustom tanpa efek press; warna via custom `useColorScheme` dari `@/hooks/use-color-scheme`.
+- Rujukan: `src/app/(tabs)/_layout.tsx`, `docs/MEMORI.md` (Konvensi).
+
+
 ### struktur-pohon
 
 - Path: `.agents/skills/struktur-pohon/SKILL.md`
