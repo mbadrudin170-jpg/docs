@@ -33,5 +33,6 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
-  }
+  },
+  "files.exclude": { "**/referensi_github/lx-music-mobile": true }
 }
