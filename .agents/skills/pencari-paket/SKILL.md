@@ -48,3 +48,9 @@ Alternatif: `@agntn/lyrics` (multi provider, tapi butuh Node 26).
 - Jangan gunakan curl; gunakan `websearch` dan `webfetch` karena curl dibatasi oleh API.
 - Jangan instal paket tanpa persetujuan user.
 - Setelah instal, jalankan `npx eslint && npx tsc --noEmit`.
+
+## Catatan tambahan
+
+- React Native Directory tidak memiliki paket khusus lirik; prefer fetch+render custom.
+- Expo docs menyebut `ArrangementView` untuk layout now-playing/lyrics (UI only).
+- RN docs tidak menyediakan package lirik; gunakan React Native Directory untuk mencari.
