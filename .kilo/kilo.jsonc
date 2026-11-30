@@ -24,7 +24,7 @@
   "remote_control": true,
   "agent": {
     "code": {
-      "model": "kilo/reflection/beam-free",
+      "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
       "variant": "max",
     },
   },
