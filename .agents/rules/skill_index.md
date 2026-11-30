@@ -76,6 +76,14 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 - Tindakan: ikuti langkah pencarian, penilaian kelayakan, dan verifikasi kompatibilitas.
 - Rujukan: `.agents/skills/pencari-paket/SKILL.md`.
 
+
+### struktur-pohon
+
+- Path: `.agents/skills/struktur-pohon/SKILL.md`
+- Pemicu: membuat, menampilkan, atau memperbarui struktur folder (pohon) dengan link yang bisa ditekan dan komentar ringkas di samping setiap folder.
+- Tindakan: ikuti pola skrip Python, kedalaman maksimal, dan tautan relatif.
+- Rujukan: `referensi_github/struktur_file_referensi.md`.
+
 ## Menambah skill baru
 
 1. Buat direktori `.agents/skills/<slug>/` dan file `SKILL.md` dengan frontmatter `name` dan `description`.
