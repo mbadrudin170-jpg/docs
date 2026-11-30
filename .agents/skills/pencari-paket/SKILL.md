@@ -13,12 +13,15 @@ Menstandarkan cara mencari paket npm dan menilai kelayakannya (keamanan, popular
 
 - Socket.dev: https://socket.dev/npm/package/<nama-paket> (ganti `<nama-paket>` dengan nama paket, contoh: https://socket.dev/npm/package/kashi)
 - npm registry: https://www.npmjs.com/package/<nama-paket>
+- Dokumentasi Expo: https://docs.expo.dev/ (wajib cek untuk proyek Expo)
+- Dokumentasi React Native: https://reactnative.dev/ (wajib cek untuk proyek RN)
 
 ## Langkah
 
 1. Tentukan kebutuhan fitur (mis. lirik, audio, storage).
 2. Cari kandidat di Socket.dev: `site:socket.dev <topik> npm package` atau langsung URL.
 3. Untuk tiap kandidat, cek:
+   - Selalu sertakan link (Socket.dev/npm) untuk analisa.
    - Weekly downloads (popularitas).
    - Last published / maintenance cadence.
    - Alerts (malware, typosquat, install script, dll).
@@ -26,6 +29,8 @@ Menstandarkan cara mencari paket npm dan menilai kelayakannya (keamanan, popular
    - Kompatibilitas dengan stack proyek (Expo/RN/Node version).
 4. Pilih paket dengan:
    - Terakhir update kurang dari 2 tahun (wajib).
+   - Tidak ada alert kritis/tinggi (wajib).
+   - Hindari paket dengan kode tersamar/obfuscated atau "optimized for socket" yang menyembunyikan perilaku (indikasi malware).
    - Zero/low dependencies bila memungkinkan.
    - Maintenance aktif (< 1 tahun lebih disukai).
    - Tidak ada alert kritis.
