@@ -29,8 +29,7 @@ alias r="flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080 --web-
 alias lr='path_paket && generate_model_docs && build_core_shared && build_structure && build_snippets && build_lib_docs && build_rules_context && build_docs info.md'
 alias killdev='pkill -f "dart language-server" 2>/dev/null || true; pkill -f "type=extensionHost" 2>/dev/null || true; pkill -f dartaotruntime 2>/dev/null || true; pkill -f GradleDaemon 2>/dev/null || true; pkill -f "org.eclipse.equinox.launcher" 2>/dev/null || true; pkill -f "flutter_tools.snapshot" 2>/dev/null || true'
 alias cleanall='killdev && full_clean'
-alias bersih='rm -rf ~/.gradle ~/.dartServer ~/.cache && df -h'
-
+alias bersih='rm -rf ~/.gradle ~/.dartServer ~/.cache; df -h'
 # ============================================
 # DART ALIASES
 # ============================================
@@ -60,7 +59,7 @@ alias flbundle='flutter build appbundle --release'
 alias flabi='flutter clean && flutter build apk --release --split-per-abi'
 alias build64='flutter clean && flutter build apk --release --split-per-abi --target-platform android-arm64'
 # Expo (React Native)
-alias ex='bersih && npx expo start --tunnel --clear'
+alias ex='npx expo start --tunnel --clear'
 alias easp='npm install -g eas-cli &&  eas build --platform android --profile preview'
 alias easd='npm install -g eas-cli && eas build --platform android --profile development'
 alias bukabash='cloudshell edit ~/.bash_aliases'
