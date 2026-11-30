@@ -19,7 +19,7 @@ Menstandarkan cara mencari paket npm dan menilai kelayakannya (keamanan, popular
 ## Langkah
 
 1. Tentukan kebutuhan fitur (mis. lirik, audio, storage).
-2. Cari kandidat di Socket.dev: `site:socket.dev <topik> npm package` atau langsung URL.
+2. Cari kandidat di Socket.dev: `site:socket.dev <topik> npm package` atau langsung URL. Filter: last updated < 2 tahun (wajib).
 3. Untuk tiap kandidat, cek:
    - Selalu sertakan link (Socket.dev/npm) untuk analisa.
    - Weekly downloads (popularitas).
@@ -54,3 +54,5 @@ Alternatif: `@agntn/lyrics` (multi provider, tapi butuh Node 26).
 - React Native Directory tidak memiliki paket khusus lirik; prefer fetch+render custom.
 - Expo docs menyebut `ArrangementView` untuk layout now-playing/lyrics (UI only).
 - RN docs tidak menyediakan package lirik; gunakan React Native Directory untuk mencari.
+- Snyk: `broken-lyrics@1.0.0` (14 Okt 2026) tanpa direct vulnerabilities.
+- Snyk mungkin tidak mengindeks paket scoped (mis. `@stef-0012/synclyrics`); gunakan Socket.dev untuk analisa.
