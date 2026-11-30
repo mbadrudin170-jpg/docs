@@ -1,0 +1,45 @@
+---
+name: pencari-paket
+description: Gunakan saat perlu mencari, membandingkan, atau menganalisis paket npm/dependensi (termasuk keamanan, popularitas, maintenance) via Socket.dev atau registry, sebelum menambahkan dependensi baru ke proyek.
+---
+
+# Skill Pencari Paket
+
+## Tujuan
+
+Menstandarkan cara mencari paket npm dan menilai kelayakannya (keamanan, popularitas, maintenance, lisensi) sebelum diadopsi ke proyek, dengan rujukan utama Socket.dev.
+
+## Sumber
+
+- Socket.dev: https://socket.dev/npm/package/<nama-paket> (ganti `<nama-paket>` dengan nama paket, contoh: https://socket.dev/npm/package/kashi)
+- npm registry: https://www.npmjs.com/package/<nama-paket>
+
+## Langkah
+
+1. Tentukan kebutuhan fitur (mis. lirik, audio, storage).
+2. Cari kandidat di Socket.dev: `site:socket.dev <topik> npm package` atau langsung URL.
+3. Untuk tiap kandidat, cek:
+   - Weekly downloads (popularitas).
+   - Last published / maintenance cadence.
+   - Alerts (malware, typosquat, install script, dll).
+   - Dependencies & license.
+   - Kompatibilitas dengan stack proyek (Expo/RN/Node version).
+4. Pilih paket dengan:
+   - Terakhir update kurang dari 2 tahun (wajib).
+   - Zero/low dependencies bila memungkinkan.
+   - Maintenance aktif (< 1 tahun lebih disukai).
+   - Tidak ada alert kritis.
+   - Lisensi MIT/Apache-2.0.
+5. Verifikasi kompatibilitas dengan `npm view <pkg> peerDependencies` dan cek Expo SDK.
+6. Catat keputusan di docs/MEMORI.md (skill memori-proyek) bila paket diadopsi.
+
+## Contoh pencarian lirik
+
+Kandidat terbaik: `broken-lyrics` (zero deps, LRC sync, no API key, Node 18+).
+Alternatif: `@agntn/lyrics` (multi provider, tapi butuh Node 26).
+
+## Catatan
+
+- Jangan gunakan curl; gunakan `websearch` dan `webfetch` karena curl dibatasi oleh API.
+- Jangan instal paket tanpa persetujuan user.
+- Setelah instal, jalankan `npx eslint && npx tsc --noEmit`.

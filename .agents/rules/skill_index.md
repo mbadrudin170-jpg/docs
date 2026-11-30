@@ -69,6 +69,13 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 - Tindakan: ikuti pola ekstraksi, cache, dan fallback yang terstandar.
 - Rujukan: `src/store/musik-store.ts`, `src/app/(tabs)/index.tsx`, `src/app/pemutar-musik.tsx`.
 
+### pencari-paket
+
+- Path: `.agents/skills/pencari-paket/SKILL.md`
+- Pemicu: mencari, membandingkan, atau menganalisis paket npm/dependensi (keamanan, popularitas, maintenance, lisensi) via Socket.dev/registry sebelum menambahkan dependensi.
+- Tindakan: ikuti langkah pencarian, penilaian kelayakan, dan verifikasi kompatibilitas.
+- Rujukan: `.agents/skills/pencari-paket/SKILL.md`.
+
 ## Menambah skill baru
 
 1. Buat direktori `.agents/skills/<slug>/` dan file `SKILL.md` dengan frontmatter `name` dan `description`.
