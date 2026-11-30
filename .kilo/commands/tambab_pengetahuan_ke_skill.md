@@ -1,1 +1,0 @@
-tambahkan pengetahuan ke skill yang sudah ada mengenai topik terbaru ini

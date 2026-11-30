@@ -133,7 +133,15 @@ class AlbumArtModule : Module() {
 
       try {
         when (uri.scheme) {
-          "content" -> retriever.setDataSource(context, uri)
+          "content" -> {
+            val fd = context.contentResolver.openFileDescriptor(uri, "r")
+              ?: throw IllegalStateException("tidak bisa buka file descriptor")
+            try {
+              retriever.setDataSource(fd.fileDescriptor, fd.startOffset, fd.size)
+            } finally {
+              fd.close()
+            }
+          }
           "file" -> {
             val path = uri.path
               ?: throw IllegalArgumentException("Path file kosong")
@@ -158,7 +166,7 @@ class AlbumArtModule : Module() {
 Kerangka tersebut menjelaskan alur, bukan implementasi siap tempel. Sesuaikan import, tipe context, exception Expo, dan signature dengan template serta versi Expo Modules API proyek.
 
 Aturan native:
-- Untuk skema `content://`, gunakan `retriever.setDataSource(context, uri)`. Jangan mengubah Content URI menjadi path filesystem.
+- Untuk skema `content://`, gunakan `contentResolver.openFileDescriptor(uri, "r")` lalu `retriever.setDataSource(fd.fileDescriptor, fd.startOffset, fd.size)`. Jangan pakai `retriever.setDataSource(context, uri)` langsung karena gagal pada beberapa content URI dengan kode error `0xFFFFFFEA` / `0x80000000`.
 - Untuk skema `file://`, validasi `uri.path` sebelum memakai overload path.
 - Tolak skema lain dengan error yang jelas. Jangan membuka URL jaringan sebagai file lokal.
 - Panggil `release()` dalam blok `finally` pada seluruh jalur.

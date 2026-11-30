@@ -21,7 +21,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-29] `expo-permissions` ^14.4.0 tidak kompatibel dengan Expo SDK 58 (referensi `ExportedModule`/`ExpoMethod` tidak ada) — hapus dependensi; tidak dipakai di `src`.
 - [2026-11-29] `build_apk` gagal ekstraksi artefak dengan "file exists" karena APK lama di subfolder tidak terhapus — gunakan `find "$OUTPUT_DIR" -type f -name '*.apk' -delete` dan pencarian rekursif untuk rename/download.
 - [2026-11-29] `VectorIcon` dari `expo-router` tidak merender ikon di komponen biasa (null) — gunakan `@expo/vector-icons` langsung.
-- [2026-11-29] `expo-navigation-bar` versi baru tidak menyediakan `setBackgroundColorAsync`/`setButtonStyleAsync` — background via `expo-system-ui`, style via komponen `<NavigationBar style="light" />`.
+- [2026-11-29] `expo-navigation-bar` versi baru tidak menyediakan `setBackgroundColorAsync`/`setButtonStyleAsync` — background via `expo-system-ui` (`SystemUI.setBackgroundColorAsync`), style (warna ikon) via komponen `<NavigationBar style="light" />` atau `"dark"`; mode gelap bg `#000000` + `style="light"` (ikon terang), mode terang bg `#ffffff` + `style="dark"` (ikon gelap).
 - [2026-11-29] Aturan ESLint `@typescript-eslint/no-deprecated` diaktifkan untuk mendeteksi API deprecated.
 
 ## Bug dan Perbaikan
@@ -29,6 +29,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-30] Sinkronisasi state pemutar dari notifikasi: listener di `playback-service.ts` (headless) tidak mengubah store UI; gunakan `useTrackPlayerEvents` di root layout untuk update `diPutar`, `musikSedangDiputar`, `currentIndex`.
 - [2026-11-30] Notifikasi TrackPlayer membuka `trackplayer://notification.click` menyebabkan "Unmatched route" di Expo Router; `+native-intent.tsx` redirect tidak selalu terpicu; fallback `src/app/+not-found.tsx` redirect ke `/` (atau `/pemutar-musik`).
 - [2026-11-30] Repeat mode TrackPlayer kembali default setelah app di-kill; persist via AsyncStorage dan restore saat `setLoadAwal` jika perlu.
+- [2026-11-30] Album-art `0xFFFFFFEA` / `0x80000000` pada `setDataSource` untuk content URI — gunakan `contentResolver.openFileDescriptor(uri, "r")` lalu `retriever.setDataSource(fd.fileDescriptor, fd.startOffset, fd.size)` di `modules/album-art/.../AlbumArtModule.kt`; butuh native rebuild (`npx expo run:android`) agar diterapkan.
 
 ## Konfigurasi
 - [2026-11-29] Script `docs/script/build_apk` memicu workflow `android.yml` repo `music-r`; repo diturunkan dinamis dari git remote origin agar tidak salah target.

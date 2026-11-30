@@ -1,1 +1,2 @@
-tambahkan log dulu di semua titik untuk mengetahui akar masalah nya dari mana, tidak apa apa walaupun kebanyakan log juga
+tambahkan log dulu di semua titik untuk mengetahui akar masalah nya dari mana, tidak apa apa walaupun kebanyakan log juga. lalu jangan dulu di hapus sebelum saya perintahkan hapus
+tambah kan log nya di setiap titik yang kemungkinan meneybabkan hal yang tidak saya inginakn.
