@@ -8,6 +8,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 
 ## Konvensi
 - [2026-11-27] Selalu gunakan bahasa Indonesia dalam komunikasi dan pesan commit.
+- [2026-11-30] Pencarian paket (skill pencari-paket): wajib cek GitHub Issues (`github.com/<owner>/<repo>/issues`) tiap kandidat untuk bug kritis (crash, memory leak, data loss, SIGABRT) yang belum terselesaikan; sertakan link issues pada analisa. Paket dengan bug kritis di-exclude.
 
 ## Batasan
 - [2026-11-27] APK adalah input tidak tepercaya; analisis harus terisolasi dengan batas resource.

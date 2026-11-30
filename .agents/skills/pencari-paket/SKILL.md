@@ -13,6 +13,7 @@ Menstandarkan cara mencari paket npm dan menilai kelayakannya (keamanan, popular
 
 - Socket.dev: https://socket.dev/npm/package/<nama-paket> (ganti `<nama-paket>` dengan nama paket, contoh: https://socket.dev/npm/package/kashi)
 - npm registry: https://www.npmjs.com/package/<nama-paket>
+- GitHub Issues: https://github.com/<owner>/<repo>/issues (wajib cek bug/crash/memory leak untuk tiap kandidat)
 - Dokumentasi Expo: https://docs.expo.dev/ (wajib cek untuk proyek Expo)
 - Dokumentasi React Native: https://reactnative.dev/ (wajib cek untuk proyek RN)
 
@@ -27,6 +28,7 @@ Menstandarkan cara mencari paket npm dan menilai kelayakannya (keamanan, popular
    - Alerts (malware, typosquat, install script, dll).
    - Dependencies & license.
    - Kompatibilitas dengan stack proyek (Expo/RN/Node version).
+   - GitHub Issues (wajib): cek `github.com/<owner>/<repo>/issues` — jumlah open issues, bug kritis (crash, memory leak, data loss, SIGABRT), dan issue terbaru (< 6 bulan). Hindari paket dengan bug kritis yang belum terselesaikan.
 4. Pilih paket dengan:
    - Terakhir update kurang dari 2 tahun (wajib).
    - Tidak ada alert kritis/tinggi (wajib).
@@ -34,6 +36,7 @@ Menstandarkan cara mencari paket npm dan menilai kelayakannya (keamanan, popular
    - Zero/low dependencies bila memungkinkan.
    - Maintenance aktif (< 1 tahun lebih disukai).
    - Tidak ada alert kritis.
+   - Tidak ada bug kritis yang belum terselesaikan di GitHub Issues (crash, memory leak, data loss, SIGABRT) — wajib.
    - Lisensi MIT/Apache-2.0.
 5. Verifikasi kompatibilitas dengan `npm view <pkg> peerDependencies` dan cek Expo SDK.
 6. Catat keputusan di docs/MEMORI.md (skill memori-proyek) bila paket diadopsi, dengan menyertakan link Socket.dev, npm, dan docs (bila relevan) untuk setiap paket yang dirujuk.
@@ -58,6 +61,7 @@ Catatan kompatibilitas: `expo-network` peerDependencies `expo`/`react`; `netinfo
 - Jangan instal paket tanpa persetujuan user.
 - Setiap referensi paket yang dicatat di dokumen (termasuk docs/MEMORI.md) wajib menyertakan link Socket.dev dan npm; tambahkan link docs bila relevan.
 - Jangan menumpuk daftar paket di skill; cantumkan hanya beberapa nama paket sebagai contoh/referensi.
+- Wajib cek GitHub Issues (`github.com/<owner>/<repo>/issues`) untuk tiap kandidat; catat jumlah open issues, bug kritis (crash, memory leak, data loss, SIGABRT), dan issue terbaru (< 6 bulan). Hindari paket dengan bug kritis yang belum terselesaikan. Sertakan link issues pada analisa.
 
 ## Catatan tambahan
 
