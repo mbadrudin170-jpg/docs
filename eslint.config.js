@@ -5,7 +5,7 @@ const expoConfig = require("eslint-config-expo/flat");
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ["dist/*", "docs/*", ".kilo/*", "node_modules/*", "lx-music-mobile/**"],
+    ignores: ["dist/*", "docs/*", ".kilo/*", "node_modules/*", "referensi_github/**"],
   },
   {
     rules: {
