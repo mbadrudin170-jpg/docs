@@ -30,3 +30,5 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-27] Expo docs — https://docs.expo.dev/
 
 - [2026-11-29] Cover album diekstrak via local Expo module `modules/album-art` (MediaMetadataRetriever), cache di cacheDir/albumart dengan SHA-256; store memakai getEmbeddedArtwork, concurrency 4; komponen `src/components/artwork.tsx` fallback.
+
+- [2026-11-30] Cek koneksi perangkat di Expo: rekomendasi `expo-network` (Socket: https://socket.dev/npm/package/expo-network, npm: https://www.npmjs.com/package/expo-network, docs: https://docs.expo.dev/versions/latest/sdk/network/); alternatif `@react-native-community/netinfo` (Socket: https://socket.dev/npm/package/@react-native-community/netinfo, npm: https://www.npmjs.com/package/@react-native-community/netinfo).
