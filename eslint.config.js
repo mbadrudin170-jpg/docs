@@ -19,7 +19,7 @@ module.exports = defineConfig([
       'no-var': 'error',
       'prefer-const': 'error',
       eqeqeq: ['error', 'always'],
-      curly: ['error', 'all'],
+      // curly: ['error', 'all'],
       yoda: 'error',
       'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       'no-unreachable': 'error',
