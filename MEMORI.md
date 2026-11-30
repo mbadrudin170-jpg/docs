@@ -34,6 +34,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 ## Konfigurasi
 - [2026-11-29] Script `docs/script/build_apk` memicu workflow `android.yml` repo `music-r`; repo diturunkan dinamis dari git remote origin agar tidak salah target.
 - [2026-11-29] Pemutar musik memakai `react-native-track-player` + `expo-media-library`; album art Android dibentuk dari `content://media/external/audio/albumart/<albumId>` setelah `Asset.getAlbums()`.
+- [2026-11-30] Script `docs/script/unduh-repo-github.sh` untuk mengunduh dan mengekstrak repositori GitHub sebagai zipball (curl + unzip); argumen: `[-b cabang] [-d folder-tujuan] <link-zip|owner/repo> [...]`.
 
 ## Referensi
 - [2026-11-30] Skill baru `struktur-pohon` di `.agents/skills/struktur-pohon/SKILL.md` untuk membuat struktur folder pohon dengan link dan komentar.
