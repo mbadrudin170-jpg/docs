@@ -23,6 +23,12 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-29] `expo-navigation-bar` versi baru tidak menyediakan `setBackgroundColorAsync`/`setButtonStyleAsync` — background via `expo-system-ui`, style via komponen `<NavigationBar style="light" />`.
 - [2026-11-29] Aturan ESLint `@typescript-eslint/no-deprecated` diaktifkan untuk mendeteksi API deprecated.
 
+## Bug dan Perbaikan
+- [2026-11-30] `react-native-track-player` `updateOptions` crash NPE di `MusicService.kt:186` — kemungkinan `setupPlayer` gagal/ditelan `.catch` atau indeks `Capability` tidak cocok native; pakai hanya capability yang ditangani native dan pastikan `setupPlayer` selesai dulu.
+- [2026-11-30] Sinkronisasi state pemutar dari notifikasi: listener di `playback-service.ts` (headless) tidak mengubah store UI; gunakan `useTrackPlayerEvents` di root layout untuk update `diPutar`, `musikSedangDiputar`, `currentIndex`.
+- [2026-11-30] Notifikasi TrackPlayer membuka `trackplayer://notification.click` menyebabkan "Unmatched route" di Expo Router; `+native-intent.tsx` redirect tidak selalu terpicu; fallback `src/app/+not-found.tsx` redirect ke `/` (atau `/pemutar-musik`).
+- [2026-11-30] Repeat mode TrackPlayer kembali default setelah app di-kill; persist via AsyncStorage dan restore saat `setLoadAwal` jika perlu.
+
 ## Konfigurasi
 - [2026-11-29] Script `docs/script/build_apk` memicu workflow `android.yml` repo `music-r`; repo diturunkan dinamis dari git remote origin agar tidak salah target.
 - [2026-11-29] Pemutar musik memakai `react-native-track-player` + `expo-media-library`; album art Android dibentuk dari `content://media/external/audio/albumart/<albumId>` setelah `Asset.getAlbums()`.
