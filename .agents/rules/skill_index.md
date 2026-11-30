@@ -85,6 +85,14 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 - Rujukan: `src/app/(tabs)/_layout.tsx`, `docs/MEMORI.md` (Konvensi).
 
 
+### setup-tema-expo
+
+- Path: `.agents/skills/setup-tema-expo/SKILL.md`
+- Pemicu: menyiapkan/mengkonfigurasi tema mode (Light/Dark/Auto), custom useColorScheme, dan sinkronisasi NavigationBar di React Native Expo dengan Expo Router.
+- Tindakan: `ThemeModeProvider` + `useThemeMode` dengan penyimpanan ke `AsyncStorage` kunci `openspot_theme_mode_v1`; mode `auto` berganti light pukul 07:00–19:00, dark di luar itu; custom `useColorScheme` dari `@/hooks/use-color-scheme`; NavigationBar background via `expo-system-ui` (`SystemUI.setBackgroundColorAsync`), style ikon via `<NavigationBar style="light" />` atau `"dark"`; mode gelap bg `#000000` + icon terang, mode terang bg `#ffffff` + icon gelap.
+- Rujukan: `src/hooks/theme-mode.tsx`, `src/hooks/use-color-scheme.ts`, `src/app/_layout.tsx`, `src/app/(tabs)/settings.tsx`, `docs/MEMORI.md` (Konvensi).
+
+
 ### struktur-pohon
 
 - Path: `.agents/skills/struktur-pohon/SKILL.md`
