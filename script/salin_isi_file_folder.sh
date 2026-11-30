@@ -6,7 +6,8 @@ OUT_FILE="$ROOT_DIR/hasil_salin_folder.md"
 
 # Isi beberapa folder/file di sini (satu per baris, tanpa tanda kutip):
 mapfile -t FOLDER_PATHS <<'PATHS'
-referensi_github/lx-music-mobile/src/utils/musicSdk
+referensi_github/openspot-music-app/openspot-mobile/app
+
 PATHS
 
 # hapus baris kosong
