@@ -13,10 +13,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
 # ---------- opsi ----------
-DRY_RUN=false
-FORCE=false
-KEEP_DEPS=false
-LIST_ONLY=false
+DRY_RUN=false       # mode preview, tidak ada yang dihapus
+FORCE=false         # lewati konfirmasi pengguna
+KEEP_DEPS=false     # jangan hapus node_modules jika true
+LIST_ONLY=false     # hanya tampilkan target lalu keluar
 for arg in "$@"; do
   case "$arg" in
     --dry-run|-n) DRY_RUN=true ;;
@@ -46,11 +46,6 @@ if [ -z "$PROJECT_DIR" ] || [ "$PROJECT_DIR" = "/" ]; then
   echo "Direktori proyek tidak valid." >&2
   exit 1
 fi
-if [ ! -f "$PROJECT_DIR/package.json" ]; then
-  echo "package.json tidak ditemukan di $PROJECT_DIR. Dibatalkan." >&2
-  exit 1
-fi
-
 cd "$PROJECT_DIR"
 
 # ---------- target ----------
@@ -59,8 +54,6 @@ TARGET_DIRS=(
   ".expo"
   "dist"
   "web-build"
-  "ios"
-  "android"
   "apk"
   "coverage"
   ".turbo"
@@ -89,6 +82,12 @@ HOME_TARGETS=(
   "$HOME/.gemini"
   "$HOME/.local/share/kilo"
   "$HOME/.local/state/kilo"
+  "$HOME/.android"
+  "$HOME/.dart-tool"
+  "$HOME/.dartServer"
+  "$HOME/.codeoss/data/logs"
+  "$HOME/.codeoss/data/CachedExtensionVSIXs"
+  "/tmp/"
 )
 
 # ---------- kumpulkan ----------
