@@ -4,5 +4,93 @@
     "prefix": "/widget",
     "body": ["Widget ${1:variabel}() {", "  return ${2:Container()};", "}", "$0"],
     "description": "deskripsi snippet"
+  },
+  "Widget Card": {
+    "scope": "dart",
+    "prefix": "/card",
+    "body": [
+      "Card(",
+      "  child: ${1:ListTile(",
+      "    title: const Text('${2:Judul}'),",
+      "    subtitle: const Text('${3:Subjudul}'),",
+      "    trailing: const Icon(Icons.${4:chevron_right}),",
+      "  )},",
+      ")",
+      "$0"
+    ],
+    "description": "Widget Card dengan ListTile (judul, subjudul, ikon trailing)"
+  },
+  "Widget Column": {
+    "scope": "dart",
+    "prefix": "/column",
+    "body": [
+      "Column(",
+      "  mainAxisAlignment: MainAxisAlignment.${1:start},",
+      "  crossAxisAlignment: CrossAxisAlignment.${2:center},",
+      "  children: [",
+      "    ${3:const Text('Judul')},",
+      "    $0",
+      "  ],",
+      ")"
+    ],
+    "description": "Widget Column dengan mainAxisAlignment, crossAxisAlignment, dan children"
+  },
+  "Widget Row": {
+    "scope": "dart",
+    "prefix": "/row",
+    "body": [
+      "Row(",
+      "  mainAxisAlignment: MainAxisAlignment.${1:start},",
+      "  crossAxisAlignment: CrossAxisAlignment.${2:center},",
+      "  children: [",
+      "    ${3:const Text('Judul')},",
+      "    $0",
+      "  ],",
+      ")"
+    ],
+    "description": "Widget Row dengan mainAxisAlignment, crossAxisAlignment, dan children"
+  },
+  "Widget ListTile": {
+    "scope": "dart",
+    "prefix": "/listtile",
+    "body": [
+      "ListTile(",
+      "  leading: const Icon(Icons.${1:person}),",
+      "  title: const Text('${2:Judul}'),",
+      "  subtitle: const Text('${3:Subjudul}'),",
+      "  trailing: const Icon(Icons.${4:chevron_right}),",
+      "  onTap: () {",
+      "    $0",
+      "  },",
+      ")"
+    ],
+    "description": "Widget ListTile dengan leading, title, subtitle, trailing, dan onTap"
+  },
+  "Widget ListView.builder": {
+    "scope": "dart",
+    "prefix": "/listviewbuilder",
+    "body": [
+      "ListView.builder(",
+      "  itemCount: ${1:items.length},",
+      "  itemBuilder: (context, index) {",
+      "    final item = items[index];",
+      "    return ${2:ListTile(",
+      "      title: Text(item.toString()),",
+      "    )};",
+      "  },",
+      ")",
+      "$0"
+    ],
+    "description": "Widget ListView.builder dengan itemCount dan itemBuilder"
+  },
+  "Fungsi Dart": {
+    "scope": "dart",
+    "prefix": "/fungsi",
+    "body": [
+      "${1:void} ${2:namaFungsi}(${3:String? parameter}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "Fungsi Dart dengan tipe return, nama, parameter, dan isi"
   }
 }
