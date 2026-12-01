@@ -7,7 +7,7 @@
       "  \"scope\": \"${2|dart,typescript,javascript,md|}\",",
       "  \"prefix\": \"/${3:prefix}\",",
       "  \"body\": [",
-      "    \"$4\",",
+      "    \"${4:baris}\",",
       "    \"$0\"",
       "  ],",
       "  \"description\": \"${5:deskripsi snippet}\"",
