@@ -18,6 +18,8 @@
 11. dilarang berasumsi liar harus sesuai data terbaru.
 12. setiap menghapus, menambah, rename, memindahkan file atau folder wajib jalankan rg dulu cek file mana yang merujuk ke folder atau file itu agar di perbarui juga supaya tetap sinkron.
 13. selalu muat atau baca skill yang sesuai dengan topik, karena di dalam sebuah skill terdapat panduan agar nantinya saat melakukan pekerjaan atau berbincang dengan saya menjadi nyambung sesuai keinginan saya ini.
+14. semua skill yang terdaftar wajib di tambahkan ke .agents/rules/skill_index sesuaikan dengan folder skill nya.
+15. setiap memperaiki skill wajib perbarui juga skill file yang ada di folder .agents/rules/skill_index.
 
 ## Ceklist sebelum bekerja
 
