@@ -111,6 +111,8 @@ analyzer:
     - macos/**
     - linux/**
     - referensi_github/**
+    - docs/**
+
 
   language:
     strict-casts: true
