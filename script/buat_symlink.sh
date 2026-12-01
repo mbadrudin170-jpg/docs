@@ -49,7 +49,8 @@ if [ "${#POSITIONAL[@]}" -eq 0 ]; then
     "docs/.vscode" ".vscode"
     "docs/AGENTS.md" "AGENTS.md"
     "docs/MEMORI.md" "MEMORI.md"
-    "docs/eslint.config.js" "eslint.config.js"
+    "docs/react_expo/eslint.config.js" "eslint.config.js"
+    "docs/flutter/analysis_options.yaml" "analysis_options.yaml"
   )
 fi
 

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-OUT_FILE="$ROOT_DIR/docs/hasil_dokumen_expo.md"
+OUT_FILE="$ROOT_DIR/docs/react_expo/hasil_dokumen_expo.md"
 
 if [ $# -eq 0 ]; then
   echo "Usage: $0 <kata kunci>" >&2

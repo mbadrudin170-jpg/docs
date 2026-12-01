@@ -146,7 +146,7 @@ fi
 query="${query_args[*]}"
 
 # Cek apakah query sudah pernah dijalankan (cari baris "# <query>" di hasil)
-if [ -f "$ROOT_DIR/docs/hasil_paket.md" ] && grep -Fxq "# $query" "$ROOT_DIR/docs/hasil_paket.md"; then
+if [ -f "$ROOT_DIR/docs/flutter/hasil_paket.md" ] && grep -Fxq "# $query" "$ROOT_DIR/docs/flutter/hasil_paket.md"; then
   echo "Query \"$query\" sudah pernah dijalankan sebelumnya. Dihentikan."
   exit 0
 fi
@@ -175,7 +175,7 @@ export TAMPIL_DOWNLOAD="$tampil_download"
 export TAMPIL_TAGS="$tampil_tags"
 export TAMPIL_TANGGAL="$tampil_tanggal"
 
-python3 - <<'PY' >> "$ROOT_DIR/docs/hasil_paket.md"
+python3 - <<'PY' >> "$ROOT_DIR/docs/flutter/hasil_paket.md"
 import json
 import os
 from datetime import datetime, date

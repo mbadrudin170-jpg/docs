@@ -145,7 +145,7 @@ fi
 
 query="${query_args[*]}"
 
-OUT_FILE="$ROOT_DIR/docs/hasil_paket_react.md"
+OUT_FILE="$ROOT_DIR/docs/react_expo/hasil_paket_react.md"
 
 # Cek apakah query sudah pernah dijalankan (cari baris "# <query>" di hasil)
 if [ -f "$OUT_FILE" ] && grep -Fxq "# $query" "$OUT_FILE"; then

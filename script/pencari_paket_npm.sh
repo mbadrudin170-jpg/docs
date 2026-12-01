@@ -125,7 +125,7 @@ fi
 
 query="${query_args[*]}"
 
-OUT_FILE="$ROOT_DIR/docs/hasil_paket_npm.md"
+OUT_FILE="$ROOT_DIR/docs/react_expo/hasil_paket_npm.md"
 
 if [ -f "$OUT_FILE" ] && grep -Fxq "# $query" "$OUT_FILE"; then
   echo "Query \"$query\" sudah pernah dijalankan sebelumnya. Dihentikan."
