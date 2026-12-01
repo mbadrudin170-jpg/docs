@@ -1,13 +1,13 @@
 ---
 name: memori
-description: Gunakan saat menemukan informasi berguna yang perlu dipertahankan antar sesi, seperti keputusan arsitektur, konvensi, konfigurasi penting, root cause bug, batasan, atau konteks proyek yang tidak cukup dijelaskan oleh kode. Skill ini mengatur pembaruan MEMORI.md di root proyek secara aman, ringkas, dan tanpa duplikasi. Sifatnya global: berlaku untuk semua jenis repo (Flutter/Expo dan lain-lain), tidak terkait submodule docs tertentu.
+description: Gunakan saat menemukan informasi berguna yang perlu dipertahankan antar sesi, seperti keputusan arsitektur, konvensi, konfigurasi penting, root cause bug, batasan, konteks proyek yang tidak cukup dijelaskan oleh kode, maupun informasi baru mengenai keperibadian/preferensi pengguna. Skill ini mengatur pembaruan MEMORI.md di root proyek secara aman, ringkas, dan tanpa duplikasi. Sifatnya global: berlaku untuk semua jenis repo (Flutter/Expo dan lain-lain), tidak terkait submodule docs tertentu.
 ---
 
 # Memori Proyek
 
 ## Tujuan
 
-Menjaga `MEMORI.md` di root proyek sebagai memori jangka panjang proyek agar konteks penting tidak hilang antar sesi, tanpa mencatat hal yang sudah jelas dari kode atau riwayat git.
+Menjaga `MEMORI.md` di root proyek sebagai memori jangka panjang proyek agar konteks penting tidak hilang antar sesi, termasuk informasi mengenai keperibadian dan preferensi pengguna, tanpa mencatat hal yang sudah jelas dari kode atau riwayat git.
 
 ## File target
 
@@ -19,7 +19,7 @@ Menjaga `MEMORI.md` di root proyek sebagai memori jangka panjang proyek agar kon
 
 Gunakan skill ini saat:
 
-- Pengguna meminta mencatat, menyimpan, atau mengingat sesuatu.
+- Pengguna meminta mencatat, menyimpan, atau mengingat sesuatu, termasuk informasi mengenai keperibadian atau preferensi pengguna.
 - Menemukan keputusan arsitektur, konvensi, atau batasan yang tidak tertulis di kode.
 - Menemukan root cause bug, workaround, atau kegagalan yang berharga untuk diingat.
 - Menemukan konfigurasi penting (versi, path, env, port, secret location bukan nilainya) yang sering dibutuhkan.
@@ -36,6 +36,7 @@ Jangan gunakan skill ini hanya untuk narasi progres rutin atau ringkasan tugas y
 - Root cause bug penting dan cara memperbaikinya.
 - Konfigurasi penting dan lokasinya (tanpa nilai rahasia).
 - Dependensi/versi yang kritis dan alasan pemilihannya.
+- Informasi mengenai keperibadian dan preferensi pengguna yang relevan untuk interaksi jangka panjang.
 - Hal yang sengaja tidak dilakukan dan alasannya.
 - Tautan referensi resmi yang sering dipakai.
 

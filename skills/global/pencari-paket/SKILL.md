@@ -39,7 +39,7 @@ Menstandarkan cara mencari paket npm dan menilai kelayakannya (keamanan, popular
    - Tidak ada bug kritis yang belum terselesaikan di GitHub Issues (crash, memory leak, data loss, SIGABRT) — wajib.
    - Lisensi MIT/Apache-2.0.
 5. Verifikasi kompatibilitas dengan `npm view <pkg> peerDependencies` dan cek Expo SDK.
-6. Catat keputusan di docs/MEMORI.md (skill memori-proyek) bila paket diadopsi, dengan menyertakan link Socket.dev, npm, dan docs (bila relevan) untuk setiap paket yang dirujuk.
+6. Catat keputusan di docs/MEMORI.md (skill memori) bila paket diadopsi, dengan menyertakan link Socket.dev, npm, dan docs (bila relevan) untuk setiap paket yang dirujuk.
 ## Contoh pencarian lirik
 
 Kandidat terbaik: `broken-lyrics` (zero deps, LRC sync, no API key, Node 18+).

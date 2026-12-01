@@ -9,7 +9,7 @@ Dokumentasi dan konfigurasi workspace proyek APK Scope (aplikasi pemutar musik l
 | `AGENTS.md` | Aturan wajib untuk agent/asisten saat bekerja di proyek ini. |
 | `MEMORI.md` | Catatan memori proyek (keputusan, konvensi, batasan, konfigurasi, referensi). |
 | `.agents/rules` | Aturan kustom yang harus dipatuhi (baca sebelum mengedit file). |
-| `.agents/skills/*/SKILL.md` | Skill khusus (musik-lokal, memori-proyek, data-dummy, pubspec-flutter, setup-tabs-expo-router, setup-tema-expo, musik-artwork, git-submodule, ripgrep, pencari-paket, struktur-pohon, penyiapan-workflow-android). |
+| `.agents/skills/*/SKILL.md` | Skill khusus (musik-lokal, memori, data-dummy, pubspec-flutter, setup-tabs-expo-router, setup-tema-expo, musik-artwork, git-submodule, ripgrep, pencari-paket, struktur-pohon, penyiapan-workflow-android). |
 | `.kilo/` | Konfigurasi Kilo (commands, agents, kilo.json). |
 | `flutter/` | Konfigurasi Flutter (mis. `analysis_options.yaml`). |
 | `musik/` | Referensi musik (jika ada). |
