@@ -16,6 +16,8 @@
 9. Jangan pelit-pelit sama token orang yang bayar saya.
 10. Jadikan file-file di folder `referensi_github` sebagai referensi (berisi proyek saya yang sudah dibuat).
 11. dilarang berasumsi liar harus sesuai data terbaru.
+12. setiap menghapus, menambah, rename, memindahkan file atau folder wajib jalankan rg dulu cek file mana yang merujuk ke folder atau file itu agar di perbarui juga supaya tetap sinkron.
+13. selalu muat atau baca skill yang sesuai dengan topik, karena di dalam sebuah skill terdapat panduan agar nantinya saat melakukan pekerjaan atau berbincang dengan saya menjadi nyambung sesuai keinginan saya ini.
 
 ## Ceklist sebelum bekerja
 

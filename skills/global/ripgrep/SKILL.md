@@ -1,6 +1,6 @@
 ---
 name: ripgrep
-description: Gunakan saat perlu mencari teks atau kode di repositori dengan ripgrep (rg), termasuk pola, filter file/tipe, konteks output, dan optimasi performa.
+description: Gunakan saat perlu mencari teks atau kode di repositori dengan ripgrep (rg), termasuk pola, filter file/tipe, konteks output, dan optimasi performa. Jika ripgrep gagal atau tidak terpasang, gunakan tool pencarian bawaan (`grep` / `grep -r`) sebagai fallback.
 ---
 
 # Ripgrep
