@@ -1,0 +1,8 @@
+{
+  "Widget custom": {
+    "scope": "dart",
+    "prefix": "/widget",
+    "body": ["Widget _image() {", "  return ${1:Container()};", "}", "$0"],
+    "description": "deskripsi snippet",
+  },
+}

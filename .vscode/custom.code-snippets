@@ -1,0 +1,18 @@
+{
+  "Buat Snippet Baru": {
+    "scope": "snippets",
+    "prefix": "/buat_snippet",
+    "body": [
+      "\"${1:nama_snippet}\": {",
+      "  \"scope\": \"${2|dart,typescript,javascript,md|}\",",
+      "  \"prefix\": \"/${3:prefix}\",",
+      "  \"body\": [",
+      "    \"$4\",",
+      "    \"$0\"",
+      "  ],",
+      "  \"description\": \"${5:deskripsi snippet}\"",
+      "}",
+    ],
+    "description": "Membuat definisi snippet baru di file .code-snippets",
+  },
+}
