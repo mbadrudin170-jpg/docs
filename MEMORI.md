@@ -32,6 +32,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-30] Album-art `0xFFFFFFEA` / `0x80000000` pada `setDataSource` untuk content URI — gunakan `contentResolver.openFileDescriptor(uri, "r")` lalu `retriever.setDataSource(fd.fileDescriptor, fd.startOffset, fd.size)` di `modules/album-art/.../AlbumArtModule.kt`; butuh native rebuild (`npx expo run:android`) agar diterapkan.
 
 ## Konfigurasi
+- [2026-12-01] `docs/script/buat_symlink.sh` — saat membuat symlink standar, `.bash_aliases` di home selalu dihapus terlebih dahulu agar symlink ke `docs/script/.bash_aliases` dapat dibuat.
 - [2026-11-29] Script `docs/script/build_apk` memicu workflow `android.yml` repo `music-r`; repo diturunkan dinamis dari git remote origin agar tidak salah target.
 - [2026-11-29] Pemutar musik memakai `react-native-track-player` + `expo-media-library`; album art Android dibentuk dari `content://media/external/audio/albumart/<albumId>` setelah `Asset.getAlbums()`.
 - [2026-11-30] Script `docs/script/unduh-repo-github.sh` untuk mengunduh dan mengekstrak repositori GitHub sebagai zipball (curl + unzip); argumen: `[-b cabang] [-d folder-tujuan] <link-zip|owner/repo> [...]`.

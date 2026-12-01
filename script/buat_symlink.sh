@@ -81,8 +81,17 @@ while [ $i -lt "${#POSITIONAL[@]}" ]; do
   fi
 
   if [ "$DRY_RUN" = true ]; then
+    if [ "$linkname" = ".bash_aliases" ] && { [ -e "$linkpath" ] || [ -L "$linkpath" ]; }; then
+      echo "[dry-run] rm -f $linkpath"
+    fi
     echo "[dry-run] ln -s $target $linkpath"
     continue
+  fi
+
+  # .bash_aliases di home selalu diganti agar mengarah ke konfigurasi proyek.
+  if [ "$linkname" = ".bash_aliases" ] && { [ -e "$linkpath" ] || [ -L "$linkpath" ]; }; then
+    rm -f -- "$linkpath" || { echo "Gagal hapus: $linkpath" >&2; continue; }
+    echo "Dihapus: $linkpath"
   fi
 
   if [ -e "$linkpath" ] || [ -L "$linkpath" ]; then
