@@ -26,60 +26,60 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 
 ### memori-proyek
 
-- Path: `.agents/skills/memori-proyek/SKILL.md`
+- Path: `.agents/skills/global/memori-proyek/SKILL.md`
 - Pemicu: menemukan info berguna yang perlu dipertahankan antar sesi (keputusan, konvensi, batasan, root cause bug, konfigurasi, referensi).
 - Tindakan: perbarui `docs/MEMORI.md` secara aman, ringkas, dan tanpa duplikasi.
 - Rujukan: `docs/MEMORI.md` (dimuat otomatis via instructions).
 
 ### penyiapan-workflow-android
 
-- Path: `.agents/skills/penyiapan-workflow-android/SKILL.md`
+- Path: `.agents/skills/global/penyiapan-workflow-android/SKILL.md`
 - Pemicu: membuat/memperbaiki/menganalisis GitHub Actions dan build APK Android (Flutter atau React Native Expo), termasuk Expo Development Build, EAS, ABI, SDK, cache, artefak.
 - Tindakan: ikuti prosedur khusus framework; jangan mencampur Flutter dan Expo.
 
 ### data-dummy
 
-- Path: `.agents/skills/data-dummy/SKILL.md`
+- Path: `.agents/skills/flutter/data-dummy/SKILL.md`
 - Pemicu: membuat, memperbarui, atau memeriksa data dummy/mock untuk model Flutter (file di lib/dummy/*_dummy.dart).
 - Tindakan: ikuti pola lokasi, penamaan, import, dan tipe List yang terstandar.
 
 ### pubspec-flutter
 
-- Path: `.agents/skills/pubspec-flutter/SKILL.md`
+- Path: `.agents/skills/flutter/pubspec-flutter/SKILL.md`
 - Pemicu: menambah, memperbarui, atau memeriksa dependensi di pubspec.yaml (runtime/dev, generator).
 - Tindakan: ikuti pola dependensi dan jalanan pub get/build_runner.
 
 ### git-submodule
 
-- Path: `.agents/skills/git-submodule/SKILL.md`
+- Path: `.agents/skills/global/git-submodule/SKILL.md`
 - Pemicu: membuat, memeriksa, memperbarui, sinkronisasi, atau menghapus git submodule (gitmodul), termasuk pointer commit dan status working tree.
 - Tindakan: ikuti prosedur submodule dan jaga konsistensi pointer commit.
 
 ### ripgrep
 
-- Path: `.agents/skills/ripgrep/SKILL.md`
+- Path: `.agents/skills/global/ripgrep/SKILL.md`
 - Pemicu: mencari teks/kode di repositori dengan ripgrep (rg), termasuk pola, filter file/tipe, konteks output, dan performa.
 - Tindakan: ikuti pola perintah dan batasan output.
-- Rujukan: `.agents/skills/ripgrep/SKILL.md`.
+- Rujukan: `.agents/skills/global/ripgrep/SKILL.md`.
 
 ### musik-artwork
 
-- Path: `.agents/skills/musik-artwork/SKILL.md`
+- Path: `.agents/skills/react_expo/musik-artwork/SKILL.md`
 - Pemicu: menangani artwork/cover album pada pemutar musik React Native Expo, termasuk ekstraksi embedded cover, cache file, fallback placeholder, dan batasan expo-media-library bucket id.
 - Tindakan: ikuti pola ekstraksi, cache, dan fallback yang terstandar.
 - Rujukan: `src/store/musik-store.ts`, `src/app/(tabs)/index.tsx`, `src/app/pemutar-musik.tsx`.
 
 ### pencari-paket
 
-- Path: `.agents/skills/pencari-paket/SKILL.md`
+- Path: `.agents/skills/global/pencari-paket/SKILL.md`
 - Pemicu: mencari, membandingkan, atau menganalisis paket npm/dependensi (keamanan, popularitas, maintenance, lisensi) via Socket.dev/registry sebelum menambahkan dependensi.
 - Tindakan: ikuti langkah pencarian, penilaian kelayakan, dan verifikasi kompatibilitas.
-- Rujukan: `.agents/skills/pencari-paket/SKILL.md`.
+- Rujukan: `.agents/skills/global/pencari-paket/SKILL.md`.
 
 
 ### setup-tabs-expo-router
 
-- Path: `.agents/skills/setup-tabs-expo-router/SKILL.md`
+- Path: `.agents/skills/react_expo/setup-tabs-expo-router/SKILL.md`
 - Pemicu: menyiapkan/mengkonfigurasi bottom tab navigation dengan Expo Router (React Native Expo), termasuk pilihan komponen, ikon, opsi valid/invalid, dan custom tab bar button tanpa efek press.
 - Tindakan: gunakan `Tabs` dari `expo-router` (bukan `NativeTabs`); ikon dari `@expo/vector-icons` langsung; hindari opsi `tabBarPressOpacity`, `tabBarPressColor`, `tabBarPressedColor`, `tabBarPressColorAndroid`, `unloadOnBlur` (tidak valid); gunakan `tabBarButton` dengan `Pressable` untuk tombol kustom tanpa efek press; warna via custom `useColorScheme` dari `@/hooks/use-color-scheme`.
 - Rujukan: `src/app/(tabs)/_layout.tsx`, `docs/MEMORI.md` (Konvensi).
@@ -87,7 +87,7 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 
 ### setup-tema-expo
 
-- Path: `.agents/skills/setup-tema-expo/SKILL.md`
+- Path: `.agents/skills/react_expo/setup-tema-expo/SKILL.md`
 - Pemicu: menyiapkan/mengkonfigurasi tema mode (Light/Dark/Auto), custom useColorScheme, dan sinkronisasi NavigationBar di React Native Expo dengan Expo Router.
 - Tindakan: `ThemeModeProvider` + `useThemeMode` dengan penyimpanan ke `AsyncStorage` kunci `openspot_theme_mode_v1`; mode `auto` berganti light pukul 07:00–19:00, dark di luar itu; custom `useColorScheme` dari `@/hooks/use-color-scheme`; NavigationBar background via `expo-system-ui` (`SystemUI.setBackgroundColorAsync`), style ikon via `<NavigationBar style="light" />` atau `"dark"`; mode gelap bg `#000000` + icon terang, mode terang bg `#ffffff` + icon gelap.
 - Rujukan: `src/hooks/theme-mode.tsx`, `src/hooks/use-color-scheme.ts`, `src/app/_layout.tsx`, `src/app/(tabs)/settings.tsx`, `docs/MEMORI.md` (Konvensi).
@@ -95,7 +95,7 @@ Menjadi indeks skill yang tersedia agar sebelum bekerja, skill yang relevan dike
 
 ### struktur-pohon
 
-- Path: `.agents/skills/struktur-pohon/SKILL.md`
+- Path: `.agents/skills/global/struktur-pohon/SKILL.md`
 - Pemicu: membuat, menampilkan, atau memperbarui struktur folder (pohon) dengan link yang bisa ditekan dan komentar ringkas di samping setiap folder.
 - Tindakan: ikuti pola skrip Python, kedalaman maksimal, dan tautan relatif.
 - Rujukan: `referensi_github/struktur_file_referensi.md`.
