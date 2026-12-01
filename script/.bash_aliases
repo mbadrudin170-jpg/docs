@@ -43,10 +43,9 @@ alias d='dart fix --apply lib/'
 # ============================================
 # FLUTTER ALIASES
 # ============================================
-alias fc='flutter clean && fum'
+alias fr='flutter clean && flutter pub get'
 alias frm='flutter clean && flutter pub get && fbuild'
 alias fa='flutter analyze'
-alias frun='flutter run'
 alias fum='flutter pub upgrade --major-versions'
 
 # Flutter Run Web Server
