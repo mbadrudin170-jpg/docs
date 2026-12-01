@@ -3,7 +3,7 @@
     "scope": "dart",
     "prefix": "/widget",
     "body": ["Widget ${1:variabel}() {", "  return ${2:Container()};", "}", "$0"],
-    "description": "deskripsi snippet",
+    "description": "deskripsi snippet"
   },
   "Widget Card": {
     "scope": "dart",
@@ -16,9 +16,9 @@
       "    trailing: const Icon(Icons.${4:chevron_right}),",
       "  )},",
       ")",
-      "$0",
+      "$0"
     ],
-    "description": "Widget Card dengan ListTile (judul, subjudul, ikon trailing)",
+    "description": "Widget Card dengan ListTile (judul, subjudul, ikon trailing)"
   },
   "Widget Column": {
     "scope": "dart",
@@ -31,9 +31,9 @@
       "    ${3:const Text('Judul')},",
       "    $0",
       "  ],",
-      ")",
+      ")"
     ],
-    "description": "Widget Column dengan mainAxisAlignment, crossAxisAlignment, dan children",
+    "description": "Widget Column dengan mainAxisAlignment, crossAxisAlignment, dan children"
   },
   "Widget Row": {
     "scope": "dart",
@@ -46,24 +46,24 @@
       "    ${3:const Text('Judul')},",
       "    $0",
       "  ],",
-      ")",
+      ")"
     ],
-    "description": "Widget Row dengan mainAxisAlignment, crossAxisAlignment, dan children",
+    "description": "Widget Row dengan mainAxisAlignment, crossAxisAlignment, dan children"
   },
   "Widget ListTile": {
     "scope": "dart",
     "prefix": "/listtile",
     "body": [
       "ListTile(",
-      "${1:  leading: ${2:const Icon(Icons.person)},},",
-      "${3:  title: ${4:const Text('Judul')},},",
-      "${5:  subtitle: ${6:const Text('Subjudul')},},",
-      "${7:  trailing: ${8:const Icon(Icons.chevron_right)},},",
-      "${9:  onTap: () {},}",
+      "${1:  leading: ${2:const Icon(Icons.person)},}",
+      "${3:  title: ${4:const Text('Judul')},}",
+      "${5:  subtitle: ${6:const Text('Subjudul')},}",
+      "${7:  trailing: ${8:const Icon(Icons.chevron_right)},}",
+      "${9:  onTap: null,}",
       ")",
-      "$0",
+      "$0"
     ],
-    "description": "Widget ListTile dengan leading, title, subtitle, trailing, dan onTap",
+    "description": "Widget ListTile dengan leading, title, subtitle, trailing, dan onTap"
   },
   "Widget ListView.builder": {
     "scope": "dart",
@@ -78,14 +78,14 @@
       "    )};",
       "  },",
       ")",
-      "$0",
+      "$0"
     ],
-    "description": "Widget ListView.builder dengan itemCount dan itemBuilder",
+    "description": "Widget ListView.builder dengan itemCount dan itemBuilder"
   },
   "Fungsi Dart": {
     "scope": "dart",
     "prefix": "/fungsi",
     "body": ["${1:void} ${2:namaFungsi}(${3:String? parameter}) {", "  $0", "}"],
-    "description": "Fungsi Dart dengan tipe return, nama, parameter, dan isi",
-  },
+    "description": "Fungsi Dart dengan tipe return, nama, parameter, dan isi"
+  }
 }
