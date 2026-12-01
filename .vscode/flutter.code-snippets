@@ -123,5 +123,15 @@
       "$0"
     ],
     "description": "Widget AppBar dengan title dan actions (IconButton)"
+  },
+  "TextEditingController": {
+    "scope": "dart",
+    "prefix": "/controller",
+    "body": [
+      "final _${1:nama}Controller = TextEditingController();",
+      "final _${1:nama}FocusNode = FocusNode();",
+      "$0"
+    ],
+    "description": "Deklarasi TextEditingController dan FocusNode (nama sama)"
   }
 }
