@@ -92,8 +92,6 @@ HOME_TARGETS=(
   "$HOME/.codeoss/data/logs"
   "$HOME/.codeoss/data/CachedExtensionVSIXs"
   "$HOME/.pub-cache"
-  "$HOME/gopath"
-  "/tmp/"
 )
 
 # ---------- kumpulkan ----------
@@ -173,5 +171,5 @@ done
 echo "Selesai. Bersihkan cache npm bila perlu: npm cache clean --force"
 
 echo ""
-echo "=== Kapasitas penyimpanan setelah pembersihan ==="
-df -h
+echo "=== Sisa kapasitas penyimpanan setelah pembersihan ==="
+df -h "$HOME" "$PROJECT_DIR"
