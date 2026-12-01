@@ -1,0 +1,95 @@
+---
+name: panduan-pembuatan-skill
+description: Gunakan sebagai pedoman standar saat membuat, memperbarui, atau meninjau file SKILL.md agar semua skill konsisten dalam format, nama, dan struktur.
+---
+
+# Panduan Pembuatan Skill
+
+## Tujuan
+
+Menjamin setiap skill yang dibuat memiliki format, nama, dan struktur yang konsisten, sehingga mudah ditemukan, dimuat, dan digunakan sesuai topik pekerjaan.
+
+## Lokasi file skill
+
+Setiap skill ditempatkan di:
+
+```
+.agents/skills/<folder>/<nama-skill>/SKILL.md
+```
+
+Folder `<folder>` harus salah satu dari:
+- `flutter` — skill khusus Flutter
+- `global` — skill yang berlaku untuk semua tipe repo
+- `react_expo` — skill khusus React Native Expo
+
+## Aturan nama skill
+
+Nama skill (nilai `name` di frontmatter dan nama folder) harus:
+- Hanya huruf kecil (`a-z`)
+- Hanya angka (`0-9`)
+- Hanya tanda hubung (`-`) sebagai pemisah kata
+- Tidak boleh mengandung underscore (`_`), spasi, atau huruf besar
+
+Contoh yang benar: `skill-index`, `pencari-paket`, `setup-tabs-expo-router`
+
+## Format frontmatter
+
+Setiap file `SKILL.md` harus diawali dengan frontmatter YAML:
+
+```yaml
+---
+name: nama-skill
+description: Deskripsi singkat satu kalimat tentang kapan skill ini digunakan.
+---
+```
+
+## Struktur wajib file SKILL.md
+
+Setiap skill harus mencakup section-section berikut (dalam bahasa Indonesia):
+
+1. `# <Judul Skill>` — judul sesuai nama skill
+2. `## Tujuan` — tujuan singkat penggunaan skill
+3. `## Format yang dipakai` (opsional) — format file atau pola yang dihasilkan
+4. `## Pola` (opsional) — contoh kode/pola yang dipakai
+5. `## Langkah` — langkah-langkah penggunaan skill
+6. `## Pemicu penggunaan` — kondisi kapan skill ini dipanggil
+7. `## Yang tidak dilakukan` — hal yang dilarang dalam skill ini
+8. `## Aturan wajib` — aturan keras yang harus dipatuhi
+
+## Pendaftaran ke skill_index
+
+Setiap skill baru wajib didaftarkan di `.agents/rules/skill_index/<folder>.md` sesuai foldernya:
+
+- Flutter → `.agents/rules/skill_index/flutter.md`
+- Global → `.agents/rules/skill_index/global_md.md`
+- React Native Expo → `.agents/rules/skill_index/react_expo.md`
+
+Format entri:
+
+```
+- \`nama-skill\` — `.agents/skills/<folder>/<nama-skill>/SKILL.md`
+```
+
+Untuk builtin (mis. `kilo-config`), tambahkan keterangan `builtin`.
+
+## Aturan wajib
+
+1. Selalu gunakan bahasa Indonesia dalam komunikasi dan isi skill.
+2. Nama skill hanya boleh huruf kecil, angka, dan tanda hubung (tanpa underscore).
+3. Setiap skill wajib memiliki file `SKILL.md` dengan frontmatter `name` dan `description`.
+4. Setiap skill baru wajib terdaftar di `.agents/rules/skill_index` sesuai foldernya.
+5. Setiap kali menggunakan skill, wajib memuat/membaca file `SKILL.md`-nya terlebih dahulu.
+6. Jangan membuat file kustom di luar `.agents/rules/skill_index/`.
+
+## Pemicu penggunaan
+
+- Pengguna ingin membuat skill baru.
+- Pengguna ingin memperbarui skill yang sudah ada.
+- Perlu meninjau apakah skill sudah konsisten dengan standar ini.
+
+## Yang tidak dilakukan
+
+- Jangan gunakan underscore atau huruf besar dalam nama skill.
+- Jangan buat skill tanpa file `SKILL.md`.
+- Jangan lupa mendaftarkan skill baru ke `skill_index`.
+- Jangan membuat file `kustom.md` di luar struktur `skill_index`.
