@@ -1,10 +1,10 @@
-# include: package:flutter_lints/flutter.yaml
+include: package:flutter_lints/flutter.yaml
 
-# plugins:
-#   riverpod_lint: ^3.2.0
+plugins:
+  riverpod_lint: ^3.2.0
 
-# linter:
-#   rules:
+linter:
+  rules:
 #     # PENCEGAHAN BUG
 #     unawaited_futures: true
 #     discarded_futures: true
@@ -112,7 +112,7 @@ analyzer:
     - linux/**
     - referensi_github/**
 
-#   language:
-#     strict-casts: true
-#     strict-inference: true
-#     strict-raw-types: true
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
