@@ -17,8 +17,8 @@ TUJUAN=""
 # ===== ISI DAFTAR REPO DI SINI (hanya link saja) =====
 # Bisa berupa link git (.git) atau link zip langsung
 REPO=(
-  # "https://github.com/koel/player.git",
-  # "https://github.com/pemilik/repo/archive/refs/heads/dev.zip",
+https://github.com/lyswhut/lx-music-mobile.git
+
 )
 # =====================================================
 
@@ -92,10 +92,10 @@ for ENTRY in "${REPO[@]}"; do
   ZIP_FILE="/tmp/${NAMA_REPO//\//_}-main.zip"
 
   echo "Mengunduh $NAMA_REPO dari $ZIP_URL..."
-  curl -fL --progress-bar -o "$ZIP_FILE" "$ZIP_URL"
+  curl -fL --progress-bar -o "$ZIP_FILE" "$ZIP_URL" || true
 
   if [ ! -s "$ZIP_FILE" ]; then
-    echo "Gagal mengunduh '$NAMA_REPO'. Periksa link atau nama repo dan cabang." >&2
+    echo "Gagal mengunduh '$NAMA_REPO' (404 atau link salah): $ZIP_URL" >&2
     rm -f "$ZIP_FILE"
     continue
   fi
@@ -119,3 +119,84 @@ for ENTRY in "${REPO[@]}"; do
 done
 
 echo "Semua selesai."
+
+# ============================================================
+# Buat file struktur folder (mirip struktur_file_referensi.md)
+# ============================================================
+STRUKTUR_FILE="$OUTPUT_DIR/struktur_file_referensi.md"
+
+generate_tree() {
+  local dir="$1"
+  local prefix="$2"
+  local is_last="$3"
+  local entry_name
+  entry_name="$(basename "$dir")"
+
+  # Path relatif dari OUTPUT_DIR untuk href
+  local rel_path="./${dir#$OUTPUT_DIR/}"
+
+  if [ "$is_last" = "1" ]; then
+    echo "${prefix}└── <a href=\"$rel_path\">$entry_name</a>"
+    local new_prefix="${prefix}    "
+  else
+    echo "${prefix}├── <a href=\"$rel_path\">$entry_name</a>"
+    local new_prefix="${prefix}│   "
+  fi
+
+  # Daftar subfolder di dalam direktori ini, urut secara alfabetis
+  local subdirs
+  subdirs="$(find "$dir" -mindepth 1 -maxdepth 1 -type d | sort)"
+  local count
+  count="$(echo "$subdirs" | grep -c . || true)"
+  if [ "$count" -eq 0 ]; then
+    return 0
+  fi
+  local i=0
+  while IFS= read -r subdir; do
+    i=$((i + 1))
+    if [ "$i" -eq "$count" ]; then
+      generate_tree "$subdir" "$new_prefix" "1"
+    else
+      generate_tree "$subdir" "$new_prefix" "0"
+    fi
+  done <<< "$subdirs"
+}
+
+{
+  # Kumpulkan semua folder level 1 di OUTPUT_DIR, urut alfabetis
+  top_levels="$(find "$OUTPUT_DIR" -mindepth 1 -maxdepth 1 -type d | sort)"
+  total="$(echo "$top_levels" | grep -c . || true)"
+  idx=0
+  while IFS= read -r top; do
+    idx=$((idx + 1))
+    nama_top="$(basename "$top")"
+
+    echo "## Struktur: $nama_top"
+    echo ""
+    echo "<pre>"
+    echo "."
+
+    # Generate tree untuk folder ini (root tidak perlu link, hanya subfolder)
+    subdirs="$(find "$top" -mindepth 1 -maxdepth 1 -type d | sort)"
+    sub_count="$(echo "$subdirs" | grep -c . || true)"
+    s_idx=0
+    while IFS= read -r subdir; do
+      s_idx=$((s_idx + 1))
+      if [ "$s_idx" -eq "$sub_count" ]; then
+        generate_tree "$subdir" "" "1"
+      else
+        generate_tree "$subdir" "" "0"
+      fi
+    done <<< "$subdirs"
+
+    echo "</pre>"
+    echo ""
+
+    if [ "$idx" -lt "$total" ]; then
+      echo "---"
+      echo ""
+    fi
+  done <<< "$top_levels"
+} > "$STRUKTUR_FILE"
+
+echo "Struktur folder dibuat di $STRUKTUR_FILE"

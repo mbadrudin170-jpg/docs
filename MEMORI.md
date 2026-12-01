@@ -43,3 +43,11 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-29] Cover album diekstrak via local Expo module `modules/album-art` (MediaMetadataRetriever), cache di cacheDir/albumart dengan SHA-256; store memakai getEmbeddedArtwork, concurrency 4; komponen `src/components/artwork.tsx` fallback.
 
 - [2026-11-30] Cek koneksi perangkat di Expo: rekomendasi `expo-network` (Socket: https://socket.dev/npm/package/expo-network, npm: https://www.npmjs.com/package/expo-network, docs: https://docs.expo.dev/versions/latest/sdk/network/); alternatif `@react-native-community/netinfo` (Socket: https://socket.dev/npm/package/@react-native-community/netinfo, npm: https://www.npmjs.com/package/@react-native-community/netinfo).
+
+- [2026-11-30] Backend YouTube Music proxy di `backend/server.js` (Express.js + @tnfangel/ytmusic-api).
+  - Endpoint: `/api/search`, `/api/song/:videoId`, `/api/health`
+  - Cookie disimpan via environment variable `YTMUSIC_COOKIES` di server (tidak ada endpoint publik untuk set cookie)
+  - Endpoint `/api/cookies` dihapus karena tidak aman (CORS bukan autentikasi)
+  - Instance YouTube Music diinisialisasi sekali, reused untuk semua request
+  - `adaptiveFormats` di-handle dengan fallback `|| []` untuk menghindari error saat kosong
+  - Backend dijalankan terpisah dari aplikasi Expo, tidak perlu native rebuild
