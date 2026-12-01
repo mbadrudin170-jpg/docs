@@ -51,6 +51,9 @@ if [ "${#POSITIONAL[@]}" -eq 0 ]; then
     "docs/MEMORI.md" "MEMORI.md"
     "docs/react_expo/eslint.config.js" "eslint.config.js"
     "docs/flutter/analysis_options.yaml" "analysis_options.yaml"
+    "docs/skills/global" "docs/.agents/skills/global"
+    "docs/skills/flutter" "docs/.agents/skills/flutter"
+    "docs/skills/react_expo" "docs/.agents/skills/react_expo"
   )
 fi
 
@@ -67,6 +70,14 @@ while [ $i -lt "${#POSITIONAL[@]}" ]; do
     target="$PROJECT_DIR/$target"
   else
     linkpath="$PROJECT_DIR/$linkname"
+  fi
+
+  # pastikan folder induk ada
+  mkdir -p "$(dirname "$linkpath")"
+
+  # jadikan target absolut bila relatif
+  if [[ "$target" != /* ]]; then
+    target="$PROJECT_DIR/$target"
   fi
 
   if [ "$DRY_RUN" = true ]; then
