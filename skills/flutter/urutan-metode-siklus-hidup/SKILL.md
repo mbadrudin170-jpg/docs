@@ -17,17 +17,23 @@ Method di kelas `State` diurutkan sebagai berikut:
 2. `dispose()` — di tengah
 3. `build(BuildContext context)` — di bawah
 
-Contoh:
+Contoh lain yang mengikuti pola (proyek `music-f`, `lib/screens/pemutar_musik.dart`):
 
 ```dart
-class _HomeState extends ConsumerState<Home> {
+class _PemutarMusikState extends ConsumerState<PemutarMusik> {
+  final AudioPlayer _player = AudioPlayer();
+  bool _loading = true;
+  String? _error;
+
   @override
   void initState() {
     super.initState();
+    _init();
   }
 
   @override
   void dispose() {
+    _player.dispose();
     super.dispose();
   }
 

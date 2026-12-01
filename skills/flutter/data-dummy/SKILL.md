@@ -25,7 +25,7 @@ Menstandarkan pembuatan data dummy/mock di proyek Flutter ini agar konsisten, mu
 - Gunakan id unik (string) dan nilai contoh yang bermakna.
 - Jangan tambahkan logika bisnis, hanya data statis.
 
-Contoh:
+Contoh (proyek `music-f`, `lib/dummy/musik_dummy.dart`):
 
 ```dart
 import 'package:music/model/musik_model.dart';
@@ -33,10 +33,12 @@ import 'package:music/model/musik_model.dart';
 class MusikDummy {
   static const String id1 = '1';
   static const String id2 = '2';
+  static const String id3 = '3';
 
   static final List<MusikModel> data = [
-    MusikModel(id: id1, naam: 'Lagu 1'),
-    MusikModel(id: id2, naam: 'Lagu 2'),
+    MusikModel(id: id1, nama: 'Lagu 1'),
+    MusikModel(id: id2, nama: 'Lagu 2'),
+    MusikModel(id: id3, nama: 'Lagu 3'),
   ];
 }
 ```

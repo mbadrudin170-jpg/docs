@@ -18,21 +18,25 @@ Menstandarkan pengelolaan dependensi di `pubspec.yaml` proyek Flutter ini agar v
 
 Runtime (dependencies):
 - `cupertino_icons`
+- `file_picker`
 - `flutter` (sdk)
 - `flutter_riverpod`
 - `freezed_annotation`
 - `just_audio`
+- `logger`
 - `material_ui`
-- `on_audio_query`
+- `on_audio_query_pluse`
 - `permission_handler`
+- `riverpod_lint`
 - `riverpod_annotation`
+- `web`
 
 Dev (dev_dependencies):
-- `flutter_test` (sdk)
 - `build_runner`
+- `flutter_lints`
+- `flutter_test` (sdk)
 - `freezed`
 - `riverpod_generator`
-- `flutter_lints`
 
 ## Aturan penambahan
 
