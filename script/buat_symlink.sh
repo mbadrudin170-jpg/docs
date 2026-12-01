@@ -13,15 +13,18 @@ HOME_DIR="${HOME:-/home/$USER}"
 
 FORCE=false
 DRY_RUN=false
+BACKUP=false
 POSITIONAL=()
 for arg in "$@"; do
   case "$arg" in
     --force|-f) FORCE=true ;;
+    --backup|-b) BACKUP=true ;;
     --dry-run|-n) DRY_RUN=true ;;
     --help|-h)
       cat <<USAGE
 Penggunaan: $0 [opsi] [target linkname ...]
   -f, --force     Timpa symlink/file yang sudah ada
+  -b, --backup    Pindahkan file/folder yang ada ke .bak lalu buat symlink
   -n, --dry-run   Tampilkan tanpa membuat
   -h, --help      Bantuan
 
@@ -71,13 +74,28 @@ while [ $i -lt "${#POSITIONAL[@]}" ]; do
   fi
 
   if [ -e "$linkpath" ] || [ -L "$linkpath" ]; then
-    if [ "$FORCE" = true ]; then
-      rm -rf -- "$linkpath"
+    if [ -L "$linkpath" ]; then
+      if [ "$FORCE" = true ] || [ "$BACKUP" = true ]; then
+        rm -f -- "$linkpath" || { echo "Gagal hapus: $linkpath" >&2; continue; }
+      else
+        echo "Lewati (symlink sudah ada): $linkpath" >&2
+        continue
+      fi
     else
-      echo "Lewati (sudah ada): $linkpath" >&2
-      continue
+      if [ "$BACKUP" = true ]; then
+        mv -- "$linkpath" "$linkpath.bak" && echo "Backup: $linkpath -> $linkpath.bak" || { echo "Gagal backup: $linkpath" >&2; continue; }
+      elif [ "$FORCE" = true ]; then
+        rm -rf -- "$linkpath" || { echo "Gagal hapus: $linkpath" >&2; continue; }
+      else
+        echo "Lewati (file/folder asli ada, gunakan --force atau --backup): $linkpath" >&2
+        continue
+      fi
     fi
   fi
 
-  ln -s "$target" "$linkpath" && echo "Symlink dibuat: $linkpath -> $target"
+  if ln -s "$target" "$linkpath"; then
+    echo "Symlink dibuat: $linkpath -> $target"
+  else
+    echo "Gagal buat symlink: $linkpath" >&2
+  fi
 done
