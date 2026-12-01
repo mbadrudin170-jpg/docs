@@ -48,6 +48,10 @@ if [ -z "$PROJECT_DIR" ] || [ "$PROJECT_DIR" = "/" ]; then
 fi
 cd "$PROJECT_DIR"
 
+echo "=== Kapasitas penyimpanan sebelum pembersihan ==="
+df -h
+echo ""
+
 # ---------- target ----------
 # Direktori/folder regenerable (aman dihapus)
 TARGET_DIRS=(
@@ -88,6 +92,7 @@ HOME_TARGETS=(
   "$HOME/.codeoss/data/logs"
   "$HOME/.codeoss/data/CachedExtensionVSIXs"
   "$HOME/.pub-cache"
+  "$HOME/gopath"
   "/tmp/"
 )
 
@@ -166,3 +171,7 @@ for p in "${FOUND_PATHS[@]}"; do
 done
 
 echo "Selesai. Bersihkan cache npm bila perlu: npm cache clean --force"
+
+echo ""
+echo "=== Kapasitas penyimpanan setelah pembersihan ==="
+df -h
