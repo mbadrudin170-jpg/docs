@@ -9,6 +9,10 @@ description: Gunakan saat perlu mencari teks atau kode di repositori dengan ripg
 
 Menstandarkan penggunaan ripgrep (`rg`) untuk pencarian teks/kode di proyek ini agar cepat, akurat, dan tidak membanjiri output.
 
+## Pemuatan skill (penting)
+
+Skill ini **tidak dimuat otomatis** saat tool pencarian gagal. Model hanya membaca skill ketika secara eksplisit memanggil `skill(name: "ripgrep")`. Sebelum mencari, pastikan skill sudah dimuat terlebih dahulu.
+
 ## Pemeriksaan dan instalasi
 
 - Pastikan `rg` terpasang: `rg --version`.
@@ -16,6 +20,13 @@ Menstandarkan penggunaan ripgrep (`rg`) untuk pencarian teks/kode di proyek ini 
 - Alternatif: `cargo install ripgrep` (memerlukan Rust toolchain).
 - Catatan: perubahan system-wide di Cloud Shell bersifat ephemeral; instal ulang bila sesi baru.
 - Jika tidak bisa instal, gunakan tool pencarian bawaan (`grep`).
+
+## Pemecahan masalah tool (Kilo)
+
+- Tool pencarian (glob/grep) memanggil binary `rg` di `~/.cache/kilo/bin/rg`.
+- Jika binary hilang: `mkdir -p ~/.cache/kilo/bin && ln -sf /usr/bin/rg ~/.cache/kilo/bin/rg`.
+- Jika tool tetap gagal meskipun `rg` terpasang, gunakan `rg` langsung via bash atau fallback `grep`.
+- Selalu cek `which rg` dan `ls -la ~/.cache/kilo/bin/rg` sebelum menyalahkan skill.
 
 ## Pola perintah dasar
 
@@ -63,10 +74,6 @@ Menstandarkan penggunaan ripgrep (`rg`) untuk pencarian teks/kode di proyek ini 
 
 - Jangan gunakan `rg` untuk mengedit file.
 - Jangan jalankan pada binary tanpa kebutuhan; gunakan `-a` jika perlu.
-
-## Pemecahan masalah tool (Kilo)
-- Tool pencarian (glob/grep) mungkin memanggil binary `rg` di `~/.cache/kilo/bin/rg`; jika hilang, buat symlink: `mkdir -p ~/.cache/kilo/bin && ln -sf /usr/bin/rg ~/.cache/kilo/bin/rg`.
-- Jika tool tetap gagal, gunakan `rg` via bash atau fallback `grep`.
 
 ## Aturan wajib
 
