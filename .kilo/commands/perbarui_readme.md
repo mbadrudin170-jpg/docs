@@ -1,6 +1,12 @@
-- perbarui file `README.md` dan `docs/README.md` agar sesuai dengan kondisi terbaru.
-- isi nya harus menjelaskan apa yang ada di dalamnya agar hanya dengan membaca readme pembaca langsung tahu tujuan proyek ini tanpa membaca satu persatu file yang ada di proyek ini.
+Perbarui file `README.md` (root) dan `docs/README.md` agar sesuai dengan kondisi terbaru proyek.
 
-# alur kerja
+Isi readme harus:
+- menjelaskan tujuan proyek agar hanya dengan membaca readme pembaca langsung memahaminya tanpa membaca satu persatu file yang ada di proyek,
+- menyebutkan framework yang digunakan (Flutter),
+- ringkas namun jelas dan tidak ambigu.
 
-- baca terlebih dahulu file readme nya lalu perbarui isinya agar sesuai dengan kondisi proyek saat ini.
+# Alur kerja
+
+1. Baca terlebih dahulu file readme yang ada.
+2. Perbarui isi readme agar sesuai dengan kondisi proyek saat ini.
+3. Pastikan bahasa yang digunakan adalah bahasa Indonesia.
