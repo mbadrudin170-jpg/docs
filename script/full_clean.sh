@@ -92,6 +92,7 @@ HOME_TARGETS=(
   "$HOME/.codeoss/data/logs"
   "$HOME/.codeoss/data/CachedExtensionVSIXs"
   "$HOME/.pub-cache"
+  "$HOME/.cache/dotslash"
 )
 
 # ---------- kumpulkan ----------
