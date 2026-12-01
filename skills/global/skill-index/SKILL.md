@@ -17,23 +17,28 @@ Menstandarkan pendaftaran dan pengelolaan semua skill wajib di `.agents/rules/sk
 
 ## Format entri skill
 
+Setiap entri wajib menyertakan nama, deskripsi, dan path:
+
 ```
-- \`nama-skill\` — `.agents/skills/<folder>/<nama-skill>/SKILL.md`
+- \`nama-skill\` — deskripsi singkat — `.agents/skills/<folder>/<nama-skill>/SKILL.md`
 ```
 
 Untuk builtin:
 
 ```
-- \`kilo-config\` — builtin (Guide for Kilo configuration)
+- \`kilo-config\` — builtin — Guide for Kilo configuration
 ```
+
+Deskripsi diambil dari frontmatter `description` di file `SKILL.md` skill tersebut.
 
 ## Langkah pendaftaran skill baru
 
 1. Buat file skill di `.agents/skills/<folder>/<nama-skill>/SKILL.md` (mis. `global/skill_index/SKILL.md`).
-2. Buka file `.agents/rules/skill_index/<folder>.md` yang sesuai.
-3. Tambahkan entri skill baru ke dalam daftar.
-4. Jika skill baru adalah builtin, tambahkan ke `global_md.md` dengan keterangan `builtin`.
-5. Simpan file.
+2. Pastikan frontmatter `SKILL.md` memiliki `name` dan `description`.
+3. Buka file `.agents/rules/skill_index/<folder>.md` yang sesuai.
+4. Tambahkan entri skill baru dengan format: \`nama-skill\` — deskripsi — path.
+5. Jika skill baru adalah builtin, tambahkan ke `global_md.md` dengan keterangan `builtin`.
+6. Simpan file.
 
 ## Aturan wajib
 
