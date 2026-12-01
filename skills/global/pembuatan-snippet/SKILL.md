@@ -60,6 +60,26 @@ Transform untuk mengambil bagian depan nama file (mis. `foo_state` → `Foo`):
 "${TM_FILENAME_BASE/^(.*?)_state$/${1:/capitalize}/g}"
 ```
 
+Mirror tabstop (pakai `$1` yang sama di beberapa baris → nilai identik):
+
+```
+"final _${1:nama}Controller = TextEditingController();",
+"final _${1:nama}FocusNode = FocusNode();",
+```
+
+Inferensi tipe — bila variabel diinisialisasi langsung, cukup `final` tanpa tipe (jangan `late`):
+
+```
+"final _${1:nama}Controller = TextEditingController();"
+```
+
+Hanya bungkus bagian yang dinamis (mis. nama variabel), bukan seluruh deklarasi:
+
+```
+"final _${1:nama}Controller = TextEditingController();"   // benar
+"final ${1:_namaController} = TextEditingController();"    // kurang tepat
+```
+
 Snippet pembuat snippet (meta) yang sudah ada di `docs/.vscode/custom.code-snippets`:
 
 ```json
@@ -95,6 +115,9 @@ Hal-hal yang sering bikin snippet rusak, wajib dihindari:
 8. **Nested tabstop** — tabstop bersarang di dalam placeholder non-brace diperbolehkan, mis. `${2:return ${3:Placeholder()};}` (placeholder `$3` di dalam `$2`). Output default tetap `return Placeholder();`.
 9. **Default widget** — untuk snippet `Widget custom`, default widget sebaiknya `Placeholder()` (bukan `Container()`), dan seluruh `return ...;` dapat dibungkus placeholder agar mudah diganti.
 10. **Jangan edit berdasarkan tampilan read yang ter-cache** — kadang tool read menampilkan isi lama; verifikasi dengan `sed -n`/`cat -A` sebelum edit agar `oldString` cocok.
+11. **Hanya bungkus bagian dinamis** — bungkus nama variabel saja (mis. `_${1:nama}Controller`), bukan seluruh deklarasi atau tipe.
+12. **Inferensi tipe** — untuk variabel yang diinisialisasi langsung, pakai `final` tanpa tipe dan tanpa `late`.
+13. **Mirror tabstop** — pakai `$1` yang sama di beberapa baris untuk mengisi nilai identik (mis. controller + focus node dengan nama sama).
 
 ## Langkah
 
@@ -130,6 +153,8 @@ Hal-hal yang sering bikin snippet rusak, wajib dihindari:
 - Jangan menaruh snippet method/widget di dalam `build` atau di tengah ekspresi.
 - Jangan membungkus blok ber-brace (`{}`) jadi satu placeholder tanpa escape `}` (output terpotong).
 - Jangan memakai `Container()` sebagai default widget `Widget custom`; gunakan `Placeholder()`.
+- Jangan membungkus seluruh deklarasi/tipe; cukup bagian dinamis (nama variabel).
+- Jangan pakai `late`/tipe eksplisit bila variabel diinisialisasi langsung.
 
 ## Aturan wajib
 
@@ -146,3 +171,4 @@ Hal-hal yang sering bikin snippet rusak, wajib dihindari:
 11. Saat memakai snippet, letakkan di lokasi yang benar (dalam kelas, bukan dalam `build`/ekspresi).
 12. Untuk blok ber-brace yang dibungkus placeholder, escape `}` (`\\}` di JSON) dan taruh `$0` di luar placeholder.
 13. Default `Widget custom` memakai `Placeholder()`; bungkus `return ...;` sebagai placeholder bila diminta.
+14. Bungkus hanya bagian dinamis (nama variabel), pakai inferensi tipe (`final` tanpa tipe/`late`), dan mirror `$1` untuk deklarasi terkait (controller + focus node).
