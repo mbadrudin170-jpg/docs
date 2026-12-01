@@ -87,6 +87,7 @@ HOME_TARGETS=(
   "$HOME/.dartServer"
   "$HOME/.codeoss/data/logs"
   "$HOME/.codeoss/data/CachedExtensionVSIXs"
+  "$HOME/.pub-cache"
   "/tmp/"
 )
 
