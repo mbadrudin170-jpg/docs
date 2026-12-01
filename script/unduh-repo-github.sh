@@ -12,14 +12,25 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 OUTPUT_DIR="$PROJECT_DIR/referensi_github"
 
-TUJUAN=""
+LINK_FILE="$PROJECT_DIR/link_repo_referensi.md"
 
-# ===== ISI DAFTAR REPO DI SINI (hanya link saja) =====
-# Bisa berupa link git (.git) atau link zip langsung
-REPO=(
-https://github.com/lyswhut/lx-music-mobile.git
+# ===== BACA DAFTAR REPO DARI FILE =====
+# File berisi satu link per baris (abaikan baris kosong dan komentar #)
+if [ ! -f "$LINK_FILE" ]; then
+  echo "File daftar repo tidak ditemukan: $LINK_FILE" >&2
+  exit 1
+fi
 
-)
+REPO=()
+while IFS= read -r line || [ -n "$line" ]; do
+  # trim spasi
+  line="${line#"${line%%[![:space:]]*}"}"
+  line="${line%"${line##*[![:space:]]}"}"
+  # abaikan kosong dan komentar
+  [ -z "$line" ] && continue
+  [[ "$line" =~ ^# ]] && continue
+  REPO+=("$line")
+done < "$LINK_FILE"
 # =====================================================
 
 usage() {
