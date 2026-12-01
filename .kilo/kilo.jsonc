@@ -25,7 +25,11 @@
   "agent": {
     "code": {
       "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
-      "variant": "max",
+      "variant": "thinking",
+    },
+    "ask": {
+      "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
+      "variant": "thinking",
     },
   },
   "compaction": {
@@ -75,7 +79,12 @@
     ],
   },
   "skills": {
-    "paths": [".agents/skills", ".agents/skills/flutter", ".agents/skills/react_expo", ".agents/skills/global"],
+    "paths": [
+      ".agents/skills",
+      ".agents/skills/flutter",
+      ".agents/skills/react_expo",
+      ".agents/skills/global",
+    ],
   },
   "web_search": true,
 }
