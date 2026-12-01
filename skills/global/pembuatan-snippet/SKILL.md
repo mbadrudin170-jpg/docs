@@ -81,6 +81,21 @@ Snippet pembuat snippet (meta) yang sudah ada di `docs/.vscode/custom.code-snipp
 }
 ```
 
+## Pitfall (dari pengalaman)
+
+Hal-hal yang sering bikin snippet rusak, wajib dihindari:
+
+1. **Trailing comma pada JSON** — koma setelah entri/array terakhir (mis. `"description": "...",` lalu `}`, atau `"$0",` lalu `]`) membuat JSON tidak valid. Hapus koma terakhir sebelum `}`/`]` di file `.code-snippets`.
+2. **Koma ganda `,,`** — terjadi bila koma ditulis di dalam default placeholder **dan** sebagai literal di luarnya (mis. `${1:  leading: ...,}` + `,`). Cukup satu koma saja.
+3. **`}` di dalam default placeholder** — karakter `}` (mis. pada `() {}`) akan menutup placeholder terlalu awal sehingga output jadi `{ , }` atau terpotong. Hindari brace di default; pilih default tanpa brace (mis. `onTap: null`). Bila benar-benar perlu, escape `}` jadi `\}` (di file JSON tulis `\\}` karena `\}` adalah escape tidak valid dalam JSON).
+4. **Escape JSON** — `\}` tidak valid dalam JSON; gunakan `\\}` agar string snippet berisi `\}`.
+5. **Salah lokasi saat memakai snippet** — snippet widget/method ditempatkan di dalam kelas (mis. `_HomeState`), bukan di dalam `build` atau di tengah ekspresi, agar struktur kode tidak rusak.
+6. **Verifikasi** — setelah mengedit, validasi JSON (mis. `python3 -c "import json;json.load(open('<file>'))"`) dan cek tidak ada `,,` atau `{ , }` pada output default.
+7. **Membungkus blok ber-brace sebagai satu placeholder** — bila user minta membungkus blok yang mengandung `{}` (mis. `IconButton(... onPressed: () {...})`) jadi satu tabstop, `}` di dalamnya **wajib** di-escape (`{\}` → di JSON `\\}`), dan letakkan `$0` di luar placeholder. Ikon/nama di dalam blok tidak bisa jadi tabstop terpisah (nested tabstop hanya untuk placeholder non-brace).
+8. **Nested tabstop** — tabstop bersarang di dalam placeholder non-brace diperbolehkan, mis. `${2:return ${3:Placeholder()};}` (placeholder `$3` di dalam `$2`). Output default tetap `return Placeholder();`.
+9. **Default widget** — untuk snippet `Widget custom`, default widget sebaiknya `Placeholder()` (bukan `Container()`), dan seluruh `return ...;` dapat dibungkus placeholder agar mudah diganti.
+10. **Jangan edit berdasarkan tampilan read yang ter-cache** — kadang tool read menampilkan isi lama; verifikasi dengan `sed -n`/`cat -A` sebelum edit agar `oldString` cocok.
+
 ## Langkah
 
 1. Tentukan file tujuan. Snippet proyek ini berada di `docs/.vscode/` (mis. `flutter.code-snippets`, `freezed.code-snippets`, `custom.code-snippets`). Jika belum ada, buat file baru dengan ekstensi `.code-snippets`.
@@ -109,6 +124,12 @@ Snippet pembuat snippet (meta) yang sudah ada di `docs/.vscode/custom.code-snipp
 - Jangan menghasilkan JSON yang tidak valid (koma/kutip/kurung).
 - Jangan menimpa entri snippet yang sudah ada tanpa membaca file terlebih dahulu.
 - Jangan memakai tabstop tanpa `$0` sebagai kursor akhir pada snippet interaktif.
+- Jangan meninggalkan trailing comma sebelum `}`/`]` (JSON jadi tidak valid).
+- Jangan menulis koma di dalam default placeholder sekaligus literal di luarnya (menyebabkan `,,`).
+- Jangan menaruh `}` di dalam default placeholder tanpa escape (output jadi `{ , }`/terpotong); pilih default tanpa brace atau escape `\\}`.
+- Jangan menaruh snippet method/widget di dalam `build` atau di tengah ekspresi.
+- Jangan membungkus blok ber-brace (`{}`) jadi satu placeholder tanpa escape `}` (output terpotong).
+- Jangan memakai `Container()` sebagai default widget `Widget custom`; gunakan `Placeholder()`.
 
 ## Aturan wajib
 
@@ -121,3 +142,7 @@ Snippet pembuat snippet (meta) yang sudah ada di `docs/.vscode/custom.code-snipp
 7. Bagian yang bisa berubah (nama variabel, tipe, judul) wajib memakai tabstop `$1`/`$2`/… **dan diberi nilai default/contoh** (mis. `${1:variabel}`, `${2:Container()}`) agar snippet dapat dipakai di berbagai situasi.
 8. Gunakan choice `${n|a,b|}` dan transform `TM_FILENAME_BASE` sesuai kebutuhan.
 9. Pastikan JSON valid setelah diedit.
+10. Cegah trailing comma, koma ganda `,,`, dan `}` tak-escape di dalam default placeholder.
+11. Saat memakai snippet, letakkan di lokasi yang benar (dalam kelas, bukan dalam `build`/ekspresi).
+12. Untuk blok ber-brace yang dibungkus placeholder, escape `}` (`\\}` di JSON) dan taruh `$0` di luar placeholder.
+13. Default `Widget custom` memakai `Placeholder()`; bungkus `return ...;` sebagai placeholder bila diminta.

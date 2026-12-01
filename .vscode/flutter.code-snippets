@@ -2,7 +2,7 @@
   "Widget custom": {
     "scope": "dart",
     "prefix": "/widget",
-    "body": ["Widget ${1:variabel}() {", "  return ${2:Container()};", "}", "$0"],
+    "body": ["Widget ${1:variabel}() {", "  ${2:  // logika}", "  return ${3:Placeholder()};", "}", "$0"],
     "description": "deskripsi snippet"
   },
   "Widget Card": {
@@ -87,5 +87,41 @@
     "prefix": "/fungsi",
     "body": ["${1:void} ${2:namaFungsi}(${3:String? parameter}) {", "  $0", "}"],
     "description": "Fungsi Dart dengan tipe return, nama, parameter, dan isi"
+  },
+  "Widget ListView.separated": {
+    "scope": "dart",
+    "prefix": "/listviewseparated",
+    "body": [
+      "ListView.separated(",
+      "  itemCount: ${1:items.length},",
+      "  itemBuilder: (context, index) {",
+      "    final item = items[index];",
+      "    return ${2:ListTile(",
+      "      title: Text(item.toString()),",
+      "    )};",
+      "  },",
+      "  separatorBuilder: (context, index) => const ${3:Divider()},",
+      ")",
+      "$0"
+    ],
+    "description": "Widget ListView.separated dengan itemCount, itemBuilder, dan separatorBuilder"
+  },
+  "Widget AppBar": {
+    "scope": "dart",
+    "prefix": "/appbar",
+    "body": [
+      "AppBar(",
+      "${1:  title: ${2:const Text('Judul')},}",
+      "  actions: [",
+      "${3:    IconButton(",
+      "      icon: const Icon(Icons.${4:search}),",
+      "      onPressed: () {",
+      "      \\},",
+      "    ),}",
+      "  ],",
+      ")",
+      "$0"
+    ],
+    "description": "Widget AppBar dengan title dan actions (IconButton)"
   }
 }
