@@ -19,7 +19,6 @@
 13. Selalu muat atau baca skill yang sesuai dengan topik. Di dalam skill terdapat panduan agar pekerjaan dan komunikasi tetap selaras dengan keinginan saya.
 14. Semua skill yang terdaftar wajib ditambahkan ke `.agents/rules/skill_index`, disesuaikan dengan folder skill-nya.
 15. Setiap kali memperbaiki skill, wajib memperbarui juga file skill yang ada di folder `.agents/rules/skill_index`.
-
 ## Checklist Sebelum Bekerja
 
 - [ ] Baca semua aturan yang ada.

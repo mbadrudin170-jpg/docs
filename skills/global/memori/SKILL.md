@@ -1,17 +1,17 @@
 ---
-name: memori-proyek
-description: Gunakan saat menemukan informasi berguna yang perlu dipertahankan antar sesi, seperti keputusan arsitektur, konvensi, konfigurasi penting, root cause bug, batasan, atau konteks proyek yang tidak cukup dijelaskan oleh kode. Skill ini mengatur pembaruan docs/MEMORI.md secara aman, ringkas, dan tanpa duplikasi.
+name: memori
+description: Gunakan saat menemukan informasi berguna yang perlu dipertahankan antar sesi, seperti keputusan arsitektur, konvensi, konfigurasi penting, root cause bug, batasan, atau konteks proyek yang tidak cukup dijelaskan oleh kode. Skill ini mengatur pembaruan MEMORI.md di root proyek secara aman, ringkas, dan tanpa duplikasi. Sifatnya global: berlaku untuk semua jenis repo (Flutter/Expo dan lain-lain), tidak terkait submodule docs tertentu.
 ---
 
 # Memori Proyek
 
 ## Tujuan
 
-Menjaga `docs/MEMORI.md` sebagai memori jangka panjang proyek agar konteks penting tidak hilang antar sesi, tanpa mencatat hal yang sudah jelas dari kode atau riwayat git.
+Menjaga `MEMORI.md` di root proyek sebagai memori jangka panjang proyek agar konteks penting tidak hilang antar sesi, tanpa mencatat hal yang sudah jelas dari kode atau riwayat git.
 
 ## File target
 
-- Path: `docs/MEMORI.md` (root submodule docs).
+- Path: `MEMORI.md` (root proyek).
 - File ini adalah satu-satunya tempat memori proyek. Jangan membuat file memori lain atau menyebar konteks ke file lain.
 - Jika file belum ada, buat dengan struktur minimal yang didefinisikan di bawah sebelum menambah entri.
 
@@ -80,7 +80,7 @@ Jika sebuah bagian kosong, biarkan judulnya dengan catatan "Belum ada." Jangan h
 
 ## Prosedur pembaruan
 
-1. Baca `docs/MEMORI.md` terlebih dahulu. Jika tidak ada, buat dengan struktur minimal.
+1. Baca `MEMORI.md` di root proyek terlebih dahulu. Jika tidak ada, buat dengan struktur minimal.
 2. Tentukan bagian yang tepat untuk informasi baru.
 3. Periksa duplikasi: jika informasi sudah ada, perbarui entri yang ada (tanggal dan isi) alih-alih menambah duplikat. Gunakan `reply_to`/konteks jika perlu, tetapi cukup edit langsung.
 4. Tambahkan entri baru dengan format `- [YYYY-MM-DD] ...`. Gunakan tanggal hari ini dari konteks sistem, bukan tanggal asumsi.
@@ -115,7 +115,7 @@ Contoh:
 
 ## Checklist
 
-- [ ] `docs/MEMORI.md` dibaca sebelum edit.
+- [ ] `MEMORI.md` di root proyek dibaca sebelum edit.
 - [ ] Informasi baru terverifikasi dan berguna jangka panjang.
 - [ ] Tidak ada duplikasi atau secret.
 - [ ] Format dan struktur dipertahankan.
