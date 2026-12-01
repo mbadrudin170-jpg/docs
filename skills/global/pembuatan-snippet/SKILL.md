@@ -28,7 +28,7 @@ Aturan format:
 
 - `scope` — bahasa/tipe file target. Contoh: `dart`, `typescript`, `javascript`, `md`, `snippets`, atau gabungan dipisah koma. **Wajib ada pada setiap snippet.**
 - `prefix` — teks pemicu; proyek ini memakai awalan `/` (mis. `/freezed_model`, `/widget`).
-- `body` — array string; setiap elemen satu baris. Gunakan tabstop `$1`, `$2`, … dan `$0` sebagai kursor akhir.
+- `body` — array string; setiap elemen satu baris. Gunakan tabstop `$1`, `$2`, … dan `$0` sebagai kursor akhir. Bagian yang bisa berubah (mis. nama variabel, tipe, judul) **wajib** memakai tabstop `$1`/`$2`/… agar snippet bisa dipakai di berbagai situasi.
 - `description` — deskripsi singkat satu kalimat.
 - Setiap entri dipisah koma; file dibungkus `{ ... }`.
 
@@ -85,7 +85,7 @@ Snippet pembuat snippet (meta) yang sudah ada di `docs/.vscode/custom.code-snipp
 2. Baca file tujuan terlebih dahulu agar tidak menimpa entri yang sudah ada.
 3. Tentukan `scope` sesuai bahasa target (Dart untuk Flutter, `typescript`/`javascript` untuk Expo). `scope` wajib diisi, jangan dikosongkan.
 4. Tentukan `prefix` dengan awalan `/` agar konsisten.
-5. Susun `body` sebagai array baris; gunakan `$1`, `$2`, … untuk tabstop dan `$0` untuk kursor akhir.
+5. Susun `body` sebagai array baris; gunakan `$1`, `$2`, … untuk tabstop dan `$0` untuk kursor akhir. Setiap bagian yang dapat berubah (nama variabel, tipe, judul, dsb.) wajib jadi tabstop agar snippet fleksibel.
 6. Gunakan choice `${n|a,b|}` bila ada beberapa opsi, dan transform `TM_FILENAME_BASE` bila snippet perlu mengikuti nama file.
 7. Tambahkan `description` singkat.
 8. Pastikan sintaks JSON valid (koma antar entri, tanda kutip, penutup kurung).
@@ -101,6 +101,7 @@ Snippet pembuat snippet (meta) yang sudah ada di `docs/.vscode/custom.code-snipp
 
 - Jangan menaruh snippet di luar `docs/.vscode/` tanpa alasan yang jelas.
 - Jangan membuat snippet tanpa `scope`.
+- Jangan menulis nilai yang seharusnya dinamis (nama variabel, tipe, judul) sebagai teks tetap; jadikan tabstop `$1`/`$2`/….
 - Jangan memakai prefix tanpa `/` (jaga konsistensi dengan snippet yang ada).
 - Jangan menghasilkan JSON yang tidak valid (koma/kutip/kurung).
 - Jangan menimpa entri snippet yang sudah ada tanpa membaca file terlebih dahulu.
@@ -114,5 +115,6 @@ Snippet pembuat snippet (meta) yang sudah ada di `docs/.vscode/custom.code-snipp
 4. `scope` harus sesuai bahasa target (Flutter → `dart`; Expo → `typescript`/`javascript`).
 5. `prefix` diawali `/`.
 6. `body` berupa array string, satu elemen per baris, diakhiri `$0` bila interaktif.
-7. Gunakan choice `${n|a,b|}` dan transform `TM_FILENAME_BASE` sesuai kebutuhan.
-8. Pastikan JSON valid setelah diedit.
+7. Bagian yang bisa berubah (nama variabel, tipe, judul) wajib memakai tabstop `$1`/`$2`/… agar snippet dapat dipakai di berbagai situasi.
+8. Gunakan choice `${n|a,b|}` dan transform `TM_FILENAME_BASE` sesuai kebutuhan.
+9. Pastikan JSON valid setelah diedit.
