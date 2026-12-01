@@ -13,6 +13,7 @@ PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 OUTPUT_DIR="$PROJECT_DIR/referensi_github"
 
 LINK_FILE="$PROJECT_DIR/link_repo_referensi.md"
+TUJUAN=""
 
 # ===== BACA DAFTAR REPO DARI FILE =====
 # File berisi satu link per baris (abaikan baris kosong dan komentar #)
@@ -79,8 +80,13 @@ for ENTRY in "${REPO[@]}"; do
     # Link zip langsung
     ZIP_URL="$ENTRY"
     NAMA_REPO="$(echo "$ENTRY" | sed -E 's#https?://[^/]+/([^/]+)/[^/]+.*#\1#')"
+  elif [[ "$ENTRY" == https://github.com/*/* ]]; then
+    # Link plain repo GitHub: https://github.com/owner/repo -> owner/repo
+    REPO_PATH="$(echo "$ENTRY" | sed -E 's#https?://github.com/([^/]+/[^/]+?)/?$#\1#')"
+    ZIP_URL="https://github.com/$REPO_PATH/archive/refs/heads/main.zip"
+    NAMA_REPO="${REPO_PATH##*/}"
   else
-    echo "Format link tidak dikenali: '$ENTRY'. Gunakan link .git atau link zip GitHub." >&2
+    echo "Format link tidak dikenali: '$ENTRY'. Gunakan link .git, link zip GitHub, atau link plain repo GitHub." >&2
     exit 1
   fi
 
