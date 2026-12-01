@@ -58,6 +58,7 @@ TARGET_DIRS=(
   "$HOME_DIR/.cache/npm"
   "$HOME_DIR/.watchman"
   "$HOME_DIR/.android/avd"
+  "/home/mbadrudin170/.cache/dotslash/f3"
 )
 
 TARGET_FILES=()
