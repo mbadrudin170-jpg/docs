@@ -98,9 +98,8 @@ linter:
 
 #     # DEPENDENCIES
 #     public_member_api_docs: true
-    # cancel_subscriptions: true
-    # close_sinks: true
-
+#     cancel_subscriptions: true
+#     close_sinks: true
 
 analyzer:
   exclude:
@@ -115,7 +114,6 @@ analyzer:
     - linux/**
     - referensi_github/**
     - docs/**
-
 
   language:
     strict-casts: true
