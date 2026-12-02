@@ -438,7 +438,7 @@ jobs:
         run: CI=1 npx expo prebuild --platform android
 
       - name: Build APK arm64-v8a
-        run: ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a
+        run: cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a
 
       - name: Cari APK
         run: find android/app/build/outputs/apk -type f -name '*.apk'
@@ -451,7 +451,7 @@ jobs:
           if-no-files-found: error
 ```
 
-File pendukung: `.nvmrc` berisi versi Node.js (mis. `20`).
+File pendukung: `.nvmrc` berisi versi Node.js (mis. `22`, karena Expo SDK 58 memerlukan Node >=22.13.0).
 
 Catatan penting:
 
@@ -459,5 +459,88 @@ Catatan penting:
 - `submodules: recursive` diperlukan karena proyek ini menggunakan submodule `docs`.
 - `expo-dev-client` sudah ada di `package.json` dan terpasang via `npm ci`; tidak perlu step instalasi terpisah.
 - `npx expo prebuild --platform android` menghasilkan direktori native karena proyek menggunakan CNG. Jangan tambah `--clean` tanpa memeriksa dampak perubahan native manual.
-- Versi GitHub Action (`checkout@v7`, `setup-node@v7`, `setup-java@v6`, `cache@v6`, `upload-artifact@v7`, `setup-android@v4`) harus diverifikasi dari rilis upstream sebelum digunakan di proyek lain.
+- Gradle wrapper berada di dalam direktori `android/` (hasil prebuild), bukan di root repo. Jalankan `./gradlew` dari dalam `android/`, contoh: `cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a`. Jangan panggil `./gradlew` dari root repo karena akan gagal dengan "No such file or directory".
+- Versi GitHub Action (`checkout@v7`, `setup-node@v7`, `setup-java@v6`, `cache@v6`, `upload-artifact@v7`, `setup-android@v4`, `softprops/action-gh-release@v2`) harus diverifikasi dari rilis upstream sebelum digunakan di proyek lain.
 - Artefak APK di-upload dengan `if-no-files-found: error` agar build gagal ditangkap jelas, tidak disamarkan sebagai sukses.
+
+## Contoh: Workflow Release APK Expo (publish ke GitHub Release)
+
+Workflow ini dipicu saat rilis GitHub diterbitkan (`release: published`) atau secara manual (`workflow_dispatch`), lalu build APK release dan unggahnya sebagai aset rilis.
+
+File: `.github/workflows/release.yml`
+
+```yaml
+name: Release APK Android
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dengan submodule
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependency
+        run: npm ci
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-release-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-release-
+
+      - name: Expo Prebuild
+        run: CI=1 npx expo prebuild --platform android
+
+      - name: Build APK release arm64-v8a
+        run: cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a
+
+      - name: Cari APK
+        run: find android/app/build/outputs/apk -type f -name '*.apk'
+
+      - name: Upload APK ke GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: android/app/build/outputs/apk/release/*.apk
+          fail_on_unmatched_files: true
+          draft: false
+          prerelease: false
+```
+
+Perbedaan dengan workflow `android.yml`:
+
+- Trigger: `release` (published) + `workflow_dispatch`, bukan hanya `workflow_dispatch`.
+- `permissions: contents: write` diperlukan untuk menulis aset ke rilis GitHub.
+- Menggunakan `softprops/action-gh-release@v2` untuk mengunggah APK langsung sebagai aset rilis, bukan `upload-artifact`.
+- Cache key menggunakan sufiks `gradle-release` agar pisah dari workflow build biasa.
+- `fail_on_unmatched_files: true` memastikan gagal jika APK tidak ditemukan.
+
+Jika rilis dibuat melalui GitHub UI dengan tag, workflow akan otomatis build dan sertakan APK sebagai aset unduhan di halaman rilis.
