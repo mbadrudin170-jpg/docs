@@ -74,6 +74,7 @@ Lokasi sumber: skills/global/
 | panduan-pembuatan-skill | Standar pembuatan dan pemeliharaan skill. |
 | pembuatan-snippet | Pembuatan dan pemeliharaan snippet editor. |
 | pencari-paket | Pencarian dan analisis paket/dependensi. |
+| pengelolaan-dependensi | Pengelolaan dependency lintas ekosistem, termasuk pubspec Flutter dan package.json Expo. |
 | penyiapan-workflow-android | Penyiapan dan analisis workflow build Android. |
 | ripgrep | Panduan pencarian file dan teks dengan ripgrep serta fallback. |
 | skill-index | Pemeliharaan indeks skill. |
@@ -86,7 +87,6 @@ Lokasi sumber: skills/flutter/
 | Skill | Kegunaan |
 |---|---|
 | data-dummy | Pola data dummy/mock pada proyek Flutter. |
-| pubspec-flutter | Pengelolaan dependency dan konfigurasi pubspec.yaml. |
 | urutan-metode-siklus-hidup | Penataan method lifecycle pada State Flutter. |
 
 ### Skill React Native Expo
