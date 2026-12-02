@@ -94,6 +94,8 @@ alias filebesar='find . -type f -exec du -h {} + | sort -rh | head -20'
 alias dirbesar='du -h . | sort -rh | head -20'
 
 alias port='sudo netstat -tulpn | grep -E ":(8080|8081)"'
+export PATH="/google/flutter/bin:$PATH"
+
 # ============================================
 # NAVIGATION
 # ============================================
@@ -123,4 +125,3 @@ alias plsc='postgres-language-server check'
 alias sqlfmt='for f in $(find lib/fitur supabase/migrations -name "*.sql" -type f); do postgres-language-server format "$f" --write; done'
 
 alias formatmd="npx prettier --write "**/*.md""
-
