@@ -4,6 +4,7 @@
     "prompt": "saya tidak bisa bahasa inggris jadi gunakan bahasa indonesia untuk pesan commitnya",
   },
   "instructions": [
+    ".agents/rules/pemuatan_skill.md",
     "MEMORI.md",
     "README.md",
     ".agents/rules/skill_index/flutter.md",

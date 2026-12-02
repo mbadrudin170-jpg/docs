@@ -60,24 +60,28 @@ Hindari memuat skill yang tidak berhubungan hanya karena memiliki kata kunci ser
 
 Untuk setiap skill terpilih:
 
-1. Baca seluruh isi `SKILL.md`, bukan hanya bagian deskripsi.
-2. Ikuti referensi ke file pendukung, dokumentasi, dan skill dependensi yang disebutkan.
-3. Baca file pendukung yang relevan sebelum melanjutkan pekerjaan.
-4. Patuhi instruksi, batasan, urutan kerja, dan prosedur yang ditentukan oleh skill.
-5. Jika ada instruksi yang bertentangan, identifikasi konflik dan ikuti hierarki instruksi yang berlaku. Jangan mengabaikan aturan proyek.
+1. Coba muat skill menggunakan tool `skill` jika tersedia.
+2. Jika pemanggilan tool `skill` gagal karena error loader, dependensi, binary, atau alasan teknis lain, jangan langsung menyatakan file skill tidak dapat diakses dan jangan mengulang loader yang sama tanpa memperbaiki penyebabnya.
+3. Gunakan tool `Read` untuk membaca seluruh file `SKILL.md` pada path persis yang ditemukan dari metadata, indeks, atau daftar skill. Jangan gunakan `rg` untuk membaca file yang path-nya sudah diketahui.
+4. Jika `Read` tidak tersedia atau gagal, gunakan metode pembacaan langsung lain seperti `cat` atau `sed` pada path yang sama. Pastikan seluruh isi terbaca, termasuk bagian lanjutan jika output terpotong.
+5. Jika tool `skill` gagal saat memuat skill `ripgrep` karena binary `rg` hilang, baca file skill ripgrep langsung melalui `Read` atau metode pembacaan langsung lain. Jangan meminta loader yang sama memuat skill ripgrep untuk memperbaiki loader yang sedang gagal.
+6. Setelah isi skill berhasil dibaca melalui tool `skill` atau fallback langsung, baca referensi ke file pendukung, dokumentasi, dan skill dependensi yang diwajibkan.
+7. Patuhi seluruh instruksi, batasan, urutan kerja, dan prosedur yang ditentukan oleh skill.
+8. Jika ada instruksi yang bertentangan, identifikasi konflik dan ikuti hierarki instruksi yang berlaku. Jangan mengabaikan aturan proyek.
 
-Jangan menyatakan suatu skill sudah dimuat jika isinya belum benar-benar dibaca.
+Kegagalan tool `skill` tidak sama dengan kegagalan membaca file. Jangan menyatakan suatu skill tidak dapat dimuat sebelum metode pembacaan langsung dicoba.
 
 ### 6. Verifikasi pemuatan
 
 Sebelum menyelesaikan perintah:
 
-- Pastikan semua skill yang relevan telah ditemukan dan dibaca.
-- Pastikan dependensi skill yang diperlukan sudah dimuat.
+- Pastikan semua skill yang relevan telah ditemukan dan seluruh isi `SKILL.md` sudah dibaca.
+- Catat metode pemuatan setiap skill: `Skill Tool` atau `Fallback Read`.
+- Pastikan dependensi skill yang diperlukan dan file pendukung yang dirujuk sudah dibaca.
 - Pastikan tidak ada instruksi penting dari skill yang terlewat.
-- Catat skill yang tidak dapat diakses beserta alasannya.
+- Catat skill yang benar-benar tidak dapat diakses beserta path, metode pembacaan yang dicoba, dan error-nya.
 
-Jika lokasi skill tidak dapat diakses, jangan mengarang isi atau menganggap skill tersebut sudah dimuat.
+Kegagalan tool `skill` saja tidak cukup untuk menyatakan lokasi skill tidak dapat diakses. Status tidak dapat dimuat hanya boleh diberikan setelah semua metode pembacaan langsung yang tersedia gagal. Jangan mengarang isi atau menganggap skill sudah dimuat jika file belum benar-benar dibaca.
 
 ## Format Laporan
 
@@ -94,6 +98,7 @@ Setelah proses selesai, tampilkan ringkasan:
 - Nama skill.
 - Lokasi file.
 - Alasan relevansi.
+- Metode pemuatan: `Skill Tool` atau `Fallback Read`.
 
 **Skill pendukung**
 
