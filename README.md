@@ -11,11 +11,7 @@ Dokumentasi, konfigurasi, dan skill untuk proyek APK Scope (aplikasi analisis AP
 | `.agents/rules` | Aturan kustom yang harus dipatuhi (baca sebelum mengedit file). |
 | `.agents/skills/*/SKILL.md` | Skill khusus untuk tugas spesifik. |
 | `.kilo/` | Konfigurasi Kilo (commands, agents, kilo.json). |
-| `flutter/` | Konfigurasi Flutter (jika ada referensi tambahan). |
-| `musik/` | Referensi musik (jika ada). |
-| `react_expo/` | Konfigurasi React Native Expo (eslint config, dll.). |
 | `script/` | Script pembantu (mis. `buat_symlink.sh`, `build_apk`, `unduh-repo-github.sh`). |
-| `skills/` | Salinan skill yang tersedia. |
 | `.vscode/` | Konfigurasi VS Code. |
 | `.gitignore`, `.prettierrc`, `keybinding.json` | Konfigurasi tooling. |
 

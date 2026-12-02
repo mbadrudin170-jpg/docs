@@ -47,12 +47,15 @@ Deskripsi diambil dari frontmatter `description` di file `SKILL.md` skill terseb
 3. Setiap kali menggunakan skill, wajib perbarui file skill di `.agents/rules/skill_index`.
 4. Jangan membuat file `kustom.md` di luar `skill_index`; gunakan struktur yang ada.
 5. Sesuaikan daftar skill dengan tipe repo (expo atau flutter).
+6. **AI wajib secara otomatis memuat (load) skill yang relevan dengan topik pekerjaan tanpa menunggu pengguna meminta.** Jika ada skill yang cocok dengan topik, muat terlebih dahulu sebelum bekerja. Jangan meminta pengguna untuk menyebutkan nama skill.
+7. **Dilarang menyalin dan menempel deskripsi dari skill lain.** Setiap entri skill di skill_index harus memiliki deskripsi sendiri yang diambil dari frontmatter `description` di file `SKILL.md` milik skill tersebut. Jangan menyalin deskripsi dari skill lain, jangan duplikasi deskripsi, dan jangan buat deskripsi yang sama untuk beberapa skill berbeda.
 
 ## Pemicu penggunaan
 
 - Pengguna meminta pendaftaran skill baru.
 - Pengguna ingin memeriksa apakah semua skill wajib sudah terdaftar.
 - Ada penambahan, perubahan, atau penghapusan skill.
+- AI mendeteksi topik pekerjaan yang cocok dengan salah satu skill terdaftar.
 
 ## Yang tidak dilakukan
 
