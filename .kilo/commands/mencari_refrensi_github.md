@@ -24,3 +24,5 @@ alur kerja nya
   Other
   0.2%
   bahasanya paling tinggi, lalu tetap sortir apakah pakai sdk expo
+- tampilkan semuanya jangan hanya satu jika terdapat banyak repo.
+- gunakan beberapa kata kunci untuk search nya agar hasilnya bisa banyak

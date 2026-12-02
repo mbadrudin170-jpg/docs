@@ -377,7 +377,7 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 
 - Script `docs/script/build_apk` memicu workflow GitHub Actions lalu mengunduh artefak.
 - Dukungan opsi mode build: `--debug`, `--release`, atau tanpa argumen untuk menu interaktif.
-  - Tanpa argumen: menu interaktif (Debug / Release / Keluar).
+  - Tanpa argumen: menu interaktif menggunakan `select` (Debug / Release / Keluar), pengguna hanya mengetik nomor pilihan.
   - `--debug`: workflow `android-debug.yml`, artefak `apk-debug-arm64`.
   - `--release`: workflow `release.yml`, artefak `apk-release-arm64`.
 - Artefak harus sama dengan `name` pada step `upload-artifact` di workflow yang dipakai.
@@ -478,6 +478,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Tag rilis'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -531,18 +536,28 @@ jobs:
       - name: Upload APK ke GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.event.inputs.tag_name || format('release-{0}', github.run_id) }}
           files: android/app/build/outputs/apk/release/*.apk
           fail_on_unmatched_files: true
           draft: false
           prerelease: false
+          generate_release_notes: true
+
+      - name: Upload artefak APK release
+        uses: actions/upload-artifact@v7
+        with:
+          name: apk-release-arm64
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
 ```
 
-Perbedaan dengan workflow `android.yml`:
+Perbedaan dengan workflow `android-debug.yml`:
 
-- Trigger: `release` (published) + `workflow_dispatch`, bukan hanya `workflow_dispatch`.
+- Trigger: `release` (published) + `workflow_dispatch` (dengan input `tag_name`), bukan hanya `workflow_dispatch`.
 - `permissions: contents: write` diperlukan untuk menulis aset ke rilis GitHub.
-- Menggunakan `softprops/action-gh-release@v2` untuk mengunggah APK langsung sebagai aset rilis, bukan `upload-artifact`.
-- Cache key menggunakan sufiks `gradle-release` agar pisah dari workflow build biasa.
+- Menggunakan `softprops/action-gh-release@v2` untuk mengunggah APK langsung sebagai aset rilis, bukan hanya `upload-artifact`.
+- Cache key menggunakan sufiks `gradle-release` agar pisah dari workflow debug.
 - `fail_on_unmatched_files: true` memastikan gagal jika APK tidak ditemukan.
+- Step tambahan `upload-artifact` agar artefak juga bisa diunduh via `gh run download` dari script `build_apk`.
 
 Jika rilis dibuat melalui GitHub UI dengan tag, workflow akan otomatis build dan sertakan APK sebagai aset unduhan di halaman rilis.
