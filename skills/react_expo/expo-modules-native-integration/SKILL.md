@@ -26,6 +26,7 @@ Pisahkan tanggung jawab berikut:
 2. **Kotlin Module** — class `Module()` dengan `ModuleDefinition`, mendaftarkan `Name("NamaModul")`, `Events(...)` untuk event, dan `AsyncFunction(...)` untuk fungsi native.
 3. **BroadcastReceiver** — menerima hasil broadcast sistem Android dan mengirim data ke JavaScript via `sendEvent()`.
 4. **Autolinking** — `expo-module.config.json` mendaftarkan class Kotlin, `package.json` memiliki `nativeModulesDir` yang mengarah ke direktori modul.
+5. **Android build.gradle** — setiap modul lokal dengan kode Android harus memiliki `build.gradle` dengan `apply plugin: 'com.android.library'` dan `apply plugin: 'expo-module-gradle-plugin'`. Tanpa build.gradle, modul tidak akan dikompilasi dan tidak terdaftar di binary Android meski `expo-module.config.json` sudah benar.
 
 **Prinsip utama:** `NativeModules` dan `NativeEventEmitter` dari `react-native` adalah mekanisme React Native bridge lama, bukan Expo Modules API. Keduanya tidak boleh dicampur dalam satu integrasi native module Expo Modules API.
 
@@ -128,6 +129,8 @@ Aturan:
 - Nama event dan struktur payload harus sama persis di Kotlin dan TypeScript.
 - `requestIzin` (atau setara) harus benar-benar meminta izin via `ActivityResultLauncher`, bukan sekadar memeriksa `checkSelfPermission`.
 - Gunakan `BroadcastReceiver` untuk menangkap hasil broadcast sistem (mis. `SCAN_RESULTS_AVAILABLE_ACTION`), daftarkan saat memulai operasi, dan batalkan pendaftaran saat berhenti.
+- Operator `!~` **tidak valid di Kotlin**. Gunakan `!capabilities.matches(Regex("pattern"))` sebagai penggantinya.
+- Jangan mencatat password Wi-Fi, token, atau kredensial lainnya dalam `Log.d` native. Ganti nilai sebenarnya dengan marker seperti `"provided"` atau `"null"`.
 
 ## Langkah integrasi
 
@@ -135,6 +138,7 @@ Aturan:
    - Pastikan `package.json` di root Expo memiliki `expo.autolinking.nativeModulesDir` yang mengarah ke direktori modul native (mis. `"./modules"`).
    - Pastikan `expo-module.config.json` di dalam direktori modul mendaftarkan platform Android dan nama kelas Kotlin lengkap.
    - Pastikan file `META-INF/services/expo.modules.kotlin.modules.Module` mencantumkan nama kelas Kotlin.
+   - **Pastikan direktori Android modul memiliki `build.gradle`** dengan `apply plugin: 'com.android.library'` dan `apply plugin: 'expo-module-gradle-plugin'`. Tanpa file ini, modul tidak akan dikompilasi oleh Gradle dan tidak akan terdaftar di binary Android.
 
 2. **Verifikasi kecocokan nama modul**
    - `Name("NamaModul")` di Kotlin harus sama dengan string yang dikirim ke `requireOptionalNativeModule('NamaModul')` di TypeScript.
@@ -164,6 +168,7 @@ Aturan:
 - `requestWifiPermission` / `requestIzin` tidak memunculkan dialog izin sistem Android.
 - Hasil pemindaian atau broadcast sistem tidak diterima oleh TypeScript.
 - Error "Native module X tidak ditemukan" saat runtime meski build berhasil.
+- Modul native tidak tersedia saat aplikasi berjalan meski `expo-module.config.json` sudah terdaftar — periksa apakah `build.gradle` Android modul sudah ada.
 
 ## Yang tidak dilakukan
 

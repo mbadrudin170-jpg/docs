@@ -25,18 +25,21 @@ Menstandarkan penyiapan bottom tab navigation di aplikasi React Native Expo meng
 
 ## Aturan wajib
 
-1. **Gunakan `Tabs` dari `expo-router`**, bukan `NativeTabs` dari `react-navigation`.
-2. **Ikon tab dari `@expo/vector-icons` langsung**, bukan dari expo-router (karena `VectorIcon` expo-router tidak merender ikon di komponen biasa).
-3. Opsi berikut **TIDAK VALID** di `BottomTabNavigationOptions` expo-router — jangan pakai:
+1. **Gunakan `Tabs` dari `expo-router`**, bukan `NativeTabs` dari `react-navigation` atau `expo-router/native-tabs`.
+2. **`NativeTabs` dan `NativeTabs.Trigger` tidak valid** — ganti dengan `Tabs` dan `Tabs.Screen`.
+3. **Ikon tab dari `@expo/vector-icons` langsung**, bukan dari expo-router (karena `VectorIcon` expo-router tidak merender ikon di komponen biasa).
+4. Styling tab bar dipindahkan ke `screenOptions` (`tabBarStyle`, `tabBarLabelStyle`, `tabBarActiveTintColor`, `tabBarInactiveTintColor`), bukan sebagai props langsung pada komponen `Tabs`.
+5. Ikon tab dideklarasi via `tabBarIcon` di `options` masing-masing `Tabs.Screen`.
+6. Opsi berikut **TIDAK VALID** di `BottomTabNavigationOptions` expo-router — jangan pakai:
    - `tabBarPressOpacity`
    - `tabBarPressColor`
    - `tabBarPressedColor`
    - `tabBarPressColorAndroid`
    - `unloadOnBlur`
-4. **Efek sentuhan (ripple) pada tab Android** adalah perilaku native bawaan `@react-navigation/bottom-tabs`, tidak dapat dimatikan via `screenOptions`.
-5. Untuk tombol tab kustom tanpa efek press, gunakan opsi `tabBarButton` yang mengembalikan `Pressable` (bukan `PlatformPressable` bawaan).
-6. Warna tab bar diambil dari `Colors[scheme === 'dark' ? 'dark' : 'light']` via custom `useColorScheme` dari `@/hooks/use-color-scheme`.
-7. `headerShown: false` untuk menyembunyikan header pada tab layout.
+7. **Efek sentuhan (ripple) pada tab Android** adalah perilaku native bawaan `@react-navigation/bottom-tabs`, tidak dapat dimatikan via `screenOptions`.
+8. Untuk tombol tab kustom tanpa efek press, gunakan opsi `tabBarButton` yang mengembalikan `Pressable` (bukan `PlatformPressable` bawaan).
+9. Warna tab bar diambil dari `Colors[scheme === 'dark' ? 'dark' : 'light']` via custom `useColorScheme` dari `@/hooks/use-color-scheme`.
+10. `headerShown: false` untuk menyembunyikan header pada tab layout.
 
 ## Contoh implementasi (`src/app/(tabs)/_layout.tsx`)
 
