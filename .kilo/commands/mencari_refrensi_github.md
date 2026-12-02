@@ -8,19 +8,19 @@ alur kerja nya
 - output : susun list tersebut berupa repo, url dan deskripsi singkatnya lalu susun berdasarkan star.
 - jangan ubah file apapun.
 - harus sesuai bahasa pemerograannya denga proyek.
-- di reponya harus paling tinggi misal kalau react native expo hanya ambil yang Languages
-TypeScript
-93.5%
-Kotlin
-2.6%
-Objective-C++
-1.7%
-Ruby
-1.4%
-JavaScript
-0.4%
-Objective-C
-0.2%
-Other
-0.2%
- bahasanya paling tinggi, lalu tetap sortir apakah pakai sdk expo
+- jika proyek ini pakai react native expo hanya ambil semua repo yang Languages nya sesuai dengan proyek contoh untuk proyek yang pakai expo
+  TypeScript
+  93.5%
+  Kotlin
+  2.6%
+  Objective-C++
+  1.7%
+  Ruby
+  1.4%
+  JavaScript
+  0.4%
+  Objective-C
+  0.2%
+  Other
+  0.2%
+  bahasanya paling tinggi, lalu tetap sortir apakah pakai sdk expo
