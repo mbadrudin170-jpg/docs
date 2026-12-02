@@ -27,15 +27,8 @@ else
   echo "       EXPO APK BUILDER"
   echo "================================"
   echo ""
-
-  select PILIHAN in "Development Debug" "Production Release" "Keluar"; do
-    case "$REPLY" in
-      1) MODE="debug"; break ;;
-      2) MODE="release"; break ;;
-      3) exit 0 ;;
-      *) echo "Pilihan tidak valid." ;;
-    esac
-  done
+  echo "Opsi otomatis: 1) Development Debug"
+  MODE="debug"
 fi
 
 REPO="$(git -C "$PROJECT_DIR" remote get-url origin 2>/dev/null | sed -E 's#(https?://[^/]+/|git@[^:]+:)##; s#\.git$##')"
