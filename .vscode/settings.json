@@ -33,5 +33,7 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "never"
-  }
+  },
+  "git.autofetch": true,
+  "git.autofetchPeriod": 5
 }
