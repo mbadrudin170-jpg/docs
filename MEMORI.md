@@ -27,6 +27,8 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-29] Aturan ESLint `@typescript-eslint/no-deprecated` diaktifkan untuk mendeteksi API deprecated.
 
 ## Bug dan Perbaikan
+- [2026-12-02] Perbaikan integrasi native module `wifi-scanner`: TypeScript di `src/lib/wifi-scanner.native.ts` diganti dari `NativeModules.WifiScanner` + `NativeEventEmitter` ke `requireOptionalNativeModule` dari `expo` dengan `native.addListener()` untuk event. Semua pemanggilan native menggunakan `requireNative()` dengan penanganan null.
+- [2026-12-02] Kotlin `WifiScannerModule.kt` ditambahkan `Events("onNetworksFound", "onScanError")` di ModuleDefinition, BroadcastReceiver untuk `SCAN_RESULTS_AVAILABLE_ACTION` yang mengirim event via `sendEvent`, dan `requestWifiPermission()` sekarang benar-benar meminta izin Android via `ActivityResultLauncher` bukan hanya memeriksa status.
 - [2026-11-30] `react-native-track-player` `updateOptions` crash NPE di `MusicService.kt:186` — kemungkinan `setupPlayer` gagal/ditelan `.catch` atau indeks `Capability` tidak cocok native; pakai hanya capability yang ditangani native dan pastikan `setupPlayer` selesai dulu.
 - [2026-11-30] Sinkronisasi state pemutar dari notifikasi: listener di `playback-service.ts` (headless) tidak mengubah store UI; gunakan `useTrackPlayerEvents` di root layout untuk update `diPutar`, `musikSedangDiputar`, `currentIndex`.
 - [2026-11-30] Notifikasi TrackPlayer membuka `trackplayer://notification.click` menyebabkan "Unmatched route" di Expo Router; `+native-intent.tsx` redirect tidak selalu terpicu; fallback `src/app/+not-found.tsx` redirect ke `/` (atau `/pemutar-musik`).
