@@ -7,6 +7,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-27] SQLite dan filesystem untuk tahap awal — prinsip biaya rendah, tanpa PostgreSQL/Redis/object storage.
 
 ## Konvensi
+- [2026-12-02] Proyek React Native Expo: Kilo tidak perlu mengurutkan atau mengelompokkan entri dependency secara manual; cukup gunakan perintah instalasi melalui terminal agar Expo CLI/package manager mengelola manifest dan lockfile.
 - [2026-11-27] Selalu gunakan bahasa Indonesia dalam komunikasi dan pesan commit.
 - [2026-11-30] Pencarian paket (skill pencari-paket): wajib cek GitHub Issues (`github.com/<owner>/<repo>/issues`) tiap kandidat untuk bug kritis (crash, memory leak, data loss, SIGABRT) yang belum terselesaikan; sertakan link issues pada analisa. Paket dengan bug kritis di-exclude.
 - [2026-11-30] Setup tabs Expo Router: gunakan `Tabs` dari `expo-router` (bukan `NativeTabs`); ikon tab dari `@expo/vector-icons` langsung (bukan dari expo-router); opsi `tabBarPressOpacity`, `tabBarPressColor`, `tabBarPressedColor`, `tabBarPressColorAndroid`, `unloadOnBlur` **tidak valid** di `BottomTabNavigationOptions` expo-router — hapus; efek sentuhan (ripple) pada tab Android adalah perilaku native bawaan, tidak dapat dimatikan via `screenOptions`; gunakan `tabBarButton` dengan `Pressable` jika ingin tombol kustom tanpa efek press.
