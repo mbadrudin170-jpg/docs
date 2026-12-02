@@ -34,6 +34,10 @@ while IFS= read -r line || [ -n "$line" ]; do
 done < "$LINK_FILE"
 # =====================================================
 
+# Hapus folder referensi_github lama lalu buat baru agar bersih
+rm -rf "$OUTPUT_DIR"
+mkdir -p "$OUTPUT_DIR"
+
 usage() {
   echo "Penggunaan: $0 [-d folder-tujuan]"
   echo ""
