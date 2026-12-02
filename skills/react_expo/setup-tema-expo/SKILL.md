@@ -1,26 +1,27 @@
 ---
 name: setup-tema-expo
-description: Gunakan saat perlu menyiapkan/mengkonfigurasi tema mode (Light/Dark/Auto), custom useColorScheme, dan sinkronisasi NavigationBar di aplikasi React Native Expo dengan Expo Router.
+description: Gunakan saat perlu menyiapkan/mengkonfigurasi tema mode (Light/Dark/Auto), custom useColorScheme, dan sinkronisasi NavigationBar serta StatusBar di aplikasi React Native Expo dengan Expo Router.
 ---
 
 # Skill Setup Tema Expo
 
 ## Tujuan dan pemicu
 
-Gunakan skill ini saat membuat, meninjau, atau memperbaiki sistem tema (Light/Dark/Auto) di aplikasi React Native Expo, termasuk custom `useColorScheme`, `ThemeModeProvider`, sinkronisasi NavigationBar Android, dan UI toggle tema di halaman pengaturan.
+Gunakan skill ini saat membuat, meninjau, atau memperbaiki sistem tema (Light/Dark/Auto) di aplikasi React Native Expo, termasuk custom `useColorScheme`, `ThemeModeProvider`, sinkronisasi NavigationBar dan StatusBar Android sesuai tema, dan UI toggle tema di halaman pengaturan.
 
 Pemicu:
 - Membuat atau memperbaiki `ThemeModeProvider` dan `useThemeMode` hook
 - Membuat atau memperbaiki custom `useColorScheme` yang mengembalikan `resolvedScheme`
 - Menyimpan/memuat tema mode ke `AsyncStorage`
 - Menyinkronkan background dan warna ikon NavigationBar Android sesuai tema
+- Menyetel latar belakang StatusBar hitam di Android
 - Membuat UI toggle tema (Light/Dark/Auto) di halaman pengaturan
 
 ## File yang relevan
 
 - `src/hooks/theme-mode.tsx` — `ThemeModeProvider` dan `useThemeMode`
 - `src/hooks/use-color-scheme.ts` — custom `useColorScheme` yang mengembalikan `resolvedScheme`
-- `src/app/_layout.tsx` — root layout dengan `ThemeModeProvider` dan `NavigationBarSync`
+- `src/app/_layout.tsx` — root layout dengan `ThemeModeProvider`, `NavigationBarSync`, dan StatusBar hitam
 - `src/app/(tabs)/settings.tsx` — halaman pengaturan dengan toggle tema
 - `docs/MEMORI.md` — konvensi tema (bagian Konvensi)
 
@@ -30,12 +31,15 @@ Pemicu:
 2. **Mode `auto`** berganti otomatis berdasarkan jam: light pukul 07:00–19:00, di luar itu dark.
 3. **`resolvedScheme`** adalah hasil resolusi mode ke `'light'` atau `'dark'`, digunakan untuk menentukan warna UI.
 4. **NavigationBar background** diatur via `expo-system-ui` (`SystemUI.setBackgroundColorAsync`), bukan via `expo-navigation-bar` (yang tidak menyediakan `setBackgroundColorAsync` di versi baru).
-5. **NavigationBar icon style** diatur via komponen `<NavigationBar style="light" />` atau `"dark"`:
+5. **StatusBar background** tidak dapat diatur via prop `backgroundColor` pada `StatusBar` dari `expo-status-bar` atau `react-native` di Expo SDK 58. Gunakan `expo-system-ui` (`SystemUI.setBackgroundColorAsync`) untuk latar belakang status bar di Android. Pilih warna yang kontras dengan `barStyle`:
+   - Latar hitam (`#000000`) + `barStyle="light-content"` (ikon putih)
+   - Latar putih (`#ffffff`) + `barStyle="dark-content"` (ikon hitam)
+6. **NavigationBar icon style** diatur via komponen `<NavigationBar style="light" />` atau `"dark"`:
    - Mode gelap: background `#000000` + `style="light"` (ikon terang)
    - Mode terang: background `#ffffff` + `style="dark"` (ikon gelap)
-6. **Jangan pakai** `ThemedView`/`ThemedText` expo-router untuk tema kustom; gunakan manual colors atau custom hook.
-7. **Custom `useColorScheme`** dari `@/hooks/use-color-scheme` (bukan dari expo-router) untuk konsistensi dengan `ThemeModeProvider`.
-8. Perubahan tema memerlukan native rebuild (`npx expo run:android`) agar `NavigationBar` dan `expo-system-ui` diterapkan dengan benar.
+7. **Jangan pakai** `ThemedView`/`ThemedText` expo-router untuk tema kustom; gunakan manual colors atau custom hook.
+8. **Custom `useColorScheme`** dari `@/hooks/use-color-scheme` (bukan dari expo-router) untuk konsistensi dengan `ThemeModeProvider`.
+9. Perubahan tema dan StatusBar memerlukan native rebuild (`npx expo run:android`) agar `NavigationBar`, `StatusBar`, dan `expo-system-ui` diterapkan dengan benar.
 
 ## Contoh implementasi
 
@@ -143,6 +147,21 @@ function NavigationBarSync() {
 }
 ```
 
+### `src/app/_layout.tsx` — StatusBar
+
+```tsx
+import * as SystemUI from 'expo-system-ui';
+import { StatusBar } from 'react-native';
+
+// Panggil sekali di root layout untuk menetapkan latar belakang status bar
+void SystemUI.setBackgroundColorAsync('#ffffff');
+
+// Di dalam komponen — pilih barStyle yang kontras dengan latar:
+<StatusBar barStyle="dark-content" />
+```
+
+`barStyle="dark-content"` membuat ikon status bar berwarna hitam agar terlihat pada latar belakang putih. Untuk latar belakang hitam (`#000000`), gunakan `barStyle="light-content"` agar ikon putih. Jangan gunakan prop `backgroundColor` pada `<StatusBar>` — prop tersebut tidak dikenali oleh tipe `StatusBar` di Expo SDK 58.
+
 ### `src/app/(tabs)/settings.tsx` — Toggle tema
 
 ```tsx
@@ -165,6 +184,8 @@ const options = [
 - Jalankan `npx eslint` pada file tema — pastikan lolos.
 - Mode `auto` harus berganti light/dark sesuai jam sistem (07:00–19:00 light).
 - NavigationBar harus kontras: background gelap + ikon terang, atau background terang + ikon gelap.
+- StatusBar background diterapkan via `SystemUI.setBackgroundColorAsync`, bukan via prop `backgroundColor` pada `<StatusBar>`.
+- `barStyle` harus kontras dengan latar belakang: `#000000` + `light-content` (ikon putih), atau `#ffffff` + `dark-content` (ikon hitam).
 - Pilihan tema harus persisten setelah app di-restart (via `AsyncStorage`).
 
 ## Referensi
