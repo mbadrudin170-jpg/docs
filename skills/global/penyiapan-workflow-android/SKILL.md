@@ -381,3 +381,83 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 - Artefak harus sama dengan `name` pada `upload-artifact` (mis. `apk-development-arm64`).
 - `expo-dev-client` sudah terpasang lewat `npm ci`; tidak perlu step instalasi terpisah.
 - Batasan ABI memakai `-PreactNativeArchitectures=arm64-v8a` dan harus diverifikasi dari isi APK (`lib/arm64-v8a/` saja).
+
+## Contoh: Workflow GitHub Actions Build APK Expo (tanpa EAS)
+
+Untuk proyek Expo SDK 58 + React Native 0.88.1 yang menggunakan Continuous Native Generation (tidak ada direktori `android/` secara manual), workflow berikut build APK release arm64-v8a via GitHub Actions + Gradle, tidak perlu EAS Build cloud.
+
+File: `.github/workflows/android.yml`
+
+```yaml
+name: Build APK Android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dengan submodule
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependency
+        run: npm ci
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Expo Prebuild
+        run: CI=1 npx expo prebuild --platform android
+
+      - name: Build APK arm64-v8a
+        run: ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a
+
+      - name: Cari APK
+        run: find android/app/build/outputs/apk -type f -name '*.apk'
+
+      - name: Upload artefak APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: apk-release-arm64
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+```
+
+File pendukung: `.nvmrc` berisi versi Node.js (mis. `20`).
+
+Catatan penting:
+
+- `eas.json` **tidak diperlukan** jika build dilakukan via GitHub Actions + Gradle langsung. EAS hanya diperlukan jika menggunakan EAS Build cloud.
+- `submodules: recursive` diperlukan karena proyek ini menggunakan submodule `docs`.
+- `expo-dev-client` sudah ada di `package.json` dan terpasang via `npm ci`; tidak perlu step instalasi terpisah.
+- `npx expo prebuild --platform android` menghasilkan direktori native karena proyek menggunakan CNG. Jangan tambah `--clean` tanpa memeriksa dampak perubahan native manual.
+- Versi GitHub Action (`checkout@v7`, `setup-node@v7`, `setup-java@v6`, `cache@v6`, `upload-artifact@v7`, `setup-android@v4`) harus diverifikasi dari rilis upstream sebelum digunakan di proyek lain.
+- Artefak APK di-upload dengan `if-no-files-found: error` agar build gagal ditangkap jelas, tidak disamarkan sebagai sukses.
