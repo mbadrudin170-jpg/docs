@@ -89,6 +89,7 @@ Kelompok kata kunci:
 10. **Platform:** sistem operasi, perangkat, hardware, atau lingkungan eksekusi.
 11. **Solusi alternatif:** cara lain untuk menyelesaikan masalah yang sama, termasuk istilah yang tidak dipakai di proyek sendiri.
 12. **Jenis repository:** application, open source, self-hosted, toolkit, utility, starter, template, engine, framework, atau modul jika sesuai.
+13. **Ekosistem native lintas framework:** jika platform target proyek mencakup Android atau fitur bergantung pada Android API, sertakan istilah Android Native dan bahasa Kotlin/Java. Ini berlaku juga untuk proyek React Native Expo dan Flutter; jangan menganggap pencarian hanya perlu mencari repository dengan framework proyek aktif.
 
 Untuk setiap fitur utama, usahakan menghasilkan:
 - Istilah nama fitur.
@@ -97,8 +98,18 @@ Untuk setiap fitur utama, usahakan menghasilkan:
 - Tindakan pengguna dan objek terkait.
 - Istilah teknis atau teknologi implementasinya.
 - Kombinasi fitur dengan kategori produk.
+- Jika relevan dengan Android: nama fitur + Android + Kotlin.
+- Jika relevan dengan Android: nama fitur + Android + Java.
+- Nama Android API/class + tujuan penggunaan + Kotlin atau Java.
+- Istilah Android SDK, AndroidX, Jetpack, atau Jetpack Compose hanya jika berkaitan dengan fitur yang dicari.
 
 Jangan memaksakan kelompok yang tidak sesuai dengan proyek. Hindari kata terlalu umum yang tidak punya konteks domain.
+
+### Cakupan khusus Android Native
+
+Jika proyek menargetkan Android—termasuk aplikasi Expo/React Native atau Flutter—atau fitur yang dicari menggunakan Android API, wajib lakukan pencarian tambahan untuk implementasi Android Native. Cari repository yang source code utamanya Kotlin maupun Java, serta repository lintas framework yang menyimpan modul native Android.
+
+Pencarian ini merupakan jalur referensi teknis tersendiri, bukan pengganti pencarian framework proyek aktif. Jangan menganggap repository Kotlin/Java sebagai aplikasi Expo, dan jangan membuangnya hanya karena framework berbeda. Jika proyek tidak menargetkan Android dan tidak memerlukan Android API, lewati pencarian khusus ini dan catat alasannya bila relevan.
 
 ## 4. Buat Banyak Query Independen
 
@@ -120,6 +131,15 @@ Buat query dari kombinasi:
 - Istilah solusi alternatif tanpa menyebut framework.
 - Framework + kategori atau fitur sebagai pencarian tambahan.
 - Nama jenis repository + domain/fungsi.
+- Fitur + Android + Kotlin.
+- Fitur + Android + Java.
+- Kategori aplikasi Android + Kotlin atau Java.
+- Nama Android API/class + fitur atau use case.
+- Native Android module + fitur, termasuk istilah integrasi React Native/Expo jika relevan.
+
+Untuk proyek Android, buat query native Kotlin dan Java secara terpisah. Jangan hanya mencari kata `Kotlin` atau `Java` tanpa nama fitur, API, kategori, atau domain masalah karena hasilnya terlalu umum.
+
+Query repository dengan qualifier bahasa seperti `language:Kotlin` dan `language:Java` boleh dijalankan sebagai batch tambahan setelah query luas. Jangan gunakan qualifier tersebut untuk menggantikan pencarian awal tanpa filter bahasa atau sebagai alasan mengecualikan kandidat dari bahasa lain.
 
 ### Target jumlah query
 
@@ -162,6 +182,19 @@ Untuk setiap query:
 - Catat keterbatasan pencarian jika layanan membatasi jumlah halaman atau hasil.
 
 Gunakan GitHub Repository Search sebagai sumber utama. Gunakan pencarian GitHub tambahan, pencarian topik, dan pencarian web terindeks untuk memperluas penemuan jika diperlukan. Hasil dari sumber tambahan tetap harus diverifikasi melalui halaman repository GitHub.
+
+### Pencarian tambahan Android Native (Kotlin/Java)
+
+Jika cakupan Android Native berlaku, jalankan batch khusus yang mencakup:
+- Query repository berdasarkan fitur + Android + Kotlin.
+- Query repository berdasarkan fitur + Android + Java.
+- Query berdasarkan nama API/class Android yang relevan, misalnya `WifiManager`, `ConnectivityManager`, `CameraManager`, atau API lain yang benar-benar berkaitan dengan fitur proyek.
+- Query berdasarkan komponen AndroidX/Jetpack atau Jetpack Compose jika relevan.
+- Query untuk repository React Native/Expo yang mempunyai direktori atau modul native Kotlin/Java, bukan hanya aplikasi Android Native murni.
+
+Jika layanan mendukung filter bahasa, jalankan pencarian tambahan dengan `language:Kotlin` dan `language:Java` untuk fitur/domain yang sama. Jalankan setelah pencarian luas tanpa filter bahasa, dan tetap sortir hasil berdasarkan fungsi serta bukti implementasinya.
+
+Jangan membuat daftar API contoh tersebut menjadi daftar wajib untuk semua proyek. Turunkan istilah API dari kebutuhan proyek aktif dan verifikasi bahwa API tersebut memang berhubungan dengan fitur yang dicari.
 
 Contoh pola URL pencarian, dengan query aktual yang sudah di-encode:
 
@@ -249,9 +282,12 @@ Kelompokkan, jangan gunakan sebagai filter pencarian awal:
 - Ekosistem atau bahasa serupa.
 - Framework berbeda tetapi kategori/fungsi sangat relevan.
 - Komponen atau implementasi native yang mendukung fitur proyek.
+- Android Native berbasis Kotlin.
+- Android Native berbasis Java.
+- Repository lintas framework yang memuat modul native Kotlin/Java.
 - Teknologi lain yang hanya berfungsi sebagai referensi arsitektur.
 
-Jangan mencampur kelompok tersebut. Repository lintas framework tetap dapat berguna dan harus dipertahankan pada kelompok terpisah jika relevan.
+Jangan mencampur kelompok tersebut. Repository lintas framework tetap dapat berguna dan harus dipertahankan pada kelompok terpisah jika relevan. Untuk proyek Expo/React Native, pisahkan aplikasi Expo dari repository Android Native Kotlin/Java dan dari repository React Native yang memiliki modul native.
 
 Verifikasi framework melalui manifest, konfigurasi, dependency, dan source code. Jangan menyimpulkan framework hanya dari bahasa dominan.
 
@@ -302,6 +338,26 @@ Periksa:
 - Kegunaan sebagai referensi untuk proyek aktif.
 - Perbedaan penting dari implementasi proyek aktif.
 
+### Pemeriksaan khusus repository Kotlin/Java Android
+
+Untuk kandidat Android Native atau repository yang memiliki modul Android, periksa:
+- Bahasa dan lokasi source aktual (`.kt`, `.java`), bukan hanya label bahasa GitHub.
+- Struktur Gradle (`build.gradle`, `build.gradle.kts`, version catalog, dan konfigurasi plugin) serta versi Android Gradle Plugin/Kotlin jika tersedia.
+- `AndroidManifest.xml`, permission, service, receiver, provider, dan deklarasi komponen yang berkaitan dengan fitur.
+- Android SDK/API level, `minSdk`, `targetSdk`, serta pembatasan versi Android yang dapat memengaruhi implementasi.
+- Pemakaian Android API, lifecycle, background execution, threading, dan penanganan permission/runtime restriction.
+- Apakah kode merupakan aplikasi native utuh, library, atau modul native yang dapat dipakai lintas framework.
+
+### Penilaian adaptasi ke proyek Expo/React Native
+
+Jika proyek aktif menggunakan Expo/React Native, klasifikasikan cara pemanfaatan repository Kotlin/Java:
+1. **Konsep/algoritma dapat dipindahkan:** logika dapat ditulis ulang dalam TypeScript/JavaScript tanpa bergantung pada Android API.
+2. **Perlu native module:** implementasi memakai Android SDK atau API Kotlin/Java yang tidak tersedia di JavaScript; evaluasi pembungkusan melalui Expo Modules API/local Expo Module atau integrasi native yang kompatibel.
+3. **Perlu adaptasi konfigurasi:** permission, AndroidManifest, Gradle, config plugin, atau native project setup perlu disesuaikan dengan Expo.
+4. **Referensi saja:** UI Android, pola lifecycle, atau arsitektur native berguna sebagai pembelajaran tetapi implementasinya tidak dapat digunakan langsung di React Native.
+
+Jangan menyalin kode Kotlin/Java langsung ke TypeScript atau menyebutnya kompatibel dengan Expo tanpa bukti. Verifikasi dokumentasi resmi Expo dan Android sesuai versi SDK proyek sebelum menyarankan API, integrasi, atau kebutuhan development build. Periksa juga apakah pendekatan tersebut bisa berjalan di Expo Go atau membutuhkan development build; jangan mengasumsikannya.
+
 ### Cara mendapatkan dan memvalidasi URL
 
 1. Utamakan URL halaman repository yang diberikan langsung oleh hasil pencarian atau metadata GitHub, misalnya field `html_url` jika tersedia.
@@ -322,7 +378,8 @@ Urutan penyajian harus mengutamakan:
 1. Tingkat relevansi terhadap kategori, tujuan, dan fungsi proyek.
 2. Kelengkapan fitur yang sesuai.
 3. Kesesuaian teknologi/framework sebagai faktor pengelompokan.
-4. Status pemeliharaan: aktif lebih dahulu.
+4. Kesesuaian implementasi native dengan platform dan API proyek; untuk target Android, repository Kotlin/Java yang membuktikan implementasi fitur dapat menjadi referensi teknis utama meskipun framework berbeda.
+5. Status pemeliharaan: aktif lebih dahulu.
 5. Kualitas dokumentasi dan implementasi.
 6. Stars/forks sebagai indikator popularitas, bukan penentu relevansi utama.
 
@@ -354,7 +411,14 @@ Setelah itu tampilkan jumlah kandidat pada setiap tahap:
 9. Total aktif, cukup baru, lama/tidak aktif, archived, dan tidak diketahui.
 10. Total kandidat tertunda karena URL belum berhasil diverifikasi.
 
-Sajikan repository dalam kelompok yang terpisah berdasarkan framework dan jenis relevansi.
+Sajikan repository dalam kelompok yang terpisah berdasarkan framework, bahasa, platform, dan jenis relevansi. Jika pencarian Android Native dilakukan, buat kelompok terpisah minimal untuk:
+- React Native/Expo atau framework aktif proyek.
+- Android Native Kotlin.
+- Android Native Java.
+- Repository lintas framework yang memiliki modul native Android.
+- Referensi fitur/algoritma lintas bahasa lainnya.
+
+Untuk setiap kandidat Kotlin/Java yang direkomendasikan kepada proyek Expo, jelaskan apakah pendekatannya dapat ditulis ulang di TypeScript, memerlukan native module, memerlukan konfigurasi Android/Expo, atau hanya berguna sebagai inspirasi. Jangan mencampurkan kategori tersebut dalam satu kelompok tanpa penjelasan.
 
 ### Format tabel wajib
 
