@@ -1,6 +1,6 @@
 # APK Scope Docs
 
-Dokumentasi dan konfigurasi workspace proyek APK Scope (aplikasi pemutar musik lokal Flutter di root, serta dokumentasi terkait React Native Expo di `docs/`).
+Dokumentasi, konfigurasi, dan skill untuk proyek APK Scope (aplikasi analisis APK berbasis Flutter di root). Folder ini menyimpan semua aturan dan panduan agar pengembangan konsisten antar sesi.
 
 ## Isi folder docs
 
@@ -9,7 +9,7 @@ Dokumentasi dan konfigurasi workspace proyek APK Scope (aplikasi pemutar musik l
 | `AGENTS.md` | Aturan wajib untuk agent/asisten saat bekerja di proyek ini. |
 | `MEMORI.md` | Catatan memori proyek (keputusan, konvensi, batasan, konfigurasi, referensi). |
 | `.agents/rules` | Aturan kustom yang harus dipatuhi (baca sebelum mengedit file). |
-| `.agents/skills/*/SKILL.md` | Skill khusus (musik-lokal, memori, data-dummy, pubspec-flutter, setup-tabs-expo-router, setup-tema-expo, musik-artwork, git-submodule, ripgrep, pencari-paket, struktur-pohon, penyiapan-workflow-android). |
+| `.agents/skills/*/SKILL.md` | Skill khusus untuk tugas spesifik. |
 | `.kilo/` | Konfigurasi Kilo (commands, agents, kilo.json). |
 | `flutter/` | Konfigurasi Flutter (mis. `analysis_options.yaml`). |
 | `musik/` | Referensi musik (jika ada). |
