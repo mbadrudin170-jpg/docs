@@ -181,9 +181,32 @@ Jangan mewajibkan test, build, atau command yang tidak tersedia atau dilarang ol
 6. **Rancang butir aturan.** Tuliskan tindakan, pemicu, batasan, dan hasil yang diharapkan.
 7. **Periksa konflik.** Bandingkan dengan aturan induk, aturan lain, instruksi agent, serta workflow yang berlaku.
 8. **Perbarui secara minimal.** Tambahkan atau ubah bagian yang diperlukan tanpa menulis ulang konten yang tidak terkait.
-9. **Perbarui referensi.** Sinkronkan tautan, indeks, atau dokumentasi yang memang merujuk pada aturan tersebut.
+9. **Perbarui referensi dan registrasi Kilo.** Sinkronkan tautan serta indeks yang merujuk pada aturan. Jika membuat file aturan baru, daftarkan path file tersebut pada `.kilo/kilo.jsonc` bagian `instructions` sesuai prosedur registrasi wajib di bawah.
 10. **Verifikasi.** Baca ulang hasil, periksa format, konflik, duplikasi, cakupan, dan bukti penerapan.
 11. **Laporkan.** Jelaskan aturan yang berubah, lokasi, cakupan, alasan, dan keterbatasan verifikasi.
+
+
+## Registrasi Wajib File Aturan Baru pada Kilo
+
+Setiap kali membuat file aturan atau instruksi AI agent baru, file tersebut **wajib didaftarkan** ke array `instructions` pada konfigurasi Kilo aktif, yaitu `.kilo/kilo.jsonc`.
+
+Lakukan langkah berikut segera setelah file aturan dibuat:
+
+1. Temukan konfigurasi `.kilo/kilo.jsonc` yang benar-benar digunakan oleh workspace aktif. Jangan mengasumsikan konfigurasi milik repository lain adalah konfigurasi yang sedang dipakai.
+2. Baca isi konfigurasi sebelum mengubahnya dan temukan array `instructions`.
+3. Tambahkan path file aturan baru sebagai satu entri string di dalam array `instructions`. Gunakan path relatif terhadap root konfigurasi/workspace yang menjadi dasar path instruksi.
+4. Pastikan entri menunjuk ke file yang benar-benar ada. Jangan mendaftarkan folder, path tebakan, atau file yang belum dibuat.
+5. Periksa seluruh entri yang sudah ada agar path yang sama tidak ditambahkan dua kali.
+6. Pertahankan semua entri lama, urutan yang masih bermakna, gaya penulisan, dan format JSONC. Jangan menimpa atau menghapus instruksi lain yang tidak terkait.
+7. Jika file aturan dipindahkan atau diganti nama, perbarui path lama di `instructions` menjadi path baru. Jika file aturan dihapus, hapus juga entri path yang sudah tidak valid.
+8. Baca ulang konfigurasi setelah perubahan dan verifikasi bahwa path baru tercantum tepat satu kali serta file tujuannya tersedia.
+
+Aturan ini berlaku untuk file aturan baru pada cakupan global, teknologi, maupun proyek, selama file tersebut dimaksudkan sebagai instruksi yang harus dimuat oleh Kilo. Daftarkan pada konfigurasi Kilo yang benar-benar mengendalikan workspace tempat aturan itu digunakan.
+
+Jika `.kilo/kilo.jsonc` atau array `instructions` tidak tersedia, jangan menganggap pendaftaran berhasil. Cari konfigurasi Kilo aktif yang sesuai; bila tetap tidak ditemukan atau tidak dapat diubah, laporkan hambatan tersebut secara jelas dan jangan menyatakan file aturan sudah terdaftar.
+
+**Pendaftaran ke `instructions` adalah bagian dari penyelesaian pembuatan aturan, bukan pekerjaan opsional atau tindak lanjut terpisah.**
+
 
 ## Memperbarui Aturan yang Sudah Ada
 
@@ -246,4 +269,5 @@ Gunakan skill ini saat pengguna atau agent perlu:
 7. Periksa konflik dengan instruksi dan aturan lain sebelum menyimpan perubahan.
 8. Pertahankan konten lama yang masih valid dan lakukan perubahan sekecil mungkin.
 9. Sinkronkan referensi atau indeks yang diwajibkan oleh struktur repository.
-10. Verifikasi hasil dan laporkan keterbatasan secara jujur.
+10. Jika membuat file aturan baru, tambahkan path-nya ke `.kilo/kilo.jsonc` bagian `instructions` dan verifikasi file serta entri tersebut.
+11. Verifikasi hasil dan laporkan keterbatasan secara jujur.
