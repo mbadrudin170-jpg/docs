@@ -371,7 +371,9 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 
 - `expo-permissions` ^14.4.0 tidak kompatibel dengan Expo SDK 58 (`ExportedModule`/`ExpoMethod` tidak ada) — hapus dependensi jika tidak dipakai di `src`.
 
-- `build_apk` gagal ekstraksi artefak dengan "file exists" karena APK lama di subfolder (`apk/debug/`) tidak terhapus — gunakan `find "$OUTPUT_DIR" -type f -name '*.apk' -delete` sebelum `gh run download`, serta pencarian rekursif untuk rename/download/cloudshell.
+- `build_apk` gagal ekstraksi artefak dengan "file exists" karena APK lama di subfolder (`apk/debug/`) tidak terhapus — gunakan `find "$OUTPUT_DIR" -type f -name '*.apk' -delete` sebelum `gh run download`, serta pencarian rekursif untuk rename/download/cloudscreen.
+
+- **Jangan secara manual membuat `android/app/src/main/AndroidManifest.xml` saat proyek menggunakan Expo Prebuild (CNG).** Expo menghasilkan manifest ini otomatis selama prebuild. Membuatnya secara manual menyebabkan `ManifestMerger2$MergeFailureException` pada tugas `:app:processDebugMainManifest` dan build Gradle gagal. Gunakan Expo config plugin (mis. `plugins/with-*.js` terdaftar di `app.json`) untuk menambahkan `<uses-permission>` atau entri manifest lainnya selama prebuild. Jika file `AndroidManifest.xml` manual sudah ada, hapus sebelum menjalankan prebuild kembali.
 
 ## Helper script build APK
 
