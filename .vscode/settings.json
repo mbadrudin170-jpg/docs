@@ -35,5 +35,5 @@
     "source.sortMembers": "never"
   },
   "git.autofetch": true,
-  "git.autofetchPeriod": 5
+  "git.autofetchPeriod": 100
 }
