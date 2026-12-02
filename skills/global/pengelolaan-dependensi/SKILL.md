@@ -68,8 +68,7 @@ Jika informasi versi atau kompatibilitas belum dapat diverifikasi, jangan meneba
    - Mengambil dan menyelesaikan dependency: `flutter pub get`
    - Memeriksa versi yang tersedia: `flutter pub outdated`
 3. Utamakan `flutter pub add` agar Pub memilih versi stabil yang cocok dengan batas SDK dan dependency proyek. Jangan menulis versi secara manual kecuali ada alasan kompatibilitas yang terverifikasi atau pengguna meminta versi tertentu.
-4. Untuk package yang disediakan Flutter SDK, gunakan deklarasi SDK yang benar, misalnya `flutter:
-  sdk: flutter`. Jangan memperlakukannya seperti package pub.dev biasa.
+4. Untuk package yang disediakan Flutter SDK, gunakan deklarasi SDK yang benar: letakkan `flutter` pada `dependencies` dengan properti `sdk: flutter`. Jangan memperlakukannya seperti package pub.dev biasa.
 5. Letakkan anotasi yang digunakan aplikasi pada `dependencies`, sedangkan generator dan tooling code generation pada `dev_dependencies`. Contohnya, package anotasi dan generator Freezed/Riverpod berada pada kategori berbeda sesuai fungsi masing-masing.
 6. Jika proyek memakai code generation, periksa konfigurasi dan versi generator sebelum menjalankannya. Jalankan generator seperti `dart run build_runner build` hanya jika memang diperlukan oleh perubahan dan diizinkan oleh aturan proyek. Code generation bukan alasan untuk menjalankan build aplikasi.
 7. Untuk aplikasi, pertahankan `pubspec.lock` agar resolusi dependency konsisten antar mesin dan CI. Untuk package/library yang dipublikasikan, ikuti kebijakan lockfile Dart/Flutter yang sesuai dengan tipe repository.
