@@ -15,7 +15,7 @@
 9. Jangan terlalu hemat token; gunakan konteks secukupnya agar pekerjaan akurat.
 10. Jadikan file-file di folder `referensi_github` sebagai referensi. Folder tersebut berisi proyek saya yang sudah dibuat.
 11. Dilarang berasumsi liar; semua harus sesuai data terbaru.
-12. Setiap kali menghapus, menambah, mengganti nama, atau memindahkan file/folder, wajib menjalankan `rg` terlebih dahulu untuk mengecek file mana yang merujuk ke file/folder tersebut. Perbarui semua referensi agar tetap sinkron.
+12. Setiap kali menghapus, menambah, mengganti nama, atau memindahkan file/folder, wajib menjalankan `rg` terlebih dahulu untuk mengecek file mana yang merujuk ke file/folder tersebut. Jika `rg` gagal atau tidak terpasang, wajib memuat skill `ripgrep` (`.agents/skills/global/ripgrep/SKILL.md`) dan gunakan fallback `grep` / `grep -r`. Perbarui semua referensi agar tetap sinkron.
 13. Selalu muat atau baca skill yang sesuai dengan topik. Di dalam skill terdapat panduan agar pekerjaan dan komunikasi tetap selaras dengan keinginan saya.
 14. Semua skill yang terdaftar wajib ditambahkan ke `.agents/rules/skill_index`, disesuaikan dengan folder skill-nya.
 15. Setiap kali memperbaiki skill, wajib memperbarui juga file skill yang ada di folder `.agents/rules/skill_index`.
