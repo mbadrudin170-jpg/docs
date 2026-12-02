@@ -1,142 +1,209 @@
-# Perbarui README
+# Tambah Pengetahuan ke Skill
 
 ## Tujuan
 
-Memeriksa dan memperbarui `README.md` agar selalu sesuai dengan kondisi aktual proyek, termasuk fitur, teknologi, struktur direktori, instalasi, konfigurasi, dan cara penggunaan.
+Menambahkan pengetahuan baru yang relevan, terverifikasi, dan dapat digunakan kembali ke skill yang tepat.
 
-## 1. Pahami repositori
+Perintah ini bersifat GLOBAL. Gunakan pada semua jenis proyek, repositori, bahasa pemrograman, framework, SDK, dan teknologi tanpa mengasumsikan struktur atau aturan tertentu.
 
-Sebelum mengubah dokumentasi:
+## 1. Identifikasi Konteks
 
-1. Periksa direktori kerja dan identifikasi repositori aktif.
-2. Baca `README.md` yang sudah ada.
-3. Baca seluruh instruksi proyek yang berlaku, seperti `AGENTS.md` dan aturan di direktori `.agents/rules/`.
-4. Periksa struktur direktori untuk memahami susunan proyek.
-5. Identifikasi bahasa pemrograman, framework, SDK, platform, dan teknologi yang digunakan.
-6. Periksa konfigurasi utama, dependency manifest, lockfile, entry point, serta file konfigurasi penting lainnya.
+Sebelum melakukan perubahan:
 
-Jangan menyimpulkan jenis proyek hanya dari nama folder atau repositori.
+1. Identifikasi pekerjaan dan pengetahuan baru yang ingin disimpan.
+2. Identifikasi teknologi, topik, atau bidang pengetahuan yang terkait.
+3. Tentukan apakah pengetahuan berlaku secara umum atau hanya untuk proyek tertentu.
+4. Temukan repositori dan lingkungan kerja aktif jika pengetahuan berkaitan dengan proyek.
+5. Baca instruksi yang berlaku pada lokasi skill target.
 
-## 2. Tentukan README yang tepat
+Jangan mengasumsikan bahwa semua proyek menggunakan struktur direktori, teknologi, atau sistem aturan yang sama.
 
-Tentukan README berdasarkan cakupan repositori:
+## 2. Temukan Skill Secara Dinamis
 
-- Jika repositori merupakan proyek aplikasi atau library, utamakan `README.md` di root repositori tersebut.
-- Jika repositori merupakan workspace induk yang berisi beberapa repositori atau submodule, README root harus menjelaskan workspace induk, bukan menganggapnya sebagai satu aplikasi.
-- Jangan otomatis memperbarui README di seluruh subfolder atau submodule.
-- Jika pengguna menyebutkan lokasi README tertentu, prioritaskan lokasi tersebut.
-- Jika terdapat beberapa README, tentukan mana yang sesuai dengan cakupan pekerjaan.
+Cari skill dari seluruh lokasi yang dapat diakses, meliputi:
 
-Untuk repositori yang menggunakan submodule, periksa `.gitmodules` dan SHA submodule yang dipatok oleh repositori induk. Jangan menggunakan kondisi branch HEAD submodule yang berbeda dari SHA tersebut sebagai dasar dokumentasi.
+- Skill global pengguna.
+- Skill yang tersedia melalui konfigurasi AI atau editor.
+- Skill workspace.
+- Skill repositori.
+- Skill dari plugin atau integrasi yang tersedia.
+- Skill pendukung yang dirujuk oleh skill lain.
 
-## 3. Audit kesesuaian dokumentasi
+Gunakan konfigurasi lingkungan dan dokumentasi tool untuk mengidentifikasi lokasi skill. Jangan mengandalkan satu nama direktori atau satu struktur proyek.
 
-Bandingkan isi README dengan kondisi aktual proyek.
+Baca deskripsi dan isi `SKILL.md` untuk menentukan cakupan setiap skill.
 
-Periksa bagian berikut jika relevan:
+Jangan menganggap skill global dan skill proyek sebagai satu jenis lokasi yang sama.
 
-- Nama dan deskripsi proyek.
-- Tujuan dan fungsi utama.
-- Fitur yang benar-benar sudah tersedia.
-- Teknologi, framework, SDK, dan dependency.
-- Struktur direktori penting.
-- Persyaratan sistem dan versi minimum.
-- Petunjuk instalasi dan konfigurasi.
-- Cara menjalankan atau menggunakan proyek.
-- Konfigurasi environment variable.
-- Perintah CLI dan script yang tersedia.
-- Arsitektur atau alur kerja utama.
-- Screenshot, demo, tautan, dan referensi.
-- Status pengembangan, kontribusi, dan lisensi.
+## 3. Tentukan Tingkat Pengetahuan
 
-Tidak semua bagian wajib ada. Sesuaikan dengan jenis proyek.
+Sebelum memilih target, kategorikan pengetahuan:
 
-## 4. Verifikasi informasi
+**Pengetahuan global**
 
-Gunakan sumber informasi dengan urutan prioritas:
+- Berlaku lintas proyek atau teknologi.
+- Dapat digunakan kembali dalam banyak konteks.
+- Tidak bergantung pada konfigurasi atau kondisi satu repositori.
+- Tempatkan pada skill global yang sesuai.
 
-1. Kode sumber aktual.
-2. Konfigurasi dan manifest proyek.
-3. Lockfile dan deklarasi versi dependency.
-4. Pengujian, contoh penggunaan, dan script yang tersedia.
-5. Dokumentasi lain dalam repositori.
+**Pengetahuan khusus teknologi**
+
+- Berlaku untuk bahasa, framework, SDK, package, atau teknologi tertentu.
+- Dapat digunakan pada beberapa proyek yang memakai teknologi tersebut.
+- Tempatkan pada skill teknologi yang sesuai.
+
+**Pengetahuan khusus proyek**
+
+- Hanya berlaku untuk arsitektur, konfigurasi, struktur, atau aturan proyek tertentu.
+- Tidak boleh dimasukkan ke skill global.
+- Tempatkan pada skill khusus proyek yang sesuai.
+
+Jangan menaikkan pengetahuan khusus proyek menjadi pengetahuan global tanpa bukti bahwa pengetahuan tersebut berlaku secara umum.
+
+## 4. Pilih Skill Target
+
+Pilih skill berdasarkan:
+
+1. Tujuan dan cakupan skill.
+2. Hubungan langsung dengan pengetahuan baru.
+3. Tingkat penerapan pengetahuan.
+4. Isi dan prosedur skill yang sudah ada.
+5. Hubungan dengan skill lain.
+
+Prioritaskan memperbarui skill yang sudah tersedia daripada membuat duplikat.
+
+Jika tidak ditemukan skill yang sesuai:
+
+- Jangan memasukkan pengetahuan ke skill yang tidak berhubungan.
+- Jangan membuat skill baru secara otomatis.
+- Laporkan kebutuhan skill baru beserta cakupan dan lokasi yang disarankan.
+- Minta persetujuan pengguna sebelum membuat skill baru.
+
+Jika ada beberapa kandidat yang sama-sama tepat dan pemilihannya memengaruhi cakupan, jelaskan perbedaannya kepada pengguna sebelum mengubah file.
+
+## 5. Verifikasi Pengetahuan
+
+Sebelum menambahkan pengetahuan:
+
+1. Identifikasi sumber informasi.
+2. Verifikasi fakta melalui kode, konfigurasi, eksperimen, atau dokumentasi yang relevan.
+3. Untuk teknologi eksternal, utamakan dokumentasi resmi.
+4. Periksa kesesuaian versi jika perilaku bergantung pada versi.
+5. Identifikasi prasyarat, batasan, dan kondisi penerapan.
+6. Bedakan fakta, hasil eksperimen, asumsi, dan pendapat.
+
+Jangan menyimpan dugaan sebagai fakta atau instruksi yang wajib diikuti.
+
+Jika informasi belum dapat diverifikasi, tandai ketidakpastiannya dan jangan menjadikannya aturan tetap.
+
+## 6. Periksa Isi Skill
+
+Baca keseluruhan `SKILL.md` target dan referensi yang berkaitan.
+
+Periksa apakah:
+
+- Pengetahuan sudah tersedia.
+- Ada informasi lama yang bertentangan.
+- Ada prosedur yang perlu diperbaiki.
+- Pengetahuan lebih tepat berada di file referensi terpisah.
+- Perubahan akan menyebabkan duplikasi atau konflik dengan skill lain.
+
+Jangan menambahkan informasi tanpa memahami struktur dan tujuan skill target.
+
+## 7. Tambahkan atau Perbarui Pengetahuan
+
+Masukkan pengetahuan ke bagian yang paling sesuai.
 
 Ketentuan:
 
-- Jangan mencantumkan fitur yang belum terbukti tersedia.
-- Jangan mengarang perintah instalasi, konfigurasi, atau penggunaan.
-- Pastikan setiap perintah yang dicantumkan sesuai dengan script atau tool yang benar-benar tersedia.
-- Jangan menebak versi teknologi atau dependency.
-- Jangan menampilkan nilai rahasia dari `.env`, token, API key, password, atau kredensial lainnya.
-- Nama environment variable hanya boleh dicantumkan jika dapat diverifikasi dari konfigurasi atau contoh environment.
-- Bedakan fitur yang sudah tersedia dengan fitur yang masih direncanakan jika informasi tersebut memang diperlukan.
-- Jangan menganggap komentar kode sebagai bukti bahwa suatu fitur sudah berfungsi.
+- Pertahankan struktur dan format skill.
+- Gunakan bahasa yang jelas, spesifik, dan dapat diterapkan.
+- Jelaskan kapan pengetahuan harus digunakan.
+- Sertakan langkah atau contoh bila diperlukan.
+- Sertakan prasyarat dan batasan.
+- Cantumkan sumber yang dapat ditelusuri jika tersedia.
+- Perbaiki informasi lama jika terbukti keliru.
+- Hindari pengulangan dan instruksi yang saling bertentangan.
 
-Jika informasi tidak dapat diverifikasi, jangan membuat klaim tersebut.
+Pisahkan konten berdasarkan jenisnya:
 
-## 5. Perbarui README
+- **Instruksi:** tindakan yang harus dilakukan AI.
+- **Pengetahuan:** fakta atau konsep yang perlu dipahami.
+- **Prosedur:** urutan langkah pelaksanaan.
+- **Referensi:** sumber informasi pendukung.
+- **Batasan:** kondisi ketika pengetahuan tidak berlaku.
 
-Setelah pemeriksaan selesai:
+Jika materi terlalu panjang, gunakan file referensi terpisah dan pastikan skill merujuknya dengan benar.
 
-1. Pertahankan bagian README yang masih akurat.
-2. Perbaiki informasi yang sudah tidak sesuai.
-3. Tambahkan informasi penting yang belum tersedia.
-4. Hapus informasi usang atau klaim yang terbukti salah.
-5. Susun dokumentasi agar mudah dipahami dan diikuti.
-6. Gunakan bahasa yang konsisten dengan README sebelumnya.
-7. Pertahankan tautan, badge, gambar, atribusi, dan informasi lisensi yang masih valid.
-8. Gunakan format Markdown yang rapi dan konsisten.
-9. Hindari penjelasan berulang dan informasi yang tidak membantu pengguna.
+## 8. Jaga Cakupan dan Lokasi
 
-Jangan melakukan penulisan ulang total jika perbaikan terarah sudah cukup.
+Pastikan lokasi penyimpanan sesuai dengan tingkat penerapan pengetahuan.
 
-## 6. Pemeriksaan akhir
+- Pengetahuan global hanya boleh masuk ke skill global.
+- Pengetahuan teknologi masuk ke skill teknologi yang sesuai.
+- Pengetahuan khusus proyek tetap berada di lingkungan proyek.
+- Jangan menyalin pengetahuan yang sama ke berbagai skill tanpa alasan.
+- Jangan mengubah skill pada lokasi yang tidak sesuai.
+- Jangan memindahkan atau menaikkan skill ke lokasi global tanpa persetujuan pengguna.
 
-Setelah memperbarui README:
+Jika lokasi global tidak tersedia atau tidak dapat diakses, jangan menggantinya dengan skill proyek. Laporkan keterbatasan tersebut.
 
-- Periksa kembali setiap informasi agar sesuai dengan kode dan konfigurasi.
-- Periksa format Markdown, heading, daftar, blok kode, dan tabel.
-- Periksa tautan relatif agar mengarah ke file yang tersedia.
-- Pastikan contoh perintah dan konfigurasi dapat ditemukan pada proyek.
-- Pastikan tidak ada informasi rahasia yang ikut ditulis.
-- Periksa `git diff` untuk memastikan perubahan hanya menyentuh README yang ditargetkan.
-- Jangan menimpa perubahan pengguna yang sudah ada tanpa mempertahankannya.
+## 9. Verifikasi Perubahan
 
-Jika ada informasi yang belum dapat diverifikasi, jelaskan pada laporan akhir.
+Setelah melakukan perubahan:
+
+1. Baca kembali bagian yang diubah.
+2. Pastikan pengetahuan sesuai dengan tujuan skill.
+3. Pastikan tidak ada duplikasi atau konflik.
+4. Pastikan referensi dan tautan benar.
+5. Periksa konsistensi metadata dan format.
+6. Periksa daftar file yang berubah.
+7. Pastikan perubahan tidak menyentuh file di luar cakupan pekerjaan.
+
+Jangan menghapus atau menimpa perubahan pengguna yang sudah ada.
 
 ## Batasan
 
-- Hanya boleh mengubah README yang menjadi target.
-- Jangan mengubah kode sumber, konfigurasi, dependency, lockfile, maupun dokumentasi lain.
-- Jangan membuat file dokumentasi tambahan.
-- Jangan menjalankan build lokal.
+- Perintah berlaku untuk semua proyek dan teknologi.
+- Jangan mengasumsikan struktur repositori tertentu.
+- Jangan mengasumsikan lokasi skill tertentu tanpa memeriksa lingkungan.
+- Jangan mengubah kode aplikasi atau konfigurasi proyek.
+- Jangan mengubah aturan global atau aturan proyek.
+- Jangan membuat skill baru tanpa persetujuan pengguna.
+- Jangan memindahkan skill antar lokasi tanpa persetujuan.
+- Jangan memasukkan informasi yang belum terverifikasi sebagai fakta.
+- Jangan menyimpan seluruh riwayat percakapan ke dalam skill.
 - Jangan melakukan commit, push, merge, atau perpindahan branch.
-- Jangan mengubah isi submodule.
-- Jangan memperbarui semua README secara otomatis.
-- Jangan mengarang informasi demi membuat README terlihat lengkap.
+- Jangan melakukan pekerjaan lain di luar penambahan pengetahuan.
 
 ## Laporan Akhir
 
-Sampaikan:
+**Pengetahuan**
 
-**README yang diperbarui**
+- Ringkasan pengetahuan baru.
+- Sumber dan status verifikasi.
+- Tingkat penerapan: global, teknologi, atau proyek.
 
-- Lokasi file.
+**Skill target**
+
+- Nama dan lokasi skill.
+- Alasan pemilihan.
+- Cakupan penerapannya.
 
 **Perubahan**
 
-- Informasi yang diperbaiki.
-- Informasi baru yang ditambahkan.
-- Informasi usang yang dihapus.
+- Bagian yang ditambahkan atau diperbarui.
+- Informasi lama yang dikoreksi.
+- Referensi pendukung.
 
-**Hasil verifikasi**
+**Verifikasi**
 
-- Kesesuaian dengan kode dan konfigurasi.
-- Tautan dan contoh perintah.
-- Informasi yang belum dapat diverifikasi.
+- Hasil pemeriksaan duplikasi.
+- Hasil pemeriksaan konflik.
+- Daftar file yang berubah.
 
 **Status**
 
-- Berhasil: README sudah diperbarui dan diperiksa.
-- Sebagian: ada informasi yang tidak dapat diverifikasi.
-- Tidak ada perubahan: README sudah sesuai dengan kondisi proyek.
+- Berhasil: pengetahuan telah disimpan pada skill yang tepat.
+- Sebagian: ada keterbatasan akses atau informasi yang belum terverifikasi.
+- Tidak ada perubahan: pengetahuan sudah tersedia atau belum layak disimpan.
