@@ -4,13 +4,6 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Instal dependensi",
-      "type": "shell",
-      "command": "npm ci",
-      "group": "build",
-      "problemMatcher": []
-    },
-    {
       "label": "Build APK Debug (GitHub Actions)",
       "type": "shell",
       "command": "docs/script/build_apk --debug",
