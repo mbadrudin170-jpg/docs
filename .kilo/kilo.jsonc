@@ -5,6 +5,7 @@
   },
   "instructions": [
     ".agents/rules/pemuatan_skill.md",
+    ".agents/rules/build_hanya_github_actions.md",
     "MEMORI.md",
     "README.md",
     ".agents/rules/skill_index/flutter.md",
