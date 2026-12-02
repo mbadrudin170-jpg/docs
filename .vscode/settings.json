@@ -34,6 +34,16 @@
     "source.organizeImports": "explicit",
     "source.sortMembers": "never"
   },
-  "git.autofetch": true
+  "git.autofetch": true,
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/.expo/**": true,
+    "**/android/build/**": true,
+    "**/ios/build/**": true,
+    "**/dist/**": true,
+    "**/coverage/**": true
+  }
   // "git.autofetchPeriod": 100
 }
