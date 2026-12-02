@@ -1,6 +1,6 @@
 ---
 name: pengelolaan-dependensi
-description: Gunakan saat menambah, memperbarui, menghapus, atau memeriksa dependency dan lockfile pada proyek Flutter/Dart, React Native Expo, atau ekosistem lain.
+description: Gunakan saat mengelola dependency Flutter/Dart, React Native Expo, atau ekosistem lain; khusus Expo, lakukan perubahan melalui terminal tanpa mengurutkan daftar package secara manual.
 ---
 
 # Pengelolaan Dependensi
@@ -29,7 +29,7 @@ Gunakan skill pencarian paket yang sesuai ketika pengguna masih meminta menemuka
 3. Periksa manifest dan lockfile yang sudah ada. Jangan mengasumsikan nama file atau package manager.
 4. Identifikasi SDK, framework, versi runtime, target platform, dan batasan versi proyek.
 5. Periksa apakah package sudah menjadi dependency langsung atau transitif sebelum menambahkannya.
-6. Periksa pola pengelompokan, pengurutan, dan format dependency yang sudah dipakai proyek.
+6. Periksa pola pengelompokan dan format dependency yang sudah dipakai proyek. Khusus Expo, jangan jadikan pengurutan dependency sebagai prasyarat; daftar package tidak perlu diurutkan manual.
 7. Untuk package baru, verifikasi dokumentasi resmi, kompatibilitas, status pemeliharaan, rilis terakhir, lisensi, dan kebutuhan native bila relevan.
 8. Sesuai preferensi pengguna, jangan menambahkan package baru yang pembaruan/rilis terakhirnya sudah lebih dari 3 tahun. Verifikasi tanggalnya dari sumber yang dapat dipercaya. Pengecualian hanya jika pengguna secara eksplisit menyetujuinya. Jangan menghapus dependency lama hanya karena aturan umur ini tanpa permintaan pengguna.
 9. Jangan menambahkan dependency hanya karena terlihat populer. Pastikan ada kebutuhan nyata dan tidak ada kemampuan bawaan proyek yang sudah mencukupi.
@@ -47,7 +47,7 @@ Jika informasi versi atau kompatibilitas belum dapat diverifikasi, jangan meneba
 3. Pastikan versi package cocok dengan batas SDK/runtime dan dependency lain.
 4. Gunakan package manager yang sudah dipakai repository. Jangan mengganti package manager hanya demi menambahkan satu package.
 5. Gunakan perintah resmi package manager untuk mengubah manifest dan lockfile. Jangan mengedit lockfile secara manual.
-6. Pertahankan gaya manifest proyek. Urutkan secara alfabetis jika proyek sudah memakai pola tersebut; jangan memformat ulang seluruh daftar tanpa kebutuhan.
+6. Pertahankan gaya manifest proyek dan jangan mengurutkan ulang daftar dependency tanpa kebutuhan. Khusus Expo, tidak perlu mengurutkan atau mengelompokkan entri package secara manual; biarkan perintah instalasi melalui terminal memperbarui manifest dan lockfile.
 7. Setelah perubahan, periksa manifest dan lockfile, lalu jalankan pemeriksaan resolusi atau validasi non-build yang relevan dan aman.
 8. Laporkan dependency yang berubah, alasan pemilihan, kompatibilitas, file yang berubah, serta pemeriksaan yang berhasil atau belum dilakukan.
 
@@ -103,6 +103,7 @@ Jika informasi versi atau kompatibilitas belum dapat diverifikasi, jangan meneba
 8. `npx expo install` direkomendasikan Expo sebagai pengganti langsung `npm install` atau `yarn add` untuk library proyek karena CLI dapat memilih versi yang kompatibel bila tersedia dan memberi peringatan tentang ketidakcocokan yang diketahui.
 9. Pengecualian: perubahan field `package.json` yang bukan daftar dependency (misalnya `scripts`, metadata, atau konfigurasi `expo.install.exclude`) boleh dilakukan melalui editor jika memang diperlukan. Pengecualian ini **tidak** membolehkan pengeditan manual `dependencies` atau `devDependencies`.
 10. Jangan mengubah versi `expo`, `react`, atau `react-native` secara terpisah tanpa memeriksa matriks kompatibilitas SDK Expo yang sedang digunakan.
+11. **Jangan mengurutkan atau mengelompokkan entri `dependencies`/`devDependencies` secara manual**, baik alfabetis maupun berdasarkan kategori. Jalankan perintah instalasi Expo melalui terminal untuk package yang dibutuhkan; Expo CLI memilih atau memvalidasi versi yang sesuai, sedangkan package manager memperbarui manifest, lockfile, dan resolusi dependency. Jangan merapikan urutan daftar setelah instalasi.
 
 ### Pemeriksaan kompatibilitas Expo
 
@@ -163,7 +164,7 @@ Gunakan skill ini saat:
 3. Gunakan package manager yang sudah dipakai proyek.
 4. Verifikasi kompatibilitas dependency berdasarkan versi SDK/framework aktual, bukan versi terbaru secara umum.
 5. Untuk proyek Flutter, utamakan `flutter pub add` dan letakkan dependency pada kategori yang tepat.
-6. Untuk proyek Expo, utamakan `npx expo install` serta gunakan `--dev` untuk dependency pengembangan.
+6. Untuk proyek Expo, lakukan penambahan atau pembaruan package melalui `npx expo install` dan penghapusan melalui perintah package manager di terminal. Jangan mengurutkan daftar dependency secara manual.
 7. Jangan mengubah lockfile secara manual.
 8. Pertahankan dependency yang tidak terkait dan hindari pembaruan massal.
 9. Periksa kebutuhan integrasi native dan beri tahu pengguna bila perlu rebuild.
