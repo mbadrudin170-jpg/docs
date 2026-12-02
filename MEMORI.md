@@ -1,18 +1,22 @@
 # Memori Proyek
 
 ## Ringkasan
+
 APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server self-hosted). Backend FastAPI + MobSF, client React Native Expo. Status: MVP backend+client dasar; library/framework detector, code explorer, native/security analyzer belum diimplementasikan.
 
 ## Keputusan
+
 - [2026-11-27] SQLite dan filesystem untuk tahap awal — prinsip biaya rendah, tanpa PostgreSQL/Redis/object storage.
 
 ## Konvensi
+
 - [2026-12-02] Proyek React Native Expo: Kilo tidak perlu mengurutkan atau mengelompokkan entri dependency secara manual; cukup gunakan perintah instalasi melalui terminal agar Expo CLI/package manager mengelola manifest dan lockfile.
 - [2026-11-27] Selalu gunakan bahasa Indonesia dalam komunikasi dan pesan commit.
 - [2026-11-30] Pencarian paket (skill pencari-paket): wajib cek GitHub Issues (`github.com/<owner>/<repo>/issues`) tiap kandidat untuk bug kritis (crash, memory leak, data loss, SIGABRT) yang belum terselesaikan; sertakan link issues pada analisa. Paket dengan bug kritis di-exclude.
 - [2026-11-30] Setup tabs Expo Router: gunakan `Tabs` dari `expo-router` (bukan `NativeTabs`); ikon tab dari `@expo/vector-icons` langsung (bukan dari expo-router); opsi `tabBarPressOpacity`, `tabBarPressColor`, `tabBarPressedColor`, `tabBarPressColorAndroid`, `unloadOnBlur` **tidak valid** di `BottomTabNavigationOptions` expo-router — hapus; efek sentuhan (ripple) pada tab Android adalah perilaku native bawaan, tidak dapat dimatikan via `screenOptions`; gunakan `tabBarButton` dengan `Pressable` jika ingin tombol kustom tanpa efek press.
 
 ## Batasan
+
 - [2026-12-02] Batasan operasional Kilo: jangan menjalankan build aplikasi secara lokal dan jangan memicu workflow GitHub Actions. Build hanya dimulai sendiri oleh pengguna secara manual melalui halaman GitHub Actions; agent hanya melakukan pemeriksaan non-build yang aman.
 - [2026-11-27] APK adalah input tidak tepercaya; analisis harus terisolasi dengan batas resource.
 
@@ -27,6 +31,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-29] Aturan ESLint `@typescript-eslint/no-deprecated` diaktifkan untuk mendeteksi API deprecated.
 
 ## Bug dan Perbaikan
+
 - [2026-12-02] Perbaikan integrasi native module `wifi-scanner`: TypeScript di `src/lib/wifi-scanner.native.ts` diganti dari `NativeModules.WifiScanner` + `NativeEventEmitter` ke `requireOptionalNativeModule` dari `expo` dengan `native.addListener()` untuk event. Semua pemanggilan native menggunakan `requireNative()` dengan penanganan null.
 - [2026-12-02] Kotlin `WifiScannerModule.kt` ditambahkan `Events("onNetworksFound", "onScanError")` di ModuleDefinition, BroadcastReceiver untuk `SCAN_RESULTS_AVAILABLE_ACTION` yang mengirim event via `sendEvent`, dan `requestWifiPermission()` sekarang benar-benar meminta izin Android via `ActivityResultLauncher` bukan hanya memeriksa status.
 - [2026-12-02] Ditambahkan `modules/wifi-scanner/android/build.gradle` agar modul lokal wifi-scanner dapat dikompilasi sebagai Android library melalui Expo Autolinking. Tanpa build.gradle, modul tidak terdaftar di binary Android meski build berhasil.
@@ -42,12 +47,14 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-30] Album-art `0xFFFFFFEA` / `0x80000000` pada `setDataSource` untuk content URI — gunakan `contentResolver.openFileDescriptor(uri, "r")` lalu `retriever.setDataSource(fd.fileDescriptor, fd.startOffset, fd.size)` di `modules/album-art/.../AlbumArtModule.kt`; butuh native rebuild (`npx expo run:android`) agar diterapkan.
 
 ## Konfigurasi
+
 - [2026-12-01] `docs/script/buat_symlink.sh` — saat membuat symlink standar, `.bash_aliases` di home selalu dihapus terlebih dahulu agar symlink ke `docs/script/.bash_aliases` dapat dibuat.
 - [2026-11-29] Script `docs/script/build_apk` memicu workflow `android.yml` repo `music-r`; repo diturunkan dinamis dari git remote origin agar tidak salah target.
 - [2026-11-29] Pemutar musik memakai `react-native-track-player` + `expo-media-library`; album art Android dibentuk dari `content://media/external/audio/albumart/<albumId>` setelah `Asset.getAlbums()`.
 - [2026-11-30] Script `docs/script/unduh-repo-github.sh` untuk mengunduh dan mengekstrak repositori GitHub sebagai zipball (curl + unzip); argumen: `[-b cabang] [-d folder-tujuan] <link-zip|owner/repo> [...]`.
 
 ## Referensi
+
 - [2026-11-30] Skill baru `struktur-pohon` di `.agents/skills/struktur-pohon/SKILL.md` untuk membuat struktur folder pohon dengan link dan komentar.
 - [2026-12-01] Skill Flutter diperbarui dengan pengetahuan proyek `music-f`: `data-dummy` (contoh `MusikDummy`), `pubspec-flutter` (daftar dependensi aktual), `urutan-metode-siklus-hidup` (contoh `pemutar_musik.dart`).
 - [2026-12-01] Skill baru `pembuatan-snippet` di `.agents/skills/global/pembuatan-snippet/SKILL.md` untuk membuat/memperbarui snippet editor (.code-snippets) Dart/Flutter & TypeScript/JS/Expo.

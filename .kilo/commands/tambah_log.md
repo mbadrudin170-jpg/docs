@@ -41,6 +41,7 @@ Bedakan setiap kejadian berikut sesuai alur yang benar-benar ada:
 Jangan menyamakan fungsi yang diminta untuk dipanggil dengan fungsi yang benar-benar mulai berjalan. Ketiadaan log `started` tidak otomatis membuktikan fungsi tidak dipanggil. Jika instrumentasi tidak lengkap, gunakan status `not_observed` atau `unknown`, bukan kesimpulan palsu.
 
 Untuk setiap fungsi dalam cakupan:
+
 - Catat nama fungsi, class/module, file, caller, trigger, dan ID pemanggilan.
 - Catat parameter saat fungsi masuk.
 - Catat keputusan kondisi dan cabang yang dipilih.
@@ -112,6 +113,7 @@ Gunakan field sesuai kemampuan logger proyek, misalnya:
 Gunakan format konsisten agar urutan pemanggilan mudah ditelusuri. Awali log dengan identitas modul/fungsi jika logger proyek belum mendukung field terstruktur.
 
 Prioritas level:
+
 - TRACE: nilai variabel dan langkah internal yang rinci, termasuk iterasi.
 - DEBUG: parameter, perubahan state, kondisi, hasil antara, dan batas operasi.
 - INFO: ringkasan operasi penting yang dimulai dan selesai.
@@ -150,6 +152,7 @@ Jangan menghapus log lama hanya karena jumlahnya banyak. Pengurangan, pemindahan
 ## 6. Verifikasi setelah instrumentasi
 
 Lakukan pemeriksaan non-build yang sesuai dengan teknologi dan aturan proyek, misalnya:
+
 - Flutter: `flutter analyze`.
 - React Native Expo: `npx eslint` dan `npx tsc --noEmit`.
 - Teknologi lain: gunakan formatter, linter, type checker, atau pemeriksaan statis yang tidak menghasilkan artefak build.
@@ -157,6 +160,7 @@ Lakukan pemeriksaan non-build yang sesuai dengan teknologi dan aturan proyek, mi
 Sebelum menjalankan command pemeriksaan, pastikan command tersebut tidak memicu bundling, kompilasi, packaging, atau build. Jangan menjalankan build lokal, emulator, development build, atau workflow GitHub Actions.
 
 Periksa ulang:
+
 - Log berada di jalur eksekusi yang benar dan tidak hanya pada pemanggil.
 - Setiap invocation dapat dikorelasikan dari awal sampai hasil akhir.
 - Semua cabang dan jalur keluar yang relevan memiliki bukti.
