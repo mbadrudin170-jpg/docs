@@ -12,6 +12,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-30] Setup tabs Expo Router: gunakan `Tabs` dari `expo-router` (bukan `NativeTabs`); ikon tab dari `@expo/vector-icons` langsung (bukan dari expo-router); opsi `tabBarPressOpacity`, `tabBarPressColor`, `tabBarPressedColor`, `tabBarPressColorAndroid`, `unloadOnBlur` **tidak valid** di `BottomTabNavigationOptions` expo-router — hapus; efek sentuhan (ripple) pada tab Android adalah perilaku native bawaan, tidak dapat dimatikan via `screenOptions`; gunakan `tabBarButton` dengan `Pressable` jika ingin tombol kustom tanpa efek press.
 
 ## Batasan
+- [2026-12-02] Batasan operasional Kilo: jangan menjalankan build aplikasi secara lokal dan jangan memicu workflow GitHub Actions. Build hanya dimulai sendiri oleh pengguna secara manual melalui halaman GitHub Actions; agent hanya melakukan pemeriksaan non-build yang aman.
 - [2026-11-27] APK adalah input tidak tepercaya; analisis harus terisolasi dengan batas resource.
 
 - [2026-11-29] `react-native-track-player` `MusicService.kt` memanggil `reactNativeHost` yang di New Architecture melempar "You should not use ReactNativeHost directly" — ganti ke `reactContext` (HeadlessJsTaskService) di `emit`/`emitList` via `scripts/patch-track-player.js`.
