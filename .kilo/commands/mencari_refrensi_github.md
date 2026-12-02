@@ -201,14 +201,17 @@ Untuk setiap kandidat, catat minimal:
 
 | Data | Isi |
 |---|---|
-| Repository | owner/repo |
-| URL | Tautan GitHub canonical |
-| Query asal | Kata kunci yang menemukan repository |
+| Repository | Nama lengkap `owner/repo` |
+| URL canonical | URL halaman repository GitHub yang diperoleh dari hasil/tool resmi atau metadata repository terverifikasi |
+| Status URL | Terverifikasi / Belum terverifikasi |
+| Query asal | Semua kata kunci yang menemukan repository |
 | Deskripsi awal | Deskripsi dari hasil pencarian |
 | Stars | Jumlah stars saat ditemukan, jika tersedia |
 | Bahasa | Informasi awal jika tersedia |
 | Update | Tanggal update jika tersedia |
 | Status | Belum diverifikasi |
+
+**Wajib:** simpan URL canonical sebagai field terpisah untuk setiap kandidat. Jangan mengandalkan teks `owner/repo` sebagai pengganti URL. Kandidat yang belum memiliki URL GitHub valid harus tetap berada di kumpulan kerja untuk ditelusuri, tetapi tidak boleh ditampilkan sebagai rekomendasi repository final sampai URL-nya berhasil diverifikasi.
 
 Tahap ini hanya pengumpulan. Jangan gunakan jumlah stars, bahasa, framework, tanggal update, atau penilaian subjektif untuk menghentikan pengumpulan.
 
@@ -285,7 +288,9 @@ Stars, forks, dokumentasi, contoh penggunaan, issue, dan aktivitas dapat dipakai
 Verifikasi kandidat yang masuk kategori sangat relevan, relevan, referensi fitur, atau referensi teknis.
 
 Periksa:
-- Nama dan URL canonical.
+- Nama lengkap repository (`owner/repo`) dan pemiliknya.
+- URL canonical langsung ke halaman repository GitHub.
+- Apakah URL benar-benar membuka repository yang sama, bukan halaman pencarian, profil pemilik, issue, pull request, atau file yang tidak diminta.
 - README dan deskripsi fungsi.
 - Kategori dan fitur yang benar-benar diterapkan.
 - Bahasa beserta persentasenya jika tersedia.
@@ -297,7 +302,15 @@ Periksa:
 - Kegunaan sebagai referensi untuk proyek aktif.
 - Perbedaan penting dari implementasi proyek aktif.
 
-Jika informasi belum bisa diverifikasi, tandai Tidak terverifikasi. Jangan mengarang nilai atau menganggap hasil snippet pencarian sebagai bukti final.
+### Verifikasi URL wajib
+
+1. Ambil URL dari tautan repository pada hasil pencarian GitHub atau metadata resmi repository. Jika hasil pencarian hanya menampilkan `owner/repo`, buka/ambil metadata repository untuk memperoleh dan memverifikasi URL-nya.
+2. Gunakan URL canonical halaman repository dalam bentuk `https://github.com/owner/repo` hanya setelah keberadaan dan identitas repository tersebut dikonfirmasi melalui sumber GitHub.
+3. Pertahankan URL yang benar-benar dikembalikan atau dikonfirmasi GitHub. Jangan menebak owner, nama repository, mengganti karakter, atau membuat link dari nama yang belum diverifikasi.
+4. Jangan memakai URL pencarian GitHub, profil pengguna, halaman issue, halaman pull request, atau URL clone sebagai pengganti tautan halaman repository.
+5. Jika URL tidak dapat diverifikasi, tandai kandidat sebagai **URL belum terverifikasi** dan jangan masukkan ke tabel rekomendasi final. Masukkan ke daftar kandidat tertunda hanya bila perlu, dengan alasan mengapa tautannya belum dapat dipastikan.
+
+Jangan mengarang nilai atau menganggap hasil snippet pencarian sebagai bukti final.
 
 Untuk kandidat yang hanya cocok sebagai referensi fitur, jelaskan fitur spesifik yang dapat dipelajari. Jangan menyebutnya aplikasi serupa penuh.
 
@@ -341,21 +354,43 @@ Setelah itu tampilkan jumlah kandidat pada setiap tahap:
 
 Sajikan repository dalam kelompok yang terpisah berdasarkan framework dan jenis relevansi.
 
-Gunakan format:
+Gunakan format berikut. Nama setiap repository **wajib berupa tautan Markdown yang dapat diklik** dan mengarah langsung ke halaman repository GitHub yang telah diverifikasi:
 
 | No. | Repository | Stars | Bahasa | Framework/SDK | Updated | Status | Alasan relevansi |
 |---|---|---:|---|---|---|---|---|
-| 1 | owner/repo | 10k | Bahasa (persentase) | Framework/SDK | Tanggal | Aktif | Kesesuaian fitur dan fungsi |
+| 1 | [owner/repo](https://github.com/owner/repo) | 10k | Bahasa (persentase) | Framework/SDK | Tanggal | Aktif | Kesesuaian fitur dan fungsi |
 
-Sertakan URL langsung GitHub untuk setiap repository. Cantumkan informasi yang tidak tersedia sebagai Tidak terverifikasi, bukan perkiraan.
+Contoh `owner/repo` di atas hanya pola format. Saat menjalankan command, ganti dengan nama dan URL nyata yang sudah diverifikasi; jangan pernah menampilkan placeholder tersebut sebagai hasil.
+
+### Kewajiban tautan untuk setiap hasil
+
+1. Setiap baris repository pada seluruh tabel hasil wajib memiliki tautan Markdown pada kolom **Repository**, bukan hanya teks `owner/repo`.
+2. Setiap repository yang disebut di luar tabel—termasuk rekomendasi terbaik, daftar referensi fitur, referensi teknis, atau ringkasan akhir—juga wajib ditulis sebagai tautan Markdown ke repository yang sama.
+3. Gunakan URL canonical GitHub yang sudah diverifikasi pada tahap verifikasi. Bentuk umumnya `https://github.com/owner/repo`, tetapi nilai owner dan repo harus berasal dari data repository yang benar-benar ditemukan dan dikonfirmasi.
+4. Jangan menaruh seluruh tautan hanya di bagian akhir, catatan kaki, atau daftar terpisah. Link harus melekat pada setiap nama repository agar pengguna bisa langsung membuka repository yang dimaksud.
+5. Sebelum mengirim hasil, periksa ulang seluruh nama repository yang ditampilkan. Jumlah tautan repository harus sama dengan jumlah penyebutan repository; tidak boleh ada nama repository tanpa link yang sesuai.
+6. Pastikan tujuan setiap tautan sama dengan identitas `owner/repo` yang ditampilkan. Jangan menggunakan tautan ke halaman pencarian, profil pemilik, issue, pull request, file, atau clone URL.
+7. Jika URL suatu kandidat belum terverifikasi, jangan tampilkan kandidat itu sebagai rekomendasi final. Laporkan secara terpisah sebagai kandidat tertunda tanpa membuat tautan tebakan.
+8. Informasi lain yang tidak tersedia tetap ditulis sebagai **Tidak terverifikasi**, bukan perkiraan.
 
 Di akhir, sertakan:
-- Repository yang paling mirip dengan proyek aktif.
-- Repository yang paling berguna sebagai referensi fitur.
-- Repository yang berguna untuk arsitektur/implementasi teknis.
+- Repository yang paling mirip dengan proyek aktif, masing-masing sebagai tautan langsung.
+- Repository yang paling berguna sebagai referensi fitur, masing-masing sebagai tautan langsung.
+- Repository yang berguna untuk arsitektur/implementasi teknis, masing-masing sebagai tautan langsung.
 - Kata kunci yang menghasilkan kandidat terbanyak dan paling relevan.
 - Tautan pencarian GitHub aktual untuk setiap kelompok kata kunci.
 - Keterbatasan pencarian jika ada query atau pagination yang tidak dapat ditelusuri.
+
+### Checklist validasi tautan sebelum laporan dikirim
+
+- [ ] Setiap kandidat yang masuk tabel rekomendasi memiliki URL canonical GitHub yang telah diverifikasi.
+- [ ] Nama `owner/repo` pada teks link sesuai dengan tujuan URL.
+- [ ] Kolom Repository menggunakan tautan Markdown, bukan teks biasa.
+- [ ] Semua repository yang disebut kembali di bagian ringkasan/rekomendasi juga memiliki tautan langsung.
+- [ ] Tidak ada placeholder, URL hasil tebakan, atau link ke halaman yang bukan halaman utama repository.
+- [ ] Kandidat dengan URL yang belum dapat diverifikasi tidak ditampilkan sebagai rekomendasi final.
+
+Jika satu saja syarat tautan gagal, perbaiki dahulu sebelum mengirim laporan. Jangan mengklaim hasil sudah lengkap selama masih ada tautan repository yang belum diverifikasi.
 
 ## 12. Batasan Pekerjaan
 
