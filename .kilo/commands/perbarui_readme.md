@@ -1,8 +1,9 @@
 Perbarui file `README.md` (root) dan `docs/README.md` agar sesuai dengan kondisi terbaru proyek.
 
 Isi readme harus:
+
 - menjelaskan tujuan proyek agar hanya dengan membaca readme pembaca langsung memahaminya tanpa membaca satu persatu file yang ada di proyek,
-- menyebutkan framework yang digunakan (Flutter),
+- menyebutkan framework yang digunakan misalnya flutter atau react native atau expo gitu,
 - ringkas namun jelas dan tidak ambigu.
 
 # Alur kerja

@@ -1,6 +1,6 @@
 # APK Scope Docs
 
-Dokumentasi, konfigurasi, dan skill untuk proyek APK Scope (aplikasi analisis APK berbasis Flutter di root). Folder ini menyimpan semua aturan dan panduan agar pengembangan konsisten antar sesi.
+Dokumentasi, konfigurasi, dan skill untuk proyek APK Scope (aplikasi analisis APK berbasis React Native Expo di root). Folder ini menyimpan semua aturan dan panduan agar pengembangan konsisten antar sesi.
 
 ## Isi folder docs
 
@@ -11,7 +11,7 @@ Dokumentasi, konfigurasi, dan skill untuk proyek APK Scope (aplikasi analisis AP
 | `.agents/rules` | Aturan kustom yang harus dipatuhi (baca sebelum mengedit file). |
 | `.agents/skills/*/SKILL.md` | Skill khusus untuk tugas spesifik. |
 | `.kilo/` | Konfigurasi Kilo (commands, agents, kilo.json). |
-| `flutter/` | Konfigurasi Flutter (mis. `analysis_options.yaml`). |
+| `flutter/` | Konfigurasi Flutter (jika ada referensi tambahan). |
 | `musik/` | Referensi musik (jika ada). |
 | `react_expo/` | Konfigurasi React Native Expo (eslint config, dll.). |
 | `script/` | Script pembantu (mis. `buat_symlink.sh`, `build_apk`, `unduh-repo-github.sh`). |
