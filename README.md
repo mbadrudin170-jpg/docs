@@ -67,6 +67,7 @@ Lokasi sumber: skills/global/
 |---|---|
 | git-submodule | Pengelolaan dan pemeriksaan Git submodule. |
 | memori | Pengelolaan memori proyek. |
+| panduan-pembuatan-aturan | Panduan menyusun aturan AI agent yang jelas, dapat diuji, konsisten, aman, dan sesuai cakupan global, teknologi, atau proyek. |
 | panduan-pembuatan-skill | Standar pembuatan dan pemeliharaan skill. |
 | pembuatan-snippet | Pembuatan dan pemeliharaan snippet editor. |
 | pencari-paket | Pencarian dan analisis paket/dependensi. |
