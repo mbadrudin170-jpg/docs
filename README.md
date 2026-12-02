@@ -33,7 +33,8 @@ Jangan menganggap seluruh skill harus dimuat untuk setiap tugas. Pilih skill ber
 |---|---|
 | AGENTS.md | Instruksi dasar agent saat bekerja pada proyek yang menggunakan konfigurasi ini. |
 | MEMORI.md | Memori proyek yang berisi keputusan, konvensi, batasan, konfigurasi, bug penting, dan referensi. Konteksnya perlu diperiksa sebelum digunakan pada proyek lain. |
-| .agents/rules/pemuatan_skill.md | Aturan global fallback pembacaan skill ketika tool pemuatan mengalami kegagalan. |\n| .agents/rules/skill_index/ | Indeks skill global dan indeks berdasarkan teknologi. |
+| .agents/rules/pemuatan_skill.md | Aturan global fallback pembacaan skill ketika tool pemuatan mengalami kegagalan. |
+| .agents/rules/build_hanya_github_actions.md | Aturan global: Kilo tidak boleh build lokal atau memicu workflow; build dijalankan manual oleh pengguna melalui GitHub Actions. |\n| .agents/rules/skill_index/ | Indeks skill global dan indeks berdasarkan teknologi. |
 | .agents/skills/ | Jalur skill yang digunakan agent/Kilo; direktori ini menggunakan symlink menuju folder skills. |
 | skills/ | Lokasi sumber file skill. Skill dikelompokkan berdasarkan cakupan global atau teknologi. |
 | .kilo/commands/ | Kumpulan command Kilo dalam format Markdown. |
@@ -49,7 +50,9 @@ Jangan menganggap seluruh skill harus dimuat untuk setiap tugas. Pilih skill ber
 
 ## Aturan dan Indeks Skill
 
-Aturan .agents/rules/pemuatan_skill.md mengatur fallback global: jika tool `skill` gagal, agent tetap wajib mencoba membaca `SKILL.md` secara langsung melalui `Read` atau metode pembacaan file lain sebelum menyatakan skill tidak dapat diakses. File ini didaftarkan pada `.kilo/kilo.jsonc` agar dimuat sejak awal sesi.\n\nFolder .agents/rules/skill_index/ berisi daftar skill yang perlu dipilih berdasarkan konteks:
+Aturan .agents/rules/pemuatan_skill.md mengatur fallback global: jika tool `skill` gagal, agent tetap wajib mencoba membaca `SKILL.md` secara langsung melalui `Read` atau metode pembacaan file lain sebelum menyatakan skill tidak dapat diakses. File ini didaftarkan pada `.kilo/kilo.jsonc` agar dimuat sejak awal sesi.
+
+Aturan `.agents/rules/build_hanya_github_actions.md` melarang Kilo menjalankan build lokal maupun memicu workflow GitHub Actions. Hanya pengguna yang menjalankan build secara manual melalui halaman GitHub Actions.\n\nFolder .agents/rules/skill_index/ berisi daftar skill yang perlu dipilih berdasarkan konteks:
 
 | File | Cakupan |
 |---|---|
@@ -153,7 +156,7 @@ Dokumen hasil riset dapat berukuran besar. Cari bagian yang relevan sebelum memb
 
 Konfigurasi utama Kilo berada di .kilo/kilo.jsonc. Saat ini konfigurasi tersebut mendaftarkan:
 
-- Instruksi: aturan fallback pemuatan skill, MEMORI.md, README.md, dan indeks skill global, Flutter, serta React Native Expo.
+- Instruksi: aturan fallback pemuatan skill, aturan build hanya oleh pengguna melalui GitHub Actions, MEMORI.md, README.md, dan indeks skill global, Flutter, serta React Native Expo.
 - Lokasi skill: .agents/skills/flutter, .agents/skills/react_expo, dan .agents/skills/global.
 - Pengaturan agent, retensi konteks, watcher, dan fitur Kilo lainnya.
 
