@@ -89,17 +89,20 @@ Jika informasi versi atau kompatibilitas belum dapat diverifikasi, jangan meneba
 3. Jika ditemukan beberapa lockfile aktif atau petunjuk yang saling bertentangan, jangan memilih secara acak. Laporkan konflik dan tentukan sumber kebenaran berdasarkan konfigurasi proyek.
 4. Jangan membuat lockfile baru dari package manager lain hanya untuk menyelesaikan penambahan dependency.
 
-### Aturan penambahan
+### Aturan wajib: semua perubahan package melalui terminal
 
-1. Untuk proyek Expo, utamakan Expo CLI:
-   - Runtime: `npx expo install nama_paket`
-   - Development: `npx expo install nama_paket --dev`
-2. `npx expo install` memilih versi yang kompatibel dengan Expo SDK saat memungkinkan dan menggunakan package manager proyek. Gunakan ini untuk package Expo SDK maupun library pihak ketiga pada proyek Expo.
-3. Jangan mengubah versi `expo`, `react`, atau `react-native` secara terpisah tanpa memeriksa matriks kompatibilitas SDK Expo yang sedang digunakan.
-4. Jika proyek bukan Expo, atau Expo CLI tidak dapat menangani package tertentu, gunakan perintah package manager yang sudah dipakai proyek, misalnya `npm install nama_paket`, `npm install --save-dev nama_paket`, `pnpm add nama_paket`, atau `yarn add nama_paket`.
-5. Letakkan package runtime pada `dependencies` dan tooling seperti TypeScript, ESLint, type definitions, atau test runner pada `devDependencies`.
-6. Biarkan package manager memperbarui lockfile. Jangan mengubah `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, atau `bun.lock` secara manual.
-7. Jangan menjalankan `npm update`, `npx expo install --fix`, atau pembaruan massal lain tanpa memeriksa dampaknya dan tanpa permintaan yang jelas.
+1. **Dilarang menambahkan, mengganti versi, atau menghapus package secara manual dengan mengetik/mengubah entri `dependencies` atau `devDependencies` di `package.json`.** Jangan menggunakan editor file untuk mengubah daftar package tersebut.
+2. Semua perubahan dependency proyek Expo wajib dilakukan melalui terminal dari root aplikasi yang benar dengan perintah CLI/package manager. Tujuannya agar Expo CLI dapat memilih atau memvalidasi versi yang sesuai dengan SDK Expo dan package manager proyek.
+3. Untuk menambahkan package runtime atau library yang digunakan aplikasi, wajib utamakan:
+   - `npx expo install nama_paket`
+   - Beberapa package sekaligus: `npx expo install paket_satu paket_dua`
+4. Untuk menambahkan package development, tetap jalankan melalui terminal dan gunakan `npx expo install nama_paket -- --save-dev` pada proyek npm. Jika proyek memakai Yarn, pnpm, atau Bun, gunakan pemisah argumen dan flag development yang sesuai dengan package manager tersebut. Jangan menulis entri dev dependency secara manual.
+5. Untuk menghapus package, gunakan perintah uninstall/remove melalui package manager yang terdeteksi, misalnya `npm uninstall nama_paket`, `yarn remove nama_paket`, `pnpm remove nama_paket`, atau `bun remove nama_paket`. Jangan menghapus entri dependency secara manual dari `package.json`.
+6. Untuk memasang versi package tertentu atau memperbarui package, gunakan perintah terminal yang tetap melewati Expo CLI jika package merupakan dependency aplikasi, lalu jalankan pemeriksaan kompatibilitas. Jangan mengganti angka versi di `package.json` secara manual.
+7. Expo CLI mendeteksi package manager dari lockfile dan mendukung npm, Yarn, pnpm, serta Bun. Pastikan hanya package manager yang memang dipakai proyek yang digunakan; jangan membuat lockfile kedua.
+8. `npx expo install` direkomendasikan Expo sebagai pengganti langsung `npm install` atau `yarn add` untuk library proyek karena CLI dapat memilih versi yang kompatibel bila tersedia dan memberi peringatan tentang ketidakcocokan yang diketahui.
+9. Pengecualian: perubahan field `package.json` yang bukan daftar dependency (misalnya `scripts`, metadata, atau konfigurasi `expo.install.exclude`) boleh dilakukan melalui editor jika memang diperlukan. Pengecualian ini **tidak** membolehkan pengeditan manual `dependencies` atau `devDependencies`.
+10. Jangan mengubah versi `expo`, `react`, atau `react-native` secara terpisah tanpa memeriksa matriks kompatibilitas SDK Expo yang sedang digunakan.
 
 ### Pemeriksaan kompatibilitas Expo
 
