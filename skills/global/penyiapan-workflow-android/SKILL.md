@@ -373,7 +373,11 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 
 - `build_apk` gagal ekstraksi artefak dengan "file exists" karena APK lama di subfolder (`apk/debug/`) tidak terhapus — gunakan `find "$OUTPUT_DIR" -type f -name '*.apk' -delete` sebelum `gh run download`, serta pencarian rekursif untuk rename/download/cloudscreen.
 
-- **Jangan secara manual membuat `android/app/src/main/AndroidManifest.xml` saat proyek menggunakan Expo Prebuild (CNG).** Expo menghasilkan manifest ini otomatis selama prebuild. Membuatnya secara manual menyebabkan `ManifestMerger2$MergeFailureException` pada tugas `:app:processDebugMainManifest` dan build Gradle gagal. Gunakan Expo config plugin (mis. `plugins/with-*.js` terdaftar di `app.json`) untuk menambahkan `<uses-permission>` atau entri manifest lainnya selama prebuild. Jika file `AndroidManifest.xml` manual sudah ada, hapus sebelum menjalankan prebuild kembali.
+- **Jangan secara manual membuat `android/app/src/main/AndroidManifest.xml` saat proyek menggunakan Expo Prebuild (CNG).** Expo menghasilkan manifest ini otomatis selama prebuild. Membuatnya secara manual menyebabkan `ManifestMerger2$MergeFailureException` pada tugas `:app:processDebugMainManifest` dan build Gradle gagal. Jika file `AndroidManifest.xml` manual sudah ada, hapus sebelum menjalankan prebuild kembali.
+
+- **Jangan membuat Expo config plugin (mis. `plugins/with-*.js`) yang menghasilkan struktur XML tidak valid.** Config plugin yang salah dapat menempatkan `<uses-permission>` di luar elemen `<manifest>` atau membungkus manifest dengan elemen `<root>` palsu, sehingga build Gradle gagal pada pemrosesan manifest. Gunakan `android.permissions` di `app.json` untuk menambahkan permission standar Android, atau buat Expo local module di `modules/<nama-modul>/` dengan `expo-module.config.json` dan `META-INF/services/expo.modules.kotlin.modules.Module` untuk native module kustom.
+
+- **Untuk native module kustom Expo (Kotlin), gunakan struktur local module di `modules/<nama-modul>/`**, bukan config plugin. File yang diperlukan: `package.json`, `expo-module.config.json` (dengan `android.modules` berisi nama kelas lengkap), dan `META-INF/services/expo.modules.kotlin.modules.Module` (berisi nama kelas lengkap). Daftarkan direktori module di `package.json` root melalui `expo.autolinking.nativeModulesDir`.
 
 ## Helper script build APK
 
