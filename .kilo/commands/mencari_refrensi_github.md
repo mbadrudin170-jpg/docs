@@ -9,13 +9,12 @@ Mencari repository GitHub yang relevan dengan proyek aktif dalam jumlah seluas m
 Urutan kerja tidak boleh dibalik:
 
 1. Pahami proyek aktif.
-2. Susun banyak kata kunci dan variasinya.
-3. Cari dengan query luas tanpa filter ketat.
-4. Kumpulkan semua kandidat mentah dari seluruh query dan halaman hasil.
-5. Perluas pencarian menggunakan istilah baru yang ditemukan.
-6. Setelah pencarian luas selesai, baru deduplikasi, sortir, verifikasi, dan klasifikasikan.
+2. Baca seluruh URL pencarian dari `link_penncarian_github.md`.
+3. Untuk setiap URL GitHub Repository Search, proses URL asli sebagai halaman pertama lalu buat varian halaman `p=2` sampai `p=10`.
+4. Kumpulkan kandidat mentah dari seluruh URL dan seluruh halaman yang dapat diakses.
+5. Setelah semua URL dan halaman selesai diproses, baru deduplikasi, sortir, verifikasi, dan klasifikasikan.
 
-Jangan langsung menyaring hasil ketika baru menemukan beberapa repository. Jangan berhenti hanya karena satu query sudah menghasilkan beberapa kandidat.
+Jangan membuat query pencarian baru. Perluasan yang diperbolehkan hanya membuat varian pagination `p=2` sampai `p=10` dari setiap URL pencarian yang sudah diberikan pengguna. Jangan langsung menyaring hasil ketika masih ada URL atau halaman yang belum diproses.
 
 ## Sifat Global
 
@@ -96,57 +95,93 @@ Sebelum membuka GitHub:
 **Batas utama:** tugas command adalah menggunakan link pencarian yang sudah disediakan pengguna, bukan merancang atau memperluas daftar query baru.
 
 
-## 4. Gunakan Link Pencarian yang Sudah Disediakan
+## 4. Buat Halaman Pencarian 1–10 untuk Setiap Link
 
-Buka setiap URL pencarian GitHub yang ditemukan pada `link_penncarian_github.md`.
+Untuk setiap URL GitHub Repository Search yang dibaca dari `link_penncarian_github.md`, proses halaman 1 sampai 10.
 
-1. Gunakan URL persis seperti yang tertulis. Jangan mengganti kata kunci, qualifier bahasa, filter, urutan parameter, atau opsi pengurutan.
-2. Jangan membuat variasi query, query sinonim, query fitur tambahan, atau pencarian berdasarkan repository yang ditemukan.
-3. Jangan menambahkan pencarian baru menggunakan `language:Kotlin`, `language:Java`, `language:TypeScript`, atau qualifier lain kecuali pencarian tersebut memang sudah tercantum sebagai URL di file pengguna.
-4. Jika URL mengarah ke GitHub repository search, kumpulkan hasil repository dari halaman tersebut.
-5. Jika URL mengarah langsung ke repository, masukkan repository itu sebagai kandidat yang diberikan pengguna dan verifikasi pada tahap kandidat terpilih.
-6. Untuk setiap URL, telusuri pagination selama alat yang tersedia mendukungnya. Jangan mengklaim semua hasil sudah diperiksa jika halaman berikutnya tidak dapat diakses.
-7. Jangan mengganti URL yang gagal dibuka dengan pencarian baru. Catat URL dan error-nya, lalu lanjutkan ke URL valid berikutnya.
-8. Simpan URL sumber untuk setiap kandidat agar asal kandidat dapat dilacak.
+### Aturan pembentukan URL
 
-Link dalam file pengguna dapat mencakup pencarian TypeScript/JavaScript maupun Kotlin/Java. Perlakukan semua hasil sebagai kandidat. Jangan mengecualikan hasil lintas framework atau bahasa sebelum proses penyaringan relevansi.
+1. URL asli yang diberikan pengguna dianggap sebagai halaman pertama (`p=1`) jika belum memiliki parameter `p`.
+2. Buat sembilan URL tambahan untuk halaman `p=2`, `p=3`, sampai `p=10`.
+3. Jika URL sudah memiliki parameter `p`, ganti nilainya dengan nomor halaman yang sedang dibuat. Jangan menambahkan parameter `p` kedua.
+4. Jika URL belum memiliki parameter `p`, tambahkan `&p=N` ketika URL sudah memiliki query string (`?`), atau `?p=N` jika belum memiliki query string.
+5. Pertahankan seluruh parameter lain, kata kunci, qualifier bahasa, jenis pencarian, pengurutan, dan arah pengurutan persis seperti URL sumber.
+6. Jangan mengubah URL dasar di `link_penncarian_github.md`. Varian halaman hanya dibuat di memori saat command dijalankan.
+7. Terapkan penambahan halaman hanya pada URL GitHub Search untuk repository, misalnya URL dengan `github.com/search` dan `type=repositories`. URL repository langsung atau URL lain yang bukan halaman pencarian tidak diberi parameter `p`.
+8. Jika URL sumber memuat fragment (`#...`), pertahankan fragment di akhir URL setelah parameter query.
+9. Hilangkan URL hasil generasi yang duplikat, tetapi jangan menghapus URL berbeda yang memiliki query atau filter berbeda.
+10. Jika suatu URL tidak bisa diproses sebagai URL GitHub Repository Search, jangan menebak formatnya. Catat alasan dan proses URL valid lainnya.
 
-**Tidak ada target minimum jumlah query.** Jumlah pencarian mengikuti jumlah URL unik yang benar-benar tersedia di `link_penncarian_github.md`.
+### Contoh
 
+URL sumber:
 
-## 5. Kumpulkan Kandidat dari Semua Link
+```text
+https://github.com/search?q=language%3ATypeScript+language%3AJava+language%3AKotlin+wifi+discovery&type=repositories&s=stars&o=desc
+```
 
-Tahap ini hanya mengumpulkan kandidat dari URL yang sudah diberikan pengguna. Jangan menambah sumber pencarian baru.
+Buat dan proses URL dengan akhiran parameter halaman berikut:
+
+```text
+&p=2
+&p=3
+&p=4
+&p=5
+&p=6
+&p=7
+&p=8
+&p=9
+&p=10
+```
+
+URL asli tetap diproses sebagai halaman pertama. Contoh ini hanya menunjukkan perubahan parameter halaman; jangan mengganti query atau parameter lain dari URL sumber.
+
+### Ketentuan pemrosesan
+
+- Proses setiap URL halaman 1 sampai 10 untuk setiap link pencarian secara berurutan.
+- Jangan hanya membuka halaman pertama.
+- Jangan berhenti setelah menemukan cukup banyak kandidat.
+- Jika halaman tertentu gagal dibuka, catat URL lengkap, nomor halaman, dan error-nya. Lanjutkan ke halaman berikutnya dan link sumber lainnya.
+- Jangan mengklaim halaman 1–10 sudah diperiksa jika ada halaman yang gagal atau tidak dapat diakses.
+- Jangan mengganti halaman yang gagal dengan query pencarian baru.
+- Simpan URL sumber asli dan nomor halaman untuk setiap kandidat agar asal temuan dapat dilacak.
+
+Jika file berisi URL repository langsung, verifikasi URL tersebut satu kali sebagai kandidat langsung tanpa membuat varian pagination.
+
+## 5. Kumpulkan Kandidat dari Semua Link dan Halaman
+
+Tahap ini hanya mengumpulkan kandidat dari URL yang diberikan pengguna beserta varian pagination `p=2` sampai `p=10` yang dibentuk sesuai bagian 4. Jangan menambah query pencarian baru.
 
 Aturan wajib:
 
-1. Buka semua URL pencarian valid di dalam file, bukan hanya beberapa link pilihan.
-2. Kumpulkan seluruh repository yang ditemukan dari setiap halaman dan pagination yang dapat diakses.
-3. Jangan menyaring kandidat secara final saat masih ada URL sumber yang belum diproses.
-4. Simpan URL GitHub canonical repository dari hasil atau metadata GitHub, bukan URL halaman pencarian sebagai URL repository.
-5. Catat semua URL pencarian sumber yang menemukan kandidat yang sama.
-6. Simpan kandidat yang relevansinya belum jelas untuk diperiksa pada tahap penyaringan.
-7. Jika alat membatasi hasil atau pagination, laporkan batas tersebut. Jangan menyatakan pencarian lengkap tanpa bukti.
-8. Jangan mengubah file `link_penncarian_github.md` setelah pencarian selesai.
+1. Buat daftar lengkap URL halaman 1–10 untuk setiap URL GitHub Repository Search yang valid.
+2. Buka seluruh URL halaman tersebut, bukan hanya halaman pertama atau beberapa link pilihan.
+3. Kumpulkan repository dari setiap halaman yang berhasil diakses.
+4. Jangan menyaring kandidat secara final saat masih ada URL halaman yang belum diproses.
+5. Simpan URL GitHub canonical repository dari hasil atau metadata GitHub, bukan URL halaman pencarian sebagai URL repository.
+6. Catat URL pencarian sumber dan nomor halaman yang menemukan setiap kandidat.
+7. Jika kandidat sama ditemukan di beberapa halaman atau link, simpan semua sumber penemuannya sebelum deduplikasi.
+8. Jika alat membatasi akses atau suatu halaman gagal, laporkan halaman yang tidak berhasil dibuka. Jangan menyatakan seluruh halaman telah diperiksa.
+9. Jangan mengubah file `link_penncarian_github.md` setelah pencarian selesai.
 
 Jangan memakai pencarian web, GitHub Search, atau sumber eksternal lain untuk menemukan kandidat tambahan di luar URL yang tercantum. Sumber lain hanya boleh digunakan untuk **memverifikasi kandidat yang sudah ditemukan**, bukan untuk memperluas daftar kandidat.
 
-
 ## 6. Batas Perluasan Pencarian
 
-Command ini tidak lagi melakukan perluasan kata kunci secara otomatis.
+Command ini tidak melakukan perluasan kata kunci atau query secara otomatis. Satu-satunya URL tambahan yang boleh dibentuk adalah varian pagination `p=2` sampai `p=10` dari setiap URL GitHub Repository Search yang tertulis di `link_penncarian_github.md`.
 
 - Jangan mengambil istilah dari README atau repository kandidat untuk membuat query baru.
 - Jangan mencari repository terkait, fork, dependency, atau rekomendasi repository lain sebagai kandidat tambahan kecuali URL-nya sudah tercantum di file pengguna.
-- Jangan membuat query tambahan hanya untuk mengejar target jumlah kandidat.
+- Jangan membuat query pencarian baru hanya untuk mengejar target jumlah kandidat.
 - Kata kunci dari profil proyek tetap boleh digunakan untuk menilai relevansi dan mengelompokkan hasil, bukan untuk membuat URL pencarian baru.
 - Jika link yang tersedia belum mencakup Kotlin, Java, Expo, atau teknologi lain yang dibutuhkan, laporkan kekurangan cakupan tersebut. Jangan membuat link pencarian baru sendiri.
+- Jangan menambah `p=2` sampai `p=10` pada URL repository langsung atau URL yang bukan GitHub Repository Search.
 
-Pemisahan ini menjaga agar ruang lingkup pencarian tetap sesuai dengan link yang sengaja dikumpulkan pengguna.
+Pemisahan ini menjaga query tetap milik pengguna, sementara halaman 2–10 ditelusuri agar kandidat dari setiap link tidak terlewat.
 
 ## 7. Kumpulkan Kandidat Mentah Sebelum Sortir
 
-Gabungkan hasil dari seluruh query dan seluruh halaman ke satu kumpulan kandidat sementara.
+Gabungkan hasil dari seluruh URL pencarian sumber dan seluruh halaman `p=1` sampai `p=10` yang berhasil diproses ke satu kumpulan kandidat sementara.
 
 Untuk setiap kandidat, catat minimal:
 
@@ -155,7 +190,7 @@ Untuk setiap kandidat, catat minimal:
 | Repository | Nama lengkap `owner/repo` |
 | URL canonical | URL halaman repository GitHub yang diperoleh dari hasil/tool resmi atau metadata repository terverifikasi |
 | Status URL | Terverifikasi / Belum terverifikasi |
-| Link sumber | Semua URL dari `link_penncarian_github.md` yang menemukan repository |
+| Link sumber | URL pencarian asli, URL halaman hasil (`p=N`), dan nomor halaman yang menemukan repository |
 | Deskripsi awal | Deskripsi dari hasil pencarian |
 | Stars | Jumlah stars saat ditemukan, jika tersedia |
 | Bahasa | Informasi awal jika tersedia |
@@ -170,7 +205,7 @@ Jangan membatasi jumlah kandidat mentah secara artifisial. Pertahankan semua kan
 
 ## 8. Tahap Ketiga: Deduplikasi dan Penyaringan
 
-Penyaringan baru boleh dilakukan setelah pencarian luas dan perluasan kata kunci selesai.
+Penyaringan baru boleh dilakukan setelah semua URL pencarian dan varian halaman `p=1` sampai `p=10` selesai diproses atau setiap kegagalannya dicatat.
 
 ### A. Deduplikasi
 
@@ -315,12 +350,13 @@ Awali dengan profil singkat proyek:
 - Fitur utama yang dijadikan dasar pencarian.
 - Lokasi file `link_penncarian_github.md` yang dibaca.
 - Jumlah URL pencarian valid, URL repository langsung, URL duplikat, dan URL tidak valid.
-- Jumlah halaman hasil yang berhasil dibuka serta batas pagination jika ada.
+- Jumlah URL halaman yang dihasilkan untuk `p=2` sampai `p=10`.
+- Jumlah halaman `p=1` sampai `p=10` yang berhasil dan gagal dibuka, dirinci per link sumber.
 - Kelompok teknologi yang benar-benar muncul dari hasil link, termasuk Kotlin/Java Android jika tersedia.
 
 Setelah itu tampilkan jumlah kandidat pada setiap tahap:
 
-1. Total hasil mentah dari seluruh URL pencarian yang diproses.
+1. Total hasil mentah dari seluruh halaman `p=1` sampai `p=10` yang berhasil diproses.
 2. Total kandidat unik setelah deduplikasi.
 3. Total referensi yang sudah dimiliki.
 4. Total sangat relevan.
@@ -386,7 +422,7 @@ Jika masih ada satu nama repository yang tidak memiliki tautan langsung dan terv
 Command ini hanya melakukan pencarian, pengumpulan kandidat, verifikasi, klasifikasi, penyortiran, dan pelaporan repository.
 
 DILARANG:
-- Membuat atau menambahkan query/URL pencarian yang tidak tercantum di `link_penncarian_github.md`.
+- Membuat query pencarian baru atau URL pencarian dengan kata kunci/filter baru yang tidak tercantum di `link_penncarian_github.md`. Pengecualian: membuat varian pagination `p=2` sampai `p=10` untuk setiap URL GitHub Repository Search yang tercantum.
 - Mengubah isi `link_penncarian_github.md` atau file sumber referensi lainnya.
 - Mengubah source code atau konfigurasi proyek.
 - Mengubah README, rules, skills, commands, atau memori.
