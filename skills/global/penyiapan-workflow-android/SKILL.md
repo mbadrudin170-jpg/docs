@@ -178,6 +178,7 @@ Jika proyek memiliki kode native sendiri, misalnya modul Kotlin di `modules/<nam
 - Secara default, Expo Autolinking mencari local Expo modules di `./modules/`. Jika folder berbeda, periksa dan atur `expo.autolinking.nativeModulesDir` pada `package.json`; jangan menebak lokasi pencarian.
 - Jika modul juga ditautkan sebagai dependency lokal `file:`, pastikan path, nama package, package manager, dan lockfile konsisten.
 - Jangan menambahkan path direktori modul ke `app.json` pada array `plugins` kecuali paket tersebut memang menyediakan Expo config plugin. Expo Module dan Expo config plugin adalah dua mekanisme berbeda.
+- File layanan modul Kotlin (`META-INF/services/expo.modules.kotlin.modules.Module`) harus diletakkan pada `modules/<nama-modul>/android/src/main/resources/META-INF/services/`, **bukan** pada `modules/<nama-modul>/android/app/src/main/resources/META-INF/services/`. Folder `app/` tambahan di antara `android/` dan `src/` akan menyebabkan Expo tidak menemukan layanan modul sehingga native module tidak terdaftar di runtime.
 - Setelah dependency terpasang, verifikasi hasil autolinking sebelum Gradle build. Gunakan perintah yang tersedia pada versi proyek:
 
 ```bash
@@ -376,6 +377,8 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 - **Jangan secara manual membuat `android/app/src/main/AndroidManifest.xml` saat proyek menggunakan Expo Prebuild (CNG).** Expo menghasilkan manifest ini otomatis selama prebuild. Membuatnya secara manual menyebabkan `ManifestMerger2$MergeFailureException` pada tugas `:app:processDebugMainManifest` dan build Gradle gagal. Jika file `AndroidManifest.xml` manual sudah ada, hapus sebelum menjalankan prebuild kembali.
 
 - **Jangan membuat Expo config plugin (mis. `plugins/with-*.js`) yang menghasilkan struktur XML tidak valid.** Config plugin yang salah dapat menempatkan `<uses-permission>` di luar elemen `<manifest>` atau membungkus manifest dengan elemen `<root>` palsu, sehingga build Gradle gagal pada pemrosesan manifest. Gunakan `android.permissions` di `app.json` untuk menambahkan permission standar Android, atau buat Expo local module di `modules/<nama-modul>/` dengan `expo-module.config.json` dan `META-INF/services/expo.modules.kotlin.modules.Module` untuk native module kustom.
+
+- **`NativeModules.<NamaModul>` bernilai `null` saat runtime di development build yang belum dibangun ulang.** Jika native module Kotlin baru baru ditambahkan di `modules/<nama-modul>/`, Expo Go maupun development build lama tidak akan memuat modul tersebut, sehingga pemanggilan JavaScript gagal dengan `TypeError: Cannot read property '<fungsi>' of null`. Solusi: tambahkan `requireNative()` guard di bridge TypeScript yang melempar error jelas jika modul null, lalu build ulang APK development melalui GitHub Actions (`android-debug.yml`) sehingga native module baru dimasukkan ke dalam binary.
 
 - **Untuk native module kustom Expo (Kotlin), gunakan struktur local module di `modules/<nama-modul>/`**, bukan config plugin. File yang diperlukan: `package.json`, `expo-module.config.json` (dengan `android.modules` berisi nama kelas lengkap), dan `META-INF/services/expo.modules.kotlin.modules.Module` (berisi nama kelas lengkap). Daftarkan direktori module di `package.json` root melalui `expo.autolinking.nativeModulesDir`.
 
