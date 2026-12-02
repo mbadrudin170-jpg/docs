@@ -27,3 +27,4 @@ alur kerja nya
   bahasanya paling tinggi, lalu tetap sortir apakah pakai sdk expo
 - tampilkan semuanya jangan hanya satu jika terdapat banyak repo.
 - gunakan beberapa kata kunci untuk search nya agar hasilnya bisa banyak
+- contoh link mencarinya `https://github.com/search?q=wifi+language%3ATypeScript&type=repositories&s=stars&o=desc` `https://github.com/search?q=scan+wifi+language%3ATypeScript&type=repositories&s=stars&o=desc&l=TypeScript` wajib sesuaikan dengan framwork, kategori proyek,
