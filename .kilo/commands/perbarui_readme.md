@@ -4,7 +4,7 @@ Isi readme harus:
 
 - menjelaskan tujuan proyek agar hanya dengan membaca readme pembaca langsung memahaminya tanpa membaca satu persatu file yang ada di proyek,
 - menyebutkan framework yang digunakan misalnya flutter atau react native atau expo gitu,
-- ringkas namun jelas dan tidak ambigu.
+- harus detial, tersusun dengan rapi, dan poin penting wajib di tulis di paling awal, jelas dan tidak ambigu.
 
 # Alur kerja
 
