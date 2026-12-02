@@ -12,12 +12,43 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 OUTPUT_DIR="$PROJECT_DIR/apk"
+MODE=""
+
+if [[ $# -gt 0 ]]; then
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --debug) MODE="debug"; shift ;;
+      --release) MODE="release"; shift ;;
+      *) echo "Opsi tidak dikenal: $1" >&2; exit 1 ;;
+    esac
+  done
+else
+  echo "================================"
+  echo "       EXPO APK BUILDER"
+  echo "================================"
+  echo ""
+
+  select PILIHAN in "Development Debug" "Production Release" "Keluar"; do
+    case "$REPLY" in
+      1) MODE="debug"; break ;;
+      2) MODE="release"; break ;;
+      3) exit 0 ;;
+      *) echo "Pilihan tidak valid." ;;
+    esac
+  done
+fi
 
 REPO="$(git -C "$PROJECT_DIR" remote get-url origin 2>/dev/null | sed -E 's#(https?://[^/]+/|git@[^:]+:)##; s#\.git$##')"
 ROOT="${REPO##*/}"
-WORKFLOW_FILE="android.yml"
 REF="main"
-ARTIFACT="apk-development-arm64"   # samakan dengan 'name' di step upload-artifact
+
+if [ "$MODE" = "debug" ]; then
+  WORKFLOW_FILE="android-debug.yml"
+  ARTIFACT="apk-debug-arm64"
+else
+  WORKFLOW_FILE="release.yml"
+  ARTIFACT="apk-release-arm64"
+fi
 
 latest_run_id() {
   gh run list --repo "$REPO" --workflow "$WORKFLOW_FILE" --limit 1 \

@@ -376,20 +376,22 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 ## Helper script build APK
 
 - Script `docs/script/build_apk` memicu workflow GitHub Actions lalu mengunduh artefak.
-- Repo dan workflow harus sesuai proyek target; jangan salin nilai dari proyek lain. Untuk proyek ini: repo `music-r`, workflow `android.yml`.
-- Agar tidak salah target, derivasi `REPO` dari `git remote origin` dan `ROOT` dari nama repo; jangan hardcode repo lain.
-- Artefak harus sama dengan `name` pada `upload-artifact` (mis. `apk-development-arm64`).
+- Dukungan opsi mode build: `--debug`, `--release`, atau tanpa argumen untuk menu interaktif.
+  - Tanpa argumen: menu interaktif (Debug / Release / Keluar).
+  - `--debug`: workflow `android-debug.yml`, artefak `apk-debug-arm64`.
+  - `--release`: workflow `release.yml`, artefak `apk-release-arm64`.
+- Artefak harus sama dengan `name` pada step `upload-artifact` di workflow yang dipakai.
 - `expo-dev-client` sudah terpasang lewat `npm ci`; tidak perlu step instalasi terpisah.
 - Batasan ABI memakai `-PreactNativeArchitectures=arm64-v8a` dan harus diverifikasi dari isi APK (`lib/arm64-v8a/` saja).
 
-## Contoh: Workflow GitHub Actions Build APK Expo (tanpa EAS)
+## Contoh: Workflow GitHub Actions Build APK Debug Expo (tanpa EAS)
 
-Untuk proyek Expo SDK 58 + React Native 0.88.1 yang menggunakan Continuous Native Generation (tidak ada direktori `android/` secara manual), workflow berikut build APK release arm64-v8a via GitHub Actions + Gradle, tidak perlu EAS Build cloud.
+Untuk proyek Expo SDK 58 + React Native 0.88.1 yang menggunakan Continuous Native Generation, workflow berikut build APK debug arm64-v8a via GitHub Actions + Gradle, tidak perlu EAS Build cloud.
 
-File: `.github/workflows/android.yml`
+File: `.github/workflows/android-debug.yml`
 
 ```yaml
-name: Build APK Android
+name: Build APK Debug Android
 
 on:
   workflow_dispatch:
@@ -430,24 +432,24 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-debug-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
-            ${{ runner.os }}-gradle-
+            ${{ runner.os }}-gradle-debug-
 
       - name: Expo Prebuild
         run: CI=1 npx expo prebuild --platform android
 
-      - name: Build APK arm64-v8a
-        run: cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a
+      - name: Build APK debug arm64-v8a
+        run: cd android && ./gradlew :app:assembleDebug -PreactNativeArchitectures=arm64-v8a
 
       - name: Cari APK
         run: find android/app/build/outputs/apk -type f -name '*.apk'
 
-      - name: Upload artefak APK
+      - name: Upload artefak APK debug
         uses: actions/upload-artifact@v7
         with:
-          name: apk-release-arm64
-          path: android/app/build/outputs/apk/release/*.apk
+          name: apk-debug-arm64
+          path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 ```
 
