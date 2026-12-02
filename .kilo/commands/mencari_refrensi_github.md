@@ -51,180 +51,98 @@ Sebelum mencari:
 
 Hasil tahap ini adalah profil proyek yang menjadi dasar seluruh pencarian.
 
+
 ## 2. Inventaris Referensi yang Sudah Ada
 
-Periksa sumber referensi jika tersedia:
+Periksa sumber referensi lama hanya untuk mengenali repository yang sudah dimiliki dan mencegah duplikasi. Jangan gunakan sumber ini untuk membuat query pencarian baru.
 
 ### link_repo_referensi.md
-- Baca seluruh URL yang tercantum.
-- Catat repository yang sudah dimiliki agar tidak muncul kembali sebagai referensi baru.
-- Jangan mengubah atau mengisi file ini.
-- Jika belum ada, boleh buat file kosong. Jangan mengisinya dengan hasil pencarian.
+- Jika tersedia di root proyek, baca seluruh URL repository yang tercantum.
+- Gunakan hanya sebagai daftar pengecualian/referensi yang sudah dimiliki.
+- Jangan mengubah, menambahkan hasil, atau membuat file ini jika belum tersedia.
 
 ### referensi_github/
-- Periksa file referensi yang tersedia.
-- Catat URL repository, nama, kategori, teknologi, dan konteks referensinya.
-- Gunakan informasi tersebut untuk mengenali duplikasi serta referensi yang sudah dimiliki.
-- Jangan mengubah isi folder tersebut.
+- Jika tersedia, inventarisasi nama dan URL repository yang sudah tersimpan.
+- Gunakan sebagai daftar pengecualian agar kandidat lama tidak ditampilkan sebagai referensi baru.
+- Jangan mengubah atau mengunduh ulang isinya.
 
-**Penting:** Pemeriksaan file referensi hanya untuk menyiapkan daftar pengecualian. Jangan gunakan daftar tersebut untuk mempersempit kata kunci atau menghentikan pencarian. Kumpulkan kandidat mentah terlebih dahulu, lalu cocokkan dengan daftar referensi pada tahap penyaringan.
+### link_penncarian_github.md
+- File ini merupakan **satu-satunya sumber link pencarian GitHub** untuk command ini.
+- Cara membaca dan menggunakan link di dalamnya diatur pada bagian 3 dan 4.
+- Jangan mengganti nama file, memperbaiki ejaan nama file, atau membuat file pengganti.
+- Jangan membuat query pencarian sendiri jika file tidak tersedia atau tidak berisi link yang valid.
 
-## 3. Susun Bank Kata Kunci yang Luas
 
-Buat bank kata kunci sebelum membuka hasil pencarian. Jangan hanya memakai nama proyek atau satu kategori.
+## 3. Baca Link Pencarian dari File Pengguna
 
-Untuk setiap fitur dan konsep penting, buat beberapa istilah berbeda. Gunakan istilah bahasa Inggris yang lazim dipakai developer serta padanan bahasa lain jika relevan.
+Sebelum membuka GitHub:
 
-Kelompok kata kunci:
+1. Identifikasi root repository proyek aktif, bukan root repository `docs` yang menyimpan command ini.
+2. Baca seluruh file `link_penncarian_github.md` pada root repository aktif.
+3. Jika file tidak ada di root proyek tetapi workspace memiliki satu file dengan nama persis sama di root workspace, baca file workspace tersebut dan catat lokasinya.
+4. Jangan mencari nama file dengan variasi ejaan, jangan mengambil file dengan nama mirip, dan jangan memilih file dari repository lain secara sembarang.
+5. Ekstrak semua URL GitHub yang ditulis sebagai teks biasa maupun tautan Markdown. Pertahankan URL dan parameter query persis seperti yang ditulis pengguna.
+6. Ambil tautan GitHub Search untuk repository sebagai link pencarian. Jika file juga berisi URL langsung ke halaman repository, perlakukan URL tersebut sebagai kandidat langsung, bukan query pencarian.
+7. Hilangkan URL duplikat tanpa mengubah urutan kemunculan pertama.
+8. Catat nomor urut, URL asli, jenis link (pencarian atau repository langsung), dan status validasinya.
 
-1. **Nama kategori:** nama kategori produk dan nama jenis aplikasi.
-2. **Sinonim kategori:** istilah alternatif, istilah industri, singkatan, dan nama lain.
-3. **Domain masalah:** bidang masalah, kebutuhan pengguna, objek yang dikelola, dan tujuan aplikasi.
-4. **Fungsi utama:** kata kerja dan fungsi inti, beserta sinonimnya.
-5. **Setiap fitur:** satu fitur dipecah menjadi beberapa istilah pencarian mandiri. Jangan satukan seluruh fitur dalam satu query.
-6. **Alur pengguna:** tindakan, tahapan workflow, dan objek yang diproses.
-7. **Objek dan data:** nama entitas, format, sumber data, output, dan struktur data.
-8. **Teknologi inti:** API, SDK, protokol, algoritma, database, service, library, atau integrasi aktual.
-9. **Arsitektur:** pola arsitektur, jenis backend, komunikasi, sinkronisasi, penyimpanan, dan deployment.
-10. **Platform:** sistem operasi, perangkat, hardware, atau lingkungan eksekusi.
-11. **Solusi alternatif:** cara lain untuk menyelesaikan masalah yang sama, termasuk istilah yang tidak dipakai di proyek sendiri.
-12. **Jenis repository:** application, open source, self-hosted, toolkit, utility, starter, template, engine, framework, atau modul jika sesuai.
-13. **Ekosistem native lintas framework:** jika platform target proyek mencakup Android atau fitur bergantung pada Android API, sertakan istilah Android Native dan bahasa Kotlin/Java. Ini berlaku juga untuk proyek React Native Expo dan Flutter; jangan menganggap pencarian hanya perlu mencari repository dengan framework proyek aktif.
+### Jika file tidak tersedia atau tidak valid
 
-Untuk setiap fitur utama, usahakan menghasilkan:
-- Istilah nama fitur.
-- Sinonim atau istilah industri.
-- Tujuan atau masalah yang diselesaikan.
-- Tindakan pengguna dan objek terkait.
-- Istilah teknis atau teknologi implementasinya.
-- Kombinasi fitur dengan kategori produk.
-- Jika relevan dengan Android: nama fitur + Android + Kotlin.
-- Jika relevan dengan Android: nama fitur + Android + Java.
-- Nama Android API/class + tujuan penggunaan + Kotlin atau Java.
-- Istilah Android SDK, AndroidX, Jetpack, atau Jetpack Compose hanya jika berkaitan dengan fitur yang dicari.
+- Jika `link_penncarian_github.md` tidak ditemukan, laporkan path yang sudah diperiksa dan hentikan tahap pencarian. Jangan membuat query sendiri.
+- Jika file kosong atau tidak memiliki URL GitHub yang valid, laporkan kondisi tersebut dan hentikan tahap pencarian.
+- Jika sebagian URL tidak valid atau bukan link GitHub, catat sebagai link yang dilewati dan tetap proses link valid lainnya.
+- Jangan mengubah file sumber, menambah URL, atau mengoreksi query milik pengguna secara otomatis.
 
-Jangan memaksakan kelompok yang tidak sesuai dengan proyek. Hindari kata terlalu umum yang tidak punya konteks domain.
+**Batas utama:** tugas command adalah menggunakan link pencarian yang sudah disediakan pengguna, bukan merancang atau memperluas daftar query baru.
 
-### Cakupan khusus Android Native
 
-Jika proyek menargetkan Android—termasuk aplikasi Expo/React Native atau Flutter—atau fitur yang dicari menggunakan Android API, wajib lakukan pencarian tambahan untuk implementasi Android Native. Cari repository yang source code utamanya Kotlin maupun Java, serta repository lintas framework yang menyimpan modul native Android.
+## 4. Gunakan Link Pencarian yang Sudah Disediakan
 
-Pencarian ini merupakan jalur referensi teknis tersendiri, bukan pengganti pencarian framework proyek aktif. Jangan menganggap repository Kotlin/Java sebagai aplikasi Expo, dan jangan membuangnya hanya karena framework berbeda. Jika proyek tidak menargetkan Android dan tidak memerlukan Android API, lewati pencarian khusus ini dan catat alasannya bila relevan.
+Buka setiap URL pencarian GitHub yang ditemukan pada `link_penncarian_github.md`.
 
-## 4. Buat Banyak Query Independen
+1. Gunakan URL persis seperti yang tertulis. Jangan mengganti kata kunci, qualifier bahasa, filter, urutan parameter, atau opsi pengurutan.
+2. Jangan membuat variasi query, query sinonim, query fitur tambahan, atau pencarian berdasarkan repository yang ditemukan.
+3. Jangan menambahkan pencarian baru menggunakan `language:Kotlin`, `language:Java`, `language:TypeScript`, atau qualifier lain kecuali pencarian tersebut memang sudah tercantum sebagai URL di file pengguna.
+4. Jika URL mengarah ke GitHub repository search, kumpulkan hasil repository dari halaman tersebut.
+5. Jika URL mengarah langsung ke repository, masukkan repository itu sebagai kandidat yang diberikan pengguna dan verifikasi pada tahap kandidat terpilih.
+6. Untuk setiap URL, telusuri pagination selama alat yang tersedia mendukungnya. Jangan mengklaim semua hasil sudah diperiksa jika halaman berikutnya tidak dapat diakses.
+7. Jangan mengganti URL yang gagal dibuka dengan pencarian baru. Catat URL dan error-nya, lalu lanjutkan ke URL valid berikutnya.
+8. Simpan URL sumber untuk setiap kandidat agar asal kandidat dapat dilacak.
 
-Jangan memasukkan semua kata kunci ke satu query panjang. Setiap kombinasi harus menjadi query independen agar hasilnya tidak terlalu sempit.
+Link dalam file pengguna dapat mencakup pencarian TypeScript/JavaScript maupun Kotlin/Java. Perlakukan semua hasil sebagai kandidat. Jangan mengecualikan hasil lintas framework atau bahasa sebelum proses penyaringan relevansi.
 
-Buat query dari kombinasi:
+**Tidak ada target minimum jumlah query.** Jumlah pencarian mengikuti jumlah URL unik yang benar-benar tersedia di `link_penncarian_github.md`.
 
-- Kategori saja.
-- Setiap sinonim kategori.
-- Domain masalah + tujuan produk.
-- Fungsi utama + sinonim.
-- Kategori + satu fitur.
-- Setiap fitur + istilah alternatif.
-- Workflow + objek/data.
-- Nama entitas + tindakan yang dilakukan.
-- Teknologi/API/SDK + fungsi.
-- Arsitektur + domain.
-- Platform/integrasi + use case.
-- Istilah solusi alternatif tanpa menyebut framework.
-- Framework + kategori atau fitur sebagai pencarian tambahan.
-- Nama jenis repository + domain/fungsi.
-- Fitur + Android + Kotlin.
-- Fitur + Android + Java.
-- Kategori aplikasi Android + Kotlin atau Java.
-- Nama Android API/class + fitur atau use case.
-- Native Android module + fitur, termasuk istilah integrasi React Native/Expo jika relevan.
 
-Untuk proyek Android, buat query native Kotlin dan Java secara terpisah. Jangan hanya mencari kata `Kotlin` atau `Java` tanpa nama fitur, API, kategori, atau domain masalah karena hasilnya terlalu umum.
+## 5. Kumpulkan Kandidat dari Semua Link
 
-Query repository dengan qualifier bahasa seperti `language:Kotlin` dan `language:Java` boleh dijalankan sebagai batch tambahan setelah query luas. Jangan gunakan qualifier tersebut untuk menggantikan pencarian awal tanpa filter bahasa atau sebagai alasan mengecualikan kandidat dari bahasa lain.
-
-### Target jumlah query
-
-- Proyek sederhana: minimal 20 query unik.
-- Proyek dengan beberapa fitur utama: minimal 30 query unik.
-- Proyek kompleks, banyak modul, atau banyak integrasi: target 50–80 query unik atau lebih jika istilah relevan tersedia.
-
-Target tersebut adalah panduan cakupan, bukan alasan membuat query yang tidak relevan. Jika hasil identifikasi proyek menghasilkan banyak fitur dan istilah, jumlah query harus mengikuti cakupan itu.
-
-Query dianggap unik jika mewakili maksud pencarian berbeda, bukan hanya bertukar urutan kata yang sama.
-
-Sebelum pencarian, tampilkan atau catat bank kata kunci dan daftar query yang akan digunakan. Pastikan setiap fitur utama memiliki query tersendiri.
-
-## 5. Tahap Pertama: Pencarian Luas Tanpa Filter Ketat
-
-Ini tahap pengumpulan kandidat. **Jangan melakukan penyaringan relevansi secara final di tahap ini.**
+Tahap ini hanya mengumpulkan kandidat dari URL yang sudah diberikan pengguna. Jangan menambah sumber pencarian baru.
 
 Aturan wajib:
 
-1. Jalankan semua query dari bank kata kunci, bukan hanya beberapa query pilihan.
-2. Cari kategori, sinonim, fungsi, fitur, workflow, objek, integrasi, dan teknologi secara terpisah.
-3. Mulai dengan query luas tanpa filter framework, bahasa, stars, tanggal update, atau platform.
-4. Jangan menambahkan syarat minimum stars.
-5. Jangan membatasi hasil hanya ke repository yang memakai framework yang sama.
-6. Jangan membatasi hasil hanya ke repository yang baru diperbarui.
-7. Jangan hanya mencari nama aplikasi yang mirip. Cari juga repository yang menyelesaikan fungsi atau masalah yang sama.
-8. Simpan semua kandidat yang ditemukan meskipun relevansinya belum pasti. Relevansi diputuskan pada tahap sortir.
-9. Catat query asal untuk setiap kandidat agar diketahui kata kunci yang menghasilkan kandidat tersebut.
-10. Jangan menghapus kandidat hanya karena hasil pencarian awal belum menampilkan bukti lengkap. Tandai sebagai perlu verifikasi.
+1. Buka semua URL pencarian valid di dalam file, bukan hanya beberapa link pilihan.
+2. Kumpulkan seluruh repository yang ditemukan dari setiap halaman dan pagination yang dapat diakses.
+3. Jangan menyaring kandidat secara final saat masih ada URL sumber yang belum diproses.
+4. Simpan URL GitHub canonical repository dari hasil atau metadata GitHub, bukan URL halaman pencarian sebagai URL repository.
+5. Catat semua URL pencarian sumber yang menemukan kandidat yang sama.
+6. Simpan kandidat yang relevansinya belum jelas untuk diperiksa pada tahap penyaringan.
+7. Jika alat membatasi hasil atau pagination, laporkan batas tersebut. Jangan menyatakan pencarian lengkap tanpa bukti.
+8. Jangan mengubah file `link_penncarian_github.md` setelah pencarian selesai.
 
-### Pagination wajib
+Jangan memakai pencarian web, GitHub Search, atau sumber eksternal lain untuk menemukan kandidat tambahan di luar URL yang tercantum. Sumber lain hanya boleh digunakan untuk **memverifikasi kandidat yang sudah ditemukan**, bukan untuk memperluas daftar kandidat.
 
-Untuk setiap query:
 
-- Telusuri halaman hasil berikutnya sampai habis, sampai tidak ada kandidat baru, atau sampai batas layanan pencarian tercapai.
-- Gunakan jumlah hasil per halaman terbesar yang didukung alat.
-- Jangan hanya mengambil halaman pertama jika masih ada halaman berikutnya.
-- Jika alat hanya mengembalikan sebagian hasil, gunakan query variasi atau metode pencarian lain untuk memperluas kandidat.
-- Jangan mengklaim seluruh hasil sudah diperiksa jika pagination atau batas layanan belum ditelusuri.
-- Catat keterbatasan pencarian jika layanan membatasi jumlah halaman atau hasil.
+## 6. Batas Perluasan Pencarian
 
-Gunakan GitHub Repository Search sebagai sumber utama. Gunakan pencarian GitHub tambahan, pencarian topik, dan pencarian web terindeks untuk memperluas penemuan jika diperlukan. Hasil dari sumber tambahan tetap harus diverifikasi melalui halaman repository GitHub.
+Command ini tidak lagi melakukan perluasan kata kunci secara otomatis.
 
-### Pencarian tambahan Android Native (Kotlin/Java)
+- Jangan mengambil istilah dari README atau repository kandidat untuk membuat query baru.
+- Jangan mencari repository terkait, fork, dependency, atau rekomendasi repository lain sebagai kandidat tambahan kecuali URL-nya sudah tercantum di file pengguna.
+- Jangan membuat query tambahan hanya untuk mengejar target jumlah kandidat.
+- Kata kunci dari profil proyek tetap boleh digunakan untuk menilai relevansi dan mengelompokkan hasil, bukan untuk membuat URL pencarian baru.
+- Jika link yang tersedia belum mencakup Kotlin, Java, Expo, atau teknologi lain yang dibutuhkan, laporkan kekurangan cakupan tersebut. Jangan membuat link pencarian baru sendiri.
 
-Jika cakupan Android Native berlaku, jalankan batch khusus yang mencakup:
-- Query repository berdasarkan fitur + Android + Kotlin.
-- Query repository berdasarkan fitur + Android + Java.
-- Query berdasarkan nama API/class Android yang relevan, misalnya `WifiManager`, `ConnectivityManager`, `CameraManager`, atau API lain yang benar-benar berkaitan dengan fitur proyek.
-- Query berdasarkan komponen AndroidX/Jetpack atau Jetpack Compose jika relevan.
-- Query untuk repository React Native/Expo yang mempunyai direktori atau modul native Kotlin/Java, bukan hanya aplikasi Android Native murni.
-
-Jika layanan mendukung filter bahasa, jalankan pencarian tambahan dengan `language:Kotlin` dan `language:Java` untuk fitur/domain yang sama. Jalankan setelah pencarian luas tanpa filter bahasa, dan tetap sortir hasil berdasarkan fungsi serta bukti implementasinya.
-
-Jangan membuat daftar API contoh tersebut menjadi daftar wajib untuk semua proyek. Turunkan istilah API dari kebutuhan proyek aktif dan verifikasi bahwa API tersebut memang berhubungan dengan fitur yang dicari.
-
-Contoh pola URL pencarian, dengan query aktual yang sudah di-encode:
-
-https://github.com/search?q={query-ter-encode}&type=repositories
-
-Jangan menampilkan placeholder sebagai tautan pencarian final.
-
-## 6. Tahap Kedua: Perluas Kata Kunci dari Temuan Awal
-
-Setelah seluruh query awal dijalankan, pelajari kandidat yang terkumpul untuk menemukan istilah baru.
-
-Ambil ide kata kunci dari:
-- Nama repository.
-- Deskripsi.
-- Topic/tags.
-- Judul dan istilah pada README.
-- Nama fitur atau modul.
-- Nama API, library, protokol, dan arsitektur.
-- Sinonim yang digunakan developer lain.
-- Repository terkait yang dirujuk atau direkomendasikan oleh kandidat.
-
-Kemudian:
-
-1. Tambahkan istilah baru yang benar-benar relevan ke bank kata kunci.
-2. Susun query baru dari istilah tersebut.
-3. Jalankan pencarian tambahan dan pagination.
-4. Gabungkan hasilnya ke kumpulan kandidat mentah.
-5. Ulangi jika hasil baru masih menghasilkan istilah relevan yang belum dicoba.
-
-Jangan berhenti setelah batch pertama. Tujuannya adalah memperluas cakupan, bukan sekadar mengulang pencarian awal.
+Pemisahan ini menjaga agar ruang lingkup pencarian tetap sesuai dengan link yang sengaja dikumpulkan pengguna.
 
 ## 7. Kumpulkan Kandidat Mentah Sebelum Sortir
 
@@ -237,7 +155,7 @@ Untuk setiap kandidat, catat minimal:
 | Repository | Nama lengkap `owner/repo` |
 | URL canonical | URL halaman repository GitHub yang diperoleh dari hasil/tool resmi atau metadata repository terverifikasi |
 | Status URL | Terverifikasi / Belum terverifikasi |
-| Query asal | Semua kata kunci yang menemukan repository |
+| Link sumber | Semua URL dari `link_penncarian_github.md` yang menemukan repository |
 | Deskripsi awal | Deskripsi dari hasil pencarian |
 | Stars | Jumlah stars saat ditemukan, jika tersedia |
 | Bahasa | Informasi awal jika tersedia |
@@ -246,9 +164,9 @@ Untuk setiap kandidat, catat minimal:
 
 **Wajib:** simpan URL canonical sebagai field terpisah untuk setiap kandidat. Jangan mengandalkan teks `owner/repo` sebagai pengganti URL. Kandidat yang belum memiliki URL GitHub valid harus tetap berada di kumpulan kerja untuk ditelusuri, tetapi tidak boleh ditampilkan sebagai rekomendasi repository final sampai URL-nya berhasil diverifikasi.
 
-Tahap ini hanya pengumpulan. Jangan gunakan jumlah stars, bahasa, framework, tanggal update, atau penilaian subjektif untuk menghentikan pengumpulan.
+Tahap ini hanya pengumpulan dari link yang diberikan pengguna. Jangan gunakan jumlah stars, bahasa, framework, tanggal update, atau penilaian subjektif untuk menghentikan pengumpulan.
 
-Jangan membatasi jumlah kandidat mentah secara artifisial. Pertahankan semua kandidat unik sampai seluruh tahapan pencarian selesai.
+Jangan membatasi jumlah kandidat mentah secara artifisial. Pertahankan semua kandidat unik yang ditemukan dari seluruh link sampai seluruh tahapan pencarian selesai. Jangan menambah kandidat dari query atau link buatan sendiri.
 
 ## 8. Tahap Ketiga: Deduplikasi dan Penyaringan
 
@@ -395,12 +313,14 @@ Awali dengan profil singkat proyek:
 - Kategori dan fungsi utama.
 - Framework, bahasa, SDK, dan platform.
 - Fitur utama yang dijadikan dasar pencarian.
-- Jumlah query awal dan query tambahan.
-- Kelompok kata kunci yang sudah dicoba.
+- Lokasi file `link_penncarian_github.md` yang dibaca.
+- Jumlah URL pencarian valid, URL repository langsung, URL duplikat, dan URL tidak valid.
+- Jumlah halaman hasil yang berhasil dibuka serta batas pagination jika ada.
+- Kelompok teknologi yang benar-benar muncul dari hasil link, termasuk Kotlin/Java Android jika tersedia.
 
 Setelah itu tampilkan jumlah kandidat pada setiap tahap:
 
-1. Total hasil mentah dari seluruh query.
+1. Total hasil mentah dari seluruh URL pencarian yang diproses.
 2. Total kandidat unik setelah deduplikasi.
 3. Total referensi yang sudah dimiliki.
 4. Total sangat relevan.
@@ -445,8 +365,8 @@ Di bagian akhir, sertakan:
 - Repository yang paling mirip dengan proyek aktif, masing-masing sebagai tautan langsung.
 - Repository yang paling berguna sebagai referensi fitur, masing-masing sebagai tautan langsung.
 - Repository yang berguna untuk arsitektur/implementasi teknis, masing-masing sebagai tautan langsung.
-- Kata kunci yang menghasilkan kandidat terbanyak dan paling relevan.
-- Tautan pencarian GitHub aktual untuk setiap kelompok kata kunci.
+- URL dari `link_penncarian_github.md` yang menghasilkan kandidat terbanyak dan paling relevan.
+- Tautan pencarian asli yang digunakan dari file tersebut; jangan membuat tautan pencarian pengganti.
 - Jumlah kandidat tertunda karena URL belum terverifikasi beserta alasan umumnya.
 - Keterbatasan pencarian jika ada query atau pagination yang tidak dapat ditelusuri.
 
@@ -466,14 +386,16 @@ Jika masih ada satu nama repository yang tidak memiliki tautan langsung dan terv
 Command ini hanya melakukan pencarian, pengumpulan kandidat, verifikasi, klasifikasi, penyortiran, dan pelaporan repository.
 
 DILARANG:
+- Membuat atau menambahkan query/URL pencarian yang tidak tercantum di `link_penncarian_github.md`.
+- Mengubah isi `link_penncarian_github.md` atau file sumber referensi lainnya.
 - Mengubah source code atau konfigurasi proyek.
 - Mengubah README, rules, skills, commands, atau memori.
-- Mengubah isi link_repo_referensi.md.
-- Mengubah file di referensi_github/.
+- Mengubah isi `link_repo_referensi.md`.
+- Mengubah file di `referensi_github/`.
 - Mengunduh atau menyalin source code kandidat ke proyek.
 - Menambahkan hasil pencarian ke file referensi secara otomatis.
 - Melakukan commit, push, merge, atau perubahan Git lainnya.
 
-Satu-satunya perubahan file yang diperbolehkan adalah membuat link_repo_referensi.md dalam keadaan kosong jika file tersebut belum tersedia.
+Command ini hanya membaca file link, membuka URL yang sudah disediakan, memverifikasi kandidat yang ditemukan, melakukan deduplikasi, klasifikasi, penyortiran, dan pelaporan.
 
 Jangan melakukan pekerjaan tambahan di luar ruang lingkup command ini.
