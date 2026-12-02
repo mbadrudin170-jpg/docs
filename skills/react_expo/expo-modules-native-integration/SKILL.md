@@ -26,7 +26,7 @@ Pisahkan tanggung jawab berikut:
 2. **Kotlin Module** — class `Module()` dengan `ModuleDefinition`, mendaftarkan `Name("NamaModul")`, `Events(...)` untuk event, dan `AsyncFunction(...)` untuk fungsi native.
 3. **BroadcastReceiver** — menerima hasil broadcast sistem Android dan mengirim data ke JavaScript via `sendEvent()`.
 4. **Autolinking** — `expo-module.config.json` mendaftarkan class Kotlin, `package.json` memiliki `nativeModulesDir` yang mengarah ke direktori modul.
-5. **Android build.gradle** — setiap modul lokal dengan kode Android harus memiliki `build.gradle` dengan `apply plugin: 'com.android.library'` dan `apply plugin: 'expo-module-gradle-plugin'`. Tanpa build.gradle, modul tidak akan dikompilasi dan tidak terdaftar di binary Android meski `expo-module.config.json` sudah benar.
+5. **Android build.gradle** — setiap modul lokal dengan kode Android harus memiliki `build.gradle` dengan `apply plugin: 'com.android.library'`, `apply plugin: 'expo-module-gradle-plugin'`, dan `version = "<x.y.z>"` di level atas (bukan di dalam blok `android`). expo-autolinking membaca `project.version` dari setiap modul; tanpa ini Gradle gagal: "'project.version' is not defined".
 
 **Prinsip utama:** `NativeModules` dan `NativeEventEmitter` dari `react-native` adalah mekanisme React Native bridge lama, bukan Expo Modules API. Keduanya tidak boleh dicampur dalam satu integrasi native module Expo Modules API.
 
