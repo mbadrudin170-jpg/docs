@@ -1,100 +1,106 @@
 ---
-description: Wajib mencari informasi di web, membaca sumber dengan webfetch, lalu menyusun jawaban berbasis bukti.
+description: Lakukan riset web nyata dengan websearch dan webfetch sebelum menyimpulkan.
+agent: code
 ---
 
-# Mencari Informasi di Web
+# Mencari Informasi Web
 
-## Tujuan
+## Aturan inti
 
-Gunakan command ini ketika pengguna meminta informasi terbaru, dokumentasi, referensi, perbandingan, penyebab error, troubleshooting, atau solusi teknis.
+Command ini adalah workflow riset web. **Untuk setiap pemanggilan command, lakukan pencarian web sebelum menyusun jawaban.** Jangan mengganti pencarian dengan pengetahuan internal, tebakan, atau hasil dari percakapan sebelumnya.
 
-**Aturan utama: jangan menjawab berdasarkan ingatan sebelum mencoba tool `websearch`. Setelah menemukan URL, baca sumbernya dengan `webfetch`.**
+Tool Kilo yang digunakan:
+- `websearch`: menemukan halaman/sumber di internet.
+- `webfetch`: membuka URL dan membaca isi halaman.
 
-## Langkah wajib
+Jangan menggunakan `browser_open` sebagai pengganti. Tool tersebut ditujukan untuk preview aplikasi lokal.
 
-### 1. Jalankan pencarian web terlebih dahulu
+## Urutan kerja wajib
 
-- Ambil topik dari argumen command. Jika argumen kosong, gunakan topik pada pesan pengguna terakhir yang relevan.
-- Susun 2–4 query spesifik. Untuk error, sertakan pesan error persis; untuk teknologi, sertakan nama API/package dan versi jika diketahui.
-- **Panggil tool bernama `websearch` sekarang.** Jangan hanya menulis rencana pencarian, jangan meminta pengguna mencari sendiri, dan jangan mengganti pencarian dengan jawaban dari pengetahuan model.
-- Jika hasil pertama kurang relevan, ubah kata kunci dan lakukan pencarian tambahan.
+1. Ambil topik dari argumen setelah nama command. Jika tidak ada argumen, gunakan topik pada pesan pengguna terakhir yang terkait.
+2. Susun query yang spesifik. Untuk troubleshooting, cari pesan error persis ditambah nama teknologi, API, versi, dan platform jika diketahui.
+3. **Panggil `websearch` sebagai tindakan pertama sebelum menulis kesimpulan.** Jangan berhenti setelah menyebutkan query atau menjelaskan rencana.
+4. Dari hasil pencarian, pilih sumber primer/terpercaya dan **panggil `webfetch`** untuk membaca isi URL. Jangan mengandalkan snippet, judul, atau ringkasan pencarian saja.
+5. Cocokkan informasi dari web dengan konteks dan versi proyek apabila pertanyaan berkaitan dengan repository.
+6. Baru susun jawaban setelah hasil pencarian dan halaman yang berhasil dibaca tersedia.
 
-### 2. Baca halaman hasil pencarian
+Jumlah awal pencarian:
+- Topik sederhana: minimal 1 pencarian dan fetch minimal 1 sumber yang relevan.
+- Topik teknis, informasi terbaru, atau troubleshooting: 2–4 query dan fetch minimal 2 sumber penting jika tersedia.
+- Jangan menambah pencarian yang tidak menghasilkan bukti baru.
 
-- Pilih 2–5 URL paling relevan; utamakan dokumentasi resmi, changelog/release notes, repository resmi, issue/PR maintainer, dan standar resmi.
-- **Panggil tool `webfetch` untuk setiap URL penting** dan baca isi halaman yang dikembalikan.
-- Jangan menyimpulkan isi halaman hanya dari judul atau snippet `websearch`.
-- Jika halaman gagal dibaca, laporkan kegagalannya. Jangan mengaku sudah membaca halaman tersebut.
-- Bila sumber mengarah ke dokumentasi versi tertentu, issue, PR, atau perubahan penting, fetch URL lanjutannya.
+## Validasi sumber
 
-### 3. Cocokkan dengan konteks proyek
+Prioritaskan:
+1. Dokumentasi resmi, spesifikasi/standar, dan pengumuman pembuat teknologi.
+2. Repository resmi, source code, changelog, release notes, issue, dan pull request.
+3. Dokumentasi maintainer atau artikel teknis yang menyertakan bukti.
+4. Forum/komunitas sebagai bukti pengalaman tambahan, bukan satu-satunya dasar klaim penting.
 
-Jika pertanyaan terkait repository:
-- Periksa branch aktif; jika tidak ada branch `master`, gunakan `main`.
-- Baca aturan proyek dan file yang relevan sebelum merekomendasikan perubahan.
-- Periksa versi aktual dari manifest/lockfile, konfigurasi, log, dan implementasi terkait.
-- Untuk submodule, gunakan SHA yang dipatok repository induk, bukan HEAD terbaru submodule.
-- Cocokkan solusi web dengan versi dan platform yang benar-benar dipakai proyek.
-- Jangan membaca atau mengirim `.env`, token, password, private key, atau data pribadi ke web.
+Periksa versi, tanggal publikasi/pembaruan, tanggal rilis atau kejadian, status issue, serta apakah informasi masih berlaku. Jangan menganggap dokumentasi `latest` cocok dengan versi dependency proyek.
 
-Jika pertanyaan tidak terkait repository, jangan memaksakan pemeriksaan kode.
+## Jika terkait kode proyek
 
-### 4. Troubleshooting
+- Periksa repository dan branch aktif. Jika tidak ada branch `master`, gunakan `main`.
+- Baca aturan proyek dan file kode yang relevan sebelum memberi kesimpulan.
+- Pastikan versi SDK/package dari manifest dan lockfile.
+- Untuk submodule, ikuti SHA yang dipatok repository induk, bukan HEAD branch submodule.
+- Cocokkan saran eksternal dengan implementasi aktual, log, permission, konfigurasi, dan batasan platform.
+- Jangan pernah mengirim isi `.env`, token, password, private key, atau data pribadi ke mesin pencari/situs luar.
 
-Untuk bug atau error:
-1. Ringkas gejala dan perilaku yang diharapkan.
-2. Cari pesan error persis melalui `websearch`.
-3. Baca dokumentasi/API dan issue/PR relevan melalui `webfetch`.
-4. Periksa versi, status issue, komentar maintainer, changelog, dan versi yang memperbaiki masalah jika ada.
-5. Bandingkan bukti eksternal dengan kode, konfigurasi, permission, dan log proyek.
-6. Pisahkan temuan menjadi **terkonfirmasi**, **sangat mungkin**, **hipotesis**, atau **belum diketahui**.
-7. Berikan solusi yang cocok dengan versi proyek serta langkah untuk membuktikan bahwa solusi berhasil.
+## Troubleshooting
 
-Jangan menyebut suatu masalah sebagai akar penyebab terkonfirmasi jika belum didukung bukti.
+1. Catat gejala, hasil yang diharapkan, hasil aktual, error lengkap, versi, dan platform.
+2. Cari error persis melalui `websearch`.
+3. Baca dokumentasi API dan issue/PR yang relevan melalui `webfetch`.
+4. Periksa respons maintainer, status issue, changelog, dan versi yang memperbaiki masalah bila tersedia.
+5. Bandingkan bukti eksternal dengan kode lokal.
+6. Labeli temuan: **terkonfirmasi**, **sangat mungkin**, **hipotesis**, atau **belum diketahui**.
+7. Berikan solusi yang sesuai versi dan langkah verifikasi yang dapat membuktikan hasilnya.
 
-### 5. Pastikan informasi benar-benar terbaru
+Jangan mengklaim akar masalah terkonfirmasi jika belum didukung kode/log dan bukti yang cukup.
 
-- Periksa tanggal publikasi/pembaruan, tanggal rilis/kejadian, versi, dan status berlaku.
-- Untuk topik yang cepat berubah, cari rilis atau informasi terbaru dan bandingkan dengan dokumentasi versi proyek.
-- Jangan menganggap halaman berlabel `latest` otomatis cocok dengan versi proyek.
-- Jika tidak menemukan informasi terbaru, katakan secara terbuka; jangan mengarang tanggal atau perkembangan.
+## Protokol wajib jika tool tidak tersedia
 
-## Jika websearch/webfetch tidak berjalan
+Jika `websearch` atau `webfetch` tidak muncul/ tidak dapat dipanggil:
 
-Jangan diam-diam melewati pencarian dan jangan memberikan jawaban seolah riset sudah dilakukan.
+1. Jangan menjawab seolah-olah riset web sudah dilakukan.
+2. Laporkan persis tool yang tidak tersedia/gagal dan pesan error yang diterima.
+3. Minta pengguna memeriksa konfigurasi Kilo yang relevan. Jangan mengarang hasil pencarian.
+4. Berhenti pada laporan keterbatasan. Jangan mengganti pencarian web dengan jawaban berbasis ingatan.
 
-1. Pastikan tool `websearch` dan `webfetch` tersedia pada daftar tool/model aktif.
-2. Jika tool meminta izin, berhenti dan minta pengguna menyetujui permintaan izin di Kilo Code. Jangan menganggap tool gagal hanya karena masih menunggu persetujuan.
-3. Dokumentasi Kilo menyebut `websearch` tersedia otomatis untuk Kilo provider. Untuk provider lain, aktifkan Web Search melalui Settings → Web Tools → Web Search → Enable for All Providers, atau atur `"web_search": true` pada `kilo.jsonc` sesuai dokumentasi versi yang digunakan.
-4. Jika tool tidak tersedia atau tetap gagal, tampilkan nama tool dan pesan error yang sebenarnya, lalu jelaskan pengaturan yang perlu diperiksa. Jangan mengganti `websearch` dengan `browser_open`; `browser_open` ditujukan untuk preview aplikasi lokal.
-5. Jangan mengklaim telah mencari atau membaca web jika tool tidak berhasil dipanggil.
+Konfigurasi yang perlu diperiksa oleh pengguna:
+- Untuk model non-Kilo provider, aktifkan Web Search pada Settings → Web Tools → Web Search → Enable for All Providers, atau set `"web_search": true` di konfigurasi Kilo.
+- Tool `websearch` dan `webfetch` memiliki permission masing-masing. Permission `ask` seharusnya memunculkan permintaan persetujuan; `deny` memblokir tool.
+- Jika memakai custom model/provider, pastikan model mendukung tool/function calling (`tool_call: true`). Model tanpa tool-calling tidak dapat menjalankan web tools hanya karena command memintanya.
+- Setelah mengubah konfigurasi proyek, reload VS Code window atau mulai sesi Kilo baru agar pengaturan proyek dimuat ulang.
+
+**Penting:** file Markdown workflow hanya memberi instruksi kepada model; file ini tidak dapat mengaktifkan tool, mengubah provider, atau memaksa model yang tidak mendukung tool-calling untuk memanggil tool. Karena itu, bila model tetap menjawab tanpa tool call, periksa ketersediaan tool/provider/model, bukan menambah pengulangan kata "wajib" ke file command.
 
 ## Format jawaban
 
-Mulai dengan jawaban inti, lalu jelaskan bukti dan implikasinya. Sertakan:
-- Fakta yang ditemukan dan tanggal/versi jika relevan.
-- Analisis atau penyebab beserta tingkat kepastiannya.
-- Rekomendasi dan batasan/risikonya.
-- Langkah verifikasi atau pengujian.
-- Tautan langsung ke sumber yang benar-benar dibaca dengan `webfetch`.
+Mulai dengan jawaban inti. Sertakan:
+- Kesimpulan dan bukti web yang ditemukan.
+- Tanggal, versi, dan status terbaru jika relevan.
+- Analisis serta tingkat kepastian.
+- Rekomendasi, risiko, dan langkah verifikasi.
+- Tautan langsung ke halaman yang benar-benar berhasil dibaca dengan `webfetch`.
 
-Gunakan tautan dekat dengan klaim yang didukung. Bedakan dokumentasi resmi, issue komunitas, dan pendapat. Jika sumber bertentangan, jelaskan perbedaan versi/tanggal dan alasan memilih sumber tertentu.
+Tempatkan tautan di dekat klaim yang didukung. Bedakan fakta dari hipotesis. Jika sumber bertentangan, jelaskan perbedaan versi/tanggal dan alasan memilih sumber tertentu.
+
+Jika web tools tidak berhasil digunakan, katakan **"Riset web belum dilakukan karena ..."** dan jangan memberikan klaim seolah sudah diverifikasi.
 
 ## Batas tindakan
 
-Command ini untuk riset dan rekomendasi. Jangan mengubah kode, dependency, konfigurasi, rules, skills, command, atau memori; jangan commit/push; jangan menjalankan build lokal atau memicu GitHub Actions. Lakukan perubahan hanya jika pengguna meminta secara terpisah.
+Command ini hanya untuk mencari informasi, membaca sumber, menganalisis, dan memberi rekomendasi.
+- Jangan mengubah source code, dependency, konfigurasi, rules, skills, command, atau memori.
+- Jangan commit, push, merge, deploy, atau memicu GitHub Actions.
+- Jangan menjalankan build lokal.
+- Implementasi perubahan hanya dilakukan setelah pengguna memintanya secara terpisah.
 
-## Referensi resmi Kilo
+## Dokumentasi resmi
 
-- Tool dan ketersediaan websearch/webfetch: https://kilo.ai/docs/automate/tools
-- Workflow/slash command dan lokasi `.kilo/commands/`: https://kilo.ai/docs/customize/workflows
-
-## Checklist
-
-- [ ] Tool `websearch` benar-benar dipanggil.
-- [ ] URL penting dibaca dengan `webfetch`.
-- [ ] Sumber, versi, dan tanggal diperiksa.
-- [ ] Temuan web dicocokkan dengan konteks proyek jika relevan.
-- [ ] Fakta dipisahkan dari hipotesis.
-- [ ] Tautan hanya diberikan untuk halaman yang benar-benar dibaca.
-- [ ] Kegagalan/izin tool dilaporkan secara jujur.
+- Tools dan Web Search Availability: https://kilo.ai/docs/automate/tools
+- How Tools Work dan permission: https://kilo.ai/docs/automate/how-tools-work
+- Slash commands/workflows dan frontmatter: https://kilo.ai/docs/customize/workflows
+- Custom model dan dukungan tool calling: https://kilo.ai/docs/code-with-ai/agents/custom-models
