@@ -31,7 +31,7 @@ module.exports = [
       'no-unused-vars': 'info',
       'no-console': 'off',
       'no-debugger': 'error',
-      // curly: ['error', 'all'],
+      // curly: ['off', 'all'],
       eqeqeq: ['error', 'always'],
     },
   },
