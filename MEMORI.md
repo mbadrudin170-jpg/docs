@@ -48,6 +48,11 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 
 ## Konfigurasi
 
+- [2026-12-03] ESLint v10 flat config dibuat di root `eslint.config.js` (file di `docs/react_expo/eslint.config.js` di-disable karena `require('eslint/config')` tidak tersedia di ESLint v10.16.0). Ditambahkan `@typescript-eslint/parser` dan `@typescript-eslint/eslint-plugin` sebagai devDependency.
+- [2026-12-03] Rules `no-unsafe-*` ditambahkan ke ESLint untuk mencegah bug runtime: `@typescript-eslint/no-unsafe-assignment`, `@typescript-eslint/no-unsafe-call`, `@typescript-eslint/no-unsafe-member-access`, `@typescript-eslint/no-unsafe-return`, `@typescript-eslint/no-unsafe-argument` (semua diatur ke `error`, butuh type information via `project: ['./tsconfig.json']`).
+- [2026-12-03] `tsconfig.json` ditambahi `exclude: ["referensi_github/**", "node_modules/**"]` agar `tsc --noEmit` tidak memeriksa folder referensi.
+- [2026-12-03] `src/app/index.tsx` diperbaiki: 21 lokasi `==` → `===`, 4 lokasi `!=` → `!==`, `Clipboard.setString` ditambahi `eslint-disable-next-line @typescript-eslint/no-deprecated`, `JSON.parse(raw)` ditambahi `as string[]`, `getCurrentNetwork()` ditambahi `as WifiNetwork | null`, ditambahi panggilan `addFailedPassword(ssid, pwd)` saat koneksi gagal per SSID.
+
 - [2026-12-01] `docs/script/buat_symlink.sh` — saat membuat symlink standar, `.bash_aliases` di home selalu dihapus terlebih dahulu agar symlink ke `docs/script/.bash_aliases` dapat dibuat.
 - [2026-11-29] Script `docs/script/build_apk` memicu workflow `android.yml` repo `music-r`; repo diturunkan dinamis dari git remote origin agar tidak salah target.
 - [2026-11-29] Pemutar musik memakai `react-native-track-player` + `expo-media-library`; album art Android dibentuk dari `content://media/external/audio/albumart/<albumId>` setelah `Asset.getAlbums()`.
