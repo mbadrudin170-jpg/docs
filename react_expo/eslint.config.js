@@ -28,7 +28,7 @@ module.exports = [
       '@typescript-eslint/no-deprecated': 'warn',
       semi: ['error', 'always'],
       quotes: ['error', 'single'],
-      'no-unused-vars': 'info',
+      'no-unused-vars': 'off',
       'no-console': 'off',
       'no-debugger': 'error',
       // curly: ['off', 'all'],
