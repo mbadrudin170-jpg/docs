@@ -51,7 +51,16 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 
 - [2026-12-03] `buatSandiDariSsid` di `src/lib/pembuat-sandi.ts` diubah dari return `string` ke `string[]` menggunakan `daftar.push()` untuk setiap panjang SSID (1, 3, 4, 5, 6, 7, >=8). `prosesDaftarSandi` juga mengembalikan `string[]`. `sandi-store.ts`: `sandiHasil` dan `daftarSandiHasil` diubah dari `string`/`string[]` sesuai; `generateDaftarSandi` menggunakan spread `[...get().daftarSandiHasil, ...hasil]` untuk menambahkan tidak menimpa.
 
+- [2026-12-03] ESLint 151 error diperbaiki (tsc --noEmit nol error, eslint tinggal 6 error tersisa):
+  - `semi` dan `quotes` di `src/lib/wifi-scanner.native.ts`, `src/lib/wifi-scanner.ts`, `src/app/_layout.tsx`, `src/components/animated-icon.tsx` via `npx eslint --fix`.
+  - Impor aset `.png` di `src/components/animated-icon.tsx`, `src/components/animated-icon.web.tsx`, `src/components/web-badge.tsx` diganti dari `require('@/assets/...')` (mengembalikan `any`, melanggar no-unsafe-assignment) menjadi `String(require('../../assets/...'))` agar bertipe `string` tanpa `as` cast.
+  - `expo-env.d.ts` ditambahi deklarasi module `*.png`/`*.jpg`/`*.jpeg`/`*.webp`/`*.gif`/`*.svg` bertipe `string` serta titik koma pada setiap deklarasi (rule `semi`).
+  - `src/lib/wifi-scanner.native.ts`: anotasi `: any` pada parameter `.then`/`.catch` dihapus agar tipe diinfer dari interface `WifiScannerNativeModule`; `getCurrentNetwork()` diubah dari `Promise<any | null>` ke `Promise<WifiNetwork | null>`.
+  - Sisa 6 error `no-unsafe-*` pada listener `native.addListener` di `startScan` (`wifi-scanner.native.ts` baris 111, 123) karena parameter `data: any` dari interface `addListener`; membaca properti event native (`data.networks`, `data.info`, `data.message`) memerlukan `as` cast atau suppression yang dilarang aturan — perlu keputusan pengguna.
+
 ## Konfigurasi
+
+- [2026-12-03] `expo-env.d.ts` ditambahi deklarasi module aset gambar statis (`*.png`/`*.jpg`/`*.jpeg`/`*.webp`/`*.gif`/`*.svg`) bertipe `string` agar impor aset diketahui tipe-nya oleh TypeScript, serta titik koma pada deklarasi untuk memenuhi rule ESLint `semi`.
 
 - [2026-12-03] ESLint v10 flat config dibuat di root `eslint.config.js` (file di `docs/react_expo/eslint.config.js` di-disable karena `require('eslint/config')` tidak tersedia di ESLint v10.16.0). Ditambahkan `@typescript-eslint/parser` dan `@typescript-eslint/eslint-plugin` sebagai devDependency.
 - [2026-12-03] Rules `no-unsafe-*` ditambahkan ke ESLint untuk mencegah bug runtime: `@typescript-eslint/no-unsafe-assignment`, `@typescript-eslint/no-unsafe-call`, `@typescript-eslint/no-unsafe-member-access`, `@typescript-eslint/no-unsafe-return`, `@typescript-eslint/no-unsafe-argument` (semua diatur ke `error`, butuh type information via `project: ['./tsconfig.json']`).
