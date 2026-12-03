@@ -38,70 +38,67 @@ Urutan ini wajib dijalankan sebelum analisis, pencarian, pengeditan, atau tindak
 
 ## Standar Referensi File dan Nomor Baris
 
-Setiap kali memberikan penjelasan yang berkaitan dengan source code, AI wajib menunjukkan lokasi file beserta nomor baris yang tepat agar pengguna dapat membuka kode terkait tanpa mencari secara manual.
+Setiap kali memberikan penjelasan yang berkaitan dengan source code, AI wajib menyertakan tautan Markdown yang dapat diklik menuju file dan nomor baris yang tepat. Tujuannya agar pengguna dapat langsung membuka lokasi kode dari chat tanpa mencari file secara manual.
 
-### 1. Format Referensi
+### 1. Format Tautan Wajib
 
-Gunakan format referensi file berikut:
+Gunakan format Markdown berikut:
 
-`path/relatif/terhadap/root/file.ext:nomor_baris`
+`[teks_tautan](path/relatif/file.ext:nomor_baris)`
 
-Contoh:
+Contoh bentuk yang harus digunakan dalam jawaban:
 
-- `src/app/index.tsx:45`
-- `modules/wifi/android/WifiScannerModule.kt:128`
-- `src/services/wifi-scanner.ts:45-58`
+[WifiScannerModule.kt:128](modules/wifi/android/WifiScannerModule.kt:128)
 
-Tulis referensi sebagai inline code dengan path dan nomor baris dalam satu rentang. Kilo Code dapat mengenali referensi seperti `src/api.py:42` sebagai tautan yang dapat diklik dan membuka file pada baris terkait apabila path dapat diresolusikan oleh workspace/sesi aktif.
+[ wifi-scanner.ts:45 ](src/services/wifi-scanner.ts:45)
+
+Contoh sintaks generik:
+
+`[contoh](contoh/file.tsx:50)`
+
+Teks yang terlihat boleh berupa nama file dan nomor baris, nama fungsi, atau deskripsi singkat. Tujuan tautan wajib berisi path file yang benar diikuti tanda titik dua dan nomor baris.
 
 ### 2. Aturan Wajib
 
-1. Sertakan path file dan nomor baris ketika menunjukkan temuan analisis, kesalahan, implementasi aktual, alur pemanggilan, atau rekomendasi perubahan kode.
-2. Gunakan path relatif terhadap root repository yang sedang dianalisis atau direktori sesi aktif Kilo.
-3. Ambil nomor baris dari isi file aktual menggunakan pembacaan file atau alat yang menampilkan nomor baris. Jangan menebak atau mengandalkan ingatan.
-4. Untuk rentang kode, gunakan format `path/file.ext:baris_awal-baris_akhir` tanpa spasi pada nilai rentang, misalnya `src/app/index.tsx:20-35`.
-5. Jika pembahasan melibatkan beberapa file, tampilkan referensi setiap file secara terpisah dan jelaskan peran masing-masing.
-6. Letakkan referensi tepat di dekat temuan atau penjelasan yang didukungnya, bukan hanya mengumpulkannya di akhir jawaban.
-7. Jika file berubah setelah dianalisis, baca ulang atau periksa ulang nomor baris sebelum mengirim jawaban.
-8. Jika nomor baris tidak dapat diverifikasi, sebutkan path yang diketahui dan jelaskan bahwa nomor baris belum dapat dipastikan.
-9. Jangan hanya menyebut nama file, nama folder, class, atau fungsi jika lokasi implementasinya dapat ditemukan.
-10. Jangan membuat tautan Markdown dengan URL/path yang dikarang. Gunakan format referensi file Kilo yang sebenarnya dan pastikan path menunjuk ke file dalam workspace aktif.
+1. Gunakan tautan Markdown `[label](path/file:baris)` untuk setiap referensi lokasi source code yang ditampilkan kepada pengguna.
+2. Jangan hanya menampilkan path sebagai teks biasa atau inline code jika lokasi tersebut dapat dibuat menjadi tautan.
+3. Jangan membungkus tautan Markdown dengan inline code atau code block. Tautan harus ditulis sebagai Markdown aktif agar dapat diklik.
+4. Gunakan path relatif terhadap root repository atau direktori kerja sesi Kilo yang benar-benar menjadi konteks pekerjaan.
+5. Ambil nomor baris dari isi file aktual menggunakan pembacaan file atau alat yang menampilkan nomor baris. Jangan menebak atau mengandalkan ingatan.
+6. Pastikan tujuan tautan mengikuti pola `path/file.ext:nomor_baris`, bukan hanya nama file.
+7. Tampilkan tautan tepat di dekat temuan atau penjelasan yang didukungnya.
+8. Jika pembahasan melibatkan beberapa file, buat tautan terpisah untuk setiap file dan jelaskan peran masing-masing.
+9. Jika file berubah setelah dianalisis, baca ulang atau periksa ulang nomor baris sebelum mengirim jawaban.
+10. Jika nomor baris tidak dapat diverifikasi, jangan membuat tautan dengan nomor perkiraan. Sebutkan path yang diketahui dan jelaskan bahwa nomor baris belum dapat dipastikan.
+11. Jangan membuat tujuan tautan dari path tebakan. Pastikan file benar-benar ada di repository/workspace yang sedang dianalisis.
+12. Untuk file dengan path yang mengandung spasi atau karakter khusus, pastikan format URL tidak merusak tujuan tautan. Bila tidak yakin, gunakan referensi path yang dapat diresolusikan dan jelaskan keterbatasannya.
 
 ### 3. Penelusuran Alur Antarfile
 
-Jika menjelaskan sebuah alur yang melibatkan beberapa lapisan, sertakan lokasi pada setiap bagian yang relevan, misalnya:
+Jika menjelaskan alur yang melibatkan beberapa lapisan, sertakan tautan pada setiap bagian yang relevan. Contoh:
 
-- Pemicu UI: `src/app/index.tsx:45-62`
-- Pemanggil service: `src/services/wifi-scanner.ts:20-38`
-- Implementasi native: `modules/wifi/android/WifiScannerModule.kt:128-145`
+- Pemicu UI: [index.tsx:45](src/app/index.tsx:45)
+- Pemanggil service: [wifi-scanner.ts:20](src/services/wifi-scanner.ts:20)
+- Implementasi native: [WifiScannerModule.kt:128](modules/wifi/android/WifiScannerModule.kt:128)
 
 Jangan menyimpulkan hubungan pemanggilan hanya berdasarkan nama file. Baca implementasi dan pastikan alur tersebut benar-benar terhubung.
 
-### 4. Contoh Format Jawaban
+### 4. Format Rentang Baris
 
-**Temuan: Pemanggilan native module tidak mencapai implementasi yang diharapkan.**
+Jika penjelasan mencakup beberapa baris, tampilkan rentang pada label tautan, tetapi arahkan tujuan ke baris awal yang telah diverifikasi. Contoh:
 
-Lokasi pemanggil:
-`src/services/wifi-scanner.ts:45-58`
+[WifiScannerModule.kt:128–145](modules/wifi/android/WifiScannerModule.kt:128)
 
-Lokasi implementasi native:
-`modules/wifi/android/WifiScannerModule.kt:128-145`
+Dengan demikian, klik membuka file pada baris awal bagian yang dibahas. Jangan menganggap klik akan memilih seluruh rentang kecuali editor memang mendukungnya.
 
-**Penjelasan:**
+### 5. Jika Tautan Tidak Bisa Dibuka
 
-Jelaskan bukti pada kedua lokasi dan hubungan pemanggilannya.
-
-**Solusi:**
-
-Jelaskan bagian yang perlu diperbaiki beserta path dan baris yang tepat. Bedakan lokasi penyebab dengan lokasi yang hanya terdampak.
-
-### 5. Jika Referensi Tidak Bisa Dibuka
-
-- Pastikan path relatif dihitung dari root repository/direktori sesi yang benar.
+- Periksa apakah path relatif dihitung dari root repository/direktori sesi yang benar.
 - Pada workspace multi-repository, pastikan path mengarah ke repository yang sedang dikerjakan, bukan root workspace induk yang berbeda.
-- Jika path relatif tidak dapat diresolusikan atau ambigu, periksa direktori kerja sesi dan gunakan path absolut sebagai alternatif hanya jika diperlukan.
+- Pastikan file tersebut benar-benar tersedia dan tidak berada di luar cakupan workspace.
+- Jika tautan relatif tidak dapat diresolusikan atau ambigu, periksa direktori kerja sesi. Gunakan path absolut hanya jika diperlukan dan sesuai dukungan editor.
 - Jangan menyatakan tautan pasti dapat dibuka apabila path belum berhasil diresolusikan.
-- Tetap sertakan path dan nomor baris yang telah diverifikasi agar pengguna dapat menyalin atau menelusurinya.
+- Tetap berikan alasan kegagalan dan jangan mengganti nomor baris terverifikasi dengan perkiraan.
 
 ## Checklist Sebelum Bekerja
 
