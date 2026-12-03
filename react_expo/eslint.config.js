@@ -6,6 +6,7 @@ const plugin = require('@typescript-eslint/eslint-plugin');
 module.exports = [
   {
     ignores: [
+      'referensi_github',
       'referensi_github/**',
       'node_modules/**',
       'android/**',
@@ -33,10 +34,7 @@ module.exports = [
       '@typescript-eslint/no-unsafe-argument': 'error',
 
       /* === Type Assertition (larang 'as' untuk type safety) === */
-      '@typescript-eslint/consistent-type-assertions': [
-        'error',
-        { assertionStyle: 'never' },
-      ],
+      '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
 
       /* === Code Style === */
       eqeqeq: ['error', 'always'],
