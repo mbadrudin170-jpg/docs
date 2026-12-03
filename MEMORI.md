@@ -47,6 +47,10 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-30] Album-art `0xFFFFFFEA` / `0x80000000` pada `setDataSource` untuk content URI — gunakan `contentResolver.openFileDescriptor(uri, "r")` lalu `retriever.setDataSource(fd.fileDescriptor, fd.startOffset, fd.size)` di `modules/album-art/.../AlbumArtModule.kt`; butuh native rebuild (`npx expo run:android`) agar diterapkan.
 - [2026-12-03] Error TS2322 di `src/components/app-tabs.web.tsx` baris 38: spread `{...props}` dari `TabTriggerSlotProps` ke `<Pressable>` menyebabkan benturan tipe `ref` (`Ref<CompositeComponent>` vs `Ref<ReactNativeElement>`). Perbaikan: ekstrak `ref` dari rest props sebelum spread: `ref: _ref`.
 
+- [2026-12-03] ESLint `@typescript-eslint/no-unsafe-assignment` dan `consistent-type-assertions` aktif di `eslint.config.js`. `JSON.parse()` mengembalikan `any` yang dilarang kedua aturan. Solusi: tambah helper `parseStringArray(json: string | null): string[]` di `src/lib/pembuat-sandi.ts` yang menggunakan `const value: unknown = JSON.parse(json)` + type guard `Array.isArray` dan `(item): item is string`, lalu gunakan di `src/app/explore.tsx` (baris `handleImport` dan `handleTambahImport`) tanpa `as string[]` maupun `eslint-disable-next-line`.
+
+- [2026-12-03] `buatSandiDariSsid` di `src/lib/pembuat-sandi.ts` diubah dari return `string` ke `string[]` menggunakan `daftar.push()` untuk setiap panjang SSID (1, 3, 4, 5, 6, 7, >=8). `prosesDaftarSandi` juga mengembalikan `string[]`. `sandi-store.ts`: `sandiHasil` dan `daftarSandiHasil` diubah dari `string`/`string[]` sesuai; `generateDaftarSandi` menggunakan spread `[...get().daftarSandiHasil, ...hasil]` untuk menambahkan tidak menimpa.
+
 ## Konfigurasi
 
 - [2026-12-03] ESLint v10 flat config dibuat di root `eslint.config.js` (file di `docs/react_expo/eslint.config.js` di-disable karena `require('eslint/config')` tidak tersedia di ESLint v10.16.0). Ditambahkan `@typescript-eslint/parser` dan `@typescript-eslint/eslint-plugin` sebagai devDependency.
