@@ -25,13 +25,19 @@
   // },
   "remote_control": true,
   "agent": {
+    "ask": {
+      "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
+      "variant": "thinking",
+    },
     "code": {
       "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
       "variant": "thinking",
     },
-    "ask": {
-      "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
-      "variant": "thinking",
+    "debug": {
+      "disable": true,
+    },
+    "plan": {
+      "disable": true,
     },
   },
   "compaction": {
