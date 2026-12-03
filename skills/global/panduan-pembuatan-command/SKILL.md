@@ -39,39 +39,92 @@ Ketentuan:
 1. Satu command disimpan sebagai satu file Markdown berekstensi `.md`.
 2. Nama file tanpa ekstensi menjadi nama slash command. Contoh: `.kilo/commands/cek_perubahan.md` dipanggil dengan `/cek_perubahan`.
 3. Gunakan pola penamaan yang konsisten dengan repository target. Di repository docs ini, pertahankan gaya nama command yang sudah ada; jangan menyamakan aturan nama file command dengan aturan `kebab-case` untuk folder skill.
-4. Command dapat memiliki YAML frontmatter, tetapi frontmatter bersifat opsional.
+4. **Setiap command wajib memiliki YAML frontmatter** yang memuat kedua field `description` dan `agent`. Keduanya tidak boleh dihilangkan, termasuk pada command yang instruksinya sangat singkat.
 5. Command tidak perlu didaftarkan ke `skill_index`. Indeks tersebut hanya untuk skill. Perbarui README atau dokumentasi daftar command jika repository memang memelihara daftar command secara manual.
 
 Jangan menganggap lokasi global dan lokasi proyek saling menggantikan. Pilih lokasi sesuai siapa yang perlu menggunakan command dan apakah perilakunya bergantung pada satu repository.
 
 ## Frontmatter Command
 
-Jika metadata command diperlukan, letakkan YAML frontmatter di awal file:
+**Frontmatter wajib untuk setiap command.** Setiap file command `.md` harus diawali YAML frontmatter yang memuat kedua field berikut:
+
+- `description`: ringkasan singkat dalam bahasa Indonesia tentang pekerjaan yang dilakukan command. Teks ini ditampilkan pada pemilih command.
+- `agent`: nama agent/mode Kilo yang harus menjalankan command. Nilainya harus sesuai dengan agent yang benar-benar tersedia pada konfigurasi Kilo aktif.
+
+Contoh format wajib:
 
 ```yaml
 ---
-description: Periksa perubahan repository dan laporkan temuan.
-agent: code
+description: Periksa perubahan repository dan laporkan temuan tanpa mengubah file.
+agent: ask
 ---
 ```
 
-Dokumentasi resmi Kilo saat ini mencantumkan field berikut:
+Dokumentasi resmi Kilo menyebut frontmatter command sebagai opsional pada tingkat platform. Namun, **repository ini menetapkan standar yang lebih ketat: `description` dan `agent` wajib dicantumkan pada semua command** agar tujuan command terlihat di pemilih dan cara eksekusinya tidak ambigu.
 
-| Field         | Fungsi                                                                                            |
-| ------------- | ------------------------------------------------------------------------------------------------- |
-| `description` | Deskripsi yang ditampilkan pada pemilih command.                                                  |
-| `agent`       | Agent yang menjalankan command. Gunakan hanya nama agent yang benar-benar tersedia.               |
-| `model`       | Penggantian model khusus untuk command. Gunakan hanya ID model yang valid pada konfigurasi aktif. |
-| `subtask`     | Jika bernilai `true`, command dijalankan sebagai sesi sub-agent.                                  |
+### Aturan `description`
 
-Aturan metadata:
+1. Wajib ada dan tidak boleh kosong.
+2. Tulis dalam bahasa Indonesia.
+3. Jelaskan tindakan utama serta hasil yang akan diterima pengguna.
+4. Bedakan command dari command lain yang namanya atau tujuannya mirip.
+5. Hindari deskripsi generik seperti `Helper`, `Jalankan tugas`, atau `Periksa proyek` tanpa menjelaskan apa yang diperiksa.
+6. Jangan menaruh seluruh prosedur pada description; detail langkah tetap berada di isi Markdown.
 
-- Gunakan `description` yang singkat, spesifik, dan menjelaskan pekerjaan command.
-- Jangan menambahkan field `name`; nama command berasal dari nama file.
-- Jangan menebak nama agent atau ID model.
-- Jangan menambahkan field frontmatter yang belum didukung versi Kilo yang digunakan. Periksa dokumentasi resmi terbaru sebelum memakai metadata tambahan.
-- Jika metadata tidak memberi manfaat nyata, cukup gunakan isi Markdown tanpa frontmatter.
-- Pastikan pembatas YAML `---` lengkap dan sintaksnya valid.
+Contoh yang baik:
+
+```yaml
+description: Analisis perubahan Git dan laporkan file, risiko, serta kemungkinan regresi tanpa mengubah repository.
+```
+
+### Aturan `agent`
+
+1. Wajib ada dan tidak boleh kosong.
+2. Nilainya harus cocok dengan nama agent/mode yang tersedia pada konfigurasi Kilo aktif. Jangan menebak atau membuat nama agent baru hanya untuk mengisi metadata.
+3. Pada konfigurasi repository ini, gunakan:
+   - `ask` untuk command yang hanya membaca, mencari, menganalisis, memeriksa, dan melaporkan tanpa mengubah file atau repository.
+   - `code` untuk command yang memang bertujuan membuat, mengedit, memindahkan, atau menghapus file maupun melakukan perubahan lain yang memang diizinkan.
+4. Pilih agent berdasarkan tindakan yang benar-benar dilakukan command, bukan berdasarkan nama command atau preferensi pribadi.
+5. Jika command memiliki beberapa tahap, pilih agent dengan izin paling sesuai dan tidak lebih luas dari kebutuhan. Jangan menggunakan `code` hanya karena command mungkin memerlukan banyak analisis.
+6. Jika konfigurasi aktif tidak menyediakan `ask` atau `code`, periksa daftar agent yang tersedia dan pilih nama yang valid dengan kemampuan setara. Bila tidak ada agent yang dapat dipastikan, jangan mengarang nilai; laporkan bahwa metadata belum dapat ditetapkan dengan benar.
+7. Jika command menggabungkan pemeriksaan baca-saja dan perubahan file, gunakan `code` serta tuliskan batas perubahan yang diizinkan secara eksplisit pada isi command. Jika perubahan tidak dibutuhkan, pecah menjadi command terpisah atau pertahankan `ask`.
+
+Panduan pemilihan:
+
+| Jenis command | Nilai `agent` |
+| --- | --- |
+| Audit, analisis, pencarian, pemeriksaan, laporan, riset tanpa perubahan | `ask` |
+| Membuat atau memperbarui dokumentasi/file | `code` |
+| Memformat atau merapikan file dengan perubahan tersimpan | `code` |
+| Mengubah source code atau konfigurasi | `code` |
+| Command campuran yang benar-benar harus mengubah file setelah analisis | `code`, dengan ruang lingkup perubahan dibatasi |
+
+### Field frontmatter tambahan
+
+Dokumentasi Kilo saat ini mencantumkan field tambahan berikut:
+
+| Field | Fungsi |
+| --- | --- |
+| `model` | Penggantian model khusus untuk command. |
+| `variant` | Pengaturan tingkat penalaran jika didukung model. |
+| `subtask` | Jika bernilai `true`, command dijalankan sebagai sesi sub-agent. |
+
+Field tambahan tersebut **opsional**. Gunakan hanya jika ada kebutuhan jelas dan dukungannya telah diverifikasi pada dokumentasi serta versi Kilo yang digunakan.
+
+Jangan menambahkan field `name`; nama command berasal dari nama file tanpa ekstensi. Jangan menambahkan field frontmatter yang belum didukung versi Kilo yang digunakan.
+
+### Template frontmatter minimum
+
+Semua template command wajib memuat dua field berikut:
+
+```yaml
+---
+description: Jelaskan tindakan dan hasil utama command.
+agent: ask
+---
+```
+
+Ganti nilai `agent` menjadi `code` apabila command memang melakukan perubahan file atau repository. Pastikan pembatas YAML `---` lengkap, kedua field terisi, dan format dapat dibaca sebagai YAML.
 
 ## Prinsip Merancang Isi Command
 
@@ -152,8 +205,8 @@ Gunakan susunan berikut sebagai pola, bukan template wajib untuk semua command:
 
 ```markdown
 ---
-description: Deskripsi singkat tujuan command.
-agent: code
+description: Deskripsi singkat tindakan dan hasil command.
+agent: ask
 ---
 
 # Judul Command
@@ -245,6 +298,8 @@ Perhatikan ketentuan berikut:
 - Baca seluruh isi command sebelum mengubahnya.
 - Pertahankan perilaku yang masih benar dan ubah hanya bagian yang diperlukan.
 - Periksa apakah perubahan nama file mengubah nama slash command dan referensi pengguna.
+- Pastikan setiap command memiliki frontmatter dengan `description` dan `agent` yang tidak kosong.
+- Jika command lama tidak memiliki salah satu atau kedua field tersebut, tambahkan saat command diperbarui. Tentukan nilai `agent` berdasarkan tindakan aktual dan konfigurasi Kilo yang aktif.
 - Periksa apakah field frontmatter masih didukung versi Kilo yang digunakan.
 - Hapus instruksi usang atau duplikat hanya setelah memastikan tidak ada dependensi yang masih memakainya.
 - Jangan mengubah rules, skill, source code, konfigurasi, atau command lain di luar ruang lingkup permintaan.
@@ -257,7 +312,11 @@ Perhatikan ketentuan berikut:
 - [ ] Lokasi global/proyek dipilih berdasarkan cakupan sebenarnya.
 - [ ] File Markdown berada di direktori command yang benar.
 - [ ] Nama file sesuai dengan nama slash command yang dilaporkan.
-- [ ] Frontmatter valid dan hanya memakai field yang didukung.
+- [ ] Frontmatter YAML tersedia pada setiap command.
+- [ ] Field `description` ada, tidak kosong, berbahasa Indonesia, dan menjelaskan tindakan serta hasil command.
+- [ ] Field `agent` ada, tidak kosong, dan cocok dengan agent yang tersedia pada konfigurasi Kilo aktif.
+- [ ] Nilai `agent` sesuai dengan tindakan: `ask` untuk baca-saja dan `code` untuk perubahan pada konfigurasi repository ini, kecuali konfigurasi aktual menetapkan nama lain.
+- [ ] Frontmatter hanya memakai field tambahan yang didukung Kilo.
 - [ ] Instruksi memiliki prasyarat, prosedur, batas tindakan, dan hasil yang jelas.
 - [ ] Tidak ada asumsi framework, path, agent, model, atau tool yang belum diverifikasi.
 - [ ] Permission dan kebutuhan symlink telah diperiksa bila relevan.
