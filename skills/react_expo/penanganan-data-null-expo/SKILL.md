@@ -7,7 +7,7 @@ description: Gunakan saat menangani nilai null, undefined, data kosong, atau res
 
 ## Tujuan
 
-Menstandarkan cara menemukan, memodelkan, memvalidasi, dan menangani nilai \`null\`, \`undefined\`, data kosong, serta data tidak valid pada aplikasi React Native Expo. Tujuannya menjaga aplikasi tidak crash, tidak menampilkan data yang keliru, dan tidak menyembunyikan masalah dengan fallback atau type assertion yang tidak tepat.
+Menstandarkan cara menemukan, memodelkan, memvalidasi, dan menangani nilai `null`, `undefined`, data kosong, serta data tidak valid pada aplikasi React Native Expo. Tujuannya menjaga aplikasi tidak crash, tidak menampilkan data yang keliru, dan tidak menyembunyikan masalah dengan fallback atau type assertion yang tidak tepat.
 
 Skill ini berlaku untuk TypeScript/JavaScript, React, React Native, Expo Router, state management, API, penyimpanan lokal, dan integrasi native module.
 
@@ -15,14 +15,14 @@ Skill ini berlaku untuk TypeScript/JavaScript, React, React Native, Expo Router,
 
 Gunakan skill ini saat:
 
-- Muncul error seperti \`Cannot read properties of null/undefined\`, \`possibly null\`, atau \`possibly undefined\`.
+- Muncul error seperti `Cannot read properties of null/undefined`, `possibly null`, atau `possibly undefined`.
 - Data dari API, database, cache, AsyncStorage, SecureStore, atau native module kadang tidak tersedia.
 - Komponen menerima props opsional atau objek yang propertinya tidak selalu tersedia.
 - State belum terisi ketika komponen pertama kali dirender.
 - Parameter route atau hasil navigasi tidak tersedia atau formatnya tidak sesuai.
 - Daftar, gambar, profil, atau detail tidak tampil ketika nilainya kosong.
-- TypeScript meminta pemeriksaan null, tetapi solusi yang diusulkan hanya menambahkan \`!\`, \`as\`, \`any\`, atau fallback umum.
-- Aplikasi menampilkan layar kosong, nilai \`undefined\`, atau data lama ketika proses pemuatan gagal.
+- TypeScript meminta pemeriksaan null, tetapi solusi yang diusulkan hanya menambahkan `!`, `as`, `any`, atau fallback umum.
+- Aplikasi menampilkan layar kosong, nilai `undefined`, atau data lama ketika proses pemuatan gagal.
 
 ## Makna Nilai yang Harus Dibedakan
 
@@ -30,17 +30,17 @@ Jangan menganggap semua nilai yang terlihat kosong memiliki arti yang sama.
 
 | Kondisi | Makna | Penanganan umum |
 | --- | --- | --- |
-| \`null\` | Nilai secara eksplisit dinyatakan tidak ada. | Tangani sesuai kontrak data. |
-| \`undefined\` | Nilai belum ditetapkan, properti tidak diberikan, atau hasil pencarian tidak ditemukan. | Periksa apakah nilai opsional atau data belum tersedia. |
+| `null` | Nilai secara eksplisit dinyatakan tidak ada. | Tangani sesuai kontrak data. |
+| `undefined` | Nilai belum ditetapkan, properti tidak diberikan, atau hasil pencarian tidak ditemukan. | Periksa apakah nilai opsional atau data belum tersedia. |
 | Properti tidak ada | Respons tidak menyertakan field tersebut. | Periksa kontrak API dan kebutuhan kompatibilitas. |
-| \`""\` | String tersedia tetapi kosong. | Tentukan apakah kosong diperbolehkan atau harus divalidasi. |
-| \`[]\` | Daftar tersedia tetapi tidak memiliki item. | Tampilkan kondisi kosong, bukan kondisi loading. |
-| \`0\` | Angka nol yang valid. | Jangan tertukar dengan data yang hilang. |
-| \`false\` | Nilai boolean yang valid. | Jangan menggantinya dengan nilai default hanya karena falsy. |
+| `""` | String tersedia tetapi kosong. | Tentukan apakah kosong diperbolehkan atau harus divalidasi. |
+| `[]` | Daftar tersedia tetapi tidak memiliki item. | Tampilkan kondisi kosong, bukan kondisi loading. |
+| `0` | Angka nol yang valid. | Jangan tertukar dengan data yang hilang. |
+| `false` | Nilai boolean yang valid. | Jangan menggantinya dengan nilai default hanya karena falsy. |
 | Data tidak valid | Nilai tersedia, tetapi bentuk atau isinya tidak sesuai kontrak. | Validasi dan tangani sebagai kesalahan data. |
 | Belum selesai dimuat | Data belum memiliki hasil karena proses asynchronous masih berjalan. | Tampilkan status loading/hydration yang sesuai. |
 
-Perhatikan bahwa \`null\`, \`undefined\`, string kosong, array kosong, angka nol, dan \`false\` dapat memiliki arti bisnis yang berbeda. Jangan menyatukannya menjadi satu kondisi tanpa memeriksa kontrak fitur.
+Perhatikan bahwa `null`, `undefined`, string kosong, array kosong, angka nol, dan `false` dapat memiliki arti bisnis yang berbeda. Jangan menyatukannya menjadi satu kondisi tanpa memeriksa kontrak fitur.
 
 ## Prinsip Wajib
 
@@ -51,9 +51,9 @@ Perhatikan bahwa \`null\`, \`undefined\`, string kosong, array kosong, angka nol
 5. Bedakan data belum dimuat, data kosong, data tidak ditemukan, dan proses gagal.
 6. Pilih fallback berdasarkan makna bisnis, bukan sekadar agar error TypeScript hilang.
 7. Pertahankan perilaku valid seperti angka nol, boolean false, dan string kosong apabila memang diizinkan.
-8. Jangan mengubah \`tsconfig\`, menonaktifkan strict null checking, atau melonggarkan aturan ESLint untuk menghindari penanganan null.
-9. Jangan memakai \`any\`, type assertion paksa, atau non-null assertion sebagai pengganti validasi.
-10. Jangan mengubah error jaringan, parse, permission, atau native menjadi \`null\` secara diam-diam.
+8. Jangan mengubah `tsconfig`, menonaktifkan strict null checking, atau melonggarkan aturan ESLint untuk menghindari penanganan null.
+9. Jangan memakai `any`, type assertion paksa, atau non-null assertion sebagai pengganti validasi.
+10. Jangan mengubah error jaringan, parse, permission, atau native menjadi `null` secara diam-diam.
 11. Pertahankan kontrak API dan perilaku fitur yang sudah benar.
 12. Ikuti library dan pola state management yang sudah dipakai proyek; jangan menambahkan dependency baru tanpa kebutuhan dan persetujuan.
 
@@ -70,7 +70,7 @@ Identifikasi asal data dan semua titik transformasinya, misalnya:
 - Parameter route dari Expo Router.
 - State lokal, Zustand, Redux, Context, atau state management lain.
 - Hasil native module melalui Expo Modules API.
-- Nilai hasil pencarian seperti \`find()\`, \`findIndex()\`, atau akses indeks array.
+- Nilai hasil pencarian seperti `find()`, `findIndex()`, atau akses indeks array.
 - Hasil pemetaan, filter, transformasi, dan deserialisasi.
 
 Baca implementasi pemanggil dan penerima. Jangan memperbaiki komponen tampilan saja apabila akar masalah sebenarnya berasal dari respons API, penyimpanan, atau transformasi data.
@@ -79,8 +79,8 @@ Baca implementasi pemanggil dan penerima. Jangan memperbaiki komponen tampilan s
 
 - Baca interface/type, tipe hasil fungsi, DTO, schema, dan model yang benar-benar digunakan.
 - Periksa apakah field wajib, opsional, nullable, atau dapat dihilangkan dari respons.
-- Periksa tipe hasil operasi yang mungkin tidak menemukan data, seperti \`Array.find()\` yang dapat menghasilkan \`undefined\`.
-- Periksa apakah kontrak backend membedakan field yang tidak dikirim dengan field yang dikirim bernilai \`null\`.
+- Periksa tipe hasil operasi yang mungkin tidak menemukan data, seperti `Array.find()` yang dapat menghasilkan `undefined`.
+- Periksa apakah kontrak backend membedakan field yang tidak dikirim dengan field yang dikirim bernilai `null`.
 - Jangan mempersempit tipe hanya agar pemeriksaan TypeScript lolos jika data runtime masih dapat kosong.
 
 Contoh tipe eksplisit:
@@ -101,15 +101,15 @@ Contoh ini bersifat konseptual. Sesuaikan tipe dengan kontrak API aktual proyek.
 
 Data dari jaringan, penyimpanan, deep link, atau native module adalah data runtime. Deklarasi TypeScript tidak otomatis memvalidasi bentuk data tersebut.
 
-- Perlakukan data eksternal sebagai \`unknown\` jika bentuknya belum terjamin.
+- Perlakukan data eksternal sebagai `unknown` jika bentuknya belum terjamin.
 - Periksa status HTTP sebelum membaca respons sebagai data sukses.
 - Validasi bahwa nilai adalah object, array, string, number, boolean, atau bentuk lain sesuai kontrak.
 - Periksa field wajib dan nullable sebelum memasukkannya ke model internal.
 - Gunakan schema validator yang sudah tersedia di proyek jika ada.
 - Jangan menambah Zod, Valibot, atau library validasi lain hanya untuk satu perbaikan tanpa meninjau dependency dan meminta persetujuan bila diperlukan.
-- Tangani kegagalan parsing JSON secara terpisah dari kondisi respons sukses yang memang berisi \`null\`.
+- Tangani kegagalan parsing JSON secara terpisah dari kondisi respons sukses yang memang berisi `null`.
 
-Jangan menganggap generic pada \`response.json()\`, deklarasi interface, atau \`as User\` sebagai validasi runtime.
+Jangan menganggap generic pada `response.json()`, deklarasi interface, atau `as User` sebagai validasi runtime.
 
 ### 4. Gunakan pemeriksaan null yang tepat
 
@@ -125,7 +125,7 @@ function getUserName(user: User | null | undefined): string {
 }
 ~~~
 
-Pemeriksaan \`user == null\` menangani kedua nilai \`null\` dan \`undefined\`. Gunakan pemeriksaan ini hanya ketika kedua kondisi memang memiliki penanganan yang sama.
+Pemeriksaan `user == null` menangani kedua nilai `null` dan `undefined`. Gunakan pemeriksaan ini hanya ketika kedua kondisi memang memiliki penanganan yang sama.
 
 Jangan memakai pemeriksaan truthy secara sembarangan:
 
@@ -143,7 +143,7 @@ if (quantity == null) {
 
 ### 5. Pilih operator secara sadar
 
-**Optional chaining (\`?.\`)**
+**Optional chaining (`?.`)**
 
 Gunakan untuk mengakses properti atau fungsi pada jalur yang memang opsional.
 
@@ -153,28 +153,28 @@ const city = user?.profile?.address?.city;
 
 Optional chaining tidak memvalidasi bentuk object dan tidak otomatis membuat data wajib menjadi aman. Jangan menggunakannya di seluruh alur hanya untuk menghilangkan error tanpa memahami mengapa data bisa tidak tersedia.
 
-**Nullish coalescing (\`??\`)**
+**Nullish coalescing (`??`)**
 
-Gunakan ketika fallback hanya diperlukan untuk \`null\` atau \`undefined\`.
+Gunakan ketika fallback hanya diperlukan untuk `null` atau `undefined`.
 
 ~~~ts
 const displayName = user?.name ?? "Tanpa nama";
 const volume = settings?.volume ?? 0;
 ~~~
 
-**Logical OR (\`||\`)**
+**Logical OR (`||`)**
 
-Operator ini juga menggunakan fallback untuk nilai falsy seperti \`0\`, \`false\`, dan string kosong. Gunakan hanya bila semua nilai tersebut memang harus dianggap tidak tersedia.
+Operator ini juga menggunakan fallback untuk nilai falsy seperti `0`, `false`, dan string kosong. Gunakan hanya bila semua nilai tersebut memang harus dianggap tidak tersedia.
 
-Jangan mengganti \`??\` dengan \`||\` tanpa memahami dampak terhadap data valid.
+Jangan mengganti `??` dengan `||` tanpa memahami dampak terhadap data valid.
 
-**Non-null assertion (\`!\`) dan type assertion (\`as\`)**
+**Non-null assertion (`!`) dan type assertion (`as`)**
 
-Jangan memakai \`user!\` atau \`value as User\` hanya untuk membungkam TypeScript. Assertion tidak melakukan pemeriksaan runtime. Gunakan hanya jika ada jaminan yang benar-benar terbukti dan tidak dapat dinyatakan lebih baik melalui tipe atau guard; jelaskan alasannya.
+Jangan memakai `user!` atau `value as User` hanya untuk membungkam TypeScript. Assertion tidak melakukan pemeriksaan runtime. Gunakan hanya jika ada jaminan yang benar-benar terbukti dan tidak dapat dinyatakan lebih baik melalui tipe atau guard; jelaskan alasannya.
 
 ### 6. Bedakan status asynchronous
 
-Jangan menggunakan satu nilai \`null\` untuk mewakili loading, gagal, kosong, dan belum diinisialisasi.
+Jangan menggunakan satu nilai `null` untuk mewakili loading, gagal, kosong, dan belum diinisialisasi.
 
 Gunakan model status yang eksplisit. Contoh:
 
@@ -221,15 +221,15 @@ Jika refresh gagal tetapi data cache masih tersedia, pertimbangkan mempertahanka
 
 **FlatList dan daftar**
 
-- Pastikan prop \`data\` selalu menerima array sesuai kontrak komponen.
+- Pastikan prop `data` selalu menerima array sesuai kontrak komponen.
 - Pisahkan loading, error, empty, dan content.
-- Gunakan \`ListEmptyComponent\` untuk kondisi kosong yang benar-benar sudah dipastikan.
-- Jangan langsung memakai \`data ?? []\` jika itu membuat keadaan belum dimuat atau gagal terlihat seperti daftar kosong.
+- Gunakan `ListEmptyComponent` untuk kondisi kosong yang benar-benar sudah dipastikan.
+- Jangan langsung memakai `data ?? []` jika itu membuat keadaan belum dimuat atau gagal terlihat seperti daftar kosong.
 - Periksa item yang mungkin null sebelum mengakses propertinya. Jika API seharusnya tidak mengirim item null, cari dan tangani sumber data yang melanggar kontrak.
 
 **Render kondisional**
 
-Hindari pola \`items.length && <List />\` jika nilai nol dapat tampil sebagai teks \`0\`. Gunakan kondisi boolean eksplisit:
+Hindari pola `items.length && <List />` jika nilai nol dapat tampil sebagai teks `0`. Gunakan kondisi boolean eksplisit:
 
 ~~~tsx
 {items.length > 0 ? <UsersList users={items} /> : <EmptyUsersView />}
@@ -269,14 +269,14 @@ Untuk AsyncStorage, SecureStore, SQLite, atau penyimpanan lain:
 **Native module**
 
 - Bedakan modul native tidak tersedia, fungsi native mengembalikan null yang sah, dan fungsi native melempar error.
-- Gunakan pola wrapper yang sudah diterapkan proyek, misalnya pemeriksaan hasil \`requireOptionalNativeModule\`.
+- Gunakan pola wrapper yang sudah diterapkan proyek, misalnya pemeriksaan hasil `requireOptionalNativeModule`.
 - Jangan mengubah modul yang tidak tersedia menjadi data sukses kosong jika fitur sebenarnya wajib.
-- Jika tugas menyentuh Expo Modules API Kotlin, baca juga skill \`expo-modules-native-integration\`.
+- Jika tugas menyentuh Expo Modules API Kotlin, baca juga skill `expo-modules-native-integration`.
 
 ### 10. Error dan Logging
 
-- Tangkap error sebagai \`unknown\` lalu lakukan pemeriksaan tipe sebelum mengakses properti error.
-- Jangan menggunakan \`catch { return null; }\` untuk semua jenis kegagalan.
+- Tangkap error sebagai `unknown` lalu lakukan pemeriksaan tipe sebelum mengakses properti error.
+- Jangan menggunakan `catch { return null; }` untuk semua jenis kegagalan.
 - Bedakan "data memang tidak ada" dengan "gagal mengambil data".
 - Catat sumber, operasi, status, dan ID yang aman untuk diagnosis.
 - Jangan mencatat token, password, data pribadi, atau isi rahasia dari storage/API.
@@ -286,12 +286,12 @@ Untuk AsyncStorage, SecureStore, SQLite, atau penyimpanan lain:
 
 | Pola bermasalah | Risiko | Pendekatan yang benar |
 | --- | --- | --- |
-| Menambahkan \`!\` di semua lokasi error | Crash runtime tetap mungkin terjadi. | Tambahkan guard atau perbaiki tipe/kontrak. |
-| Mengubah banyak tipe menjadi \`any\` | Pemeriksaan tipe kehilangan manfaat. | Gunakan tipe eksplisit, \`unknown\`, dan type guard. |
-| \`data ?? []\` di semua tempat | Loading/error dapat tersamarkan sebagai data kosong. | Modelkan status asynchronous terpisah. |
-| Menggunakan \`value || fallback\` untuk angka/boolean | Nilai valid \`0\` dan \`false\` tertimpa. | Gunakan \`??\` atau pemeriksaan eksplisit sesuai makna. |
-| \`catch { return null; }\` | Kegagalan jaringan/parse disalahartikan sebagai data tidak ada. | Bedakan hasil kosong dan error. |
-| Menonaktifkan \`strictNullChecks\` | Masalah null tersembunyi secara luas. | Pertahankan strict checking dan perbaiki sumbernya. |
+| Menambahkan `!` di semua lokasi error | Crash runtime tetap mungkin terjadi. | Tambahkan guard atau perbaiki tipe/kontrak. |
+| Mengubah banyak tipe menjadi `any` | Pemeriksaan tipe kehilangan manfaat. | Gunakan tipe eksplisit, `unknown`, dan type guard. |
+| `data ?? []` di semua tempat | Loading/error dapat tersamarkan sebagai data kosong. | Modelkan status asynchronous terpisah. |
+| Menggunakan `value || fallback` untuk angka/boolean | Nilai valid `0` dan `false` tertimpa. | Gunakan `??` atau pemeriksaan eksplisit sesuai makna. |
+| `catch { return null; }` | Kegagalan jaringan/parse disalahartikan sebagai data tidak ada. | Bedakan hasil kosong dan error. |
+| Menonaktifkan `strictNullChecks` | Masalah null tersembunyi secara luas. | Pertahankan strict checking dan perbaiki sumbernya. |
 | Menambahkan fallback pada UI tanpa memeriksa sumber | Akar masalah data tidak ditemukan. | Telusuri alur dari sumber hingga UI. |
 
 ## Langkah Kerja Saat Memperbaiki Kode
@@ -305,7 +305,7 @@ Untuk AsyncStorage, SecureStore, SQLite, atau penyimpanan lain:
 7. Pilih perbaikan paling kecil yang menjaga perilaku valid dan tidak menyembunyikan error.
 8. Perbarui seluruh pemanggil atau komponen terkait bila kontrak data berubah.
 9. Tambahkan atau perbarui test untuk kondisi null, undefined, data kosong, data invalid, dan kegagalan proses.
-10. Jalankan \`npx tsc --noEmit\`, ESLint pada cakupan perubahan, serta test yang relevan sesuai aturan repository.
+10. Jalankan `npx tsc --noEmit`, ESLint pada cakupan perubahan, serta test yang relevan sesuai aturan repository.
 11. Periksa ulang diff agar tidak ada suppression, ignore, atau perubahan konfigurasi yang hanya menyembunyikan masalah.
 12. Laporkan file/baris, akar masalah, perubahan, hasil verifikasi, dan keterbatasan.
 
