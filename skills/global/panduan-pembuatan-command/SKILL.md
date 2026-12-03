@@ -91,22 +91,22 @@ description: Analisis perubahan Git dan laporkan file, risiko, serta kemungkinan
 
 Panduan pemilihan:
 
-| Jenis command | Nilai `agent` |
-| --- | --- |
-| Audit, analisis, pencarian, pemeriksaan, laporan, riset tanpa perubahan | `ask` |
-| Membuat atau memperbarui dokumentasi/file | `code` |
-| Memformat atau merapikan file dengan perubahan tersimpan | `code` |
-| Mengubah source code atau konfigurasi | `code` |
-| Command campuran yang benar-benar harus mengubah file setelah analisis | `code`, dengan ruang lingkup perubahan dibatasi |
+| Jenis command                                                           | Nilai `agent`                                   |
+| ----------------------------------------------------------------------- | ----------------------------------------------- |
+| Audit, analisis, pencarian, pemeriksaan, laporan, riset tanpa perubahan | `ask`                                           |
+| Membuat atau memperbarui dokumentasi/file                               | `code`                                          |
+| Memformat atau merapikan file dengan perubahan tersimpan                | `code`                                          |
+| Mengubah source code atau konfigurasi                                   | `code`                                          |
+| Command campuran yang benar-benar harus mengubah file setelah analisis  | `code`, dengan ruang lingkup perubahan dibatasi |
 
 ### Field frontmatter tambahan
 
 Dokumentasi Kilo saat ini mencantumkan field tambahan berikut:
 
-| Field | Fungsi |
-| --- | --- |
-| `model` | Penggantian model khusus untuk command. |
-| `variant` | Pengaturan tingkat penalaran jika didukung model. |
+| Field     | Fungsi                                                           |
+| --------- | ---------------------------------------------------------------- |
+| `model`   | Penggantian model khusus untuk command.                          |
+| `variant` | Pengaturan tingkat penalaran jika didukung model.                |
 | `subtask` | Jika bernilai `true`, command dijalankan sebagai sesi sub-agent. |
 
 Field tambahan tersebut **opsional**. Gunakan hanya jika ada kebutuhan jelas dan dukungannya telah diverifikasi pada dokumentasi serta versi Kilo yang digunakan.
