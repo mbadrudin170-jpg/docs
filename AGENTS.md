@@ -36,6 +36,103 @@ Urutan ini wajib dijalankan sebelum analisis, pencarian, pengeditan, atau tindak
 16. Baca file-file yang ada di folder `referensi_github` sebagai referensi untuk meningkatkan proyek ini.
 17. Wajib membaca dan mematuhi `.agents/rules/build_hanya_github_actions.md`: Kilo dilarang build lokal dan dilarang memicu GitHub Actions; hanya pengguna yang menjalankan build secara manual melalui halaman GitHub Actions.
 
+## Integritas Linter dan Static Analysis
+
+Linter, analyzer, formatter, dan type checker merupakan alat untuk menjaga kualitas, konsistensi, serta keselamatan kode. Tujuan pekerjaan adalah memperbaiki kode agar memenuhi aturan yang berlaku, bukan mengubah atau menonaktifkan aturan agar pemeriksaan terlihat berhasil.
+
+### 1. Prinsip Wajib
+
+1. Pertahankan seluruh aturan pemeriksaan, tingkat severity, dan cakupan file yang sudah ditetapkan dalam konfigurasi proyek.
+2. Perlakukan setiap diagnostic sebagai petunjuk untuk menemukan masalah pada kode. Identifikasi nama tool, rule ID, pesan, lokasi, dan penyebabnya sebelum mengubah implementasi.
+3. Perbaiki sumber masalah pada kode dengan pendekatan yang sesuai bahasa, framework, API, dan arsitektur proyek.
+4. Pertahankan perilaku aplikasi, kontrak API, keamanan tipe, dan maksud implementasi saat memperbaiki pelanggaran.
+5. Jangan menganggap pemeriksaan berhasil hanya karena jumlah diagnostic berkurang. Pastikan masalah benar-benar diselesaikan, bukan disembunyikan.
+6. Terapkan prinsip ini pada semua teknologi, termasuk tetapi tidak terbatas pada ESLint, TypeScript, Dart/Flutter Analyzer, Kotlin lint, detekt, SwiftLint, dan pemeriksa statis lainnya.
+
+### 2. Urutan Penanganan Pelanggaran
+
+Untuk setiap pelanggaran:
+
+1. Baca pesan diagnostic lengkap, rule ID, file, dan nomor baris.
+2. Periksa konfigurasi yang mengaktifkan aturan tersebut serta versi tool dan dependency yang digunakan proyek.
+3. Baca implementasi di sekitar lokasi pelanggaran dan telusuri pemanggil atau kode terkait jika dibutuhkan.
+4. Periksa dokumentasi resmi aturan atau tool apabila penyebab maupun solusi bergantung pada perilaku teknis tertentu.
+5. Tentukan akar masalah dan pilih perbaikan pada kode yang paling kecil, aman, dan sesuai standar proyek.
+6. Terapkan perbaikan tanpa mengubah aturan pemeriksaan.
+7. Jalankan kembali pemeriksaan yang relevan dan bandingkan hasilnya dengan diagnostic awal.
+8. Pastikan perbaikan tidak menimbulkan error, warning, atau regresi baru.
+9. Laporkan diagnostic yang berhasil diperbaiki dan yang masih tersisa beserta alasannya.
+
+Jangan melakukan perubahan konfigurasi sebelum akar masalah pada kode diperiksa. Jangan menebak penyebab hanya dari nama rule atau satu baris pesan error.
+
+### 3. Larangan Mengakali Linter
+
+Dilarang melakukan tindakan berikut hanya untuk menyembunyikan pelanggaran atau membuat pemeriksaan tampak lolos:
+
+- Menghapus rule dari konfigurasi linter/analyzer.
+- Mengubah severity dari `error` menjadi `warning`, `off`, atau tingkat yang lebih lemah.
+- Menambahkan atau memperluas ignore/exclude untuk melewati file, folder, pola, atau jenis diagnostic yang seharusnya diperiksa.
+- Menambahkan komentar penonaktifan seperti `eslint-disable`, `ignore_for_file`, suppression, atau anotasi sejenis tanpa alasan teknis yang terbukti.
+- Menghapus pemeriksaan dari skrip, pipeline, pre-commit, atau CI.
+- Mengubah konfigurasi formatter, analyzer, compiler, atau type checker untuk menyamarkan masalah kode.
+- Mengubah tipe menjadi `any`, memakai cast paksa, menghapus validasi, atau memakai fallback yang tidak aman hanya agar diagnostic hilang.
+
+Larangan ini berlaku baik untuk perubahan global maupun lokal. Jangan mengganti satu bentuk pengabaian dengan bentuk lain yang memiliki tujuan sama.
+
+### 4. Pengecualian yang Benar-Benar Diperlukan
+
+Pengecualian bukan solusi pertama. Pertimbangkan hanya jika ada bukti bahwa:
+
+- Diagnostic merupakan false positive yang dapat direproduksi.
+- Aturan tidak dapat diterapkan pada bagian tertentu karena batasan API, platform, kode hasil generator, atau kompatibilitas yang dapat dibuktikan.
+- Tool memiliki bug atau keterbatasan yang telah dikonfirmasi melalui dokumentasi resmi, issue maintainer, atau eksperimen yang dapat diulang.
+
+Sebelum menerapkan pengecualian:
+
+1. Jelaskan diagnostic, penyebab, bukti, dan alternatif perbaikan yang telah dievaluasi.
+2. Sampaikan alasan mengapa perbaikan pada kode tidak layak atau tidak mungkin dilakukan.
+3. Minta persetujuan pengguna sebelum mengubah konfigurasi, menambahkan suppression, atau membuat pengecualian.
+4. Setelah disetujui, batasi pengecualian pada baris, simbol, file, atau pola paling sempit yang benar-benar diperlukan.
+5. Sertakan komentar alasan teknis dan rule ID jika mekanisme tool mendukungnya.
+6. Jangan menonaktifkan aturan secara global jika pengecualian lokal sudah cukup.
+7. Catat dampak dan cara menghapus pengecualian ketika penyebabnya sudah tidak berlaku.
+
+Jika pengguna belum menyetujui pengecualian, jangan menerapkannya. Laporkan diagnostic yang belum terselesaikan dan tunggu arahan pengguna.
+
+### 5. Perubahan Konfigurasi Linter
+
+Perubahan konfigurasi linter hanya boleh dilakukan jika pengguna secara eksplisit memintanya atau menyetujui usulan yang disertai bukti teknis.
+
+Sebelum mengubah konfigurasi:
+
+- Identifikasi rule dan file konfigurasi yang tepat.
+- Jelaskan alasan teknis serta dampak terhadap seluruh kode yang diperiksa.
+- Periksa apakah perubahan memengaruhi proyek lain, direktori lain, atau pipeline CI.
+- Utamakan koreksi konfigurasi yang mengembalikan perilaku yang memang dimaksudkan, bukan melonggarkan standar.
+- Pertahankan rule lain, severity, cakupan pemeriksaan, dan integrasi yang tidak terkait.
+- Jangan menghapus rule yang belum dipahami atau belum terbukti tidak diperlukan.
+
+Perubahan konfigurasi yang diminta secara eksplisit tetap harus dijelaskan dan diverifikasi. Izin untuk memperbaiki kode tidak otomatis berarti izin untuk mengubah standar linter.
+
+### 6. Verifikasi dan Pelaporan
+
+Setelah perbaikan:
+
+1. Jalankan linter, analyzer, atau type checker yang relevan sesuai aturan repository.
+2. Pastikan diagnostic awal sudah ditangani pada sumbernya.
+3. Pastikan rule, severity, ignore/exclude, dan perintah pemeriksaan tidak dilemahkan untuk menyembunyikan masalah.
+4. Periksa hasil pemeriksaan baru dan pastikan tidak ada regresi yang diperkenalkan.
+5. Jika pemeriksaan tidak dapat dijalankan, laporkan hambatan dan jangan mengklaim pemeriksaan berhasil.
+6. Sertakan tautan Markdown ke file dan nomor baris sesuai bagian **Standar Referensi File dan Nomor Baris** di bawah.
+
+Laporan minimal harus menjelaskan:
+- Rule ID dan pesan diagnostic yang ditangani.
+- Akar masalah.
+- Perbaikan pada kode.
+- File konfigurasi linter yang diperiksa dan apakah ada perubahan.
+- Hasil pemeriksaan ulang.
+- Diagnostic yang belum terselesaikan beserta alasan.
+
 ## Standar Referensi File dan Nomor Baris
 
 Setiap kali memberikan penjelasan yang berkaitan dengan source code, AI wajib menyertakan tautan Markdown yang dapat diklik menuju file dan nomor baris yang tepat. Tujuannya agar pengguna dapat langsung membuka lokasi kode dari chat tanpa mencari file secara manual.
