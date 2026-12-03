@@ -39,6 +39,9 @@
     "plan": {
       "disable": true,
     },
+    "orchestrator": {
+      "disable": true,
+    },
   },
   "compaction": {
     "auto": true,
