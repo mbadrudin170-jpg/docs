@@ -59,7 +59,7 @@ Tulis referensi sebagai inline code dengan path dan nomor baris dalam satu renta
 1. Sertakan path file dan nomor baris ketika menunjukkan temuan analisis, kesalahan, implementasi aktual, alur pemanggilan, atau rekomendasi perubahan kode.
 2. Gunakan path relatif terhadap root repository yang sedang dianalisis atau direktori sesi aktif Kilo.
 3. Ambil nomor baris dari isi file aktual menggunakan pembacaan file atau alat yang menampilkan nomor baris. Jangan menebak atau mengandalkan ingatan.
-4. Untuk rentang kode, gunakan format `path/file.ext:baris_awal-bar is_akhir` tanpa spasi pada nilai rentang, misalnya `src/app/index.tsx:20-35`.
+4. Untuk rentang kode, gunakan format `path/file.ext:baris_awal-baris_akhir` tanpa spasi pada nilai rentang, misalnya `src/app/index.tsx:20-35`.
 5. Jika pembahasan melibatkan beberapa file, tampilkan referensi setiap file secara terpisah dan jelaskan peran masing-masing.
 6. Letakkan referensi tepat di dekat temuan atau penjelasan yang didukungnya, bukan hanya mengumpulkannya di akhir jawaban.
 7. Jika file berubah setelah dianalisis, baca ulang atau periksa ulang nomor baris sebelum mengirim jawaban.
