@@ -45,6 +45,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-30] Notifikasi TrackPlayer membuka `trackplayer://notification.click` menyebabkan "Unmatched route" di Expo Router; `+native-intent.tsx` redirect tidak selalu terpicu; fallback `src/app/+not-found.tsx` redirect ke `/` (atau `/pemutar-musik`).
 - [2026-11-30] Repeat mode TrackPlayer kembali default setelah app di-kill; persist via AsyncStorage dan restore saat `setLoadAwal` jika perlu.
 - [2026-11-30] Album-art `0xFFFFFFEA` / `0x80000000` pada `setDataSource` untuk content URI — gunakan `contentResolver.openFileDescriptor(uri, "r")` lalu `retriever.setDataSource(fd.fileDescriptor, fd.startOffset, fd.size)` di `modules/album-art/.../AlbumArtModule.kt`; butuh native rebuild (`npx expo run:android`) agar diterapkan.
+- [2026-12-03] Error TS2322 di `src/components/app-tabs.web.tsx` baris 38: spread `{...props}` dari `TabTriggerSlotProps` ke `<Pressable>` menyebabkan benturan tipe `ref` (`Ref<CompositeComponent>` vs `Ref<ReactNativeElement>`). Perbaikan: ekstrak `ref` dari rest props sebelum spread: `ref: _ref`.
 
 ## Konfigurasi
 

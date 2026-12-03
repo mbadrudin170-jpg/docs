@@ -15,10 +15,12 @@ Menstandarkan penyiapan bottom tab navigation di aplikasi React Native Expo meng
 - Memilih opsi `screenOptions` yang valid untuk `BottomTabNavigationOptions` expo-router
 - Menghilangkan atau mengubah efek sentuhan (ripple) pada tab Android
 - Mengintegrasikan tema (light/dark/auto) ke warna tab bar
+- Debugging error TS2322 pada `ref` prop saat menggunakan `TabTrigger` dengan `asChild` di web dan spread slot props ke `Pressable` atau komponen native lainnya
 
 ## File yang relevan
 
 - `src/app/(tabs)/_layout.tsx` — layout tab utama
+- `src/components/app-tabs.web.tsx` — tab navigation untuk web menggunakan `expo-router/ui`
 - `src/hooks/use-color-scheme.ts` — custom hook resolved scheme
 - `src/hooks/theme-mode.tsx` — ThemeModeProvider (light/dark/auto)
 - `docs/MEMORI.md` — konvensi setup tabs (disimpan di bagian Konvensi)
@@ -40,6 +42,15 @@ Menstandarkan penyiapan bottom tab navigation di aplikasi React Native Expo meng
 8. Untuk tombol tab kustom tanpa efek press, gunakan opsi `tabBarButton` yang mengembalikan `Pressable` (bukan `PlatformPressable` bawaan).
 9. Warna tab bar diambil dari `Colors[scheme === 'dark' ? 'dark' : 'light']` via custom `useColorScheme` dari `@/hooks/use-color-scheme`.
 10. `headerShown: false` untuk menyembunyikan header pada tab layout.
+11. Saat menggunakan `TabTrigger` dengan `asChild` di web (`expo-router/ui`), slot props termasuk `ref` akan dilewatkan ke komponen anak. Jika komponen anak (mis. `TabButton`) spread `{...props}` ke `Pressable` atau komponen native lain, properti `ref` akan menyebabkan error TS2322 karena tipe `ref` slot (`Ref<CompositeComponent>`) tidak kompatibel dengan tipe `ref` `Pressable` (`Ref<ReactNativeElement>`). **Selalu ekstrak `ref` dari rest props sebelum spread ke komponen native**, mis.:
+
+```tsx
+export function TabButton({ children, isFocused, ref: _ref, ...props }: TabTriggerSlotProps) {
+  return (
+    <Pressable {...props} ...>
+```
+
+Ini berlaku untuk komponen tab web di `src/components/app-tabs.web.tsx` yang menggunakan `Tabs`/`TabTrigger` dari `expo-router/ui`.
 
 ## Contoh implementasi (`src/app/(tabs)/_layout.tsx`)
 
@@ -122,6 +133,8 @@ const styles = StyleSheet.create({
 - Jalankan `npx tsc --noEmit` — pastikan tidak ada error TS2307/TS2322 pada `_layout.tsx`.
 - Jalankan `npx eslint "src/app/(tabs)/_layout.tsx"` — pastikan lolos tanpa error.
 - Opsi invalid akan ditangkap oleh TypeScript karena tidak ada dalam tipe `BottomTabNavigationOptions`.
+- Jalankan `npx tsc --noEmit` — pastikan tidak ada error TS2322 pada file tab web (`src/components/app-tabs.web.tsx`) yang menggunakan `asChild` dan spread slot props ke `Pressable`.
+- Jalankan `npx eslint "src/components/app-tabs.web.tsx"` — pastikan lolos tanpa error terkait `ref` prop.
 
 ## Referensi
 
