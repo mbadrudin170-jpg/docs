@@ -36,12 +36,7 @@ const plugin = require('@typescript-eslint/eslint-plugin');
 
 module.exports = [
   {
-    ignores: [
-      'referensi_github/**',
-      'node_modules/**',
-      'android/**',
-      'ios/**',
-    ],
+    ignores: ['referensi_github/**', 'node_modules/**', 'android/**', 'ios/**'],
   },
   {
     files: ['**/*.ts', '**/*.tsx'],
@@ -63,10 +58,7 @@ module.exports = [
       '@typescript-eslint/no-unsafe-argument': 'error',
 
       /* === Type Assertition (larang 'as' untuk type safety) === */
-      '@typescript-eslint/consistent-type-assertions': [
-        'error',
-        { assertionStyle: 'never' },
-      ],
+      '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
 
       /* === Code Style === */
       eqeqeq: ['error', 'always'],
@@ -115,12 +107,7 @@ export async function getFailedPasswords(ssid: string): Promise<string[]> {
 
 ```tsx
 function isWifiNetwork(value: unknown): value is WifiNetwork {
-  return (
-    value !== null &&
-    typeof value === 'object' &&
-    'ssid' in value &&
-    'bssid' in value
-  );
+  return value !== null && typeof value === 'object' && 'ssid' in value && 'bssid' in value;
 }
 
 export async function loadCurrentNetwork() {
@@ -133,21 +120,21 @@ export async function loadCurrentNetwork() {
 
 ## Rules yang Digunakan
 
-| Kategori | Rule | Level | Keterangan |
-|----------|------|-------|------------|
-| Runtime Safety | `@typescript-eslint/no-unsafe-assignment` | error | Mencegah assign `any` ke variable/property |
-| Runtime Safety | `@typescript-eslint/no-unsafe-call` | error | Mencegah panggil fungsi bertipe `any` |
-| Runtime Safety | `@typescript-eslint/no-unsafe-member-access` | error | Mencegah akses property pada `any` |
-| Runtime Safety | `@typescript-eslint/no-unsafe-return` | error | Mencegah return `any` dari fungsi |
-| Runtime Safety | `@typescript-eslint/no-unsafe-argument` | error | Mencegah pass `any` ke argumen fungsi |
-| Type Assertition | `@typescript-eslint/consistent-type-assertions` | error | Larang `as` (assertionStyle: 'never') |
-| Code Style | `eqeqeq` | error | Wajib `===` dan `!==` |
-| Code Style | `semi` | error | Wajib titik koma |
-| Code Style | `quotes` | error | Wajib single quotes |
-| Deprecated API | `@typescript-eslint/no-deprecated` | warn | Deteksi API deprecated |
-| Unused/Console/Debugger | `no-unused-vars` | off | Matikan peringatan variabel tidak digunakan |
-| Unused/Console/Debugger | `no-console` | off | Izinkan `console.log` |
-| Unused/Console/Debugger | `no-debugger` | error | Larang `debugger` statement |
+| Kategori                | Rule                                            | Level | Keterangan                                  |
+| ----------------------- | ----------------------------------------------- | ----- | ------------------------------------------- |
+| Runtime Safety          | `@typescript-eslint/no-unsafe-assignment`       | error | Mencegah assign `any` ke variable/property  |
+| Runtime Safety          | `@typescript-eslint/no-unsafe-call`             | error | Mencegah panggil fungsi bertipe `any`       |
+| Runtime Safety          | `@typescript-eslint/no-unsafe-member-access`    | error | Mencegah akses property pada `any`          |
+| Runtime Safety          | `@typescript-eslint/no-unsafe-return`           | error | Mencegah return `any` dari fungsi           |
+| Runtime Safety          | `@typescript-eslint/no-unsafe-argument`         | error | Mencegah pass `any` ke argumen fungsi       |
+| Type Assertition        | `@typescript-eslint/consistent-type-assertions` | error | Larang `as` (assertionStyle: 'never')       |
+| Code Style              | `eqeqeq`                                        | error | Wajib `===` dan `!==`                       |
+| Code Style              | `semi`                                          | error | Wajib titik koma                            |
+| Code Style              | `quotes`                                        | error | Wajib single quotes                         |
+| Deprecated API          | `@typescript-eslint/no-deprecated`              | warn  | Deteksi API deprecated                      |
+| Unused/Console/Debugger | `no-unused-vars`                                | off   | Matikan peringatan variabel tidak digunakan |
+| Unused/Console/Debugger | `no-console`                                    | off   | Izinkan `console.log`                       |
+| Unused/Console/Debugger | `no-debugger`                                   | error | Larang `debugger` statement                 |
 
 ## Aturan Wajib
 
@@ -189,5 +176,5 @@ Pastikan tidak ada error dari file yang dikonfigurasi ESLint.
 
 - [typescript-eslint consistent-type-assertions](https://typescript-eslint.io/rules/consistent-type-assertions/)
 - [typescript-eslint no-unsafe-type-assertion](https://typescript-eslint.io/rules/no-unsafe-type-assertion/)
-- [typescript-eslint no-unsafe-* rules](https://typescript-eslint.io/rules/)
+- [typescript-eslint no-unsafe-\* rules](https://typescript-eslint.io/rules/)
 - [ESLint v10 Migration Guide](https://eslint.org/docs/latest/use/migrate-to-10.0.0)
