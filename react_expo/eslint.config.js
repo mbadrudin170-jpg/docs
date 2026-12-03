@@ -25,23 +25,31 @@ module.exports = [
       '@typescript-eslint': plugin,
     },
     rules: {
-      '@typescript-eslint/no-deprecated': 'warn',
+      /* === TypeScript Runtime Safety (mencegah bug runtime) === */
       '@typescript-eslint/no-unsafe-assignment': 'error',
       '@typescript-eslint/no-unsafe-call': 'error',
       '@typescript-eslint/no-unsafe-member-access': 'error',
       '@typescript-eslint/no-unsafe-return': 'error',
       '@typescript-eslint/no-unsafe-argument': 'error',
+
+      /* === Type Assertition (larang 'as' untuk type safety) === */
       '@typescript-eslint/consistent-type-assertions': [
         'error',
         { assertionStyle: 'never' },
       ],
 
+      /* === Code Style === */
+      eqeqeq: ['error', 'always'],
       semi: ['error', 'always'],
       quotes: ['error', 'single'],
+
+      /* === Deprecated API === */
+      '@typescript-eslint/no-deprecated': 'warn',
+
+      /* === Unused / Console / Debugger === */
       'no-unused-vars': 'off',
       'no-console': 'off',
       'no-debugger': 'error',
-      eqeqeq: ['error', 'always'],
     },
   },
 ];

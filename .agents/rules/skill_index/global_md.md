@@ -14,4 +14,5 @@ Semua skill di bawah ini wajib terdaftar dan dimuat sesuai topik pekerjaan.
 - `ripgrep` — Gunakan saat perlu mencari teks atau kode di repositori dengan ripgrep (rg), termasuk pola, filter file/tipe, konteks output, dan optimasi performa. Jika ripgrep gagal atau tidak terpasang, gunakan tool pencarian bawaan (grep / grep -r) sebagai fallback. — `.agents/skills/global/ripgrep/SKILL.md`
 - `skill-index` — Gunakan saat perlu membuat, memperbarui, atau memeriksa daftar skill wajib di .agents/rules/skill_index, termasuk pendaftaran skill baru, penyesuaikan dengan folder skill, dan sinkronisasi saat skill digunakan. — `.agents/skills/global/skill-index/SKILL.md`
 - `struktur-pohon` — Gunakan saat perlu membuat, menampilkan, atau memperbarui struktur folder (pohon) dengan link yang bisa ditekan dan komentar ringkas di samping setiap folder (mis. untuk referensi proyek). — `.agents/skills/global/struktur-pohon/SKILL.md`
+- `panduan-eslint` — Gunakan saat merubah atau membaca file eslint.config.js. — `.agents/skills/global/panduan-eslint/SKILL.md`
 - `kilo-config` — builtin — Guide for Kilo configuration

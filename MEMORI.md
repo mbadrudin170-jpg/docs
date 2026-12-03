@@ -63,6 +63,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-30] Skill baru `struktur-pohon` di `.agents/skills/struktur-pohon/SKILL.md` untuk membuat struktur folder pohon dengan link dan komentar.
 - [2026-12-01] Skill Flutter diperbarui dengan pengetahuan proyek `music-f`: `data-dummy` (contoh `MusikDummy`), `pubspec-flutter` (daftar dependensi aktual), `urutan-metode-siklus-hidup` (contoh `pemutar_musik.dart`).
 - [2026-12-01] Skill baru `pembuatan-snippet` di `.agents/skills/global/pembuatan-snippet/SKILL.md` untuk membuat/memperbarui snippet editor (.code-snippets) Dart/Flutter & TypeScript/JS/Expo.
+- [2026-12-03] Skill baru `panduan-eslint` di `.agents/skills/global/panduan-eslint/SKILL.md` untuk merubah atau membaca file eslint.config.js. Terdaftar di `.agents/rules/skill_index/global_md.md`.
 - [2026-11-27] Expo docs — https://docs.expo.dev/
 
 - [2026-11-29] Cover album diekstrak via local Expo module `modules/album-art` (MediaMetadataRetriever), cache di cacheDir/albumart dengan SHA-256; store memakai getEmbeddedArtwork, concurrency 4; komponen `src/components/artwork.tsx` fallback.
