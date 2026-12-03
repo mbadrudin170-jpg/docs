@@ -1,6 +1,6 @@
 ---
 name: panduan-eslint
-description: Gunakan saat merubah atau membaca file eslint.config.js.
+description: Gunakan saat mengonfigurasi ESLint v10 flat config, menambahkan rules @typescript-eslint/no-unsafe-*, dan menerapkan type guard sebagai pengganti type assertion `as` untuk validasi tipe data di React Native Expo.
 ---
 
 # Panduan ESLint
@@ -117,6 +117,29 @@ export async function loadCurrentNetwork() {
   setCurrentNetwork(network);
 }
 ```
+
+### Contoh: Mengganti `data: any` dari native event listener dengan type guard
+
+Saat `native.addListener` dari Expo Modules API memberikan parameter `data: any`, jangan langsung mengakses properti atau melewatkan ke callback yang mengharapkan tipe spesifik. Buat type guard untuk memvalidasi bentuk data sebelum digunakan:
+
+```ts
+function isScanNetworksEventData(
+  value: unknown
+): value is { networks: WifiNetwork[]; info: ScanResultInfo } {
+  if (value === null || typeof value !== 'object') return false;
+  if (!('networks' in value) || !('info' in value)) return false;
+  return isWifiNetworkArray(value.networks) && isScanResultInfo(value.info);
+}
+
+// Dalam listener:
+native.addListener('onNetworksFound', (data: unknown) => {
+  if (isScanNetworksEventData(data)) {
+    onNetworks(data.networks, data.info);
+  }
+});
+```
+
+Ini diterapkan di `src/lib/wifi-scanner.native.ts:152–157` untuk memperbaiki 3 error `@typescript-eslint/no-unsafe-argument` dan 3 error `@typescript-eslint/no-unsafe-member-access` tanpa menggunakan `as` cast atau komentar `eslint-disable`.
 
 ## Rules yang Digunakan
 
