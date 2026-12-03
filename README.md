@@ -97,6 +97,7 @@ Lokasi sumber: skills/react_expo/
 | Skill                  | Kegunaan                                                   |
 | ---------------------- | ---------------------------------------------------------- |
 | musik-artwork          | Ekstraksi dan pengelolaan artwork musik pada Android/Expo. |
+| penanganan-data-null-expo | Panduan menangani null, undefined, data kosong, dan respons tidak valid pada aplikasi React Native Expo. |
 | setup-tabs-expo-router | Konfigurasi navigasi tab dengan Expo Router.               |
 | setup-tema-expo        | Pengaturan tema dan sinkronisasi tampilan sistem.          |
 
