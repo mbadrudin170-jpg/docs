@@ -9,17 +9,17 @@ description: Gunakan saat membuat, memperbarui, meninjau, atau mengoptimalkan co
 
 Menstandarkan pembuatan dan pemeliharaan command Kilo Code agar setiap command memiliki tujuan yang jelas, instruksi operasional, cakupan yang tepat, batas tindakan yang aman, dan hasil yang dapat diverifikasi.
 
-Command Kilo Code adalah file Markdown yang berisi instruksi untuk menjalankan pekerjaan berulang ketika pengguna memanggilnya melalui slash command, misalnya `/nama-command`. Pada dokumentasi Kilo, fitur ini juga disebut *workflow*.
+Command Kilo Code adalah file Markdown yang berisi instruksi untuk menjalankan pekerjaan berulang ketika pengguna memanggilnya melalui slash command, misalnya `/nama-command`. Pada dokumentasi Kilo, fitur ini juga disebut _workflow_.
 
 ## Bedakan Command, Skill, dan Rules
 
 Pilih mekanisme berdasarkan cara instruksi harus dijalankan:
 
-| Mekanisme | Fungsi | Kapan digunakan |
-| --- | --- | --- |
-| **Command** | Alur kerja yang dijalankan secara eksplisit melalui slash command. | Pekerjaan berulang yang perlu dimulai pengguna, misalnya memeriksa perubahan atau membuat laporan. |
-| **Skill** | Pengetahuan dan prosedur yang dipilih agent berdasarkan kecocokan topik dan deskripsi skill. | Keahlian atau panduan yang perlu diterapkan ketika tugas terkait muncul. |
-| **Rules** | Ketentuan yang berlaku secara terus-menerus pada cakupannya. | Batasan, konvensi, dan kewajiban yang harus dipatuhi setiap kali konteks terkait aktif. |
+| Mekanisme   | Fungsi                                                                                       | Kapan digunakan                                                                                    |
+| ----------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Command** | Alur kerja yang dijalankan secara eksplisit melalui slash command.                           | Pekerjaan berulang yang perlu dimulai pengguna, misalnya memeriksa perubahan atau membuat laporan. |
+| **Skill**   | Pengetahuan dan prosedur yang dipilih agent berdasarkan kecocokan topik dan deskripsi skill. | Keahlian atau panduan yang perlu diterapkan ketika tugas terkait muncul.                           |
+| **Rules**   | Ketentuan yang berlaku secara terus-menerus pada cakupannya.                                 | Batasan, konvensi, dan kewajiban yang harus dipatuhi setiap kali konteks terkait aktif.            |
 
 Jangan membuat command jika kebutuhan sebenarnya hanya berupa pengetahuan yang lebih tepat disimpan sebagai skill atau kewajiban yang seharusnya menjadi rules. Jangan pula membuat command untuk setiap permintaan satu kali yang tidak memiliki manfaat penggunaan ulang.
 
@@ -27,10 +27,10 @@ Jangan membuat command jika kebutuhan sebenarnya hanya berupa pengetahuan yang l
 
 Dokumentasi Kilo saat ini menjelaskan dua lokasi utama:
 
-| Cakupan | Lokasi |
-| --- | --- |
-| Global, tersedia lintas proyek | `~/.config/kilo/commands/` |
-| Khusus proyek | `<root-proyek>/.kilo/commands/` |
+| Cakupan                        | Lokasi                          |
+| ------------------------------ | ------------------------------- |
+| Global, tersedia lintas proyek | `~/.config/kilo/commands/`      |
+| Khusus proyek                  | `<root-proyek>/.kilo/commands/` |
 
 Untuk repository docs ini, command proyek disimpan di `.kilo/commands/`.
 
@@ -57,12 +57,12 @@ agent: code
 
 Dokumentasi resmi Kilo saat ini mencantumkan field berikut:
 
-| Field | Fungsi |
-| --- | --- |
-| `description` | Deskripsi yang ditampilkan pada pemilih command. |
-| `agent` | Agent yang menjalankan command. Gunakan hanya nama agent yang benar-benar tersedia. |
-| `model` | Penggantian model khusus untuk command. Gunakan hanya ID model yang valid pada konfigurasi aktif. |
-| `subtask` | Jika bernilai `true`, command dijalankan sebagai sesi sub-agent. |
+| Field         | Fungsi                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------- |
+| `description` | Deskripsi yang ditampilkan pada pemilih command.                                                  |
+| `agent`       | Agent yang menjalankan command. Gunakan hanya nama agent yang benar-benar tersedia.               |
+| `model`       | Penggantian model khusus untuk command. Gunakan hanya ID model yang valid pada konfigurasi aktif. |
+| `subtask`     | Jika bernilai `true`, command dijalankan sebagai sesi sub-agent.                                  |
 
 Aturan metadata:
 
@@ -159,27 +159,35 @@ agent: code
 # Judul Command
 
 ## Tujuan
+
 Hasil utama yang harus dicapai.
 
 ## Cakupan
+
 Repository, file, komponen, atau jenis pekerjaan yang ditangani.
 
 ## Prasyarat
+
 Konteks dan kondisi yang perlu diperiksa.
 
 ## Langkah Kerja
+
 Urutan tindakan yang harus dilakukan agent.
 
 ## Batas Tindakan
+
 Perubahan yang diizinkan, dilarang, atau memerlukan persetujuan.
 
 ## Penanganan Kegagalan
+
 Tindakan ketika informasi atau tool tidak tersedia.
 
 ## Verifikasi
+
 Bukti untuk memastikan hasil benar.
 
 ## Laporan
+
 Informasi yang harus disampaikan kepada pengguna.
 ```
 
