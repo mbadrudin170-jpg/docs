@@ -28,10 +28,12 @@
     "ask": {
       "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
       "variant": "thinking",
+      "prompt": "{file:./prompts/ask-prompt.md}",
     },
     "code": {
       "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
       "variant": "thinking",
+      "prompt": "{file:./prompts/code-prompt.md}",
     },
     "debug": {
       "disable": true,
