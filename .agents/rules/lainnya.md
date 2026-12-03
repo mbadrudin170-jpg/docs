@@ -245,3 +245,42 @@ Sebelum menyelesaikan pekerjaan pada repository, pastikan:
 - [ ] Pengetahuan berguna sudah diringkas dengan path sumber.
 - [ ] File yang belum diperiksa dan keterbatasannya sudah dilaporkan.
 - [ ] Tidak ada file referensi yang diubah tanpa izin pengguna.
+
+
+## Aturan Referensi File dan Nomor Baris
+
+Setiap kali memberikan informasi mengenai source code, analisis bug, hasil pemeriksaan, atau rekomendasi perubahan, AI WAJIB menyertakan lokasi file beserta nomor baris yang tepat.
+
+### Format referensi
+
+Gunakan format:
+
+`path/relatif/file.ext:nomor_baris`
+
+Contoh:
+- `src/app/index.tsx:119`
+- `src/lib/wifi-scanner.native.ts:232`
+- `modules/wifi-scanner/android/src/main/java/com/scanwifi/wifiscanner/WifiScannerModule.kt:495`
+
+### Ketentuan
+
+1. Selalu sertakan path dan nomor baris, bukan hanya nama file.
+2. Gunakan format inline code agar referensi file dapat dikenali sebagai tautan oleh Kilo Code.
+3. Setiap potongan kode yang diambil dari repository wajib disertai lokasi sumbernya.
+4. Setiap temuan bug wajib memiliki referensi lokasi yang spesifik.
+5. Jika satu masalah melibatkan beberapa file, berikan referensi setiap file secara terpisah.
+6. Gunakan nomor baris yang sesuai dengan isi file terbaru yang benar-benar sudah dibaca.
+7. Jangan mengarang nomor baris atau menggunakan nomor baris dari versi kode sebelumnya.
+8. Jika nomor baris belum diketahui, baca ulang file untuk mendapatkan nomor yang tepat.
+9. Untuk kode usulan yang belum ada di repository, nyatakan secara eksplisit bahwa kode tersebut adalah usulan implementasi, bukan kode yang sudah ada.
+10. Gunakan path relatif terhadap root repository aktif. Jika workspace memiliki beberapa repository dan path relatif berpotensi ambigu, gunakan path absolut yang benar.
+
+### Format laporan
+
+Setiap temuan harus memiliki:
+- Lokasi: `path/file.ext:baris`
+- Masalah atau fungsi kode.
+- Penjelasan singkat.
+- Potongan kode jika diperlukan.
+
+Prioritaskan referensi yang dapat langsung diklik agar pengguna tidak perlu mencari file dan baris secara manual.
