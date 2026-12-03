@@ -5,7 +5,13 @@ const plugin = require('@typescript-eslint/eslint-plugin');
 
 module.exports = [
   {
-    ignores: ['referensi_github/**', 'node_modules/**', 'android/**', 'ios/**', 'docs/react_expo/eslint.config.js.disabled'],
+    ignores: [
+      'referensi_github/**',
+      'node_modules/**',
+      'android/**',
+      'ios/**',
+      'docs/react_expo/eslint.config.js.disabled',
+    ],
   },
   {
     files: ['**/*.ts', '**/*.tsx'],
