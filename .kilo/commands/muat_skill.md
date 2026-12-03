@@ -1,3 +1,8 @@
+---
+description: Muat seluruh skill yang relevan dengan pekerjaan atau topik yang sedang dibahas
+agent: code
+---
+
 # Muat Skill yang Relevan
 
 ## Tujuan

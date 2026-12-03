@@ -1,3 +1,8 @@
+---
+description: Tambahkan pengetahuan baru ke skill yang sudah tersedia dan sinkronkan indeks
+agent: code
+---
+
 # Tambah Pengetahuan ke Skill
 
 ## Tujuan

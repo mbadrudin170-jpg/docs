@@ -1,3 +1,8 @@
+---
+description: Cari dan verifikasi repository GitHub serupa sebagai referensi proyek
+agent: code
+---
+
 # Cari Referensi Repository GitHub Serupa
 
 ## Tujuan

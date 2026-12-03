@@ -1,3 +1,8 @@
+---
+description: Tambah instrumentasi log secara menyeluruh untuk debugging
+agent: code
+---
+
 # Tambah Log untuk Debugging Intensif
 
 ## Tujuan

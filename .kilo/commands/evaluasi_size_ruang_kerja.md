@@ -1,5 +1,6 @@
 ---
 description: Audit kapasitas disk Linux, temukan file dan direktori terbesar, klasifikasikan berdasarkan tingkat keamanan penghapusan, dan tampilkan rekomendasi tanpa menghapus file.
+agent: code
 ---
 
 # MODE: AUDIT KAPASITAS DAN KEAMANAN PENYIMPANAN

@@ -1,3 +1,8 @@
+---
+description: Tambahkan pengetahuan baru yang terverifikasi ke skill yang tepat
+agent: code
+---
+
 # Tambah Pengetahuan ke Skill
 
 ## Tujuan
