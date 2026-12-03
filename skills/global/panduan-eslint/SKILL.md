@@ -178,3 +178,4 @@ Pastikan tidak ada error dari file yang dikonfigurasi ESLint.
 - [typescript-eslint no-unsafe-type-assertion](https://typescript-eslint.io/rules/no-unsafe-type-assertion/)
 - [typescript-eslint no-unsafe-\* rules](https://typescript-eslint.io/rules/)
 - [ESLint v10 Migration Guide](https://eslint.org/docs/latest/use/migrate-to-10.0.0)
+
