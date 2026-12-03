@@ -54,10 +54,15 @@ Ini berlaku untuk komponen tab web di `src/components/app-tabs.web.tsx` yang men
 
 12. Saat menggunakan ikon dari `@expo/vector-icons` (mis. `Ionicons`) di `tabBarIcon`, prop `color` dari callback bisa bernilai `null` (TypeScript error TS2322), dan `colors.text` dari theme bisa bertipe `string | number` sementara ikon hanya menerima `string`. Gunakan `String(color ?? colors.text)` untuk mengonversi ke string tanpa type assertion `as string`, yang dilarang oleh ESLint rule `@typescript-eslint/consistent-type-assertions`.
 
+13. **Posisi `<Toaster>` dari `sonner-native` di `_layout.tsx`** — `Toaster` harus ditempatkan sebagai anak terakhir di dalam `GestureHandlerRootView` (setelah `AppTabs`) agar toast tidak tertutupi oleh komponen lain di Android. `sonner-native` menggunakan `elevation: 9999` pada `Positioner`, tetapi urutan rendering masih mempengaruhi z-order di Android: komponen yang dirender lebih akhir akan berada di atas. Jika `Toaster` dirender sebelum `AppTabs`, toast akan tertutupi oleh tab bar.
+
 ```tsx
-tabBarIcon: ({ focused, color, size }) => (
-  <Ionicons name="home" size={size} color={String(color ?? colors.text)} />
-),
+<GestureHandlerRootView style={{ flex: 1 }}>
+  <StatusBar barStyle="dark-content" />
+  <AnimatedSplashOverlay />
+  <AppTabs />
+  <Toaster position="top-center" richColors />
+</GestureHandlerRootView>
 ```
 
 ## Contoh implementasi (`src/app/(tabs)/_layout.tsx`)
