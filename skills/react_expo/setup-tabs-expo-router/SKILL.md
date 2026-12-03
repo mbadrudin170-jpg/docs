@@ -52,6 +52,14 @@ export function TabButton({ children, isFocused, ref: _ref, ...props }: TabTrigg
 
 Ini berlaku untuk komponen tab web di `src/components/app-tabs.web.tsx` yang menggunakan `Tabs`/`TabTrigger` dari `expo-router/ui`.
 
+12. Saat menggunakan ikon dari `@expo/vector-icons` (mis. `Ionicons`) di `tabBarIcon`, prop `color` dari callback bisa bernilai `null` (TypeScript error TS2322), dan `colors.text` dari theme bisa bertipe `string | number` sementara ikon hanya menerima `string`. Gunakan `String(color ?? colors.text)` untuk mengonversi ke string tanpa type assertion `as string`, yang dilarang oleh ESLint rule `@typescript-eslint/consistent-type-assertions`.
+
+```tsx
+tabBarIcon: ({ focused, color, size }) => (
+  <Ionicons name="home" size={size} color={String(color ?? colors.text)} />
+),
+```
+
 ## Contoh implementasi (`src/app/(tabs)/_layout.tsx`)
 
 ```tsx
