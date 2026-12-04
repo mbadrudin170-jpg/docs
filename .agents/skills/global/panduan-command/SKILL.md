@@ -1,5 +1,5 @@
 ---
-name: panduan-pembuatan-command
+name: panduan-command
 description: Gunakan saat membuat, memperbarui, meninjau, atau mengoptimalkan command Kilo Code berbentuk file Markdown yang dijalankan melalui slash command, termasuk penentuan cakupan, frontmatter, alur, permission, dan verifikasi.
 ---
 
