@@ -95,12 +95,8 @@ while [ $i -lt "${#POSITIONAL[@]}" ]; do
 
   if [ -e "$linkpath" ] || [ -L "$linkpath" ]; then
     if [ -L "$linkpath" ]; then
-      if [ "$FORCE" = true ] || [ "$BACKUP" = true ]; then
-        rm -f -- "$linkpath" || { echo "Gagal hapus: $linkpath" >&2; continue; }
-      else
-        echo "Lewati (symlink sudah ada): $linkpath" >&2
-        continue
-      fi
+      # Symlink yang sudah ada dibuat ulang agar selalu mengarah ke target terbaru.
+      rm -f -- "$linkpath" || { echo "Gagal hapus: $linkpath" >&2; continue; }
     else
       if [ "$BACKUP" = true ]; then
         mv -- "$linkpath" "$linkpath.bak" && echo "Backup: $linkpath -> $linkpath.bak" || { echo "Gagal backup: $linkpath" >&2; continue; }
