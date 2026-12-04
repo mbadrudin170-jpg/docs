@@ -1,6 +1,6 @@
 ---
 name: panduan-eslint
-description: Gunakan saat mengonfigurasi atau memperbaiki ESLint v10 flat config pada proyek TypeScript/React Native Expo, termasuk diagnostic @typescript-eslint/no-unsafe-*, @typescript-eslint/no-unnecessary-condition, validasi type guard, dan pemeriksaan tipe.
+description: Gunakan saat mengonfigurasi atau memperbaiki ESLint v10 flat config pada proyek TypeScript/React Native Expo, termasuk diagnostic @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-*, @typescript-eslint/no-unnecessary-condition, validasi type guard, dan pemeriksaan tipe.
 ---
 
 # Panduan ESLint
@@ -9,6 +9,7 @@ description: Gunakan saat mengonfigurasi atau memperbaiki ESLint v10 flat config
 
 Menstandarkan konfigurasi ESLint v10 flat config (`eslint.config.js`) untuk proyek React Native Expo dengan TypeScript, yang mencakup:
 
+- Larangan penggunaan tipe eksplisit `any` melalui `@typescript-eslint/no-explicit-any`, dengan pemilihan alternatif tipe yang sesuai
 - Rules `@typescript-eslint/no-unsafe-*` untuk mencegah bug runtime (`any` bocor)
 - Penanganan `@typescript-eslint/no-unnecessary-condition` berdasarkan tipe aktual, termasuk pembedaan kondisi redundan dan false positive
 - Larangan type assertion `as` melalui `@typescript-eslint/consistent-type-assertions` dengan `assertionStyle: 'never'`
@@ -23,6 +24,7 @@ Menstandarkan konfigurasi ESLint v10 flat config (`eslint.config.js`) untuk proy
 ## Pemicu penggunaan
 
 - Pengguna ingin mengonfigurasi ESLint v10 flat config untuk proyek React Native Expo.
+- Pengguna mendapatkan diagnostic `@typescript-eslint/no-explicit-any` dan membutuhkan penggantian `any` dengan tipe yang aman dan sesuai kontrak data.
 - Pengguna mendapatkan diagnostic `@typescript-eslint/no-unnecessary-condition` dan membutuhkan diagnosis serta perbaikan yang sesuai dengan tipe TypeScript.
 - Pengguna ingin menambahkan atau memperbaiki rules `@typescript-eslint/no-unsafe-*` untuk mencegah bug runtime.
 - Pengguna ingin melarang type assertion `as` dan menggunakan type guard sebagai penggantinya.
@@ -145,6 +147,7 @@ Ini diterapkan di `src/lib/wifi-scanner.native.ts:152–157` untuk memperbaiki 3
 
 | Kategori                | Rule                                            | Level | Keterangan                                  |
 | ----------------------- | ----------------------------------------------- | ----- | ------------------------------------------- |
+| Type Safety              | `@typescript-eslint/no-explicit-any`             | error | Melarang anotasi tipe eksplisit `any`; gunakan tipe spesifik atau `unknown` sesuai kebutuhan |
 | Runtime Safety          | `@typescript-eslint/no-unsafe-assignment`       | error | Mencegah assign `any` ke variable/property  |
 | Runtime Safety          | `@typescript-eslint/no-unsafe-call`             | error | Mencegah panggil fungsi bertipe `any`       |
 | Runtime Safety          | `@typescript-eslint/no-unsafe-member-access`    | error | Mencegah akses property pada `any`          |
@@ -159,6 +162,221 @@ Ini diterapkan di `src/lib/wifi-scanner.native.ts:152–157` untuk memperbaiki 3
 | Unused/Console/Debugger | `no-unused-vars`                                | off   | Matikan peringatan variabel tidak digunakan |
 | Unused/Console/Debugger | `no-console`                                    | off   | Izinkan `console.log`                       |
 | Unused/Console/Debugger | `no-debugger`                                   | error | Larang `debugger` statement                 |
+
+## Penanganan `@typescript-eslint/no-explicit-any`
+
+### Makna diagnostic
+
+Rule ini melarang penggunaan kata kunci tipe `any` secara eksplisit pada anotasi TypeScript. Contohnya termasuk:
+
+- Deklarasi variabel atau properti: `const result: any`.
+- Parameter fungsi: `function parse(value: any)`.
+- Return type: `function load(): any`.
+- Array atau koleksi: `any[]`, `Array<any>`, dan tipe bersarang yang mengandung `any`.
+- Signature callback atau constructor yang memakai `any` pada parameter.
+
+`any` merupakan jalan pintas yang menonaktifkan banyak pemeriksaan tipe. Rule ini berbeda dari `noImplicitAny`: `noImplicitAny` menangani `any` yang tersirat, sedangkan `no-explicit-any` menangani anotasi `any` yang ditulis secara langsung.
+
+### Urutan diagnosis wajib
+
+1. Baca baris diagnostic dan identifikasi setiap posisi `any` yang dilaporkan.
+2. Telusuri asal nilai dan cara nilai tersebut digunakan: API, JSON, native module, event listener, storage, database, callback, atau fungsi internal.
+3. Tentukan apakah bentuk data sudah diketahui. Jangan mengganti `any` secara membabi buta tanpa memahami operasi yang dilakukan terhadap nilai itu.
+4. Pilih pengganti berdasarkan kontrak:
+   - Bentuk data diketahui: buat atau gunakan `type` atau `interface` yang tepat.
+   - Bentuk data belum diketahui dan harus divalidasi: gunakan `unknown`, kemudian lakukan narrowing/type guard.
+   - Hubungan tipe perlu dipertahankan antara input dan output: gunakan generic dengan batasan yang sesuai.
+   - Objek menerima key dinamis: gunakan index signature atau `Record< string, T >` dengan tipe nilai yang benar-benar sesuai.
+   - Callback/fungsi sudah memiliki kontrak: tulis signature fungsi yang spesifik, bukan `Function` atau `any`.
+5. Telusuri diagnostic lanjutan setelah penggantian. Error baru pada akses properti, pemanggilan fungsi, assignment, atau return sering menunjukkan bagian yang sebelumnya tersembunyi oleh `any`.
+6. Validasi nilai eksternal saat runtime sebelum menganggapnya sebagai tipe domain.
+7. Jalankan ESLint dan TypeScript checker pada cakupan yang relevan. Jangan menyatakan perbaikan selesai hanya karena diagnostic `no-explicit-any` hilang.
+
+### Memilih pengganti `any`
+
+| Kondisi | Pilihan | Alasan |
+|---|---|---|
+| Struktur objek sudah diketahui | `interface User { id: string; name: string }` atau `type User = ...` | Kontrak tipe menjelaskan properti dan operasi yang diperbolehkan. |
+| Bentuk nilai belum diketahui | `unknown` | Nilai harus diperiksa sebelum properti atau operasi tertentu digunakan. |
+| Kumpulan nilai yang belum diketahui | `unknown[]` atau `Array<unknown>` | Setiap elemen harus divalidasi sebelum digunakan sebagai tipe domain. |
+| Salah satu dari beberapa bentuk data | Union type, misalnya `string \| number \| null` | Semua variasi data yang sah dinyatakan secara eksplisit. |
+| Objek memiliki key dinamis dan nilai bertipe seragam | `Record<string, string>`, `Record<string, unknown>`, atau index signature yang tepat | Key dinamis tidak berarti nilai harus `any`. Pilih tipe nilai sesuai kontrak. |
+| Fungsi generik mempertahankan tipe input | `function identity<T>(value: T): T` | Relasi input-output dipertahankan tanpa melepas pemeriksaan tipe. |
+| Fungsi menerima callback tertentu | Signature seperti `(event: ScanEvent) => void` | Parameter dan hasil callback memiliki kontrak yang jelas. |
+| Tipe generik hanya perlu merepresentasikan sebuah fungsi | Pertimbangkan `type AnyFunction = (...args: never[]) => unknown` sebagai batasan generik | Mengikuti pola dokumentasi resmi tanpa memakai `any`; sesuaikan dengan operasi yang benar-benar dilakukan. |
+
+Jangan menganggap `unknown` selalu menjadi pengganti langsung yang selesai dengan satu perubahan. `unknown` sengaja mewajibkan pemeriksaan sebelum digunakan. Itu bukan hambatan yang harus diakali, melainkan titik tempat validasi tipe perlu ditambahkan.
+
+### Contoh perbaikan
+
+#### 1. Data belum diketahui: gunakan `unknown` dan type guard
+
+Sebelum:
+
+```ts
+function logValue(value: any): void {
+  console.log(value.name);
+}
+```
+
+Sesudah, bila nilai memang dapat berasal dari sumber eksternal yang bentuknya belum dipercaya:
+
+```ts
+function isNamedValue(value: unknown): value is { name: string } {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'name' in value &&
+    typeof value.name === 'string'
+  );
+}
+
+function logValue(value: unknown): void {
+  if (!isNamedValue(value)) {
+    return;
+  }
+
+  console.log(value.name);
+}
+```
+
+#### 2. Bentuk data sudah diketahui: gunakan tipe domain
+
+Sebelum:
+
+```ts
+function displayUser(user: any): string {
+  return user.name;
+}
+```
+
+Sesudah:
+
+```ts
+interface User {
+  id: string;
+  name: string;
+}
+
+function displayUser(user: User): string {
+  return user.name;
+}
+```
+
+Gunakan pendekatan ini hanya jika pemanggil fungsi memang menjamin nilai sesuai kontrak `User`. Untuk data dari jaringan atau penyimpanan, validasi terlebih dahulu sebelum memasukkannya ke tipe domain.
+
+#### 3. Array dengan elemen belum diketahui
+
+Sebelum:
+
+```ts
+function getNames(values: any[]): string[] {
+  return values.map((value) => value.name);
+}
+```
+
+Sesudah, jika elemen harus divalidasi:
+
+```ts
+function getNames(values: unknown[]): string[] {
+  return values.flatMap((value) => {
+    if (
+      typeof value === 'object' &&
+      value !== null &&
+      'name' in value &&
+      typeof value.name === 'string'
+    ) {
+      return [value.name];
+    }
+
+    return [];
+  });
+}
+```
+
+Jika struktur elemen sudah diketahui dari kontrak yang tepercaya, gunakan `User[]` daripada `unknown[]`.
+
+#### 4. Pertahankan relasi tipe dengan generic
+
+Sebelum:
+
+```ts
+function identity(value: any): any {
+  return value;
+}
+```
+
+Sesudah:
+
+```ts
+function identity<T>(value: T): T {
+  return value;
+}
+```
+
+Jangan menggunakan generic tanpa kebutuhan. Gunakan generic saat tipe hasil memang bergantung pada tipe argumen.
+
+#### 5. Nilai dari API atau native module
+
+Jika deklarasi API mengembalikan `any`, terima nilai di batas integrasi sebagai `unknown`, lalu validasi bentuknya sebelum diteruskan ke logika aplikasi.
+
+```ts
+const rawEvent: unknown = nativeResult;
+
+if (isScanNetworksEventData(rawEvent)) {
+  onNetworks(rawEvent.networks, rawEvent.info);
+}
+```
+
+Contoh ini hanya berlaku bila `nativeResult` memang merupakan nilai yang belum divalidasi. Jika API atau package menyediakan generic, interface, atau tipe hasil resmi, utamakan tipe resmi tersebut setelah memeriksa deklarasi versi yang dipakai.
+
+### Penanganan array argumen rest dan tipe fungsi
+
+Rule ini juga melaporkan `any[]` pada parameter rest secara bawaan karena opsi `ignoreRestArgs` bernilai `false`.
+
+- Jangan mengaktifkan `ignoreRestArgs: true` hanya untuk menghilangkan diagnostic.
+- Jika fungsi menerima parameter dengan struktur yang sudah diketahui, tulis parameter secara eksplisit atau gunakan tuple/generic yang mewakili kontrak pemanggilan.
+- Jika fungsi meneruskan argumen dari fungsi lain, pertimbangkan `Parameters<T>` agar tipe argumen tetap mengikuti fungsi sumber.
+- Jangan mengganti semua `any[]` dengan `unknown[]` tanpa memeriksa apakah fungsi perlu memanggil atau meneruskan argumen tersebut. `unknown` tidak dapat diperlakukan sebagai tipe tertentu sebelum divalidasi.
+
+### Opsi konfigurasi rule
+
+| Opsi | Nilai bawaan | Panduan |
+|---|---|---|
+| `fixToUnknown` | `false` | Jika `true`, ESLint menyediakan perbaikan otomatis untuk mengganti anotasi `any` menjadi `unknown`. Penggantian ini lebih aman, tetapi dapat memunculkan error tipe lanjutan karena kode belum melakukan narrowing. Jangan mengaktifkan atau menjalankan perbaikan massal tanpa memeriksa dampaknya. |
+| `ignoreRestArgs` | `false` | Jika `true`, penggunaan `any` pada array parameter rest diabaikan. Pertahankan nilai bawaan kecuali ada alasan desain yang kuat dan persetujuan pengguna. |
+
+Konfigurasi rule sederhana pada flat config:
+
+```js
+{
+  rules: {
+    '@typescript-eslint/no-explicit-any': 'error',
+  },
+}
+```
+
+Jangan menambahkan rule ini secara terpisah jika preset yang digunakan sudah mengaktifkannya. Periksa konfigurasi efektif dan versi plugin terlebih dahulu.
+
+### Hubungan dengan rule lain
+
+- `no-unsafe-assignment`: mendeteksi nilai `any` yang mengalir ke variabel atau properti bertipe lain.
+- `no-unsafe-member-access`: mendeteksi akses properti pada nilai `any`.
+- `no-unsafe-call`: mendeteksi pemanggilan nilai bertipe `any`.
+- `no-unsafe-argument`: mendeteksi argumen `any` yang diteruskan ke parameter bertipe lebih aman.
+- `no-unsafe-return`: mendeteksi nilai `any` yang dikembalikan dari fungsi.
+
+Satu anotasi `any` dapat menjadi sumber beberapa diagnostic `no-unsafe-*`. Perbaiki sumber `any` jika memungkinkan, lalu evaluasi semua diagnostic turunannya. Jangan memperbaiki satu per satu dengan suppression.
+
+### Batasan dan larangan
+
+- Jangan mengganti semua `any` dengan `unknown` secara otomatis tanpa menelusuri operasi yang dilakukan.
+- Jangan mengganti `any` dengan `object`, `{}`, atau `Function` hanya untuk membungkam linter; tipe tersebut tidak otomatis mewakili kontrak yang benar.
+- Jangan memperkenalkan tipe domain yang tidak sesuai dengan data runtime.
+- Jangan menggunakan type assertion `as` untuk memaksa `unknown` menjadi tipe tertentu tanpa validasi; skill ini juga melarang type assertion melalui `consistent-type-assertions`.
+- Jangan menggunakan `eslint-disable`, `@ts-ignore`, atau suppression untuk menghindari diagnostic. Jika ada batasan eksternal yang benar-benar tidak dapat dimodelkan, jelaskan bukti, dampak, dan pilihan yang tersedia; minta persetujuan eksplisit sebelum pengecualian sesuai aturan global.
+- Jangan mengaktifkan `fixToUnknown`, `ignoreRestArgs`, atau menurunkan level rule hanya demi membuat lint lolos.
+- Jangan mengklaim tipe data sudah valid hanya karena TypeScript berhasil dikompilasi; validasi runtime tetap diperlukan pada batas data tidak tepercaya.
 
 ## Penanganan `@typescript-eslint/no-unnecessary-condition`
 
@@ -350,6 +568,7 @@ Pastikan tidak ada error dari file yang dikonfigurasi ESLint.
 
 ## Referensi
 
+- [typescript-eslint no-explicit-any](https://typescript-eslint.io/rules/no-explicit-any/)
 - [typescript-eslint consistent-type-assertions](https://typescript-eslint.io/rules/consistent-type-assertions/)
 - [typescript-eslint no-unsafe-type-assertion](https://typescript-eslint.io/rules/no-unsafe-type-assertion/)
 - [typescript-eslint no-unsafe-\* rules](https://typescript-eslint.io/rules/)
