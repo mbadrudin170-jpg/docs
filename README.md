@@ -74,6 +74,7 @@ Lokasi sumber: skills/global/
 | memori                     | Pengelolaan memori proyek.                                                                                                    |
 | panduan-pembuatan-aturan   | Panduan menyusun aturan AI agent yang jelas, dapat diuji, konsisten, aman, dan sesuai cakupan global, teknologi, atau proyek. |
 | panduan-pembuatan-skill    | Standar pembuatan dan pemeliharaan skill.                                                                                     |
+| panduan-pembuatan-command | Panduan membuat, memperbaiki, meninjau, dan menguji command Kilo Code beserta YAML frontmatter, argumen, serta keamanannya.   |
 | pembuatan-snippet          | Pembuatan dan pemeliharaan snippet editor.                                                                                    |
 | pencari-paket              | Pencarian dan analisis paket/dependensi.                                                                                      |
 | pengelolaan-dependensi     | Pengelolaan dependency lintas ekosistem, termasuk pubspec Flutter dan package.json Expo.                                      |
