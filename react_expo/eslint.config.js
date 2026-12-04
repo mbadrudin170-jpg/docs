@@ -2,6 +2,7 @@
 
 const parser = require('@typescript-eslint/parser');
 const plugin = require('@typescript-eslint/eslint-plugin');
+const importPlugin = require('eslint-plugin-import');
 
 module.exports = [
   {
@@ -24,6 +25,7 @@ module.exports = [
     },
     plugins: {
       '@typescript-eslint': plugin,
+      import: importPlugin,
     },
     rules: {
       /* === TypeScript Runtime Safety (mencegah bug runtime) === */
@@ -40,6 +42,19 @@ module.exports = [
       eqeqeq: ['error', 'always'],
       semi: ['error', 'always'],
       quotes: ['error', 'single'],
+
+      /* === Import ordering === */
+      'import/order': [
+        'error',
+        {
+          groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
+          'newlines-between': 'always',
+          alphabetize: { order: 'asc', caseInsensitive: true },
+        },
+      ],
+      'import/first': 'error',
+      'import/no-duplicates': 'error',
+      'import/newline-after-import': 'warn',
 
       /* === Deprecated API === */
       '@typescript-eslint/no-deprecated': 'warn',
