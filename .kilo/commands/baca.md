@@ -1,5 +1,5 @@
 ---
-description: Baca ulang file proyek yang berkaitan langsung dengan tugas dari kondisi workspace terbaru dan verifikasi seluruh cakupan bacaan.
+description: Baca ulang target dari permintaan, konteks tugas, atau editor aktif beserta dependensi terkait dan verifikasi cakupan bacaan.
 agent: ask
 ---
 
@@ -25,6 +25,32 @@ Command ini hanya membaca dan menganalisis. Jangan mengubah file, konfigurasi, d
 8. Jangan membaca seluruh repository tanpa alasan. Fokus pada file yang memiliki hubungan nyata dengan tujuan tugas, tetapi jangan mempersempit cakupan hanya demi menghemat pembacaan.
 
 ## Prosedur Wajib
+
+### 0. Tentukan target secara otomatis — jangan meminta path yang sudah diketahui
+
+Sebelum memulai pembacaan, tentukan file atau fitur yang menjadi titik awal. **Pengguna tidak wajib mengulang path setiap kali memanggil `/baca`.** Ketiadaan argumen atau path eksplisit bukan alasan untuk langsung meminta klarifikasi.
+
+Gunakan urutan prioritas berikut:
+
+1. **Target eksplisit:** gunakan path, nama file, simbol, atau fitur yang disebut pada argumen command maupun pesan pengguna saat ini.
+2. **File editor aktif:** jika target eksplisit tidak ada, gunakan file yang sedang aktif/fokus di editor atau path file aktif yang tersedia dari konteks sesi Kilo. Ini adalah default utama ketika pengguna hanya memanggil `/baca`.
+3. **Konteks tugas yang sedang berlangsung:** jika informasi editor aktif tidak tersedia, gunakan file, fitur, layar, error, atau alur yang sedang dibahas pada rangkaian permintaan terbaru yang masih berkaitan.
+4. **Bukti workspace:** jika target masih belum berupa path, gunakan pesan error, path pada log, simbol, perubahan working tree, dan pencarian source code untuk menemukan titik awal yang paling kuat didukung bukti.
+5. **Klarifikasi:** tanyakan satu hal saja hanya jika seluruh sumber di atas tidak menghasilkan target yang dapat ditentukan atau terdapat beberapa target yang sama kuat dan tidak dapat diprioritaskan.
+
+Aturan default yang wajib dipatuhi:
+
+- Jika Kilo sudah mengetahui path file editor aktif, langsung baca file tersebut sebagai **target awal**, meskipun pengguna tidak menyebut path di pesan pemanggilan `/baca`.
+- Contoh: ketika konteks editor menunjukkan `src/app/index.tsx` dan pengguna menjalankan `/baca` tanpa argumen, mulai pembacaan dari `src/app/index.tsx`. Lanjutkan dengan penelusuran import, pemanggil, dependensi, dan alur terkait.
+- Jika pengguna menyebut fitur tetapi tidak menyebut file, jangan meminta path. Gunakan file aktif sebagai titik awal bila relevan, lalu cari implementasi fitur tersebut di workspace.
+- Jika file aktif ternyata tidak berhubungan dengan fitur yang sedang dibahas, jangan memaksakan file itu sebagai satu-satunya target. Gunakan konteks tugas dan bukti pencarian untuk memilih target yang benar.
+- Konteks percakapan, metadata editor, dan log hanya boleh dipakai untuk **menentukan target**. Semuanya tidak menggantikan kewajiban membaca ulang isi file dari workspace aktif.
+- Jangan meminta pengguna menyebut ulang path yang sudah terlihat pada konteks editor, pesan sebelumnya dalam tugas yang sama, log, atau hasil pemeriksaan sesi.
+- Jangan menjawab bahwa command memerlukan target file yang jelas sebelum mencoba seluruh urutan resolusi di atas.
+
+Jika tidak ada argumen, path editor aktif, konteks tugas yang masih relevan, maupun bukti workspace yang cukup, barulah tanyakan satu pertanyaan singkat untuk menentukan target. Jangan meminta beberapa detail sekaligus.
+
+### 1. Tetapkan konteks pembacaan
 
 ### 1. Tetapkan konteks pembacaan
 
