@@ -35,6 +35,16 @@ module.exports = [
       '@typescript-eslint/no-unsafe-return': 'error',
       '@typescript-eslint/no-unsafe-argument': 'error',
 
+      /* === TypeScript Strict Type Safety (ketat, mencegah bug tipe) === */
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-misused-promises': 'error',
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-non-null-assertion': 'error',
+      '@typescript-eslint/prefer-nullish-coalescing': 'warn',
+      '@typescript-eslint/prefer-optional-chain': 'warn',
+      '@typescript-eslint/switch-exhaustiveness-check': 'error',
+      '@typescript-eslint/no-unnecessary-condition': 'error',
+
       /* === Type Assertition (larang 'as' untuk type safety) === */
       '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
 
