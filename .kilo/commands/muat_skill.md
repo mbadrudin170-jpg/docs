@@ -217,7 +217,26 @@ Jika file `SKILL.md` ditemukan tetapi nama skill tidak muncul pada daftar skill 
 
 Jangan mengubah `kilo.jsonc`, symlink, permission, atau direktori skill dalam command ini. Laporkan konfigurasi yang perlu diperbaiki dan biarkan perubahan tersebut menunggu instruksi pengguna.
 
-### 11. Format laporan wajib
+### 11. Aturan pengeditan file pada pekerjaan lanjutan
+
+Command `/muat_skill` sendiri bersifat baca-saja: jangan mengedit file apa pun ketika menjalankan command ini. Namun, setelah pemuatan skill selesai, jika pengguna memang meminta atau mengizinkan pekerjaan lanjutan yang mengubah file, **Python wajib digunakan untuk mengedit file teks**.
+
+Ketentuan pengeditan:
+
+1. Gunakan `python3` melalui terminal untuk melakukan perubahan file teks. Jangan menggunakan tool `Edit`/editor patch, `sed -i`, `perl -pi`, atau penggantian manual lain sebagai metode penulisan file.
+2. Baca file target terlebih dahulu dan pahami bagian yang akan diubah. Jangan mengedit berdasarkan potongan yang belum diverifikasi.
+3. Buat skrip Python terarah menggunakan `pathlib` dan operasi teks yang sesuai. Untuk perubahan kecil, gunakan pencarian dan penggantian pada teks yang spesifik; jangan menulis ulang seluruh file jika hanya satu bagian yang perlu diubah.
+4. Sebelum mengganti teks, validasi bahwa teks target ditemukan dengan jumlah kemunculan yang diharapkan. Hentikan skrip jika target tidak ditemukan atau jumlah kemunculannya tidak sesuai; jangan melakukan penggantian yang terlalu luas.
+5. Pertahankan encoding, newline, indentasi, urutan, komentar, dan format file yang sudah ada sejauh mungkin. Hindari serialisasi ulang seluruh JSON/YAML/Markdown jika perubahan terarah lebih aman dan tidak mengubah format yang tidak terkait.
+6. Jika perubahan melibatkan beberapa bagian, lakukan dalam satu skrip Python yang jelas dan terkontrol. Jangan membuat skrip yang menghapus atau mengganti isi file tanpa validasi kondisi awal.
+7. Setelah menulis, baca ulang bagian yang berubah dan jalankan `git diff --check` serta `git diff -- <path>` untuk memverifikasi hasil. Pastikan hanya perubahan yang diminta yang muncul.
+8. Jika skrip gagal, jangan menganggap file berhasil diubah. Periksa kondisi file, perbaiki penyebab, lalu ulangi secara aman.
+9. Jangan menggunakan Python untuk mengedit file biner, artefak hasil generate, atau lockfile yang seharusnya dikelola package manager. Gunakan tool khusus yang sesuai untuk jenis file tersebut.
+10. Aturan ini tidak memberikan izin untuk mengubah file. Tetap patuhi permintaan pengguna, batasan command, permission agent, dan aturan proyek sebelum melakukan pengeditan.
+
+Jika lingkungan tidak menyediakan `python3` atau skrip Python tidak dapat dijalankan, jangan diam-diam beralih ke metode pengeditan lain. Laporkan hambatan dan minta arahan sebelum menggunakan alternatif.
+
+### 12. Format laporan wajib
 
 Setelah pemuatan dan audit selesai, tampilkan laporan berikut secara ringkas tetapi lengkap.
 
