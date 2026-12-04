@@ -34,7 +34,9 @@ Jangan menganggap seluruh skill harus dimuat untuk setiap tugas. Pilih skill ber
 | AGENTS.md                                   | Instruksi dasar agent saat bekerja pada proyek yang menggunakan konfigurasi ini.                                                                                |
 | MEMORI.md                                   | Memori proyek yang berisi keputusan, konvensi, batasan, konfigurasi, bug penting, dan referensi. Konteksnya perlu diperiksa sebelum digunakan pada proyek lain. |
 | .agents/rules/pemuatan_skill.md             | Aturan global fallback pembacaan skill ketika tool pemuatan mengalami kegagalan.                                                                                |
-| .agents/rules/build_hanya_github_actions.md | Aturan global: Kilo tidak boleh build lokal atau memicu workflow; build dijalankan manual oleh pengguna melalui GitHub Actions.                                 | \n  | .agents/rules/skill_index/ | Indeks skill global dan indeks berdasarkan teknologi. |
+| .agents/rules/build_hanya_github_actions.md | Aturan global: Kilo tidak boleh build lokal atau memicu workflow; build dijalankan manual oleh pengguna melalui GitHub Actions.                                 |
+| .agents/rules/integritas_linter.md | Aturan global: perbaiki akar masalah linter dan larang suppression tanpa persetujuan eksplisit. |
+| .agents/rules/skill_index/ | Indeks skill global dan indeks berdasarkan teknologi. |
 | .agents/skills/                             | Jalur skill yang digunakan agent/Kilo; direktori ini menggunakan symlink menuju folder skills.                                                                  |
 | skills/                                     | Lokasi sumber file skill. Skill dikelompokkan berdasarkan cakupan global atau teknologi.                                                                        |
 | .kilo/commands/                             | Kumpulan command Kilo dalam format Markdown.                                                                                                                    |

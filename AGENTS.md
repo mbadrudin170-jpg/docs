@@ -73,7 +73,7 @@ Dilarang melakukan tindakan berikut hanya untuk menyembunyikan pelanggaran atau 
 - Menghapus rule dari konfigurasi linter/analyzer.
 - Mengubah severity dari `error` menjadi `warning`, `off`, atau tingkat yang lebih lemah.
 - Menambahkan atau memperluas ignore/exclude untuk melewati file, folder, pola, atau jenis diagnostic yang seharusnya diperiksa.
-- Menambahkan komentar penonaktifan seperti `eslint-disable`, `ignore_for_file`, suppression, atau anotasi sejenis tanpa alasan teknis yang terbukti.
+- Menambahkan atau memperluas komentar penonaktifan seperti `eslint-disable`, `@ts-ignore`, `ignore_for_file`, suppression, atau anotasi sejenis tanpa persetujuan eksplisit pengguna untuk rule dan lokasi yang spesifik. Alasan teknis yang disimpulkan agent sendiri bukan persetujuan pengguna.
 - Menghapus pemeriksaan dari skrip, pipeline, pre-commit, atau CI.
 - Mengubah konfigurasi formatter, analyzer, compiler, atau type checker untuk menyamarkan masalah kode.
 - Mengubah tipe menjadi `any`, memakai cast paksa, menghapus validasi, atau memakai fallback yang tidak aman hanya agar diagnostic hilang.
@@ -92,7 +92,7 @@ Sebelum menerapkan pengecualian:
 
 1. Jelaskan diagnostic, penyebab, bukti, dan alternatif perbaikan yang telah dievaluasi.
 2. Sampaikan alasan mengapa perbaikan pada kode tidak layak atau tidak mungkin dilakukan.
-3. Minta persetujuan pengguna sebelum mengubah konfigurasi, menambahkan suppression, atau membuat pengecualian.
+3. Minta persetujuan eksplisit pengguna sebelum mengubah konfigurasi, menambahkan suppression, atau membuat pengecualian. Persetujuan untuk memperbaiki kode atau membuat linter lolos tidak dianggap sebagai persetujuan suppression.
 4. Setelah disetujui, batasi pengecualian pada baris, simbol, file, atau pola paling sempit yang benar-benar diperlukan.
 5. Sertakan komentar alasan teknis dan rule ID jika mekanisme tool mendukungnya.
 6. Jangan menonaktifkan aturan secara global jika pengecualian lokal sudah cukup.
@@ -122,6 +122,7 @@ Setelah perbaikan:
 1. Jalankan linter, analyzer, atau type checker yang relevan sesuai aturan repository.
 2. Pastikan diagnostic awal sudah ditangani pada sumbernya.
 3. Pastikan rule, severity, ignore/exclude, dan perintah pemeriksaan tidak dilemahkan untuk menyembunyikan masalah.
+   Audit seluruh diff untuk menemukan directive suppression baru atau yang diperluas, serta perubahan konfigurasi yang mengurangi cakupan pemeriksaan. Pastikan setiap pengecualian memiliki persetujuan eksplisit yang mendahului perubahan.
 4. Periksa hasil pemeriksaan baru dan pastikan tidak ada regresi yang diperkenalkan.
 5. Jika pemeriksaan tidak dapat dijalankan, laporkan hambatan dan jangan mengklaim pemeriksaan berhasil.
 6. Sertakan tautan Markdown ke file dan nomor baris sesuai bagian **Standar Referensi File dan Nomor Baris** di bawah.

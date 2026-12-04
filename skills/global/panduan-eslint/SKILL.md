@@ -94,8 +94,7 @@ export async function getFailedPasswords(ssid: string): Promise<string[]> {
     return [];
   }
   try {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    const parsed = JSON.parse(raw);
+    const parsed: unknown = JSON.parse(raw);
     return isStringArray(parsed) ? parsed : [];
   } catch {
     return [];
@@ -111,8 +110,7 @@ function isWifiNetwork(value: unknown): value is WifiNetwork {
 }
 
 export async function loadCurrentNetwork() {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-  const rawNetwork = await getCurrentNetwork();
+  const rawNetwork: unknown = await getCurrentNetwork();
   const network = isWifiNetwork(rawNetwork) ? rawNetwork : null;
   setCurrentNetwork(network);
 }
@@ -168,7 +166,7 @@ Ini diterapkan di `src/lib/wifi-scanner.native.ts:152–157` untuk memperbaiki 3
 5. `as any` ditangani oleh rules `no-unsafe-*` (tidak perlu pengecualian tambahan).
 6. Setiap `JSON.parse()` harus divalidasi dengan type guard sebelum digunakan.
 7. Setiap panggilan native yang mengembalikan `any` harus divalidasi dengan type guard.
-8. `eslint-disable-next-line` hanya boleh digunakan untuk `no-unsafe-assignment` saat `JSON.parse` atau panggilan native yang diketahui mengembalikan `any`, dan harus diikuti dengan type guard pada baris berikutnya.
+8. Jangan menggunakan `eslint-disable-next-line` atau suppression untuk melewati `no-unsafe-assignment`. Terima nilai dari `JSON.parse()` atau API native yang bertipe `any` sebagai `unknown`, lalu validasi dengan type guard sebelum digunakan. Jika diagnostic tetap muncul karena false positive yang terbukti, ikuti aturan global `integritas_linter.md` dan tunggu persetujuan eksplisit pengguna sebelum pengecualian.
 
 ## Yang tidak dilakukan
 
