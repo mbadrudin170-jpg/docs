@@ -35,6 +35,7 @@ Urutan ini wajib dijalankan sebelum analisis, pencarian, pengeditan, atau tindak
 15. Setiap kali memperbaiki skill, wajib memperbarui juga file skill yang ada di folder `.agents/rules/skill_index`.
 16. Baca file-file yang ada di folder `referensi_github` sebagai referensi untuk meningkatkan proyek ini.
 17. Wajib membaca dan mematuhi `.agents/rules/build_hanya_github_actions.md`: Kilo dilarang build lokal dan dilarang memicu GitHub Actions; hanya pengguna yang menjalankan build secara manual melalui halaman GitHub Actions.
+18. Saat mengedit file (terutama file dengan teks panjang seperti prompt), gunakan Python untuk modifikasi terarah (target occurrence tertentu) daripada tool `edit`, agar struktur file tidak rusak.
 
 ## Integritas Linter dan Static Analysis
 
