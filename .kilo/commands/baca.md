@@ -26,29 +26,24 @@ Command ini hanya membaca dan menganalisis. Jangan mengubah file, konfigurasi, d
 
 ## Prosedur Wajib
 
-### 0. Tentukan target secara otomatis — jangan meminta path yang sudah diketahui
+### 0. Tentukan target — default hanya tab editor yang sedang terbuka
 
-Sebelum memulai pembacaan, tentukan file atau fitur yang menjadi titik awal. **Pengguna tidak wajib mengulang path setiap kali memanggil `/baca`.** Ketiadaan argumen atau path eksplisit bukan alasan untuk langsung meminta klarifikasi.
+Tentukan target berdasarkan urutan berikut:
 
-Gunakan urutan prioritas berikut:
+1. **Path/file disebut pengguna:** baca ulang hanya file yang disebut.
+2. **Pengguna menyebut fitur atau topik:** cari file implementasi yang benar-benar berkaitan dengan fitur/topik tersebut, lalu baca sesuai cakupan yang diminta.
+3. **Pengguna hanya memanggil `/baca` tanpa menyebut file, fitur, atau topik:** baca ulang **hanya file yang sedang terbuka/aktif pada tab editor Kilo saat command dipanggil**.
 
-1. **Target eksplisit:** gunakan path, nama file, simbol, atau fitur yang disebut pada argumen command maupun pesan pengguna saat ini.
-2. **File editor aktif:** jika target eksplisit tidak ada, gunakan file yang sedang aktif/fokus di editor atau path file aktif yang tersedia dari konteks sesi Kilo. Ini adalah default utama ketika pengguna hanya memanggil `/baca`.
-3. **Konteks tugas yang sedang berlangsung:** jika informasi editor aktif tidak tersedia, gunakan file, fitur, layar, error, atau alur yang sedang dibahas pada rangkaian permintaan terbaru yang masih berkaitan.
-4. **Bukti workspace:** jika target masih belum berupa path, gunakan pesan error, path pada log, simbol, perubahan working tree, dan pencarian source code untuk menemukan titik awal yang paling kuat didukung bukti.
-5. **Klarifikasi:** tanyakan satu hal saja hanya jika seluruh sumber di atas tidak menghasilkan target yang dapat ditentukan atau terdapat beberapa target yang sama kuat dan tidak dapat diprioritaskan.
+Aturan default tab aktif:
 
-Aturan default yang wajib dipatuhi:
+- Jika tidak ada target eksplisit, gunakan path file pada tab editor yang sedang aktif. Jangan mencari target lain dari riwayat percakapan, ringkasan, log lama, perubahan Git, atau dugaan agent.
+- Baca ulang isi file aktif langsung dari workspace saat ini, dari awal sampai akhir.
+- **Jangan mencari atau membaca file import, caller, callee, dependency, komponen terkait, konfigurasi, test, atau file lain.** Jangan menjalankan pencarian repository untuk memperluas cakupan.
+- Jangan menganggap pemanggilan `/baca` tanpa argumen sebagai permintaan analisis fitur atau audit dependensi.
+- Setelah satu file aktif selesai dibaca, laporkan bahwa file tersebut telah dibaca ulang. Jangan menawarkan atau memulai penelusuran file lain secara otomatis.
+- Jika path tab aktif tidak tersedia atau tidak dapat dipastikan, tanyakan satu pertanyaan singkat tentang file yang perlu dibaca. Jangan menebak file aktif.
 
-- Jika Kilo sudah mengetahui path file editor aktif, langsung baca file tersebut sebagai **target awal**, meskipun pengguna tidak menyebut path di pesan pemanggilan `/baca`.
-- Contoh: ketika konteks editor menunjukkan `src/app/index.tsx` dan pengguna menjalankan `/baca` tanpa argumen, mulai pembacaan dari `src/app/index.tsx`. Lanjutkan dengan penelusuran import, pemanggil, dependensi, dan alur terkait.
-- Jika pengguna menyebut fitur tetapi tidak menyebut file, jangan meminta path. Gunakan file aktif sebagai titik awal bila relevan, lalu cari implementasi fitur tersebut di workspace.
-- Jika file aktif ternyata tidak berhubungan dengan fitur yang sedang dibahas, jangan memaksakan file itu sebagai satu-satunya target. Gunakan konteks tugas dan bukti pencarian untuk memilih target yang benar.
-- Konteks percakapan, metadata editor, dan log hanya boleh dipakai untuk **menentukan target**. Semuanya tidak menggantikan kewajiban membaca ulang isi file dari workspace aktif.
-- Jangan meminta pengguna menyebut ulang path yang sudah terlihat pada konteks editor, pesan sebelumnya dalam tugas yang sama, log, atau hasil pemeriksaan sesi.
-- Jangan menjawab bahwa command memerlukan target file yang jelas sebelum mencoba seluruh urutan resolusi di atas.
-
-Jika tidak ada argumen, path editor aktif, konteks tugas yang masih relevan, maupun bukti workspace yang cukup, barulah tanyakan satu pertanyaan singkat untuk menentukan target. Jangan meminta beberapa detail sekaligus.
+Penelusuran lintas file hanya dilakukan apabila pengguna secara eksplisit meminta dependensi/import, alur antarfile, pemanggil, implementasi fitur, atau cakupan pembacaan yang lebih luas. Jangan memperluas cakupan hanya karena agent mengetahui ada file lain yang terhubung.
 
 ### 1. Tetapkan konteks pembacaan
 
@@ -66,7 +61,12 @@ Sebelum mencari file:
 
 ### 2. Susun daftar file kandidat
 
-Buat daftar file kandidat sebelum membaca. Turunkan daftar tersebut dari permintaan dan alur implementasi aktual, bukan sekadar menebak nama file.
+Tentukan cakupan sebelum membuat daftar file:
+
+- **Mode satu file** — jika pengguna menyebut satu path/file, atau hanya menjalankan `/baca` tanpa target, daftar kandidat hanya berisi file tersebut. Untuk pemanggilan tanpa target, file tersebut adalah tab editor aktif. Jangan menambahkan file lain.
+- **Mode lintas file** — hanya jika pengguna meminta penelusuran fitur, dependensi/import, pemanggil, alur antarfile, atau beberapa file. Dalam mode ini, susun daftar berdasarkan bukti implementasi aktual, bukan tebakan.
+
+Pada mode satu file, jangan menjalankan inventarisasi atau pencarian repository. Kategori pada tabel berikut hanya dipertimbangkan dalam mode lintas file.
 
 Periksa kategori berikut sesuai relevansi:
 
@@ -84,9 +84,11 @@ Periksa kategori berikut sesuai relevansi:
 
 Tidak semua kategori wajib dibaca pada setiap tugas. Namun, setiap kategori harus dipertimbangkan dan alasan pengecualiannya harus jelas.
 
-### 3. Telusuri hubungan antarfile
+### 3. Telusuri hubungan antarfile (hanya jika diminta)
 
-Lakukan pencarian untuk menemukan hubungan yang tidak terlihat dari file target saja:
+Bagian ini **tidak dijalankan pada mode satu file**. Jalankan hanya jika pengguna meminta dependensi/import, pemanggil, alur antarfile, atau analisis fitur yang memang memerlukan beberapa file.
+
+Dalam mode lintas file, lakukan pencarian untuk menemukan hubungan yang tidak terlihat dari file target saja:
 
 1. Cari seluruh import, export, pemanggilan fungsi, penggunaan class, pendaftaran module, route, event, dan referensi simbol yang relevan.
 2. Telusuri hubungan ke arah pemanggil (*caller/upstream*) dan ke arah dependensi atau pemanggilan lanjutan (*callee/downstream*).
@@ -111,7 +113,9 @@ Untuk setiap path dalam daftar kandidat yang dinyatakan relevan:
 
 ### 5. Perluas atau persempit cakupan berdasarkan bukti
 
-Setelah membaca kandidat awal:
+Pada mode satu file, jangan memperluas cakupan: selesaikan pembacaan file target saja.
+
+Pada mode lintas file, setelah membaca kandidat awal:
 
 - Tambahkan file lain jika ditemukan import, pemanggilan, referensi simbol, alur data, konfigurasi, atau efek samping yang belum diperiksa.
 - Hapus kandidat dari daftar hanya jika setelah pemeriksaan terbukti tidak memiliki hubungan dengan pekerjaan.
@@ -132,7 +136,7 @@ Sebelum menyimpulkan:
 
 ### 7. Buat catatan cakupan pembacaan
 
-Simpan daftar verifikasi selama menjalankan command dengan format:
+Simpan daftar verifikasi selama menjalankan command dengan format. Pada mode satu file, catatan ini cukup berisi satu file target; jangan menambahkan dependensi yang tidak diminta:
 
 | File | Alasan dibaca | Cakupan | Status |
 |---|---|---|---|
