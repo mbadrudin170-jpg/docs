@@ -1,131 +1,259 @@
 ---
-description: Muat seluruh skill yang relevan dengan pekerjaan atau topik yang sedang dibahas
-agent: code
+description: Inventarisasi seluruh skill yang tersedia, identifikasi semua yang relevan, lalu muat dan verifikasi isinya sebelum pekerjaan dilanjutkan.
+agent: ask
 ---
 
-# Muat Skill yang Relevan
+# Muat Semua Skill yang Relevan
 
 ## Tujuan
 
-Memuat seluruh skill yang relevan dengan pekerjaan atau topik yang sedang dibahas. Skill harus ditemukan secara dinamis berdasarkan konteks repositori dan kebutuhan tugas, bukan hanya berdasarkan daftar nama yang ditentukan sebelumnya.
+Memastikan setiap skill yang berhubungan dengan tugas aktif benar-benar dimuat dan instruksinya diterapkan sebelum agent menjawab, menganalisis, atau mengerjakan tugas tersebut.
 
-## Prosedur
+**Ini adalah prosedur wajib, bukan saran. Jangan mengandalkan pemilihan skill otomatis Kilo saja. Jangan berhenti setelah menemukan satu skill. Jangan melewatkan skill yang relevan hanya karena deskripsinya tidak memakai kata yang sama dengan permintaan pengguna.**
 
-### 1. Pahami repositori terlebih dahulu
+Kilo menemukan skill melalui metadata `name` dan `description`, lalu agent memutuskan sendiri berdasarkan kecocokan deskripsi. Karena pemilihan otomatis tersebut dapat melewatkan skill yang relevan, command ini mewajibkan inventarisasi, pemeriksaan kandidat, pemanggilan skill secara eksplisit, dan audit akhir.
 
-Sebelum mencari atau memuat skill:
+## Ketentuan Mutlak
 
-1. Periksa direktori kerja dan identifikasi repositori aktif.
-2. Baca `README.md` di root repositori untuk memahami tujuan, kategori, teknologi, framework, dan arsitektur proyek.
-3. Baca seluruh instruksi proyek yang berlaku, termasuk `AGENTS.md`, `CLAUDE.md`, atau file instruksi sejenis jika tersedia.
-4. Identifikasi struktur direktori dan lokasi konfigurasi skill.
-5. Jika repositori menggunakan submodule, periksa konfigurasi dan SHA yang sedang dipatok oleh repositori induk. Jangan menggunakan versi submodule yang tidak sesuai dengan SHA tersebut.
+1. Jalankan seluruh prosedur dalam command ini sebelum melanjutkan pekerjaan utama.
+2. Periksa semua sumber skill yang dapat diakses pada sesi dan workspace aktif, bukan hanya satu indeks atau satu folder.
+3. Periksa semua skill yang berpotensi relevan. Jika masih ragu apakah sebuah skill relevan, periksa isi `SKILL.md` terlebih dahulu; jangan langsung mengabaikannya.
+4. Muat setiap skill relevan satu per satu menggunakan tool `skill` dengan nama skill yang tepat, apabila tool tersebut tersedia.
+5. Jika tool `skill` gagal atau tidak tersedia, baca seluruh file `SKILL.md` secara langsung melalui tool `read`/`Read`, lalu gunakan `cat` atau `sed` sebagai fallback terakhir.
+6. Baca dependensi, referensi, dan file pendukung yang diwajibkan oleh skill yang telah dimuat.
+7. Jangan lanjut ke pekerjaan utama selama masih ada skill relevan yang belum dimuat atau belum dapat dipastikan statusnya.
+8. Jangan mengarang bahwa skill sudah dimuat. Status berhasil hanya boleh diberikan setelah isi lengkap skill benar-benar masuk ke konteks melalui tool `skill` atau telah dibaca lengkap melalui fallback.
+9. Jika ada skill relevan yang tidak dapat diakses, jangan diam-diam melewatinya. Laporkan sebagai hambatan dan tandai hasil pemuatan sebagai **Sebagian** atau **Gagal**.
+10. Jangan membatasi jumlah skill yang dimuat dengan memilih hanya satu skill utama. Muat semua skill yang relevan, termasuk skill global, skill teknologi, skill khusus fitur, dan skill pendukung.
 
-Jangan mengasumsikan jenis proyek hanya berdasarkan nama folder atau nama repositori.
+## Prosedur Wajib
 
-### 2. Identifikasi kebutuhan skill
+### 1. Tetapkan konteks tugas dan workspace
 
-Analisis permintaan pengguna dan tentukan:
+Sebelum mencari skill:
 
-- Topik utama pekerjaan.
-- Teknologi, bahasa pemrograman, framework, dan SDK yang terlibat.
-- Jenis pekerjaan, seperti analisis, pengembangan fitur, debugging, pengujian, dokumentasi, atau konfigurasi.
-- Area kode dan komponen proyek yang mungkin terdampak.
-- Pengetahuan khusus yang diperlukan untuk menyelesaikan pekerjaan.
+1. Ringkas maksud permintaan pengguna tanpa mengubah ruang lingkupnya.
+2. Tentukan apakah tugas berhubungan dengan repository/proyek atau merupakan pertanyaan umum.
+3. Jika berhubungan dengan proyek, identifikasi root workspace aktif dan root repository yang benar-benar dikerjakan. Jangan menganggap keduanya selalu sama.
+4. Baca instruksi yang berlaku, termasuk `.agents.md` jika tersedia, `AGENTS.md`, `README.md`, `MEMORI.md`/`MEMORI.md` proyek jika tersedia, serta aturan yang diwajibkan oleh instruksi workspace.
+5. Periksa konfigurasi Kilo yang berlaku (`.kilo/kilo.jsonc`, konfigurasi workspace, dan konfigurasi global yang dapat diakses) untuk mengetahui lokasi skill tambahan.
+6. Identifikasi bahasa, framework, SDK, platform, arsitektur, area kode, dan jenis pekerjaan yang benar-benar terlibat. Verifikasi dari manifest/konfigurasi/source bila informasi tersebut penting; jangan menebak dari nama repository.
+7. Jika proyek memakai Git submodule, identifikasi submodule yang relevan dan SHA yang dipatok repository induk. Gunakan versi yang dipatok tersebut saat membaca konteks proyek.
 
-### 3. Temukan skill secara dinamis
+Jika tugas tidak berhubungan dengan proyek, jangan memaksakan pembacaan seluruh dokumentasi proyek. Tetap lakukan inventarisasi skill berdasarkan topik tugas.
 
-Cari skill dari seluruh lokasi yang berlaku, termasuk:
+### 2. Inventarisasi seluruh sumber skill
 
-- Skill global.
-- Skill tingkat workspace.
-- Skill tingkat repositori.
-- Skill dari plugin yang tersedia.
-- Skill yang dirujuk oleh skill lain.
+Periksa sumber-sumber berikut selama dapat diakses:
 
-Jangan hanya mencari berdasarkan nama file. Periksa deskripsi dan isi `SKILL.md` untuk mengetahui relevansinya.
+**A. Skill yang dikenali oleh sesi Kilo**
 
-Jangan membatasi pencarian hanya pada satu direktori jika proyek memiliki lokasi skill tambahan.
+- Daftar skill dan metadata yang ditampilkan kepada agent pada sesi aktif.
+- Skill bawaan Kilo atau skill dari integrasi/plugin yang benar-benar diekspos sebagai skill pada sesi aktif.
+- Jangan menyamakan tool, MCP server, atau plugin biasa dengan skill jika tidak ada mekanisme/metadata skill yang dapat diverifikasi.
 
-### 4. Seleksi skill
+**B. Skill di workspace dan repository**
 
-Pilih semua skill yang memiliki hubungan nyata dengan pekerjaan.
+- `.kilo/skills/`
+- `.agents/skills/`
+- `.claude/skills/` jika kompatibilitas Claude diaktifkan.
+- Lokasi lain yang ditetapkan melalui `skills.paths` pada konfigurasi Kilo.
+- Target sebenarnya dari symlink yang menunjuk ke direktori skill.
 
-Prioritaskan:
+**C. Skill global**
 
-1. Skill yang secara langsung menangani tugas.
-2. Skill teknologi atau framework yang digunakan.
-3. Skill yang mengatur prosedur dan standar proyek.
-4. Skill pendukung yang menjadi dependensi skill utama.
-5. Skill tambahan yang diperlukan untuk menyelesaikan pekerjaan dengan benar.
+- `~/.kilo/skills/`
+- Lokasi global lain yang tercantum pada konfigurasi aktif atau benar-benar dideteksi oleh Kilo.
+- Jangan mengarang lokasi global yang tidak ada pada konfigurasi/lingkungan.
 
-Hindari memuat skill yang tidak berhubungan hanya karena memiliki kata kunci serupa.
+**D. Indeks dan konfigurasi**
 
-### 5. Muat isi skill secara lengkap
+- Semua file indeks skill yang berlaku, misalnya `.agents/rules/skill_index/*.md`.
+- Konfigurasi `skills.paths` dan `skills.urls` dari konfigurasi proyek maupun global yang dapat diakses.
+- Daftar atau metadata skill yang tersedia dari mekanisme Kilo/plugin yang aktif.
 
-Untuk setiap skill terpilih:
+Untuk skill jarak jauh (`skills.urls`), gunakan metadata yang benar-benar tersedia pada sesi atau manifest yang dapat diakses. Jangan mengklaim isi skill jarak jauh telah dimuat hanya karena URL-nya tercantum.
 
-1. Coba muat skill menggunakan tool `skill` jika tersedia.
-2. Jika pemanggilan tool `skill` gagal karena error loader, dependensi, binary, atau alasan teknis lain, jangan langsung menyatakan file skill tidak dapat diakses dan jangan mengulang loader yang sama tanpa memperbaiki penyebabnya.
-3. Gunakan tool `Read` untuk membaca seluruh file `SKILL.md` pada path persis yang ditemukan dari metadata, indeks, atau daftar skill. Jangan gunakan `rg` untuk membaca file yang path-nya sudah diketahui.
-4. Jika `Read` tidak tersedia atau gagal, gunakan metode pembacaan langsung lain seperti `cat` atau `sed` pada path yang sama. Pastikan seluruh isi terbaca, termasuk bagian lanjutan jika output terpotong.
-5. Jika tool `skill` gagal saat memuat skill `ripgrep` karena binary `rg` hilang, baca file skill ripgrep langsung melalui `Read` atau metode pembacaan langsung lain. Jangan meminta loader yang sama memuat skill ripgrep untuk memperbaiki loader yang sedang gagal.
-6. Setelah isi skill berhasil dibaca melalui tool `skill` atau fallback langsung, baca referensi ke file pendukung, dokumentasi, dan skill dependensi yang diwajibkan.
-7. Patuhi seluruh instruksi, batasan, urutan kerja, dan prosedur yang ditentukan oleh skill.
-8. Jika ada instruksi yang bertentangan, identifikasi konflik dan ikuti hierarki instruksi yang berlaku. Jangan mengabaikan aturan proyek.
+#### Cara inventarisasi
 
-Kegagalan tool `skill` tidak sama dengan kegagalan membaca file. Jangan menyatakan suatu skill tidak dapat dimuat sebelum metode pembacaan langsung dicoba.
+1. Daftar semua file `SKILL.md` dari setiap direktori skill yang terdeteksi.
+2. Gunakan pencarian rekursif dan sertakan direktori tersembunyi. Ikuti symlink ke target yang valid tanpa membuat siklus atau membaca direktori yang tidak terkait.
+3. Jangan hanya mengandalkan indeks. Indeks dapat tertinggal, tidak lengkap, atau belum mencatat skill baru.
+4. Bandingkan hasil filesystem dengan indeks, konfigurasi, dan daftar skill sesi Kilo.
+5. Catat skill yang hanya muncul di salah satu sumber, path yang rusak, symlink putus, duplikasi nama, serta direktori yang tidak dapat diakses.
+6. Hindari direktori noise seperti `.git`, `node_modules`, cache, dan folder hasil build, kecuali ada alasan khusus untuk memeriksanya.
+7. Jangan menghentikan inventarisasi setelah menemukan skill pertama atau setelah satu direktori selesai diperiksa.
 
-### 6. Verifikasi pemuatan
+Jika `rg` tidak tersedia, gagal, atau tidak dapat mengikuti symlink yang diperlukan, gunakan `find`, `grep`, `grep -r`, `glob`, atau pembacaan direktori lain yang tersedia. Jangan biarkan kegagalan satu tool menghentikan pencarian.
 
-Sebelum menyelesaikan perintah:
+### 3. Periksa metadata seluruh skill
 
-- Pastikan semua skill yang relevan telah ditemukan dan seluruh isi `SKILL.md` sudah dibaca.
-- Catat metode pemuatan setiap skill: `Skill Tool` atau `Fallback Read`.
-- Pastikan dependensi skill yang diperlukan dan file pendukung yang dirujuk sudah dibaca.
-- Pastikan tidak ada instruksi penting dari skill yang terlewat.
-- Catat skill yang benar-benar tidak dapat diakses beserta path, metode pembacaan yang dicoba, dan error-nya.
+Untuk setiap skill yang ditemukan:
 
-Kegagalan tool `skill` saja tidak cukup untuk menyatakan lokasi skill tidak dapat diakses. Status tidak dapat dimuat hanya boleh diberikan setelah semua metode pembacaan langsung yang tersedia gagal. Jangan mengarang isi atau menganggap skill sudah dimuat jika file belum benar-benar dibaca.
+1. Catat nama skill, deskripsi, path `SKILL.md`, sumber/lokasi, dan apakah skill dikenali oleh sesi Kilo.
+2. Baca YAML frontmatter untuk memperoleh `name` dan `description`. Jangan menyimpulkan relevansi dari nama folder saja.
+3. Cocokkan nama pada indeks dengan `name` di frontmatter dan direktori sebenarnya. Catat ketidaksesuaian; jangan mengubah file pada command ini.
+4. Periksa apakah ada beberapa skill bernama sama. Identifikasi versi yang benar-benar diprioritaskan/dimuat oleh Kilo dan jangan mencampur isi dua versi.
+5. Jika deskripsi kosong, terlalu umum, atau tidak cukup menjelaskan cakupan, baca isi `SKILL.md` untuk memahami kegunaannya sebelum memutuskan relevansi.
 
-## Format Laporan
+**Jangan menjadikan deskripsi sebagai satu-satunya dasar untuk menolak kandidat.** Deskripsi hanya petunjuk awal; isi skill dan konteks tugas tetap harus diperiksa jika hubungannya belum jelas.
 
-Setelah proses selesai, tampilkan ringkasan:
+### 4. Tentukan semua skill yang relevan
 
-**Konteks proyek**
+Analisis tugas dari beberapa dimensi berikut. Satu tugas dapat memerlukan beberapa skill sekaligus.
 
-- Nama dan kategori proyek.
-- Bahasa pemrograman dan framework utama.
-- Jenis pekerjaan yang sedang dilakukan.
+| Dimensi | Hal yang wajib dicocokkan |
+|---|---|
+| Tujuan langsung | Fitur, masalah, pertanyaan, atau hasil utama yang diminta pengguna. |
+| Jenis pekerjaan | Analisis, debugging, pengembangan, desain arsitektur, refactoring, testing, riset, dokumentasi, konfigurasi, audit, atau pemeliharaan. |
+| Teknologi | Bahasa, framework, SDK, platform, package, API, database, native module, tooling, dan layanan yang benar-benar digunakan. |
+| Lapisan implementasi | UI, state, navigasi, service, data, jaringan, backend, native, build, keamanan, dan integrasi yang terdampak. |
+| Aturan lintas proyek | Skill global tentang workflow, memori, Git/submodule, logging, kualitas, keamanan, atau aturan lain yang memang berlaku. |
+| Prosedur pendukung | Skill yang diperlukan agar investigasi, verifikasi, atau langkah pendukung dilakukan dengan benar. |
+| Dependensi skill | Skill lain yang secara eksplisit diwajibkan atau dirujuk oleh skill yang kandidatnya sudah dipilih. |
+
+Gunakan aturan seleksi berikut:
+
+- **Wajib dimuat:** skill yang menangani tujuan utama, teknologi yang digunakan, area implementasi yang terdampak, atau prosedur yang diwajibkan aturan proyek.
+- **Muat sebagai pendukung:** skill yang diperlukan agar investigasi, verifikasi, atau langkah pendukung dilakukan dengan benar.
+- **Periksa lebih lanjut:** skill dengan hubungan yang mungkin, tetapi belum dapat dipastikan hanya dari metadata. Baca isi `SKILL.md` sebelum mengambil keputusan.
+- **Tidak relevan:** hanya jika setelah pemeriksaan, skill terbukti tidak berhubungan dengan tujuan, teknologi, area, aturan, prosedur, maupun dependensi tugas.
+
+Jangan menggunakan batasan "harus cocok persis" atau "hanya satu skill terbaik". Gunakan pencocokan makna, sinonim, nama API, istilah teknis, dan hubungan antar-lapisan.
+
+Contoh: tugas debugging integrasi modul native Expo dapat memerlukan skill debugging, Expo Modules API, Kotlin/Android, penanganan error/data, dan observabilitas sekaligus apabila skill-skill tersebut tersedia dan cakupannya berhubungan. Jangan hanya memuat skill yang namanya mengandung kata "Expo".
+
+### 5. Buat daftar kandidat sebelum memuat
+
+Sebelum memanggil tool `skill`, buat daftar kandidat internal dengan kolom:
+
+- Nama skill.
+- Path sumber.
+- Dimensi tugas yang cocok.
+- Alasan relevansi.
+- Keputusan: wajib dimuat, pendukung, perlu pemeriksaan isi, atau tidak relevan.
+
+Lakukan pemeriksaan dua tahap:
+
+**Tahap pertama — cakupan langsung**
+
+Temukan semua skill yang menangani topik utama, framework/teknologi, area implementasi, dan aturan wajib.
+
+**Tahap kedua — cakupan pendukung dan pemeriksaan terlewat**
+
+Telusuri ulang seluruh inventaris untuk mencari skill global, skill lintas teknologi, skill prosedural, dan skill dengan deskripsi yang tidak eksplisit tetapi mungkin memengaruhi ketepatan pekerjaan.
+
+Setiap kandidat yang belum jelas harus diperiksa isi lengkapnya sebelum dikeluarkan. Jangan langsung menyimpulkan "tidak relevan" hanya karena tidak ada kata kunci yang sama.
+
+### 6. Muat semua skill yang dipilih secara eksplisit
+
+Untuk setiap skill berstatus **Wajib dimuat** atau **Muat sebagai pendukung**:
+
+1. Panggil tool `skill` menggunakan nama skill yang tepat sebagaimana dikenali Kilo.
+2. Lakukan pemanggilan untuk setiap skill yang relevan; jangan berharap Kilo otomatis memuat sisanya setelah satu pemanggilan berhasil.
+3. Pastikan output tool berisi isi instruksi skill, bukan hanya nama atau metadata.
+4. Baca dan terapkan seluruh isi skill. Jangan hanya membaca ringkasan, judul, atau bagian yang tampak cocok.
+5. Jangan lanjut ke tugas utama sebelum semua skill pada daftar relevan selesai diproses.
+
+Jangan mengarang sintaks/parameter tool. Ikuti antarmuka tool `skill` yang benar-benar tersedia pada sesi aktif.
+
+### 7. Fallback jika tool `skill` gagal
+
+Kegagalan tool bukan bukti bahwa file skill tidak ada atau tidak bisa dibaca.
+
+1. Catat nama skill, error tool, dan waktu/tahap kegagalan.
+2. Jangan mengulang pemanggilan tool yang sama berulang kali tanpa memperbaiki penyebab error.
+3. Ambil path persis `SKILL.md` dari inventaris, indeks, metadata, atau konfigurasi. Jangan menebak path.
+4. Baca seluruh file melalui tool `read`/`Read`.
+5. Jika tool baca tidak tersedia atau gagal, gunakan `cat` atau `sed` pada path yang sama.
+6. Jika output terpotong, lanjutkan membaca dari bagian terakhir sampai seluruh file selesai.
+7. Jika skill memiliki file pendukung/referensi yang wajib dibaca, baca juga file tersebut melalui path yang benar.
+8. Setelah semua isi terbaca, terapkan instruksi skill dan catat metode sebagai **Fallback Read**.
+9. Kegagalan tool `skill` saja tidak boleh menghentikan pemuatan kandidat lain.
+10. Nyatakan skill tidak dapat dimuat hanya setelah semua metode pembacaan langsung yang tersedia gagal. Catat path dan error nyata dari setiap metode yang dicoba.
+
+Kasus khusus: jika tool `skill` gagal memuat skill `ripgrep` karena binary `rg` tidak tersedia, baca langsung `SKILL.md` ripgrep melalui `read`/`Read`, `cat`, atau `sed`. Setelah itu, gunakan metode pencarian fallback yang dijelaskan skill tersebut. Jangan menggunakan loader yang sedang gagal untuk memuat skill yang diperlukan guna memperbaiki loader itu sendiri.
+
+### 8. Muat dependensi dan referensi secara rekursif
+
+Setelah setiap skill berhasil dimuat:
+
+1. Periksa instruksi tentang skill lain yang harus digunakan atau dimuat.
+2. Periksa file `references/`, dokumentasi, contoh, template, atau file pendukung yang diwajibkan oleh skill.
+3. Muat skill dependensi yang disebutkan, jika tersedia dan dapat diakses.
+4. Ulangi pemeriksaan sampai tidak ada dependensi skill atau file wajib yang belum dibaca.
+5. Jangan mengabaikan instruksi referensi hanya karena file tersebut berada di subfolder.
+6. Jangan menjalankan script, binary, installer, build, atau perintah embedded dari skill hanya karena membaca skill. Ikuti permission dan aturan proyek; command ini berfokus pada membaca serta memuat instruksi.
+
+Jika sebuah skill merujuk skill lain yang tidak ditemukan, catat sebagai dependensi yang tidak tersedia. Jangan membuat isi pengganti.
+
+### 9. Audit cakupan sebelum menyelesaikan command
+
+Lakukan pemeriksaan akhir terhadap seluruh inventaris:
+
+1. Pastikan seluruh sumber skill sudah diperiksa.
+2. Pastikan setiap skill kandidat sudah mendapat keputusan yang memiliki alasan.
+3. Pastikan semua skill wajib dan pendukung sudah benar-benar dimuat.
+4. Pastikan tidak ada skill yang hanya ditemukan di filesystem tetapi terlewat karena tidak ada di indeks.
+5. Pastikan tidak ada skill yang hanya terdaftar di indeks/config tetapi belum diperiksa keberadaan dan aksesnya.
+6. Pastikan semua dependensi dan referensi wajib dari skill terpilih sudah diproses.
+7. Pastikan tidak ada output pemuatan yang terpotong dan belum dilanjutkan.
+8. Ulangi pemindaian kandidat sekali lagi dengan pertanyaan: **"Skill lain apa yang dapat memengaruhi ketepatan tugas ini, baik secara langsung maupun sebagai prosedur pendukung?"** Periksa seluruh jawaban yang masuk akal sebelum menyatakan selesai.
+
+Jangan menganggap pekerjaan pemuatan selesai hanya karena satu skill utama berhasil dimuat atau karena agent sudah merasa cukup paham.
+
+### 10. Penanganan skill yang belum terdeteksi oleh sesi Kilo
+
+Kilo memindai metadata skill ketika sesi dimulai/diinisialisasi. Skill baru atau perubahan lokasi skill mungkin belum dikenali oleh sesi yang sedang berjalan.
+
+Jika file `SKILL.md` ditemukan tetapi nama skill tidak muncul pada daftar skill sesi:
+
+1. Pastikan file berada pada lokasi skill yang didukung atau terdaftar di `skills.paths`.
+2. Periksa struktur: `SKILL.md` harus berada langsung di dalam direktori skill yang benar.
+3. Periksa frontmatter `name` dan `description` serta konsistensi nama direktori.
+4. Periksa apakah lokasi tambahan memerlukan konfigurasi global, bukan hanya konfigurasi proyek.
+5. Jika fitur tersedia pada versi Kilo aktif, minta pengguna menjalankan `/reload` atau memulai sesi baru agar metadata dipindai ulang. Jangan mengklaim skill sudah terdaftar di runtime sebelum diverifikasi.
+6. Sementara itu, jika file dapat dibaca, gunakan fallback baca langsung dan terapkan instruksinya. Catat bahwa skill dibaca langsung tetapi belum terverifikasi terdaftar pada runtime.
+
+Jangan mengubah `kilo.jsonc`, symlink, permission, atau direktori skill dalam command ini. Laporkan konfigurasi yang perlu diperbaiki dan biarkan perubahan tersebut menunggu instruksi pengguna.
+
+### 11. Format laporan wajib
+
+Setelah pemuatan dan audit selesai, tampilkan laporan berikut secara ringkas tetapi lengkap.
+
+**Konteks tugas**
+
+- Tujuan dan jenis pekerjaan.
+- Teknologi/framework/area yang terlibat.
+- Root repository/workspace, jika relevan.
+
+**Cakupan inventaris**
+
+- Sumber skill yang diperiksa.
+- Jumlah `SKILL.md`/metadata yang ditemukan.
+- Skill yang ditemukan melalui indeks, konfigurasi, filesystem, dan runtime Kilo.
+- Path, symlink, duplikasi, atau sumber yang tidak dapat diakses.
 
 **Skill berhasil dimuat**
 
+Untuk setiap skill, tampilkan:
+
 - Nama skill.
-- Lokasi file.
-- Alasan relevansi.
-- Metode pemuatan: `Skill Tool` atau `Fallback Read`.
+- Path `SKILL.md`.
+- Alasan relevan dengan tugas.
+- Metode: `Skill Tool` atau `Fallback Read`.
+- Dependensi/referensi yang ikut dimuat jika ada.
 
-**Skill pendukung**
+**Skill tidak dimuat**
 
-- Nama skill dan dependensinya, jika ada.
+- Nama dan path skill.
+- Alasan tidak relevan yang telah diverifikasi, atau alasan kegagalan akses.
+- Untuk skill yang berpotensi relevan tetapi gagal diakses, tandai sebagai hambatan, bukan sebagai "tidak relevan".
 
-**Skill tidak dapat dimuat**
+**Status akhir**
 
-- Nama atau lokasi skill.
-- Alasan kegagalan akses, jika ada.
+- **Lengkap:** semua skill relevan dan dependensi yang dapat diakses telah dimuat; tidak ada kandidat relevan yang tertinggal.
+- **Sebagian:** ada skill relevan/berpotensi relevan yang belum dapat dimuat, runtime belum mengenali skill, atau sumber belum dapat diperiksa.
+- **Gagal:** sumber skill utama tidak dapat diinventarisasi atau konteks minimum tidak dapat diperiksa sehingga relevansi tidak dapat dinilai.
 
-**Status**
-
-- Berhasil jika semua skill yang diperlukan telah dimuat.
-- Sebagian jika masih ada skill relevan yang tidak dapat diakses.
-- Gagal jika konteks proyek atau skill utama tidak dapat diperiksa.
-
-## Batasan
-
-- Perintah ini hanya bertugas membaca dan memuat skill.
-- Jangan mengubah kode, konfigurasi, aturan, skill, dokumentasi, atau file proyek lainnya.
-- Jangan membuat skill baru.
-- Jangan menjalankan implementasi pekerjaan yang sedang dibahas.
-- Jangan menganggap pencarian skill selesai hanya karena menemukan satu skill yang relevan.
-- Jangan meminta pengguna menyebutkan nama skill jika skill dapat ditemukan melalui pemeriksaan repositori.
-- Jangan mengulang pembacaan file yang sama tanpa alasan.
+Jangan menyatakan status **Lengkap** jika masih ada skill relevan yang belum dibaca, dependensi yang belum diperiksa, atau sumber yang belum dapat diaudit.
