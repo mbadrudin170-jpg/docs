@@ -45,10 +45,6 @@
     "**/dist/**": true,
     "**/coverage/**": true
   },
-  "github-actions.workflows.pinned.workflows": [
-    ".github/workflows/android-debug.yml",
-    ".github/workflows/lint.yml",
-    ".github/workflows/release.yml"
-  ]
+  "github-actions.workflows.pinned.workflows": [".github/workflows/lint.yml"]
   // "git.autofetchPeriod": 100
 }

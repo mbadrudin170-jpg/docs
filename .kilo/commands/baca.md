@@ -1,6 +1,6 @@
 ---
 description: Baca ulang file yang disebut pengguna atau, tanpa target, seluruh file pada semua tab editor yang terbuka.
-agent: ask
+agent: code
 ---
 
 # Baca Ulang File dan Semua Tab Terbuka
@@ -87,17 +87,17 @@ Pada mode target eksplisit dan mode semua tab terbuka, jangan menjalankan invent
 
 Periksa kategori berikut sesuai relevansi:
 
-| Kategori | File yang perlu dicari |
-|---|---|
-| Target utama | File layar, komponen, class, fungsi, service, modul, atau konfigurasi yang disebut pengguna atau menjadi titik awal masalah. |
-| Pemanggil dan penggunaan | Semua tempat yang memanggil, mengimpor, mendaftarkan, menghubungkan, atau menggunakan target utama. |
-| Dependensi langsung | Modul, helper, hook, provider, store, model, type, interface, konstanta, utilitas, dan package lokal yang dipakai target. |
-| Alur data | Sumber data, validasi, transformasi, penyimpanan, cache, API, database, event, callback, dan tujuan akhir data. |
-| State dan lifecycle | State management, subscription, listener, effect, lifecycle, cleanup, timer, dan proses asynchronous yang berhubungan. |
-| UI dan navigasi | Screen/route, parent-child component, navigasi, modal, overlay, tema, style, dan komponen bersama yang memengaruhi tampilan atau interaksi. |
-| Native dan platform | Native module, bridge, Kotlin/Java/Swift, manifest, permission, Gradle, konfigurasi platform, dan integrasi perangkat bila terlibat. |
+| Kategori                   | File yang perlu dicari                                                                                                                                                       |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Target utama               | File layar, komponen, class, fungsi, service, modul, atau konfigurasi yang disebut pengguna atau menjadi titik awal masalah.                                                 |
+| Pemanggil dan penggunaan   | Semua tempat yang memanggil, mengimpor, mendaftarkan, menghubungkan, atau menggunakan target utama.                                                                          |
+| Dependensi langsung        | Modul, helper, hook, provider, store, model, type, interface, konstanta, utilitas, dan package lokal yang dipakai target.                                                    |
+| Alur data                  | Sumber data, validasi, transformasi, penyimpanan, cache, API, database, event, callback, dan tujuan akhir data.                                                              |
+| State dan lifecycle        | State management, subscription, listener, effect, lifecycle, cleanup, timer, dan proses asynchronous yang berhubungan.                                                       |
+| UI dan navigasi            | Screen/route, parent-child component, navigasi, modal, overlay, tema, style, dan komponen bersama yang memengaruhi tampilan atau interaksi.                                  |
+| Native dan platform        | Native module, bridge, Kotlin/Java/Swift, manifest, permission, Gradle, konfigurasi platform, dan integrasi perangkat bila terlibat.                                         |
 | Konfigurasi dan dependency | Manifest package, lockfile, konfigurasi compiler, linter, analyzer, formatter, build, dan file environment contoh yang relevan. Jangan membuka secret atau nilai kredensial. |
-| Pengujian dan dokumentasi | Test, fixture, mock, contoh, dokumentasi internal, serta kontrak API yang menjelaskan perilaku yang sedang diperiksa. |
+| Pengujian dan dokumentasi  | Test, fixture, mock, contoh, dokumentasi internal, serta kontrak API yang menjelaskan perilaku yang sedang diperiksa.                                                        |
 
 Pada mode satu file, abaikan seluruh kategori tambahan di tabel ini. Pada mode lintas file, pertimbangkan kategori yang benar-benar diperlukan; jangan membaca kategori yang tidak relevan.
 
@@ -108,7 +108,7 @@ Bagian ini **tidak dijalankan pada mode satu file**. Jalankan hanya jika penggun
 Dalam mode lintas file, lakukan pencarian untuk menemukan hubungan yang tidak terlihat dari file target saja:
 
 1. Cari seluruh import, export, pemanggilan fungsi, penggunaan class, pendaftaran module, route, event, dan referensi simbol yang relevan.
-2. Telusuri hubungan ke arah pemanggil (*caller/upstream*) dan ke arah dependensi atau pemanggilan lanjutan (*callee/downstream*).
+2. Telusuri hubungan ke arah pemanggil (_caller/upstream_) dan ke arah dependensi atau pemanggilan lanjutan (_callee/downstream_).
 3. Periksa apakah satu fungsi dipakai di lebih dari satu tempat dan apakah perubahan/perilaku yang dibahas dapat memengaruhi pemanggil lain.
 4. Untuk bug, telusuri alur dari pemicu sampai hasil atau efek sampingnya. Jangan menyimpulkan akar masalah dari satu file.
 5. Gunakan `rg` jika tersedia. Jika gagal atau tidak tersedia, gunakan `grep`, `grep -r`, `find`, atau mekanisme pencarian lain yang tersedia.
@@ -155,8 +155,8 @@ Sebelum menyimpulkan:
 
 Simpan daftar verifikasi selama menjalankan command dengan format. Pada mode target eksplisit, catatan berisi file yang disebut pengguna. Pada mode semua tab, catatan berisi seluruh file tab yang teridentifikasi. Jangan menambahkan dependensi yang tidak diminta:
 
-| File | Alasan dibaca | Cakupan | Status |
-|---|---|---|---|
+| File            | Alasan dibaca                   | Cakupan                                 | Status                      |
+| --------------- | ------------------------------- | --------------------------------------- | --------------------------- |
 | `path/file.ext` | Tab aktif atau target eksplisit | Seluruh file atau rentang baris lengkap | Terbaca / Terpotong / Gagal |
 
 Setiap file yang dibaca harus memiliki bukti pembacaan. Jangan menggabungkan beberapa file ke dalam satu entri yang membuat status masing-masing tidak jelas.
@@ -185,29 +185,35 @@ Jangan menambahkan analisis dependensi atau daftar file terkait di luar target/t
 **Untuk mode lintas file yang diminta pengguna**, setelah pembacaan selesai, berikan laporan lengkap berikut:
 
 **Konteks**
+
 - Tujuan tugas.
 - Repository/workspace aktif.
 - Teknologi dan area kode yang terlibat.
 
 **File yang berhasil dibaca ulang**
+
 - Path file.
 - Alasan file terkait.
 - Status: seluruh file terbaca atau rentang lengkap yang dibaca.
 
 **Hubungan antarfile**
+
 - Alur pemanggilan, dependensi, aliran data, state, atau konfigurasi yang telah diverifikasi.
 - Sertakan tautan path dan nomor baris yang benar-benar diperiksa jika tersedia.
 
 **Temuan terkini**
+
 - Perbedaan antara kondisi file saat ini dengan konteks/ringkasan sebelumnya, jika ditemukan.
 - Masalah atau risiko yang didukung isi file.
 - Pisahkan fakta, dugaan, dan hal yang belum dapat dipastikan.
 
 **File yang belum terbaca**
+
 - Path dan alasan kegagalan atau pengecualian.
 - Dampak keterbatasan tersebut terhadap kesimpulan.
 
 **Status**
+
 - **Lengkap:** seluruh file relevan sudah dibaca ulang dan seluruh hubungan penting telah ditelusuri.
 - **Sebagian:** masih ada file relevan, rentang, atau hubungan yang belum dapat diperiksa.
 - **Gagal:** file target atau konteks minimum tidak dapat dibaca sehingga pembaruan konteks tidak dapat dilakukan.
