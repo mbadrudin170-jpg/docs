@@ -1,6 +1,6 @@
 ---
 description: Inventarisasi seluruh skill yang tersedia, identifikasi semua yang relevan, lalu muat dan verifikasi isinya sebelum pekerjaan dilanjutkan.
-agent: ask
+agent: code
 ---
 
 # Muat Semua Skill yang Relevan
@@ -102,15 +102,15 @@ Untuk setiap skill yang ditemukan:
 
 Analisis tugas dari beberapa dimensi berikut. Satu tugas dapat memerlukan beberapa skill sekaligus.
 
-| Dimensi | Hal yang wajib dicocokkan |
-|---|---|
-| Tujuan langsung | Fitur, masalah, pertanyaan, atau hasil utama yang diminta pengguna. |
-| Jenis pekerjaan | Analisis, debugging, pengembangan, desain arsitektur, refactoring, testing, riset, dokumentasi, konfigurasi, audit, atau pemeliharaan. |
-| Teknologi | Bahasa, framework, SDK, platform, package, API, database, native module, tooling, dan layanan yang benar-benar digunakan. |
-| Lapisan implementasi | UI, state, navigasi, service, data, jaringan, backend, native, build, keamanan, dan integrasi yang terdampak. |
-| Aturan lintas proyek | Skill global tentang workflow, memori, Git/submodule, logging, kualitas, keamanan, atau aturan lain yang memang berlaku. |
-| Prosedur pendukung | Skill yang diperlukan agar investigasi, verifikasi, atau langkah pendukung dilakukan dengan benar. |
-| Dependensi skill | Skill lain yang secara eksplisit diwajibkan atau dirujuk oleh skill yang kandidatnya sudah dipilih. |
+| Dimensi              | Hal yang wajib dicocokkan                                                                                                              |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Tujuan langsung      | Fitur, masalah, pertanyaan, atau hasil utama yang diminta pengguna.                                                                    |
+| Jenis pekerjaan      | Analisis, debugging, pengembangan, desain arsitektur, refactoring, testing, riset, dokumentasi, konfigurasi, audit, atau pemeliharaan. |
+| Teknologi            | Bahasa, framework, SDK, platform, package, API, database, native module, tooling, dan layanan yang benar-benar digunakan.              |
+| Lapisan implementasi | UI, state, navigasi, service, data, jaringan, backend, native, build, keamanan, dan integrasi yang terdampak.                          |
+| Aturan lintas proyek | Skill global tentang workflow, memori, Git/submodule, logging, kualitas, keamanan, atau aturan lain yang memang berlaku.               |
+| Prosedur pendukung   | Skill yang diperlukan agar investigasi, verifikasi, atau langkah pendukung dilakukan dengan benar.                                     |
+| Dependensi skill     | Skill lain yang secara eksplisit diwajibkan atau dirujuk oleh skill yang kandidatnya sudah dipilih.                                    |
 
 Gunakan aturan seleksi berikut:
 
