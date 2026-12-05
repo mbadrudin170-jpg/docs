@@ -58,7 +58,7 @@ alias flbundle='flutter build appbundle --release'
 alias flabi='flutter clean && flutter build apk --release --split-per-abi'
 alias build64='flutter clean && flutter build apk --release --split-per-abi --target-platform android-arm64'
 # Expo (React Native)
-alias ex='npx expo start --tunnel --clear'
+alias ex='fuser -k 8081/tcp 2>/dev/null || true; npx expo start --tunnel --clear'
 alias easp='npm install -g eas-cli &&  eas build --platform android --profile preview'
 alias easd='npm install -g eas-cli && eas build --platform android --profile development'
 alias bukabash='cloudshell edit ~/.bash_aliases'
