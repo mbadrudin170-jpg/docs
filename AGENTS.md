@@ -128,6 +128,7 @@ Setelah perbaikan:
 6. Sertakan referensi path file dan nomor baris sebagai teks biasa (bukan tautan Markdown) sesuai bagian **Standar Referensi File dan Nomor Baris** di bawah.
 
 Laporan minimal harus menjelaskan:
+
 - Rule ID dan pesan diagnostic yang ditangani.
 - Akar masalah.
 - Perbaikan pada kode.
