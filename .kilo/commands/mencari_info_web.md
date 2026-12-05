@@ -7,6 +7,25 @@ agent: code
 
 Gunakan command ini untuk riset informasi terbaru, dokumentasi, referensi teknis, perbandingan, dan troubleshooting.
 
+
+## Argumen command (wajib digunakan)
+
+Command ini menerima argumen setelah nama slash command. Gunakan placeholder **`$ARGUMENTS`** untuk membaca seluruh teks yang diberikan pengguna setelah `/mencari_info_web`. Jangan mengabaikan atau mengganti argumen tersebut dengan asumsi sendiri.
+
+Contoh pemanggilan:
+- `/mencari_info_web ProGuard R8 Android`
+- `/mencari_info_web "Expo SDK 58" consumerProguardFiles`
+- `/mencari_info_web WifiNetworkSpecifier Android 16 --fokus kompatibilitas dan permission`
+- `/mencari_info_web error: SecurityException saat scan Wi-Fi; cari penyebab dan solusi`
+
+Aturan membaca argumen:
+1. Jika `$ARGUMENTS` berisi teks, gunakan seluruh teks itu sebagai permintaan/topik utama riset.
+2. Pertahankan nama API, pesan error, versi, nama package, platform, batasan, dan fokus yang disebutkan pengguna.
+3. Jika argumen berisi beberapa aspek atau opsi, pecah menjadi beberapa query pencarian yang saling melengkapi; jangan menghilangkan aspek apa pun.
+4. Jangan menganggap kata setelah spasi sebagai argumen yang tidak berkaitan. Seluruh teks setelah nama command merupakan satu permintaan utuh.
+5. Jika `$ARGUMENTS` kosong, gunakan pesan pengguna terakhir yang relevan. Jika tidak ada topik yang dapat diidentifikasi, ajukan satu pertanyaan singkat untuk meminta topik.
+6. Jangan meminta pengguna mengulangi topik yang sudah tersedia di `$ARGUMENTS` atau pesan terakhir.
+
 ## Tujuan dan prinsip
 
 Lakukan pencarian web nyata, baca sumbernya, lalu cocokkan dengan konteks proyek. Jangan menyatakan "sudah riset web" tanpa hasil tool call yang berhasil.
