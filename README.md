@@ -1,187 +1,102 @@
-# Docs — Pusat Dokumentasi dan Konfigurasi Pengembangan
+# docs
 
-Repository ini menyimpan dokumentasi, konfigurasi AI agent/Kilo Code, aturan kerja, skill yang dapat digunakan kembali, perintah, skrip pembantu, serta kumpulan referensi teknis untuk proyek-proyek pengembangan.
+Repository ini adalah pusat dokumentasi dan konfigurasi kerja AI agent/Kilo Code untuk proyek-proyek pengembangan. Repository menyimpan aturan, indeks skill, instruksi kerja, command, prompt, konfigurasi editor, skrip pembantu, dan referensi teknis.
 
-Repository ini **bukan source code aplikasi utama**. Isinya digunakan bersama repository proyek lain melalui konfigurasi dan symlink. Karena digunakan lintas proyek, aturan serta skill global harus tetap dinamis dan tidak boleh mengasumsikan satu framework atau kategori aplikasi tertentu.
+Repository ini **bukan source code aplikasi**. Repository proyek dapat menggunakannya sebagai Git submodule dan menghubungkan konfigurasi yang diperlukan melalui symlink.
 
-Teknologi yang saat ini memiliki materi khusus antara lain Flutter/Dart dan React Native Expo. Materi global tetap dapat digunakan untuk teknologi dan kategori proyek lain.
+## Tujuan
 
-## Tujuan Repository
+- Menjaga cara kerja AI agent tetap konsisten lintas repository.
+- Menyimpan aturan global dan indeks untuk menemukan skill yang relevan.
+- Menyediakan prosedur kerja berulang melalui skill.
+- Menyediakan command dan prompt untuk tugas Kilo Code.
+- Menyimpan skrip pembantu workspace dan referensi teknis Flutter serta React Native Expo.
 
-- Menyediakan instruksi kerja yang konsisten bagi AI agent dan Kilo Code.
-- Menyimpan aturan dan indeks skill global maupun khusus teknologi.
-- Menyediakan command Kilo untuk pekerjaan yang berulang.
-- Menyimpan skill dengan prosedur dan pengetahuan yang dapat digunakan kembali.
-- Menyediakan skrip untuk membantu pengelolaan workspace, pencarian paket/dokumentasi, dan pengelolaan referensi repository.
-- Menyimpan konfigurasi editor serta hasil riset teknis.
+## Mulai menggunakan
 
-## Alur Penggunaan
+Saat mulai bekerja pada repository yang menggunakan konfigurasi ini:
 
-1. Baca README ini untuk memahami isi repository.
-2. Baca AGENTS.md sebelum mengerjakan repository proyek yang menggunakan konfigurasi ini.
-3. Baca MEMORI.md jika konteks proyek tersebut relevan dengan pekerjaan.
-4. Pilih indeks skill yang sesuai di .agents/rules/skill_index/ berdasarkan teknologi dan topik pekerjaan.
-5. Baca isi SKILL.md yang relevan sebelum menjalankan tugas.
-6. Baca file command di .kilo/commands/ sebelum menggunakan command terkait.
-7. Periksa .kilo/kilo.jsonc untuk mengetahui instruksi dan lokasi skill yang didaftarkan ke Kilo Code.
+1. Pastikan root workspace dan repository aktif.
+2. Periksa keberadaan `.agents.md` pada root workspace dan lokasi induk yang relevan.
+3. Baca `README.md`, `AGENTS.md`, dan `MEMORI.md` pada repository aktif jika tersedia.
+4. Baca seluruh aturan yang berlaku di `.agents/rules/`.
+5. Pilih skill melalui indeks di `.agents/rules/skill_index/`, lalu baca `SKILL.md` yang relevan secara lengkap.
+6. Baca file command di `.kilo/commands/` sebelum menjalankan command terkait.
+7. Periksa `.kilo/kilo.jsonc` untuk memahami konfigurasi Kilo Code.
 
-Jangan menganggap seluruh skill harus dimuat untuk setiap tugas. Pilih skill berdasarkan topik pekerjaan, lalu ikuti instruksi skill tersebut.
+Jangan memuat semua skill tanpa alasan. Pilih berdasarkan pekerjaan yang sedang dilakukan dan ikuti instruksi skill tersebut.
 
-## Struktur Repository
+## Struktur repository
 
-| Path                                        | Fungsi                                                                                                                                                          |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AGENTS.md                                   | Instruksi dasar agent saat bekerja pada proyek yang menggunakan konfigurasi ini.                                                                                |
-| MEMORI.md                                   | Memori proyek yang berisi keputusan, konvensi, batasan, konfigurasi, bug penting, dan referensi. Konteksnya perlu diperiksa sebelum digunakan pada proyek lain. |
-| .agents/rules/pemuatan_skill.md             | Aturan global fallback pembacaan skill ketika tool pemuatan mengalami kegagalan.                                                                                |
-| .agents/rules/build_hanya_github_actions.md | Aturan global: Kilo tidak boleh build lokal atau memicu workflow; build dijalankan manual oleh pengguna melalui GitHub Actions.                                 |
-| .agents/rules/integritas_linter.md | Aturan global: perbaiki akar masalah linter dan larang suppression tanpa persetujuan eksplisit. |
-| .agents/rules/skill_index/ | Indeks skill global dan indeks berdasarkan teknologi. |
-| .agents/skills/                             | Jalur skill yang digunakan agent/Kilo; direktori ini menggunakan symlink menuju folder skills.                                                                  |
-| skills/                                     | Lokasi sumber file skill. Skill dikelompokkan berdasarkan cakupan global atau teknologi.                                                                        |
-| .kilo/commands/                             | Kumpulan command Kilo dalam format Markdown.                                                                                                                    |
-| .kilo/kilo.jsonc                            | Konfigurasi Kilo Code, termasuk instruksi awal, daftar lokasi skill, dan pengaturan agent.                                                                      |
-| script/                                     | Skrip pembantu untuk workspace, pembersihan konfigurasi/cache, pencarian, dan pengelolaan referensi.                                                            |
-| .vscode/                                    | Pengaturan editor, extension recommendations, launch configuration, dan snippet.                                                                                |
-| flutter/                                    | Konfigurasi analisis Flutter serta hasil riset paket Flutter.                                                                                                   |
-| react_expo/                                 | Konfigurasi ESLint serta hasil pencarian dokumentasi dan paket JavaScript/React/Expo.                                                                           |
-| musik/                                      | Catatan dan referensi teknis terkait proyek atau fitur musik.                                                                                                   |
-| .prettierrc                                 | Konfigurasi format Prettier.                                                                                                                                    |
-| keybinding.json                             | Kumpulan konfigurasi keybinding editor.                                                                                                                         |
-| .gitignore                                  | Aturan file yang tidak disertakan ke Git.                                                                                                                       |
+| Path | Fungsi |
+| --- | --- |
+| `AGENTS.md` | Instruksi utama bagi AI agent saat bekerja pada repository ini. |
+| `MEMORI.md` | Memori dan keputusan yang berkaitan dengan konteks repository ini. Jangan menganggap isinya otomatis berlaku untuk semua proyek. |
+| `.agents/rules/` | Aturan kerja global dan aturan pendukung. |
+| `.agents/rules/skill_index/` | Indeks skill global, Flutter, dan React Native Expo. |
+| `.agents/skills/` | Lokasi skill yang dibaca AI agent/Kilo Code. |
+| `.kilo/commands/` | Command Kilo Code untuk pekerjaan berulang. |
+| `.kilo/prompts/` | Prompt yang dapat digunakan dalam alur kerja Kilo Code. |
+| `.kilo/kilo.jsonc` | Konfigurasi Kilo Code. |
+| `skills/` | Kumpulan materi skill berdasarkan teknologi. |
+| `script/` | Skrip pembantu workspace, konfigurasi, pencarian, dan pengelolaan repository. |
+| `flutter/` | Konfigurasi analisis dan referensi teknis Flutter/Dart. |
+| `react_expo/` | Konfigurasi dan referensi teknis React/React Native/Expo. |
+| `musik/` | Catatan dan referensi teknis terkait proyek atau fitur musik. |
+| `.vscode/` | Pengaturan editor, rekomendasi extension, dan snippet. |
+| `keybinding.json` | Konfigurasi keybinding editor. |
 
-## Aturan dan Indeks Skill
+## Aturan penting
 
-Aturan .agents/rules/pemuatan_skill.md mengatur fallback global: jika tool `skill` gagal, agent tetap wajib mencoba membaca `SKILL.md` secara langsung melalui `Read` atau metode pembacaan file lain sebelum menyatakan skill tidak dapat diakses. File ini didaftarkan pada `.kilo/kilo.jsonc` agar dimuat sejak awal sesi.
+Beberapa aturan yang perlu diperhatikan:
 
-Aturan `.agents/rules/build_hanya_github_actions.md` melarang Kilo menjalankan build lokal maupun memicu workflow GitHub Actions. Hanya pengguna yang menjalankan build secara manual melalui halaman GitHub Actions.\n\nFolder .agents/rules/skill_index/ berisi daftar skill yang perlu dipilih berdasarkan konteks:
+- **Pemuatan skill:** jika mekanisme pemuatan skill gagal, baca file `SKILL.md` secara langsung sebelum menyatakan skill tidak tersedia.
+- **Integritas linter:** perbaiki akar masalah pada kode. Jangan menonaktifkan rule, memperluas ignore, atau menambahkan suppression tanpa persetujuan eksplisit.
+- **Build Android:** jangan menjalankan build aplikasi secara lokal atau memicu workflow GitHub Actions. Build dimulai sendiri oleh pengguna melalui halaman GitHub Actions.
+- **Referensi repository:** ketika mengerjakan proyek, periksa folder `referensi_github/` pada repository aktif sesuai aturan yang berlaku.
 
-| File          | Cakupan                            |
-| ------------- | ---------------------------------- |
-| global_md.md  | Skill lintas proyek dan teknologi. |
-| flutter.md    | Skill terkait Flutter/Dart.        |
-| react_expo.md | Skill terkait React Native Expo.   |
+Baca isi aturan sebelum melakukan pekerjaan; ringkasan ini bukan pengganti instruksi lengkap.
 
-Indeks hanya membantu menemukan skill. Instruksi lengkap berada di file SKILL.md pada folder skills/.
+## Skill dan indeks
 
-### Skill Global
+Indeks skill berada di:
 
-Lokasi sumber: skills/global/
+- [Skill global](.agents/rules/skill_index/global_md.md)
+- [Skill Flutter](.agents/rules/skill_index/flutter.md)
+- [Skill React Native Expo](.agents/rules/skill_index/react_expo.md)
 
-| Skill                      | Kegunaan                                                                                                                      |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| git-submodule              | Pengelolaan dan pemeriksaan Git submodule.                                                                                    |
-| memori                     | Pengelolaan memori proyek.                                                                                                    |
-| panduan-pembuatan-aturan   | Panduan menyusun aturan AI agent yang jelas, dapat diuji, konsisten, aman, dan sesuai cakupan global, teknologi, atau proyek. |
-| panduan-pembuatan-skill    | Standar pembuatan dan pemeliharaan skill.                                                                                     |
-| panduan-pembuatan-command | Panduan membuat, memperbaiki, meninjau, dan menguji command Kilo Code beserta YAML frontmatter, argumen, serta keamanannya.   |
-| pembuatan-snippet          | Pembuatan dan pemeliharaan snippet editor.                                                                                    |
-| pencari-paket              | Pencarian dan analisis paket/dependensi.                                                                                      |
-| pengelolaan-dependensi     | Pengelolaan dependency lintas ekosistem, termasuk pubspec Flutter dan package.json Expo.                                      |
-| penyiapan-workflow-android | Penyiapan dan analisis workflow build Android.                                                                                |
-| ripgrep                    | Panduan pencarian file dan teks dengan ripgrep serta fallback.                                                                |
-| skill-index                | Pemeliharaan indeks skill.                                                                                                    |
-| struktur-pohon             | Pembuatan dan pembaruan struktur folder berbentuk pohon.                                                                      |
+Indeks menjelaskan kapan skill digunakan dan lokasi file `SKILL.md`. Setiap skill harus dibaca sebelum diterapkan. Jika menambah atau memperbarui skill, sinkronkan indeks sesuai panduan pemeliharaan skill.
 
-### Skill Flutter/Dart
+## Command dan skrip
 
-Lokasi sumber: skills/flutter/
+- `.kilo/commands/` berisi command Kilo Code. Baca file command terkait sebelum menggunakannya.
+- `script/` berisi skrip pembantu, antara lain pembuatan symlink, pembersihan konfigurasi Flutter/Expo, pencarian paket/dokumentasi, dan pengelolaan repository.
+- `script/build_apk` merupakan helper terkait workflow APK pada proyek yang mengintegrasikannya. Patuhi aturan build proyek aktif; README ini tidak memberi izin untuk memicu workflow atau melakukan build lokal.
 
-| Skill                      | Kegunaan                                      |
-| -------------------------- | --------------------------------------------- |
-| data-dummy                 | Pola data dummy/mock pada proyek Flutter.     |
-| urutan-metode-siklus-hidup | Penataan method lifecycle pada State Flutter. |
+Periksa bantuan atau isi skrip sebelum menjalankannya, terutama skrip yang mengubah file, konfigurasi, atau Git repository.
 
-### Skill React Native Expo
+## Integrasi dengan repository proyek
 
-Lokasi sumber: skills/react_expo/
+Repository proyek dapat menambahkan repository ini sebagai submodule pada folder `docs/`. Contoh konfigurasi submodule:
 
-| Skill                  | Kegunaan                                                   |
-| ---------------------- | ---------------------------------------------------------- |
-| musik-artwork          | Ekstraksi dan pengelolaan artwork musik pada Android/Expo. |
-| penanganan-data-null-expo | Panduan menangani null, undefined, data kosong, dan respons tidak valid pada aplikasi React Native Expo. |
-| setup-tabs-expo-router | Konfigurasi navigasi tab dengan Expo Router.               |
-| setup-tema-expo        | Pengaturan tema dan sinkronisasi tampilan sistem.          |
+```ini
+[submodule "docs"]
+    path = docs
+    url = https://github.com/mbadrudin170-jpg/docs.git
+    branch = main
+```
 
-Skill baru harus ditempatkan sesuai cakupannya. Perbarui indeks skill yang sesuai ketika menambah atau mengubah daftar skill. Jangan memasukkan pengetahuan khusus proyek ke skill global.
+Lokasi symlink dan cara integrasi dapat berbeda antarproyek. Periksa konfigurasi serta skrip integrasi pada repository yang sedang dikerjakan; jangan mengasumsikan semua proyek memiliki struktur yang sama.
 
-## Command Kilo
+## Pemeliharaan dokumentasi
 
-Command tersedia di .kilo/commands/. Baca isi file sebelum menjalankannya karena setiap command memiliki ruang lingkup, prasyarat, dan batasan masing-masing.
+Saat memperbarui repository ini:
 
-| File                           | Tujuan berdasarkan nama command                                                           |
-| ------------------------------ | ----------------------------------------------------------------------------------------- |
-| evaluasi_size_ruang_kerja.md   | Evaluasi ukuran ruang kerja.                                                              |
-| mencari_refrensi_github.md     | Mencari dan mengklasifikasikan repository GitHub sebagai referensi proyek.                |
-| mode_belajar.md                | Mengaktifkan panduan atau perilaku mode belajar.                                          |
-| muat_skill.md                  | Memuat skill yang relevan dengan topik pekerjaan.                                         |
-| perbarui_readme.md             | Command untuk pembaruan README; pastikan isi file sesuai dengan tujuan sebelum digunakan. |
-| rapikan_file_md.md             | Merapikan file Markdown.                                                                  |
-| tambah_log.md                  | Menambahkan catatan log.                                                                  |
-| tambah_pengetahuan_ke_skill.md | Menambahkan pengetahuan terverifikasi ke skill yang tepat.                                |
+1. Pastikan perubahan sesuai cakupan: aturan global, skill teknologi, command, prompt, atau dokumentasi.
+2. Hindari memasukkan keputusan khusus satu aplikasi ke aturan atau skill global.
+3. Perbarui indeks ketika skill ditambah atau diubah.
+4. Pastikan tautan dan path yang disebutkan memang tersedia.
+5. Pisahkan instruksi yang berlaku umum dari contoh khusus suatu proyek.
+6. Jangan mencantumkan secret, token, password, atau data sensitif.
 
-Command yang bersifat global wajib mengidentifikasi konteks proyek terlebih dahulu. Jangan mengunci pencarian atau prosedur pada Flutter, Expo, bahasa, atau kategori tertentu kecuali memang menjadi kebutuhan tugas.
-
-## Skrip Pembantu
-
-Semua skrip berada di script/. Periksa bantuan dan opsi skrip sebelum menjalankannya, terutama skrip yang menghapus file atau cache.
-
-| File                             | Fungsi                                                                                      |
-| -------------------------------- | ------------------------------------------------------------------------------------------- |
-| buat_symlink.sh                  | Membuat symlink konfigurasi dari folder docs ke root workspace atau membuat symlink kustom. |
-| bersihkan_konfigurasi_expo.sh    | Membersihkan konfigurasi/cache React Native dan Expo di HOME.                               |
-| bersihkan_konfigurasi_flutter.sh | Membersihkan konfigurasi/cache Flutter dan Dart di HOME.                                    |
-| full_clean.sh                    | Membersihkan artefak dan file regenerable proyek Expo.                                      |
-| build_apk                        | Memicu workflow build APK melalui GitHub Actions, memantau proses, dan mengunduh artefak.   |
-| pencari_dokumen_expo.sh          | Membuat tautan pencarian dokumentasi resmi Expo berdasarkan kata kunci.                     |
-| pencari_paket_flutter.sh         | Mencari paket pada ekosistem Flutter/pub.dev.                                               |
-| pencari_paket_npm.sh             | Mencari paket pada registry npm.                                                            |
-| pencari_paket_react.sh           | Membantu pencarian referensi/paket pada ekosistem React.                                    |
-| salin_isi_file_folder.sh         | Mengumpulkan isi file atau folder terpilih ke dokumen Markdown.                             |
-| unduh-repo-github.sh             | Mengunduh dan mengekstrak repository GitHub ke folder referensi.                            |
-
-Sebelum menjalankan skrip pembersihan, gunakan opsi dry-run atau list jika tersedia untuk memeriksa target. Jangan menjalankan pembersihan hanya berdasarkan nama skrip tanpa memahami direktori dan file yang akan terdampak.
-
-## Materi Referensi dan Konfigurasi Teknologi
-
-| Path                             | Isi                                               |
-| -------------------------------- | ------------------------------------------------- |
-| flutter/analysis_options.yaml    | Aturan analisis/lint Flutter.                     |
-| flutter/hasil_paket.md           | Hasil riset paket Flutter.                        |
-| react_expo/eslint.config.js      | Konfigurasi ESLint untuk materi React/Expo.       |
-| react_expo/hasil_dokumen_expo.md | Kumpulan tautan hasil pencarian dokumentasi Expo. |
-| react_expo/hasil_paket_npm.md    | Hasil riset paket npm.                            |
-| react_expo/hasil_paket_react.md  | Hasil riset paket atau referensi React.           |
-| musik/musik.md                   | Catatan dan referensi teknis terkait musik.       |
-
-Dokumen hasil riset dapat berukuran besar. Cari bagian yang relevan sebelum membaca atau menyalin seluruh isinya.
-
-## Integrasi Kilo Code dan Workspace
-
-Konfigurasi utama Kilo berada di .kilo/kilo.jsonc. Saat ini konfigurasi tersebut mendaftarkan:
-
-- Instruksi: aturan fallback pemuatan skill, aturan build hanya oleh pengguna melalui GitHub Actions, MEMORI.md, README.md, dan indeks skill global, Flutter, serta React Native Expo.
-- Lokasi skill: .agents/skills/flutter, .agents/skills/react_expo, dan .agents/skills/global.
-- Pengaturan agent, retensi konteks, watcher, dan fitur Kilo lainnya.
-
-Skrip buat_symlink.sh menyediakan symlink standar dari folder docs ke root workspace, termasuk konfigurasi agent, Kilo, editor, Prettier, dan bash aliases. Jalankan dari struktur workspace yang benar dan periksa opsi --dry-run sebelum menimpa konfigurasi yang sudah ada.
-
-### Catatan Konsistensi Skill
-
-File skill yang sebenarnya disimpan di folder skills/. Jalur .agents/skills/ digunakan sebagai jalur akses agent/Kilo.
-
-Pada pemeriksaan repository saat README ini diperbarui, .agents/skills/ memiliki symlink untuk global dan react_expo, tetapi belum terlihat memiliki symlink flutter. Sementara itu, .kilo/kilo.jsonc sudah mendaftarkan .agents/skills/flutter. Pastikan symlink tersebut tersedia di workspace agar skill Flutter dapat ditemukan melalui jalur yang dikonfigurasi. Catatan ini menjelaskan kondisi repository saat pemeriksaan dan perlu diperbarui jika struktur berubah.
-
-## Prinsip Pemeliharaan
-
-- Gunakan bahasa Indonesia untuk dokumentasi dan komunikasi proyek.
-- Pastikan aturan serta skill global tetap berlaku lintas framework dan kategori proyek.
-- Verifikasi struktur, konfigurasi, versi, dan implementasi sebelum menulis dokumentasi.
-- Bedakan materi global, materi khusus teknologi, dan pengetahuan khusus proyek.
-- Jangan menduplikasi pengetahuan yang sudah ada pada skill atau dokumen referensi.
-- Perbarui README jika struktur folder, command, skill, skrip, atau fungsi repository berubah.
-- Jangan mencantumkan fitur, file, atau kemampuan yang belum ada dan belum diverifikasi.
-
-## Pemeliharaan
-
-Saat menambahkan file atau folder penting, perbarui bagian struktur repository yang relevan. Saat menambah atau mengubah skill, sinkronkan indeks skill yang sesuai. Saat mengubah command atau skrip, pastikan keterangan dan batasan penggunaannya tetap akurat.
+README ini berfungsi sebagai peta repository. Detail prosedur tetap berada di file aturan, skill, command, dan dokumentasi masing-masing.
