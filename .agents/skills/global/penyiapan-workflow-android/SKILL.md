@@ -1,6 +1,6 @@
 ---
 name: penyiapan-workflow-android
-description: Gunakan saat pengguna meminta membuat, memperbaiki, membandingkan, atau menganalisis GitHub Actions dan proses build APK Android untuk proyek Flutter maupun React Native dengan Expo, termasuk Expo Development Build, EAS, ABI, SDK, cache, dan validasi artefak.
+description: Gunakan saat pengguna meminta membuat, memperbaiki, membandingkan, atau menganalisis GitHub Actions untuk build APK Android maupun lint dan analisis statis Android/Expo, termasuk Flutter, Expo, Kotlin, Detekt, ktlint, ESLint, TypeScript, EAS, ABI, SDK, cache, dan validasi artefak.
 ---
 
 # Penyiapan Workflow Android
@@ -239,6 +239,57 @@ Pilih cache secara spesifik:
 - Flutter: cache pub dan cache Gradle.
 - Expo: cache package manager dan cache Gradle.
   Jangan mengasumsikan cache Android SDK/NDK diperlukan; tambahkan hanya jika manfaat dan key invalidasinya jelas. Hindari menambahkan dua mekanisme cache Gradle yang tumpang tindih tanpa alasan.
+
+## 5A. Workflow lint dan analisis statis Android/Expo
+
+Workflow lint sebaiknya dipisahkan dari workflow yang menghasilkan APK. Pemeriksaan statis tidak perlu menghasilkan atau mengunggah APK.
+
+### Satu workflow dengan beberapa job independen
+
+Jika pengguna ingin hasil pemeriksaan terpisah, gunakan **satu file workflow** (misalnya `.github/workflows/lint.yml`) dengan beberapa job pada bagian `jobs:`. Tidak perlu membuat satu file workflow untuk setiap linter.
+
+Pola lima job yang telah diterapkan pada repository referensi `mbadrudin170-jpg/scan_wifi`:
+
+1. **ESLint** — instal dependency JavaScript dengan lockfile, lalu jalankan `npx eslint .`.
+2. **TypeScript** — instal dependency, lalu jalankan `npx tsc --noEmit`.
+3. **Android Lint** — siapkan Node.js, Java, Android SDK, dan cache Gradle; instal dependency; jika proyek Expo memakai CNG, hasilkan proyek Android dengan Prebuild; lalu jalankan task Android Lint yang benar-benar tersedia, misalnya `:app:lintDebug`.
+4. **Kotlin Compile** — siapkan toolchain Android dan dependency yang diperlukan; untuk Expo CNG, jalankan Prebuild; lalu jalankan task kompilasi Kotlin yang sesuai, misalnya `:app:compileDebugKotlin`.
+5. **Detekt dan ktlint** — jalankan Detekt untuk analisis statis Kotlin dan ktlint untuk aturan format/style pada direktori source Kotlin yang relevan.
+
+Kelima job tersebut harus berdiri sendiri tanpa `needs:` yang membuatnya saling menunggu. Dengan begitu, kegagalan ESLint tidak mencegah TypeScript, Android Lint, Kotlin Compile, atau Detekt/ktlint dijalankan. GitHub Actions dapat menampilkan hasil tiap job secara terpisah. Jika tujuan pengguna memang ingin semua hasil diagnostik terkumpul, jangan menggabungkan kelima pemeriksaan menjadi satu rangkaian step dalam satu job yang berhenti pada error pertama.
+
+### Prasyarat dan konfigurasi per job
+
+- Job ESLint dan TypeScript membutuhkan runtime JavaScript serta instalasi dependency yang sesuai lockfile. Gunakan `npm ci` hanya jika proyek memang menggunakan npm dan memiliki `package-lock.json`; sesuaikan untuk package manager lain.
+- Job Android Lint dan Kotlin Compile memerlukan Java, Android SDK, Gradle Wrapper, serta konfigurasi Android proyek. Pilih versi berdasarkan konfigurasi aktual proyek, bukan menyalin versi dari contoh.
+- Pada Expo dengan Continuous Native Generation (CNG), jalankan instalasi dependency terlebih dahulu, lalu `CI=1 npx expo prebuild --platform android --no-install` jika opsi tersebut didukung oleh versi Expo CLI proyek. `--no-install` menghindari instalasi dependency kedua setelah langkah instalasi terkunci.
+- Jangan menjalankan Prebuild untuk proyek yang mengelola direktori `android/` secara langsung (bare/native-managed), kecuali ada alasan yang telah diverifikasi. Jangan menggunakan `--clean` sebelum memeriksa apakah perubahan native manual akan terhapus.
+- Nama task Gradle seperti `:app:lintDebug` dan `:app:compileDebugKotlin` adalah contoh dari proyek Expo Android, bukan task universal. Periksa task yang tersedia, plugin Gradle, modul, dan varian proyek terlebih dahulu.
+- Detekt dan ktlint harus diarahkan ke source Kotlin yang benar-benar dimiliki proyek. Jangan mengasumsikan semua proyek memakai path `modules/<nama-modul>/android/src/main/java`; periksa struktur source aktual.
+- Jika Detekt CLI atau ktlint diunduh langsung, gunakan versi yang dipilih secara eksplisit, URL rilis upstream, unduhan yang gagal secara tegas, dan verifikasi kompatibilitas dengan versi Kotlin serta konfigurasi proyek. Jangan menjadikan versi contoh sebagai versi permanen.
+- Cache Gradle dapat digunakan pada job yang menjalankan Gradle. Key cache perlu memasukkan file yang memengaruhi dependency dan konfigurasi Gradle, seperti wrapper, file Gradle, serta lockfile yang relevan. Pisahkan key per job bila diperlukan untuk menghindari cache yang tidak cocok; jangan menambahkan cache berlebihan tanpa manfaat jelas.
+- Setup Node.js, Java, Android SDK, dan cache hanya pada job yang membutuhkannya. Setiap job berjalan pada runner terpisah sehingga dependency dan hasil Prebuild tidak otomatis dibagikan antar-job.
+
+### Trigger, permission, dan biaya CI
+
+- Tentukan trigger sesuai kebijakan repo dan kebutuhan pengguna, misalnya `push`, `pull_request`, atau `workflow_dispatch`. Jangan menyalin trigger dari repo lain tanpa persetujuan/kebutuhan yang jelas.
+- Gunakan permission minimum, misalnya `contents: read`, jika workflow hanya membaca source.
+- Gunakan `concurrency` dan `cancel-in-progress` bila sesuai agar pemeriksaan lama untuk commit/ref yang sama dapat dibatalkan saat ada pembaruan baru.
+- Lima job paralel mempercepat feedback dan mengisolasi hasil, tetapi setiap job memiliki runner serta proses setup sendiri. Pertimbangkan waktu dan kuota CI; jangan menyatakan pemisahan job mengurangi total penggunaan runner.
+- Jangan menambahkan langkah build APK, signing, atau upload APK ke workflow lint. Build APK tetap berada pada workflow build yang terpisah.
+- Jangan mengklaim semua pemeriksaan lolos sebelum memeriksa status masing-masing job dan log step yang gagal.
+
+### Integritas hasil pemeriksaan
+
+- Pertahankan aturan ESLint, TypeScript, Android Lint, Detekt, dan ktlint. Perbaiki akar masalah pada source; jangan menghapus rule, menurunkan severity, mengecualikan file, atau menambahkan suppression hanya untuk membuat CI hijau.
+- Bedakan fungsi pemeriksaan: ESLint memeriksa aturan JavaScript/TypeScript yang dikonfigurasi; TypeScript memeriksa tipe; Android Lint memeriksa diagnostic Android; Kotlin Compile membuktikan source Kotlin dapat dikompilasi pada task/varian tersebut; Detekt menganalisis pola/kualitas kode Kotlin; ktlint memeriksa konvensi format Kotlin.
+- Lolosnya Kotlin Compile tidak membuktikan seluruh pemeriksaan Detekt/ktlint lolos. Lolosnya Android Lint juga tidak menggantikan pemeriksaan ESLint atau TypeScript.
+- Jika suatu job gagal, baca diagnostic lengkap dan konfigurasi terkait. Jangan menganggap seluruh kode Kotlin atau TSX bermasalah hanya berdasarkan satu job yang gagal.
+- Catat job yang gagal dan job yang berhasil secara terpisah. Jika job tidak berjalan atau dibatalkan, jangan melaporkannya sebagai lulus.
+
+### Referensi implementasi
+
+Contoh implementasi lima job independen tersedia pada `mbadrudin170-jpg/scan_wifi`, file `.github/workflows/lint.yml` (commit `a7c8963`). Gunakan sebagai referensi pola pemisahan job, bukan template yang disalin mentah. Periksa ulang struktur proyek, task Gradle, path source Kotlin, versi tool, action, dan lockfile sebelum mengadaptasinya.
 
 ## 6. ABI dan kompatibilitas perangkat
 
