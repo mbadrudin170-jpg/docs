@@ -37,8 +37,11 @@ Pemicu:
 6. **NavigationBar icon style** diatur via komponen `<NavigationBar style="light" />` atau `"dark"`:
    - Mode gelap: background `#000000` + `style="light"` (ikon terang)
    - Mode terang: background `#ffffff` + `style="dark"` (ikon gelap)
+   - Prop `style` hanya mengatur warna ikon tombol navigasi, bukan background; background tetap diatur via `SystemUI.setBackgroundColorAsync`.
+   - Untuk navigation bar hitam permanen, gunakan background `#000000`, `StatusBar` `barStyle="light-content"`, dan `<NavigationBar style="light" />`.
 7. **Jangan pakai** `ThemedView`/`ThemedText` expo-router untuk tema kustom; gunakan manual colors atau custom hook.
 8. **Custom `useColorScheme`** dari `@/hooks/use-color-scheme` (bukan dari expo-router) untuk konsistensi dengan `ThemeModeProvider`.
+   - Jika menggunakan `useColorScheme` dari `react-native` langsung, nilainya mengikuti preferensi sistem; pastikan warna NavigationBar/StatusBar tetap kontras secara manual.
 9. Perubahan tema dan StatusBar memerlukan native rebuild (`npx expo run:android`) agar `NavigationBar`, `StatusBar`, dan `expo-system-ui` diterapkan dengan benar.
 
 ## Contoh implementasi

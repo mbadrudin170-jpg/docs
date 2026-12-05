@@ -45,6 +45,6 @@
     "**/dist/**": true,
     "**/coverage/**": true
   },
-  "github-actions.workflows.pinned.workflows": [".github/workflows/lint.yml"]
+  "github-actions.workflows.pinned.workflows": []
   // "git.autofetchPeriod": 100
 }
