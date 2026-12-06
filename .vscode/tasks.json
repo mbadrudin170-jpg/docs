@@ -9,6 +9,13 @@
       "command": "docs/script/build_apk --debug",
       "group": "build",
       "problemMatcher": []
+    },
+    {
+      "label": "Lint dan TypeScript Check",
+      "type": "shell",
+      "command": "npx eslint && npx tsc --noEmit",
+      "group": "test",
+      "problemMatcher": ["$eslint-stylish", "$tsc"]
     }
   ]
 }

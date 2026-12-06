@@ -8,6 +8,8 @@ export default [
   {
     ignores: [
       'referensi_github',
+      '**/node_modules/**',
+      '**/referensi_github/**',
       'referensi_github/**',
       'node_modules/**',
       'android/**',
