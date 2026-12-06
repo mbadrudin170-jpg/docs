@@ -9,7 +9,7 @@ agent: code
 
 Saat pengguna memanggil command ini, lakukan instrumentasi log secara menyeluruh pada alur yang berpotensi menyebabkan bug atau perilaku aplikasi yang tidak diinginkan. Tujuannya adalah menemukan titik masalah berdasarkan bukti runtime, bukan menebak penyebab dari source code saja.
 
-**Utamakan kelengkapan bukti debugging.** Tidak masalah jika log menjadi banyak selama masih relevan dengan alur yang sedang diselidiki. Jangan menghapus log yang sudah ada atau log yang baru ditambahkan sampai pengguna secara eksplisit memerintahkan penghapusan.
+**Utamakan bukti yang cukup, bukan jumlah log.** Tambahkan log hanya pada titik yang membantu membuktikan alur, nilai, keputusan, atau penyebab masalah. Setiap log wajib menyertakan nama variabel dan nilainya yang relevan. Jangan membuat log berulang atau mencatat setiap langkah jika tidak memberi informasi baru. Jangan menghapus atau mengubah log yang sudah ada maupun log yang baru ditambahkan tanpa izin eksplisit pengguna.
 
 Command ini bersifat global untuk semua repository, framework, bahasa, platform, dan kategori aplikasi. Identifikasi teknologi serta arsitektur proyek terlebih dahulu; jangan mengasumsikan proyek selalu menggunakan Flutter atau React Native Expo.
 
@@ -19,7 +19,7 @@ Command ini bersifat global untuk semua repository, framework, bahasa, platform,
 2. Ikuti instruksi awal repository: baca `.agents.md` jika tersedia, `README.md`, `AGENTS.md`, `MEMORI.md`, dan seluruh aturan yang berlaku.
 3. Periksa folder `referensi_github/` sesuai aturan repository. Inventarisasi dan telusuri referensi yang relevan dengan fitur atau teknologi yang sedang di-debug. Jangan mengubah repository referensi.
 4. Baca command ini, skill yang relevan, serta seluruh file skill yang dirujuk oleh indeks.
-5. Pilih dan baca skill observabilitas/logging yang tersedia, terutama `observabilitas-aplikasi`. Jika skill tersebut tidak tersedia di repository, cari skill setara melalui indeks dan daftar skill. Ikuti fallback pembacaan langsung `SKILL.md` jika loader skill gagal.
+5. Periksa indeks dan daftar skill untuk menemukan skill yang benar-benar tersedia dan relevan dengan logging/observabilitas. Muat skill tersebut jika ditemukan. Jangan mengarang atau menganggap ada skill dengan nama tertentu. Jika tidak ada, lanjutkan berdasarkan aturan ini dan aturan global.
 6. Identifikasi logger, package, konfigurasi level, format log, dan pola logging yang sudah dipakai. Gunakan sistem yang ada; jangan membuat logger, wrapper, package, atau backend duplikat tanpa alasan yang terbukti.
 7. Baca implementasi dari pemicu awal sampai hasil akhir: pemanggil, fungsi yang dipanggil, state, service, repository, API, database, callback, native module, dan konfigurasi terkait sesuai alur.
 8. Sebelum mengedit, baca seluruh file yang akan diubah. Jangan mengubah perilaku bisnis hanya untuk mempermudah logging.
@@ -28,7 +28,7 @@ Jika konteks bug sudah dijelaskan pengguna, langsung gunakan konteks itu. Jangan
 
 ## 2. Cakupan instrumentasi
 
-Tambahkan log pada semua titik yang secara masuk akal dapat menyebabkan gejala dalam ruang lingkup debugging. Telusuri alur dari UI/pemicu hingga sumber hasilnya, bukan hanya pada baris yang menampilkan error.
+Tambahkan log hanya pada titik dalam alur yang relevan dan dapat membantu menguji dugaan penyebab. Telusuri alur dari UI/pemicu hingga sumber hasilnya, tetapi jangan memasang log di setiap fungsi atau setiap langkah secara otomatis. Setiap log harus menjawab pertanyaan diagnostik tertentu dan menyertakan nama variabel beserta nilainya yang relevan.
 
 ### A. Pemanggilan dan siklus hidup fungsi
 
@@ -48,28 +48,25 @@ Jangan menyamakan fungsi yang diminta untuk dipanggil dengan fungsi yang benar-b
 Untuk setiap fungsi dalam cakupan:
 
 - Catat nama fungsi, class/module, file, caller, trigger, dan ID pemanggilan.
-- Catat parameter saat fungsi masuk.
-- Catat keputusan kondisi dan cabang yang dipilih.
-- Catat semua jalur `return`, termasuk return dini, beserta alasan dan ringkasan nilainya.
-- Catat hasil setiap pemanggilan, bukan hanya satu status umum untuk fungsi yang dipanggil berulang.
+- Catat hanya parameter yang relevan untuk membuktikan masalah; sertakan nama variabel dan nilainya.
+- Catat keputusan kondisi dan cabang yang dipilih jika keputusan tersebut berpengaruh terhadap gejala.
+- Catat jalur `return` atau hasil pemanggilan jika diperlukan untuk membuktikan titik berhenti atau hasil yang salah.
 - Catat exception pada batas penanganan yang tepat; jangan menelan atau mencatat error yang sama berulang-ulang di semua lapisan.
 
 ### B. Parameter, variabel, dan perubahan nilai
 
-Gunakan level TRACE/DEBUG untuk merekam nilai diagnostik pada setiap langkah yang relevan:
+Gunakan level TRACE/DEBUG hanya ketika nilai diagnostik rinci memang diperlukan untuk menguji dugaan tertentu. Setiap log wajib menyertakan nama variabel dan nilainya, tetapi pilih hanya variabel yang relevan dengan kejadian tersebut:
 
-- Semua parameter fungsi dan callback.
-- Variabel lokal, hasil perhitungan, parsing, transformasi, pemetaan, query, dan validasi.
-- Nilai sebelum dan sesudah perubahan state atau variabel mutable.
-- Nilai yang menentukan percabangan dan hasil kondisi.
-- Nilai sebelum dan sesudah operasi asynchronous/`await`.
-- Data yang diterima dari event, stream, API, database, service, atau native module.
-- Nilai yang dikirim ke fungsi berikutnya dan hasil yang diterima kembali.
-- Nilai return serta ringkasan hasil akhir.
+- Parameter fungsi/callback yang memengaruhi hasil atau jalur eksekusi.
+- Variabel lokal atau hasil perhitungan yang dicurigai menjadi sumber masalah.
+- Nilai sebelum/sesudah perubahan state jika perubahan tersebut relevan.
+- Nilai yang menentukan percabangan, validasi, atau hasil operasi asynchronous.
+- Data dari event, API, database, service, atau native module yang diperlukan untuk membuktikan masalah.
+- Nilai return atau ringkasan hasil jika dibutuhkan untuk menelusuri hasil akhir.
 
-Jangan hanya mencatat hasil akhir apabila nilai antara dapat membantu menemukan titik perubahan yang salah. Jangan mengevaluasi ekspresi dua kali hanya untuk membuat log; simpan hasil perhitungan ke variabel lalu gunakan nilai yang sama untuk log dan proses.
+Jangan mencatat semua parameter, semua variabel lokal, atau setiap nilai antara secara otomatis. Jangan mengevaluasi ekspresi dua kali hanya untuk membuat log; simpan hasil perhitungan ke variabel lalu gunakan nilai yang sama untuk log dan proses.
 
-Untuk objek atau collection, catat isi yang relevan secara terstruktur. Jika data terlalu besar, catat jumlah item, ukuran, contoh/bagian yang dicatat, dan tandai `truncated: true`. Jangan mengklaim data lengkap jika hanya sebagian yang dicatat.
+Untuk objek atau collection, catat hanya properti yang relevan. Jika data terlalu besar, pilih ringkasan yang berguna seperti jumlah item atau status; jangan mencetak seluruh objek/array atau payload.
 
 ### C. Alur asynchronous, event, dan lifecycle
 
@@ -134,15 +131,16 @@ Mode debugging boleh sangat rinci, tetapi **jangan pernah mencatat nilai mentah 
 - Jangan mencatat password Wi-Fi, password akun, token, API key, secret, kredensial, cookie, private key, isi file `.env`, atau data autentikasi mentah.
 - Pertahankan informasi diagnostiknya dengan mencatat status seperti `provided`, `missing`, `redacted`, sumber nilai, tipe data, valid/tidak valid, dan hasil validasi tanpa membocorkan isinya.
 - Untuk data pribadi atau identifier perangkat/jaringan, catat hanya nilai yang memang diperlukan untuk menemukan masalah. Hindari mengirim atau menyimpan log tersebut ke layanan eksternal tanpa instruksi dan alasan yang jelas.
-- Periksa log yang sudah ada. Jika ada log yang membocorkan secret, pertahankan peristiwa log-nya tetapi ubah nilainya menjadi aman/redacted. Jangan membiarkan kebocoran hanya karena log tersebut sudah ada.
+- Jika menemukan log lama yang tampak membocorkan secret atau data sensitif, jangan mengubah atau menghapusnya sendiri. Laporkan lokasi dan risikonya tanpa menyalin nilai rahasia, lalu minta izin eksplisit pengguna sebelum mengubah log tersebut. Untuk log baru, jangan pernah mencatat nilai rahasia mentah; tetap sertakan nama variabel dan gunakan nilai aman seperti `[REDACTED]`, `provided`, atau `missing`.
 - Jangan memasukkan secret atau data pribadi mentah ke laporan, commit, issue, atau memori.
 
-Jangan menghapus log lama hanya karena jumlahnya banyak. Pengurangan, pemindahan, atau penghapusan log hanya dilakukan jika pengguna secara eksplisit memintanya.
+Jangan menghapus, mengubah, memindahkan, atau merapikan log lama hanya karena jumlahnya banyak, dianggap berlebihan, atau memuat nilai sensitif. Tindakan tersebut hanya boleh dilakukan setelah izin eksplisit pengguna.
 
 ## 5. Aturan implementasi
 
-1. Pertahankan log yang sudah ada dan tambahkan log pada titik yang belum terpantau.
-2. Jangan menghapus log yang sudah ada atau log baru sampai pengguna secara eksplisit memerintahkan penghapusan.
+1. Pertahankan seluruh log yang sudah ada tanpa perubahan.
+2. Jangan menghapus, mengubah, memindahkan, atau merapikan log lama maupun log baru tanpa izin eksplisit pengguna.
+3. Untuk setiap log baru, sertakan nama variabel dan nilainya yang relevan; untuk data rahasia, samarkan nilainya tanpa menghilangkan nama variabel.
 3. Jangan mengganti logger/package yang sudah dipakai hanya karena ada alternatif lain.
 4. Jangan menambahkan dependency observabilitas baru kecuali benar-benar diperlukan dan sudah mendapat persetujuan pengguna jika mengubah dependency.
 5. Jangan mengubah alur, urutan operasi, kondisi, nilai return, penanganan error, atau timing bisnis hanya demi logging.
@@ -169,11 +167,12 @@ Periksa ulang:
 - Log berada di jalur eksekusi yang benar dan tidak hanya pada pemanggil.
 - Setiap invocation dapat dikorelasikan dari awal sampai hasil akhir.
 - Semua cabang dan jalur keluar yang relevan memiliki bukti.
-- Variabel penting tercatat atau memiliki status eksplisit seperti `null`, `unavailable`, `redacted`, atau `truncated`.
+- Setiap log baru menyertakan nama variabel dan nilai relevan; nilai rahasia disamarkan.
+- Hanya variabel yang diperlukan yang dicatat, bukan seluruh scope, objek/array, atau payload.
 - Error dan stack trace tetap dapat ditelusuri.
-- Tidak ada secret mentah di log.
+- Tidak ada secret mentah pada log baru.
 - Logging tidak mengubah perilaku fungsi.
-- Log yang sudah ada tidak terhapus.
+- Semua log lama tetap utuh dan tidak berubah.
 
 Jika pemeriksaan statis tidak dapat dijalankan, laporkan alasannya. Jangan mengklaim kode sudah teruji atau bug sudah ditemukan tanpa bukti runtime.
 
@@ -189,4 +188,4 @@ Setelah instrumentasi selesai, laporkan:
 6. **Build:** tegaskan bahwa tidak ada build lokal maupun pemicu GitHub Actions yang dilakukan; pengguna menjalankan build sendiri.
 7. **Langkah debugging:** sebutkan skenario yang perlu dijalankan pengguna dan bagian log yang perlu dikirim agar akar masalah dapat ditelusuri.
 
-**Jangan menghapus log setelah debugging selesai.** Tunggu instruksi eksplisit pengguna untuk membersihkan atau mengurangi log.
+**Jangan menghapus atau mengubah log setelah debugging selesai.** Jika log perlu dibersihkan, dikurangi, dipindahkan, atau disunting, jelaskan alasannya dan tunggu izin eksplisit pengguna.
