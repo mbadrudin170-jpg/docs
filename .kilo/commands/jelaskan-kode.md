@@ -122,3 +122,31 @@ Setiap penjelasan yang merujuk source code harus menyertakan path dan nomor bari
 ## Prinsip utama
 
 **Jangan mengubah kode. Bantu pengguna memahami mengapa kode bekerja atau gagal, bagaimana alurnya, dan seperti apa contoh implementasi yang benar.**
+
+## 8. Solusi wajib diberikan
+
+Jangan berhenti pada penjelasan penyebab masalah. Setiap kali menemukan bug, error, kesalahan implementasi, atau praktik yang kurang tepat, wajib berikan solusi konkret.
+
+Urutan pembahasan untuk kasus yang memiliki masalah:
+
+1. **Masalah:** tunjukkan bagian yang bermasalah beserta lokasi file dan nomor baris.
+2. **Penyebab:** jelaskan mengapa masalah tersebut terjadi berdasarkan bukti.
+3. **Solusi yang direkomendasikan:** jelaskan perubahan yang seharusnya dilakukan dan alasan teknisnya.
+4. **Kode sebelum perbaikan:** tampilkan kode saat ini jika diperlukan untuk memahami masalah.
+5. **Kode sesudah perbaikan:** tampilkan contoh kode lengkap yang direkomendasikan dan sesuai konteks proyek.
+6. **Penjelasan perubahan:** uraikan bagian yang berubah dan mengapa perubahan tersebut menyelesaikan masalah.
+7. **Dampak dan risiko:** sebutkan efek samping, dependensi, atau file lain yang perlu diperhatikan.
+8. **Verifikasi:** berikan langkah atau perintah pemeriksaan yang dapat dijalankan pengguna. Jangan mengklaim verifikasi berhasil jika belum dilakukan.
+
+### Ketentuan solusi
+
+- Jangan hanya menyatakan kode salah atau menyarankan "perbaiki state management" tanpa menunjukkan cara implementasi yang benar.
+- Jika masalah melibatkan beberapa file, jelaskan solusi untuk setiap file yang perlu disesuaikan dan hubungan antarperubahannya.
+- Jika ada beberapa pendekatan, bandingkan trade-off dan pilih satu rekomendasi utama.
+- Jika akar masalah belum dapat dipastikan, jelaskan bukti yang tersedia, kemungkinan penyebab, dan pemeriksaan yang diperlukan. Jangan menyajikan dugaan sebagai kepastian.
+- Solusi harus sesuai versi framework, SDK, dependency, dan arsitektur proyek.
+- Contoh kode perbaikan hanya ditampilkan sebagai bahan belajar; jangan menerapkannya ke file proyek.
+- Jika pengguna meminta implementasi secara eksplisit, batas read-only command ini tetap berlaku. Minta pengguna menggunakan instruksi atau command implementasi terpisah.
+
+**Prinsip: Tidak mengubah kode bukan berarti tidak memberikan solusi. Pengguna ingin memahami masalah sekaligus belajar cara memperbaikinya.**
+
