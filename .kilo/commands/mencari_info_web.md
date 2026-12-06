@@ -8,9 +8,9 @@ agent: code
 Gunakan command ini untuk riset informasi terbaru, dokumentasi, referensi teknis, perbandingan, dan troubleshooting.
 
 
-## Argumen command (wajib digunakan)
+## Argumen command dan konteks percakapan (wajib digunakan)
 
-Command ini menerima argumen setelah nama slash command. Gunakan placeholder **`$ARGUMENTS`** untuk membaca seluruh teks yang diberikan pengguna setelah `/mencari_info_web`. Jangan mengabaikan atau mengganti argumen tersebut dengan asumsi sendiri.
+Command ini menerima argumen setelah nama slash command. Gunakan placeholder **`$ARGUMENTS`** untuk membaca seluruh teks yang diberikan pengguna setelah `/mencari_info_web`.
 
 Contoh pemanggilan:
 - `/mencari_info_web ProGuard R8 Android`
@@ -18,13 +18,22 @@ Contoh pemanggilan:
 - `/mencari_info_web WifiNetworkSpecifier Android 16 --fokus kompatibilitas dan permission`
 - `/mencari_info_web error: SecurityException saat scan Wi-Fi; cari penyebab dan solusi`
 
-Aturan membaca argumen:
-1. Jika `$ARGUMENTS` berisi teks, gunakan seluruh teks itu sebagai permintaan/topik utama riset.
-2. Pertahankan nama API, pesan error, versi, nama package, platform, batasan, dan fokus yang disebutkan pengguna.
-3. Jika argumen berisi beberapa aspek atau opsi, pecah menjadi beberapa query pencarian yang saling melengkapi; jangan menghilangkan aspek apa pun.
-4. Jangan menganggap kata setelah spasi sebagai argumen yang tidak berkaitan. Seluruh teks setelah nama command merupakan satu permintaan utuh.
-5. Jika `$ARGUMENTS` kosong, gunakan pesan pengguna terakhir yang relevan. Jika tidak ada topik yang dapat diidentifikasi, ajukan satu pertanyaan singkat untuk meminta topik.
-6. Jangan meminta pengguna mengulangi topik yang sudah tersedia di `$ARGUMENTS` atau pesan terakhir.
+Aturan menentukan topik riset:
+1. **Jika `$ARGUMENTS` berisi teks, gunakan seluruh teks tersebut sebagai permintaan/topik utama riset.** Pertahankan nama API, pesan error, versi, nama package, platform, batasan, dan fokus yang disebutkan pengguna.
+2. **Jika `$ARGUMENTS` kosong, jangan langsung bertanya kepada pengguna. Baca dan gunakan konteks percakapan sebelumnya.** Perintah ini sering dipanggil setelah pengguna dan Kilo Code berdiskusi tentang masalah, file, penyebab, atau solusi; diskusi tersebut adalah sumber topik riset.
+3. Identifikasi masalah atau keputusan teknis yang paling baru dibahas sebelum command dipanggil. Ambil konteks yang relevan, termasuk:
+   - file, potongan kode, konfigurasi, package, API, versi, platform, dan pesan error yang telah disebutkan;
+   - gejala atau perilaku yang sedang dipermasalahkan;
+   - dugaan penyebab yang sedang diperiksa;
+   - solusi/perubahan yang telah diusulkan atau sedang dipertimbangkan;
+   - pertanyaan teknis yang belum terjawab atau klaim yang perlu diverifikasi.
+4. Ubah konteks tersebut menjadi pertanyaan riset yang eksplisit. Contoh: jika percakapan membahas kegagalan pemisahan APK debug dan release serta solusi `applicationIdSuffix`, risetlah apakah pendekatan itu sesuai dokumentasi Android/Expo dan bagaimana konfigurasi yang benar. **Jangan bertanya "apa yang ingin dicari?" atau meminta pengguna mengulangi masalah dan solusi yang sudah dibahas.**
+5. Jika percakapan memuat beberapa topik, prioritaskan topik teknis paling baru yang masih aktif. Jangan kembali ke topik lama jika sudah jelas ada masalah baru yang sedang dibahas.
+6. Jika konteks memuat file/repository tertentu, gunakan nama file dan konteks implementasinya sebagai batas riset. Jika perlu, baca file terkait sebelum menyusun query agar pencarian tidak terlalu umum.
+7. Jika argumen berisi beberapa aspek atau opsi, pecah menjadi beberapa query pencarian yang saling melengkapi; jangan menghilangkan aspek apa pun.
+8. Ajukan satu pertanyaan klarifikasi **hanya jika** argumen kosong dan riwayat percakapan benar-benar tidak menyediakan topik, masalah, file, atau keputusan teknis yang dapat diidentifikasi. Jangan meminta klarifikasi hanya karena pengguna tidak mengulang konteks di argumen command.
+9. Sebelum memulai pencarian, tampilkan secara singkat topik yang berhasil disimpulkan dari argumen atau percakapan. Lanjutkan riset langsung tanpa menunggu persetujuan pengguna, kecuali tool meminta persetujuan melalui Permission Dock.
+
 
 ## Tujuan dan prinsip
 
