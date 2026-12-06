@@ -7,7 +7,7 @@
   },
   "Use Store Selector": {
     "scope": "javascript,typescript,typescriptreact,javascriptreact",
-    "prefix": "/useStoreSelector",
+    "prefix": "/useStore",
     "body": [
       "const ${2:getSandiByTipe} = ${1:useSandiStore}((s) => s.${2:getSandiByTipe});$0",
     ],
