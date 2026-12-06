@@ -25,11 +25,7 @@
   "Use Effect": {
     "scope": "javascript,typescript,typescriptreact,javascriptreact",
     "prefix": "/useEffect",
-    "body": [
-      "useEffect(() => {",
-      "\t$1",
-      "}, [$2]);$0",
-    ],
+    "body": ["useEffect(() => {", "\t$1", "}, [$2]);$0"],
     "description": "Buat useEffect dengan dependency array",
   },
   "Use Callback": {
@@ -69,11 +65,7 @@
   "For In": {
     "scope": "javascript,typescript,typescriptreact,javascriptreact",
     "prefix": "/forin",
-    "body": [
-      "for (const ${1:item} of ${2:items}) {",
-      "\t$3",
-      "}$0",
-    ],
+    "body": ["for (const ${1:item} of ${2:items}) {", "\t$3", "}$0"],
     "description": "Buat perulangan for...of",
   },
   "Filter Exclude": {
