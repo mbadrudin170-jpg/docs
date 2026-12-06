@@ -54,4 +54,16 @@
     ],
     "description": "Buat deklarasi styles dengan StyleSheet.create",
   },
+  "FlashList": {
+    "scope": "javascript,typescript,typescriptreact,javascriptreact",
+    "prefix": "/flashlist",
+    "body": [
+      "<FlashList",
+      "\tdata={${1:data}}",
+      "\tkeyExtractor={${4:keyExtractor}}",
+      "\trenderItem={${2:renderItem}}",
+      "/>$0",
+    ],
+    "description": "Buat komponen FlashList dari @shopify/flash-list",
+  },
 }
