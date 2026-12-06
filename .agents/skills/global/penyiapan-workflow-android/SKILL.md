@@ -137,6 +137,109 @@ Untuk workflow Expo + npm:
 - Sebelum Gradle build, jalankan resolusi Expo Autolinking dan pastikan modul native yang dibutuhkan benar-benar muncul pada hasil Android. Jika modul hilang atau kelas native tidak tercantum, hentikan workflow sebelum kompilasi.
 - Setelah Prebuild, pastikan source native yang dihasilkan memuat modul yang benar. Jangan menganggap keberhasilan perintah Prebuild saja membuktikan native module dapat dipanggil saat runtime.
 
+### Memisahkan APK Development dan Production (App Variants)
+
+Gunakan bagian ini ketika APK development/debug dan APK production/release harus dapat dipasang bersamaan pada satu perangkat Android.
+
+#### Prinsip identitas aplikasi
+
+- Android menentukan identitas instalasi berdasarkan **Application ID** (applicationId), yang pada konfigurasi Expo ditetapkan melalui android.package.
+- Nama aplikasi (name), label launcher, ikon, version, atau versionCode yang berbeda **tidak** membuat dua aplikasi dapat dipasang berdampingan jika Application ID tetap sama.
+- Untuk memasang dua varian bersamaan, Application ID harus berbeda. Data aplikasi juga akan terpisah karena Android memperlakukan keduanya sebagai paket berbeda.
+- Pertahankan Application ID production yang sudah dipakai pengguna. Jangan mengubah identitas production hanya untuk membuat varian development.
+- Berikan label aplikasi yang mudah dibedakan, misalnya nama production tetap dan nama development diberi akhiran Dev.
+- Periksa integrasi yang mengikat Application ID, seperti Firebase/Google Services, OAuth redirect URI, deep link, Android intent/filter, push notification, dan konfigurasi layanan pihak ketiga. Jika layanan tersebut dipakai pada kedua varian, pastikan konfigurasi untuk kedua Application ID tersedia.
+
+#### Expo dengan Dynamic App Configuration
+
+Jika proyek Expo menggunakan GitHub Actions + Gradle:
+
+1. Periksa app.json, app.config.js, atau app.config.ts yang sudah ada. Baca seluruh konfigurasi sebelum mengubahnya.
+2. Jika diperlukan, gunakan Dynamic App Configuration (app.config.ts) untuk membaca variabel lingkungan seperti APP_VARIANT. Pertahankan konfigurasi dasar dengan menerima config dari ConfigContext dan menyebarkan properti yang sudah ada; jangan menghapus plugins, permissions, scheme, icon, version, atau pengaturan lain.
+3. Jadikan Application ID production yang saat ini berlaku sebagai nilai production. Tentukan Application ID development yang berbeda secara eksplisit dan valid. Jangan menebak package name; ambil dari konfigurasi proyek.
+4. Contoh konseptual pola konfigurasi:
+
+~~~ts
+import type { ExpoConfig, ConfigContext } from 'expo/config';
+
+export default ({ config }: ConfigContext): ExpoConfig => {
+  const isDevelopment = process.env.APP_VARIANT === 'development';
+
+  return {
+    ...config,
+    name: isDevelopment ? \`${config.name} Dev\` : config.name,
+    android: {
+      ...config.android,
+      package: isDevelopment
+        ? 'com.example.app.dev'
+        : 'com.example.app',
+    },
+  };
+};
+~~~
+
+Ganti kedua Application ID contoh dengan nilai proyek yang sudah diverifikasi. Pastikan nilai production sama persis dengan Application ID rilis sebelumnya.
+
+#### GitHub Actions + Gradle
+
+- Tetapkan APP_VARIANT pada langkah **Expo Prebuild**, bukan hanya pada langkah Gradle setelahnya. Prebuild harus menghasilkan proyek Android dengan konfigurasi varian yang benar.
+- Contoh development:
+
+~~~yaml
+- name: Expo Prebuild
+  env:
+    APP_VARIANT: development
+  run: CI=1 npx expo prebuild --platform android
+~~~
+
+- Contoh production:
+
+~~~yaml
+- name: Expo Prebuild
+  env:
+    APP_VARIANT: production
+  run: CI=1 npx expo prebuild --platform android
+~~~
+
+- Jalankan task Gradle sesuai jenis build proyek setelah Prebuild. Jangan menganggap task assembleDebug otomatis membuat Application ID berbeda dari assembleRelease; pemisahan harus berasal dari konfigurasi varian yang benar-benar diterapkan atau konfigurasi Gradle product flavor yang memang sudah dibuat.
+- Jika workflow menjalankan Gradle langsung tanpa Expo Prebuild, pastikan konfigurasi native yang sudah ada memang mengatur Application ID per varian. Jangan mengandalkan APP_VARIANT bila tidak ada kode/config yang membacanya.
+- Jangan menambahkan eas.json atau profil EAS untuk mengubah build yang sepenuhnya dijalankan oleh GitHub Actions + Gradle. Konfigurasi EAS hanya berlaku pada alur EAS yang benar-benar digunakan.
+- Untuk EAS Build cloud, tetapkan variabel yang sama melalui env pada profil EAS yang dipanggil; pastikan Dynamic App Configuration membaca variabel tersebut. Jangan mencampur konfigurasi profil EAS dengan workflow Gradle langsung.
+
+#### Verifikasi sebelum build
+
+Jalankan pemeriksaan konfigurasi non-build untuk setiap varian:
+
+~~~bash
+APP_VARIANT=development npx expo config --type public
+APP_VARIANT=production npx expo config --type public
+~~~
+
+Periksa nilai android.package pada kedua hasil:
+
+- Development harus berbeda dari production.
+- Production harus tetap sama dengan Application ID rilis yang sudah ada.
+- Nama aplikasi boleh berbeda, tetapi bukan pengganti pemisahan Application ID.
+
+Setelah pengguna menjalankan workflow, periksa metadata APK yang dihasilkan (misalnya dengan Android SDK apkanalyzer atau aapt) untuk memastikan Application ID di dalam APK benar-benar sesuai varian. Jangan menyimpulkan hasil benar hanya dari YAML workflow atau output konfigurasi sebelum Prebuild.
+
+Jika kedua APK sudah terpasang, pastikan keduanya muncul sebagai dua aplikasi terpisah dan dapat dibuka. Jangan menghapus aplikasi production pengguna sebagai langkah verifikasi rutin.
+
+#### Kondisi khusus dan kegagalan
+
+- Jika kedua APK masih saling menimpa, periksa Application ID aktual di kedua APK; jangan hanya memeriksa nama ikon.
+- Jika APK development gagal memperbarui instalasi development sebelumnya karena signature berbeda, itu masalah signing key, bukan Application ID. Jangan menyarankan uninstall production sebagai solusi.
+- Jika production tidak dapat memperbarui instalasi lama setelah perubahan, pastikan Application ID production tidak berubah dan signing certificate tetap cocok.
+- Jika menggunakan Firebase, satu file google-services.json mungkin tidak mencakup dua package. Periksa dukungan beberapa client/package atau konfigurasi per varian sebelum build.
+- Jika proyek menggunakan native directory yang dikelola manual, jangan menganggap perubahan app.config.ts otomatis mengubah seluruh konfigurasi native. Periksa strategi CNG/bare workflow dan sumber konfigurasi Application ID terlebih dahulu.
+
+Dokumentasi resmi:
+
+- https://docs.expo.dev/versions/latest/config/app/
+- https://docs.expo.dev/workflow/configuration/
+- https://developer.android.com/build/configure-app-module
+- https://developer.android.com/build/build-variants
+
 ### EAS Build cloud
 
 Jika pengguna memilih EAS:
