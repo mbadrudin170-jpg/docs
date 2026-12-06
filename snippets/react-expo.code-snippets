@@ -42,4 +42,16 @@
     ],
     "description": "Buat useCallback dengan dependency array",
   },
+  "Styles StyleSheet": {
+    "scope": "javascript,typescript,typescriptreact,javascriptreact",
+    "prefix": "/styles",
+    "body": [
+      "const styles = StyleSheet.create({",
+      "\t${1:container}: {",
+      "\t\t$2",
+      "\t},",
+      "});$0",
+    ],
+    "description": "Buat deklarasi styles dengan StyleSheet.create",
+  },
 }
