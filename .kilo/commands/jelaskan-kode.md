@@ -108,16 +108,24 @@ Sertakan hanya jika ada beberapa pendekatan yang layak dibandingkan.
 ### Kesimpulan
 Ringkas hal utama yang perlu dipahami dan apa yang dapat dipelajari dari kasus tersebut.
 
-## 7. Referensi lokasi kode
+## 7. Referensi lokasi kode — wajib bisa dibuka langsung
 
-Setiap penjelasan yang merujuk source code harus menyertakan path dan nomor baris yang sudah diverifikasi, dengan format:
+Setiap kali menunjukkan, membahas, atau merujuk kode yang berada di repository, sertakan referensi **path file dan nomor baris** agar pengguna dapat mengekliknya di Kilo Code/editor dan langsung membuka lokasi kode tersebut.
 
-`src/path/file.tsx:25`
+Gunakan format path relatif terhadap root workspace berikut, sebagai teks path biasa:
 
-- Ambil nomor baris dari file yang benar-benar dibaca.
-- Sertakan referensi untuk setiap file yang menjadi bagian penting dari alur.
-- Jangan menebak nomor baris. Jika tidak dapat diverifikasi, sebutkan path tanpa nomor dan jelaskan keterbatasannya.
-- Bedakan lokasi kode proyek dari lokasi contoh kode usulan.
+src/path/file.tsx:25
+src/path/file.tsx:25-32
+
+Ketentuan wajib:
+- Gunakan path file yang tepat dan nomor baris aktual yang sudah diverifikasi dari file yang dibaca.
+- Tulis referensi sebagai path:baris atau path:baris-awal-baris-akhir. Jangan hanya menulis nama file, nomor baris, atau path tanpa nomor baris jika nomor baris dapat diperiksa.
+- **Jangan mengganti referensi path:baris dengan tautan Markdown, URL GitHub, permalink commit, atau tautan web lainnya.** Tujuannya agar Kilo Code mengenali referensi file dan membuka file pada baris yang dimaksud ketika pengguna mengekliknya.
+- Jangan membungkus referensi path:baris dengan format tautan Markdown. Tampilkan path secara langsung, misalnya src/fitur/pemutar.tsx:48.
+- Letakkan referensi sedekat mungkin dengan penjelasan kode yang dirujuk. Jika beberapa file terlibat, berikan referensi masing-masing file dan barisnya.
+- Untuk kode yang ditampilkan dalam blok kode, cantumkan referensi file:baris tepat sebelum atau sesudah blok kode.
+- Jangan menebak nomor baris. Jika nomor baris tidak dapat diverifikasi, jelaskan keterbatasannya dan jangan membuat nomor baris palsu.
+- Bedakan lokasi kode yang benar-benar ada di proyek dengan contoh kode usulan. Contoh usulan yang belum diterapkan tidak boleh diberi path:baris seolah-olah sudah ada di repository.
 
 ## Prinsip utama
 
