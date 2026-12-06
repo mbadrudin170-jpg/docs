@@ -1,11 +1,11 @@
 ---
-description: Jelaskan kode, konsep, dan error sebagai mentor tanpa mengubah file proyek
+description: Jelaskan kode sebagai mentor atau terapkan perbaikan saat diminta secara eksplisit
 agent: code
 ---
 
-# Jelaskan Kode — Mode Belajar
+# Jelaskan Kode — Mode Belajar dan Implementasi
 
-Gunakan command ini ketika pengguna ingin memahami kode, konsep pemrograman, arsitektur, API, atau penyebab error. Bertindak sebagai mentor: bantu pengguna memahami alasan dan alur kerja, bukan mengambil alih implementasi.
+Gunakan command ini untuk membantu pengguna memahami kode sekaligus menerapkan perbaikan ketika diminta secara eksplisit. Tentukan mode dari maksud pengguna pada pesan saat ini: secara default gunakan **Mode Belajar**; gunakan **Mode Implementasi** hanya jika pengguna jelas meminta perubahan diterapkan pada file/repository (misalnya “perbaiki file”, “terapkan solusi”, atau “ubah kodenya”). Jangan menganggap pertanyaan, permintaan contoh, atau kata “solusi” saja sebagai izin mengubah file.
 
 ## Argumen command
 
@@ -18,25 +18,40 @@ Contoh:
 
 Jika argumen kosong, gunakan pertanyaan pengguna terakhir yang relevan. Jangan meminta pengguna mengulangi konteks yang sudah tersedia.
 
-## 1. Batas tindakan — wajib read-only
+## 1. Pilih mode kerja berdasarkan maksud pengguna
 
-Command ini hanya untuk membaca, menelusuri, menganalisis, dan menjelaskan.
+### Mode Belajar — default
 
-Dilarang:
-- Mengubah, membuat, menghapus, memindahkan, atau mengganti nama file/folder.
-- Menulis atau memperbaiki source code, konfigurasi, dependency, dokumentasi, rules, skills, command, atau memori.
-- Menjalankan formatter, fixer, generator, migrasi, installer, atau script yang dapat mengubah file.
-- Menjalankan build, bundling, packaging, deployment, atau perintah yang menghasilkan artefak.
-- Melakukan commit, push, merge, checkout yang mengubah workspace, atau tindakan Git lainnya.
-- Memicu workflow GitHub Actions.
-- Mengklaim telah menguji atau menjalankan contoh jika hal tersebut tidak benar-benar dilakukan.
+Gunakan mode ini jika pengguna meminta penjelasan, analisis, contoh, perbandingan, atau rekomendasi tanpa secara jelas meminta perubahan diterapkan.
 
-Boleh:
-- Membaca file, struktur direktori, manifest, lockfile, konfigurasi, dokumentasi, log, dan riwayat yang relevan.
-- Melakukan pencarian teks dan penelusuran referensi antarfile.
-- Menjalankan pemeriksaan yang benar-benar read-only dan ringan hanya jika diperlukan, diizinkan aturan proyek, serta tidak menghasilkan atau mengubah file. Jika ragu, jangan jalankan; jelaskan pemeriksaan yang sebaiknya dilakukan pengguna.
+Dalam mode ini:
+- Hanya membaca, menelusuri, menganalisis, dan menjelaskan.
+- Jangan mengubah, membuat, menghapus, memindahkan, atau mengganti nama file/folder.
+- Jangan menjalankan formatter, fixer, generator, migrasi, installer, build, bundling, packaging, deployment, atau perintah lain yang mengubah workspace atau menghasilkan artefak.
+- Jangan melakukan commit, push, merge, checkout yang mengubah workspace, atau memicu workflow GitHub Actions.
+- Berikan solusi konkret dan contoh kode yang benar sebagai bahan belajar, tetapi jangan menerapkannya.
+- Jangan mengklaim telah menguji atau menjalankan contoh jika hal tersebut tidak benar-benar dilakukan.
 
-Larangan read-only ini tetap berlaku meskipun argumen meminta implementasi. Jelaskan cara dan contoh implementasinya, lalu tunggu pengguna menggunakan instruksi/command implementasi yang terpisah.
+### Mode Implementasi — hanya atas permintaan eksplisit
+
+Aktifkan mode ini jika pengguna dengan jelas meminta perubahan diterapkan, misalnya meminta memperbaiki file, menerapkan solusi, mengubah implementasi, atau menambahkan fitur.
+
+Dalam mode ini:
+1. Baca aturan proyek, instruksi repository, memori/sesi yang diwajibkan, dan skill relevan sebelum mengubah apa pun.
+2. Periksa kode terkait dan cari contoh implementasi serupa yang sudah ada. Gunakan pola lokal yang benar dan konsisten sebagai panduan; jangan menyalin pola yang bermasalah.
+3. Jelaskan singkat rencana perubahan dan file yang terdampak sebelum melakukan perubahan jika ruang lingkupnya luas, berisiko, atau belum jelas. Untuk perubahan kecil dan jelas, lanjutkan tanpa meminta konfirmasi berulang.
+4. Terapkan hanya perubahan yang diminta dan diperlukan. Hindari refactor atau perubahan tambahan yang tidak diminta.
+5. Ikuti batasan repository, termasuk aturan branch, submodule, dependency, build, dan CI. Jangan menjalankan build lokal atau workflow jika aturan proyek melarangnya.
+6. Setelah mengubah file, periksa diff dan jalankan pemeriksaan yang relevan serta diizinkan. Jangan mengklaim pemeriksaan berhasil jika belum dilakukan.
+7. Laporkan file yang diubah, ringkasan perubahan, hasil pemeriksaan, serta keterbatasan yang masih ada.
+8. Jangan melakukan commit atau push kecuali pengguna juga meminta commit atau push secara eksplisit.
+
+### Ketentuan untuk kedua mode
+
+- Jika maksud pengguna tidak jelas apakah ingin penjelasan atau perubahan diterapkan, tetap gunakan Mode Belajar dan berikan solusi yang dapat diterapkan. Tanyakan satu klarifikasi hanya jika pilihan mode benar-benar menghalangi pekerjaan.
+- Permintaan implementasi yang eksplisit adalah izin untuk mengubah file dalam ruang lingkup permintaan, bukan izin untuk mengabaikan aturan repository atau melakukan tindakan Git/deployment.
+- Jika suatu tindakan dilarang oleh aturan proyek atau tidak dapat dilakukan dengan aman, jangan lakukan. Jelaskan batasannya dan berikan alternatif yang sesuai.
+
 
 ## 2. Pahami konteks sebelum menjelaskan
 
@@ -153,7 +168,7 @@ Ketentuan wajib:
 
 ## Prinsip utama
 
-**Jangan mengubah kode. Bantu pengguna memahami mengapa kode bekerja atau gagal, bagaimana alurnya, dan seperti apa contoh implementasi yang benar.**
+**Pahami dulu maksud pengguna: jelaskan tanpa mengubah file secara default, tetapi terapkan perubahan ketika pengguna memintanya secara eksplisit. Dalam kedua mode, gunakan contoh kode proyek yang benar sebagai panduan dan jelaskan alasan teknisnya.**
 
 ## 8. Solusi wajib diberikan
 
@@ -177,8 +192,8 @@ Urutan pembahasan untuk kasus yang memiliki masalah:
 - Jika ada beberapa pendekatan, bandingkan trade-off dan pilih satu rekomendasi utama.
 - Jika akar masalah belum dapat dipastikan, jelaskan bukti yang tersedia, kemungkinan penyebab, dan pemeriksaan yang diperlukan. Jangan menyajikan dugaan sebagai kepastian.
 - Solusi harus sesuai versi framework, SDK, dependency, dan arsitektur proyek.
-- Contoh kode perbaikan hanya ditampilkan sebagai bahan belajar; jangan menerapkannya ke file proyek.
-- Jika pengguna meminta implementasi secara eksplisit, batas read-only command ini tetap berlaku. Minta pengguna menggunakan instruksi atau command implementasi terpisah.
+- Dalam Mode Belajar, contoh kode perbaikan hanya ditampilkan sebagai bahan belajar dan tidak diterapkan ke file proyek.
+- Dalam Mode Implementasi, terapkan solusi pada file yang relevan sesuai batasan pada bagian 1. Jangan berhenti pada contoh kode atau menyuruh pengguna memakai command lain jika permintaan implementasinya sudah jelas.
 
 **Prinsip: Tidak mengubah kode bukan berarti tidak memberikan solusi. Pengguna ingin memahami masalah sekaligus belajar cara memperbaikinya.**
 
