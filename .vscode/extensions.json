@@ -1,1 +1,12 @@
-{ "recommendations": ["expo.vscode-expo-tools"] }
+{
+  "recommendations": [
+    "expo.vscode-expo-tools",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "github.vscode-github-actions",
+    "dart-code.dart-code",
+    "dart-code.flutter",
+    "kilocode.kilo-code",
+    "redhat.vscode-yaml"
+  ]
+}

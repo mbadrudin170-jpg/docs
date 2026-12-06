@@ -14,21 +14,26 @@ HOME_DIR="${HOME:-/home/$USER}"
 FORCE=false
 DRY_RUN=false
 BACKUP=false
+FRAMEWORK="expo"
 POSITIONAL=()
 for arg in "$@"; do
   case "$arg" in
     --force|-f) FORCE=true ;;
     --backup|-b) BACKUP=true ;;
     --dry-run|-n) DRY_RUN=true ;;
+    --flutter|-F) FRAMEWORK="flutter" ;;
+    --expo|-E) FRAMEWORK="expo" ;;
     --help|-h)
       cat <<USAGE
 Penggunaan: $0 [opsi] [target linkname ...]
   -f, --force     Timpa symlink/file yang sudah ada
   -b, --backup    Pindahkan file/folder yang ada ke .bak lalu buat symlink
   -n, --dry-run   Tampilkan tanpa membuat
+  -F, --flutter   Hanya sertakan skill Flutter
+  -E, --expo      Hanya sertakan skill Expo (React Native)
   -h, --help      Bantuan
 
-Tanpa argumen: buat symlink standar root -> docs.
+Tanpa argumen: buat symlink standar root -> docs (semua skill).
 Dengan argumen: pasangan "target linkname" (path relatif/absolut).
 USAGE
       exit 0
@@ -51,9 +56,22 @@ if [ "${#POSITIONAL[@]}" -eq 0 ]; then
     "docs/MEMORI.md" "MEMORI.md"
     "docs/react_expo/eslint.config.js" "eslint.config.js"
     "docs/skills/global" "docs/.agents/skills/global"
-    "docs/skills/flutter" "docs/.agents/skills/flutter"
-    "docs/skills/react_expo" "docs/.agents/skills/react_expo"
   )
+
+  # Tambahkan skill sesuai framework yang dipilih
+  case "$FRAMEWORK" in
+    flutter)
+      POSITIONAL+=("docs/skills/flutter" "docs/.agents/skills/flutter")
+      ;;
+    expo)
+      POSITIONAL+=("docs/skills/react_expo" "docs/.agents/skills/react_expo")
+      ;;
+    *)
+      # Default: sertakan kedua skill
+      POSITIONAL+=("docs/skills/flutter" "docs/.agents/skills/flutter")
+      POSITIONAL+=("docs/skills/react_expo" "docs/.agents/skills/react_expo")
+      ;;
+  esac
 fi
 
 # Proses berpasangan

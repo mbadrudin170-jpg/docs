@@ -1,10 +1,10 @@
 // ESLint v10 flat config for scan_wifi (React Native Expo SDK 58)
 
-const parser = require('@typescript-eslint/parser');
-const plugin = require('@typescript-eslint/eslint-plugin');
-const importPlugin = require('eslint-plugin-import');
+import plugin from '@typescript-eslint/eslint-plugin';
+import parser from '@typescript-eslint/parser';
+import importPlugin from 'eslint-plugin-import';
 
-module.exports = [
+export default [
   {
     ignores: [
       'referensi_github',
@@ -46,7 +46,10 @@ module.exports = [
       '@typescript-eslint/no-unnecessary-condition': 'error',
 
       /* === Type Assertition (larang 'as' untuk type safety) === */
-      '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
+      '@typescript-eslint/consistent-type-assertions': [
+        'error',
+        { assertionStyle: 'never' },
+      ],
 
       /* === Code Style === */
       eqeqeq: ['error', 'always'],
