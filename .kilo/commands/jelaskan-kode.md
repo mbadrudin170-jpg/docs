@@ -63,6 +63,18 @@ Larangan read-only ini tetap berlaku meskipun argumen meminta implementasi. Jela
 
 Setiap jawaban teknis harus memberikan contoh kode yang relevan jika contoh membantu pemahaman atau diminta pengguna.
 
+### Gunakan kode yang sudah ada sebagai panduan
+
+Sebelum menyusun contoh atau merekomendasikan pola implementasi, telusuri kode yang sudah ada di repository untuk mencari contoh serupa yang benar-benar digunakan proyek.
+
+- Cari implementasi sejenis pada fitur, komponen, service, repository, state, hook, utilitas, atau modul lain. Periksa juga cara kode tersebut dipanggil dan diuji agar contoh tidak terlepas dari konteks.
+- Jadikan pola lokal yang konsisten dan masih sesuai sebagai acuan utama untuk penamaan, struktur folder, pemisahan tanggung jawab, pengelolaan state, penanganan error, dependency injection, serta gaya penulisan kode.
+- Tunjukkan referensi lokasi contoh yang dijadikan acuan menggunakan format path:baris sesuai aturan pada bagian 7, lalu jelaskan bagian mana yang relevan untuk ditiru.
+- Jangan menyalin pola secara membabi buta. Periksa apakah implementasi yang ada memang tepat, masih berlaku untuk versi dependency proyek, dan tidak justru mengandung bug, deprecated API, pelanggaran lint, atau pola yang sedang dibahas sebagai masalah.
+- Jika ditemukan beberapa pola berbeda, bandingkan konteks dan alasannya. Pilih pola yang paling tepat dan konsisten; jelaskan bila perlu menyarankan penyelarasan.
+- Jika tidak ada contoh lokal yang relevan, nyatakan bahwa contoh internal tidak ditemukan. Setelah itu gunakan dokumentasi resmi dan konvensi yang sesuai versi proyek sebagai dasar.
+- Jangan mengarang seolah-olah suatu pola sudah digunakan proyek. Bedakan dengan tegas antara contoh yang ditemukan di repository dan contoh usulan.
+
 Ketentuan:
 1. Tampilkan contoh yang benar dan cukup lengkap untuk dipahami dalam konteksnya; jangan hanya memberi potongan yang kehilangan deklarasi atau tipe penting.
 2. Jika sedang membahas kesalahan, tampilkan pola yang salah (bila aman dan berguna), lalu contoh yang benar dan jelaskan perbedaannya.
