@@ -219,22 +219,17 @@ Jangan mengubah `kilo.jsonc`, symlink, permission, atau direktori skill dalam co
 
 ### 11. Aturan pengeditan file pada pekerjaan lanjutan
 
-Command `/muat_skill` sendiri bersifat baca-saja: jangan mengedit file apa pun ketika menjalankan command ini. Namun, setelah pemuatan skill selesai, jika pengguna memang meminta atau mengizinkan pekerjaan lanjutan yang mengubah file, **Python wajib digunakan untuk mengedit file teks**.
+Command `/muat_skill` sendiri bersifat baca-saja: jangan mengedit file apa pun ketika menjalankan command ini. Setelah pemuatan skill selesai, jika pengguna memang meminta atau mengizinkan pekerjaan lanjutan yang mengubah file, ikuti aturan pengeditan repository yang berlaku.
 
 Ketentuan pengeditan:
 
-1. Gunakan `python3` melalui terminal untuk melakukan perubahan file teks. Jangan menggunakan tool `Edit`/editor patch, `sed -i`, `perl -pi`, atau penggantian manual lain sebagai metode penulisan file.
-2. Baca file target terlebih dahulu dan pahami bagian yang akan diubah. Jangan mengedit berdasarkan potongan yang belum diverifikasi.
-3. Buat skrip Python terarah menggunakan `pathlib` dan operasi teks yang sesuai. Untuk perubahan kecil, gunakan pencarian dan penggantian pada teks yang spesifik; jangan menulis ulang seluruh file jika hanya satu bagian yang perlu diubah.
-4. Sebelum mengganti teks, validasi bahwa teks target ditemukan dengan jumlah kemunculan yang diharapkan. Hentikan skrip jika target tidak ditemukan atau jumlah kemunculannya tidak sesuai; jangan melakukan penggantian yang terlalu luas.
-5. Pertahankan encoding, newline, indentasi, urutan, komentar, dan format file yang sudah ada sejauh mungkin. Hindari serialisasi ulang seluruh JSON/YAML/Markdown jika perubahan terarah lebih aman dan tidak mengubah format yang tidak terkait.
-6. Jika perubahan melibatkan beberapa bagian, lakukan dalam satu skrip Python yang jelas dan terkontrol. Jangan membuat skrip yang menghapus atau mengganti isi file tanpa validasi kondisi awal.
-7. Setelah menulis, baca ulang bagian yang berubah dan jalankan `git diff --check` serta `git diff -- <path>` untuk memverifikasi hasil. Pastikan hanya perubahan yang diminta yang muncul.
-8. Jika skrip gagal, jangan menganggap file berhasil diubah. Periksa kondisi file, perbaiki penyebab, lalu ulangi secara aman.
-9. Jangan menggunakan Python untuk mengedit file biner, artefak hasil generate, atau lockfile yang seharusnya dikelola package manager. Gunakan tool khusus yang sesuai untuk jenis file tersebut.
-10. Aturan ini tidak memberikan izin untuk mengubah file. Tetap patuhi permintaan pengguna, batasan command, permission agent, dan aturan proyek sebelum melakukan pengeditan.
-
-Jika lingkungan tidak menyediakan `python3` atau skrip Python tidak dapat dijalankan, jangan diam-diam beralih ke metode pengeditan lain. Laporkan hambatan dan minta arahan sebelum menggunakan alternatif.
+1. **Wajib menggunakan tool pengeditan bawaan Kilo Code** untuk setiap perubahan file: gunakan `edit` untuk perubahan terarah, `apply_patch` untuk perubahan berbasis diff jika tersedia, dan `write` untuk membuat file baru atau menulis ulang seluruh file.
+2. Dilarang menggunakan Python, skrip, atau perintah terminal sebagai pengganti tool pengeditan Kilo Code untuk mengubah file.
+3. Baca file target terlebih dahulu dan pahami bagian yang akan diubah. Jangan mengedit berdasarkan potongan yang belum diverifikasi.
+4. Terapkan perubahan sekecil mungkin dan pertahankan encoding, newline, indentasi, urutan, komentar, serta format file yang tidak terkait.
+5. Setelah menulis, baca ulang bagian yang berubah dan periksa diff yang tersedia. Pastikan hanya perubahan yang diminta yang muncul.
+6. Jika tool pengeditan Kilo Code tidak tersedia atau gagal, jangan diam-diam beralih ke Python atau metode lain. Hentikan perubahan, laporkan kendalanya, dan minta persetujuan eksplisit sebelum menggunakan metode alternatif.
+7. Aturan ini tidak memberikan izin untuk mengubah file. Tetap patuhi permintaan pengguna, batasan command, permission agent, dan aturan proyek sebelum melakukan pengeditan.
 
 ### 12. Format laporan wajib
 
