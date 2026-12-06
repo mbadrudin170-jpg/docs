@@ -76,4 +76,12 @@
     ],
     "description": "Buat perulangan for...of",
   },
+  "Filter Exclude": {
+    "scope": "javascript,typescript,typescriptreact,javascriptreact",
+    "prefix": "/filterexclude",
+    "body": [
+      "const ${1:updated} = ${2:existing}.filter((${3:p}) => ${3:p} !== ${4:wifi});$0",
+    ],
+    "description": "Filter array dengan mengecualikan nilai tertentu",
+  },
 }
