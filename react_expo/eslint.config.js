@@ -56,8 +56,7 @@ export default [
       /* === Code Style === */
       eqeqeq: ['error', 'always'],
       semi: ['error', 'always'],
-      quotes: ['error', 'single'],
-
+      quotes: ['error', 'single', { avoidEscape: true }],
       /* === Import ordering === */
       'import/order': [
         'error',
