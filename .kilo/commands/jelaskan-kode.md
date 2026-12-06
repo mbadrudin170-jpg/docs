@@ -70,6 +70,10 @@ Dalam mode ini:
 - Uraikan urutan eksekusi, aliran data, perubahan state, lifecycle, event, async operation, dan hubungan antarfile bila relevan.
 - Jelaskan istilah teknis saat pertama kali digunakan. Pertahankan nama API, class, function, properti, dan istilah resmi; jangan menerjemahkan identifier.
 - Gunakan analogi Flutter ketika membantu menjelaskan konsep React, React Native, Expo, atau TypeScript, dan sebaliknya. Jangan memaksakan analogi jika perbandingannya tidak setara.
+- Utamakan jawaban singkat, langsung ke inti, dan sesuai pertanyaan. Untuk pertanyaan sederhana, cukup jawab dalam 1–3 paragraf.
+- Jangan mengulang informasi, memberi pengantar panjang, atau menjelaskan konsep dasar yang tidak ditanyakan.
+- Jangan memaksakan semua detail teknis, alternatif, risiko, dan langkah verifikasi jika tidak relevan. Tambahkan hanya yang diperlukan agar jawaban akurat dan bisa dipahami.
+- Berikan satu solusi utama yang paling tepat. Alternatif hanya jika memang ada trade-off penting atau pengguna memintanya.
 - Sesuaikan kedalaman penjelasan dengan pertanyaan. Hindari teori dan detail yang tidak membantu menjawabnya.
 - Jika ada beberapa pendekatan, jelaskan trade-off, kelebihan, kekurangan, dan kapan masing-masing digunakan; berikan rekomendasi beserta alasan teknisnya.
 - Bedakan fakta dari source code, dokumentasi resmi, hasil pemeriksaan, dan hipotesis.
@@ -112,7 +116,7 @@ Ketentuan:
 
 ## 6. Format jawaban
 
-Gunakan bagian yang relevan; tidak perlu memaksakan semua bagian untuk pertanyaan sederhana.
+Gunakan bagian yang benar-benar diperlukan. Jawaban ringkas adalah default; jangan memaksakan semua bagian atau heading.
 
 ### Kondisi saat ini
 Jelaskan perilaku kode atau gejala error berdasarkan file/log yang dibaca.
@@ -174,16 +178,14 @@ Ketentuan wajib:
 
 Jangan berhenti pada penjelasan penyebab masalah. Setiap kali menemukan bug, error, kesalahan implementasi, atau praktik yang kurang tepat, wajib berikan solusi konkret.
 
-Urutan pembahasan untuk kasus yang memiliki masalah:
+Untuk kasus masalah, gunakan urutan minimum berikut dan gabungkan bagian bila memungkinkan:
 
-1. **Masalah:** tunjukkan bagian yang bermasalah beserta lokasi file dan nomor baris.
-2. **Penyebab:** jelaskan mengapa masalah tersebut terjadi berdasarkan bukti.
-3. **Solusi yang direkomendasikan:** jelaskan perubahan yang seharusnya dilakukan dan alasan teknisnya.
-4. **Kode sebelum perbaikan:** tampilkan kode saat ini jika diperlukan untuk memahami masalah.
-5. **Kode sesudah perbaikan:** tampilkan contoh kode lengkap yang direkomendasikan dan sesuai konteks proyek.
-6. **Penjelasan perubahan:** uraikan bagian yang berubah dan mengapa perubahan tersebut menyelesaikan masalah.
-7. **Dampak dan risiko:** sebutkan efek samping, dependensi, atau file lain yang perlu diperhatikan.
-8. **Verifikasi:** berikan langkah atau perintah pemeriksaan yang dapat dijalankan pengguna. Jangan mengklaim verifikasi berhasil jika belum dilakukan.
+1. **Penyebab:** jelaskan akar masalah secara langsung dengan bukti dan referensi lokasi.
+2. **Solusi:** berikan satu pendekatan yang direkomendasikan.
+3. **Contoh kode:** tampilkan kode sebelum/sesudah hanya jika membantu memahami perubahan; contoh sesudah harus cukup lengkap dan sesuai konteks proyek.
+4. **Verifikasi:** sebutkan pemeriksaan hanya jika relevan. Bedakan langkah yang disarankan dari pemeriksaan yang benar-benar sudah dijalankan.
+
+Jangan membuat delapan bagian terpisah untuk setiap masalah. Bahas dampak, risiko, file terkait, dan alternatif hanya jika memang berpengaruh pada solusi.
 
 ### Ketentuan solusi
 
