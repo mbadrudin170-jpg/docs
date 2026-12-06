@@ -31,6 +31,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-29] Aturan ESLint `@typescript-eslint/no-deprecated` diaktifkan untuk mendeteksi API deprecated.
 
 ## Bug dan Perbaikan
+- [2026-12-06] Error TS2322/TS1360 di app.config.ts saat spread ...config dan override name, slug, android — root cause structural type mismatch karena slug tetap string | undefined dari config — perbaikan: override slug dengan nullish coalescing (?? scan_wifi) dan gunakan satisfies ExpoConfig pada objek return
 
 - [2026-12-02] Perbaikan integrasi native module `wifi-scanner`: TypeScript di `src/lib/wifi-scanner.native.ts` diganti dari `NativeModules.WifiScanner` + `NativeEventEmitter` ke `requireOptionalNativeModule` dari `expo` dengan `native.addListener()` untuk event. Semua pemanggilan native menggunakan `requireNative()` dengan penanganan null.
 - [2026-12-02] Kotlin `WifiScannerModule.kt` ditambahkan `Events("onNetworksFound", "onScanError")` di ModuleDefinition, BroadcastReceiver untuk `SCAN_RESULTS_AVAILABLE_ACTION` yang mengirim event via `sendEvent`, dan `requestWifiPermission()` sekarang benar-benar meminta izin Android via `ActivityResultLauncher` bukan hanya memeriksa status.
