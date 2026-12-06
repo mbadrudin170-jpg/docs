@@ -58,9 +58,10 @@ Tool yang diharapkan:
 1. Ambil topik dari argumen command. Jika kosong, gunakan topik pada pesan pengguna terakhir yang relevan.
 2. Buat query spesifik. Untuk error, sertakan teks error persis, nama teknologi/API, versi, dan platform jika diketahui.
 3. Panggil `websearch`; untuk troubleshooting atau riset teknis gunakan 2–4 query yang saling melengkapi.
-4. Pilih hasil paling relevan. Utamakan dokumentasi resmi, spesifikasi, repository resmi, changelog, release notes, dan issue/PR maintainer.
-5. Panggil `webfetch` pada URL sumber yang dipilih dan baca isi halaman. Untuk topik teknis penting, baca dokumentasi resmi dan sumber primer pendukung jika tersedia.
-6. Setelah menerima hasil pencarian dan konten hasil fetch, baru susun kesimpulan.
+4. Pilih hasil yang paling relevan **dan paling baru** berdasarkan tanggal publikasi atau pembaruan yang terlihat. Utamakan dokumentasi resmi, spesifikasi, repository resmi, changelog, release notes, dan issue/PR maintainer yang terbaru.
+5. **Baca hanya tautan terbaru yang relevan.** Panggil `webfetch` pada URL terbaru yang paling kuat sebagai sumber. Jangan membuka semua hasil pencarian, tautan lama, salinan artikel, halaman arsip, atau versi dokumentasi terdahulu jika sudah ada sumber terbaru yang mencakup informasi yang sama.
+6. Jika beberapa tautan terbaru membahas aspek berbeda yang memang diperlukan, baca hanya tautan-tautan tersebut. Prioritaskan sumber primer terbaru; sumber komunitas hanya dibaca jika memberi informasi baru yang belum dijelaskan sumber primer.
+7. Setelah menerima hasil pencarian dan konten hasil fetch, baru susun kesimpulan.
 7. Jika tool meminta persetujuan, tunggu dan minta pengguna menyetujui melalui Permission Dock. Jangan menganggap permintaan izin sebagai kegagalan tool.
 8. Jika pencarian/fetch gagal, laporkan error sebenarnya. Jangan mengaku sudah membaca halaman yang hanya menampilkan judul, metadata, atau snippet.
 
@@ -108,11 +109,13 @@ Jika model menjawab langsung tanpa tool call, periksa ketersediaan tool pada run
 
 ## 4. Riset informasi terbaru
 
-- Periksa tanggal publikasi/pembaruan, tanggal rilis/kejadian, versi, dan status berlaku.
-- Untuk topik yang berubah cepat, utamakan dokumentasi dan release terbaru.
-- Bandingkan tanggal artikel dengan tanggal kejadian yang dilaporkan.
-- Jangan menganggap dokumentasi `latest` otomatis cocok dengan versi dependency proyek.
-- Jika tidak menemukan sumber terbaru, nyatakan tanggal/rentang sumber yang berhasil ditemukan.
+- **Gunakan tautan/sumber paling baru saja** untuk menjelaskan kondisi saat ini. Periksa tanggal publikasi atau pembaruan pada hasil pencarian dan halaman sumber sebelum memutuskan tautan yang akan dibaca.
+- Pilih satu atau beberapa tautan terbaru yang benar-benar relevan dan mencakup aspek riset. Jangan fetch tautan lama hanya untuk menambah jumlah referensi atau mengulang informasi yang sudah tersedia pada sumber terbaru.
+- Jika hasil pencarian menampilkan sumber yang lebih baru untuk topik yang sama, prioritaskan sumber tersebut dan abaikan tautan yang lebih lama.
+- Untuk dokumentasi teknis, pilih dokumentasi resmi terbaru **yang sesuai dengan versi SDK/package proyek**. Jangan memakai dokumentasi versi terbaru yang tidak cocok dengan versi proyek hanya karena tanggalnya lebih baru.
+- Baca changelog, release notes, atau dokumentasi versi sebelumnya hanya jika diperlukan untuk menjelaskan perubahan, regresi, atau perilaku pada versi proyek. Beri alasan jelas ketika pengecualian ini diperlukan.
+- Bedakan tanggal publikasi/pembaruan halaman dari tanggal rilis atau kejadian yang dibahas; artikel baru belum tentu membahas kejadian terbaru.
+- Jika tanggal sumber tidak tersedia atau kebaruan tidak dapat dipastikan, nyatakan keterbatasan tersebut dan jangan mengklaim sumber itu paling baru.
 
 ## 5. Jika terkait repository
 
