@@ -61,6 +61,8 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 
 ## Konfigurasi
 
+- [2026-12-06] Script `docs/script/buat_symlink.sh` diperbarui — menambahkan symlink snippet VS Code ke `docs/.vscode/`: `react-expo.code-snippets` untuk framework expo, `flutter.code-snippets` untuk framework flutter, keduanya untuk default; symlink `docs/.vscode/react-expo.code-snippets` → `../snippets/react-expo.code-snippets` telah dibuat.
+
 - [2026-12-03] `expo-env.d.ts` ditambahi deklarasi module aset gambar statis (`*.png`/`*.jpg`/`*.jpeg`/`*.webp`/`*.gif`/`*.svg`) bertipe `string` agar impor aset diketahui tipe-nya oleh TypeScript, serta titik koma pada deklarasi untuk memenuhi rule ESLint `semi`.
 
 - [2026-12-03] ESLint v10 flat config dibuat di root `eslint.config.js` (file di `docs/react_expo/eslint.config.js` di-disable karena `require('eslint/config')` tidak tersedia di ESLint v10.16.0). Ditambahkan `@typescript-eslint/parser` dan `@typescript-eslint/eslint-plugin` sebagai devDependency.
