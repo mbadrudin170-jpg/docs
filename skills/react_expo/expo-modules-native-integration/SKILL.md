@@ -193,3 +193,66 @@ Aturan:
 - Konfigurasi `expo-module.config.json` — https://docs.expo.dev/modules/module-config/
 - Android `BroadcastReceiver` — https://developer.android.com/reference/android/content/BroadcastReceiver
 - Android `ActivityResultContracts.RequestMultiplePermissions` — https://developer.android.com/training/activity-result
+
+## Konvensi Skema Database (SQLite)
+
+Proyek ini menggunakan **snake_case** untuk nama kolom dan tabel di SQLite, dipisahkan dari camelCase TypeScript melalui file `src/db/schema.ts`.
+
+### Aturan
+
+1. **Nama tabel**: snake_case (contoh: `wifi_networks`, `sandi_wifi`)
+2. **Nama kolom**: snake_case (contoh: `id_ssid`, `frequency`, `level`, `timestamp`)
+3. **Mapping ke TypeScript**: Definisi terpusat di `src/db/schema.ts` dengan object `WifiColumn` / `SandiColumn` yang memetakan konstanta TypeScript (UPPER_SNAKE_CASE) ke nama kolom snake_case.
+
+### Contoh Implementasi
+
+```typescript
+// src/db/schema.ts
+export const WifiColumn = {
+  ID: 'id',
+  SSID: 'ssid',
+  BSSID: 'bssid',
+  SANDI: 'sandi',
+  CAPABILITIES: 'capabilities',
+  FREQUENCY: 'frequency',
+  LEVEL: 'level',
+  TIMESTAMP: 'timestamp',
+} as const;
+
+export const SandiColumn = {
+  ID: 'id',
+  ID_SSID: 'id_ssid',    // snake_case di DB, camelCase di TS (idSsid)
+  SANDI: 'sandi',
+  STATUS: 'status',
+} as const;
+```
+
+### Repository Pattern
+
+Gunakan helper `selectColumns`, `insertColumns`, `deleteWhere`, `deleteAll` dari `schema.ts` untuk membangun query — hindari magic string.
+
+```typescript
+// src/db/wifi-repo.ts
+import { WIFI_TABLE, WifiColumn, selectColumns, insertColumns } from './schema';
+
+const WIFI_COLUMNS = [WifiColumn.ID, WifiColumn.SSID, WifiColumn.BSSID, WifiColumn.SANDI] as const;
+
+const sql = selectColumns(WIFI_TABLE, WIFI_COLUMNS) + ' ORDER BY ssid';
+// → "SELECT id, ssid, bssid, sandi FROM wifi_networks ORDER BY ssid"
+```
+
+### Type Guard Mapping
+
+Di type guard (`rowToWifiModel`, `rowToSandiModel`), akses kolom via `WifiColumn.ID` dll agar konsisten:
+
+```typescript
+WifiColumn.SANDI in row && typeof row[WifiColumn.SANDI] === 'string'
+```
+
+### Keuntungan
+
+- Single source of truth untuk nama kolom
+- TypeScript error kalau typo nama kolom
+- Ganti nama kolom → ubah 1 tempat (`schema.ts`)
+- IDE autocomplete untuk nama kolom
+- Pisah konvensi DB (snake_case) dari TS (camelCase)
