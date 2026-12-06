@@ -118,14 +118,23 @@ src/path/file.tsx:25
 src/path/file.tsx:25-32
 
 Ketentuan wajib:
-- **Gabungkan path dan rentang baris dalam satu referensi.** Contoh: `src/store/sandi-store.ts:6-9`.
-- Letakkan referensi gabungan tersebut langsung pada baris yang sama dengan penjelasannya. Contoh: `src/store/sandi-store.ts:6-9` — `StatusSandi` sudah didefinisikan sebagai `export enum`.
+- **Tulis referensi path sebagai teks polos tanpa format Markdown apa pun.** Jangan membungkus path dengan backtick/inline code, bold, italic, tautan Markdown, atau format lain. Jangan letakkan path di dalam judul yang dicetak tebal.
+- **Untuk memastikan path mudah dikenali dan dapat diklik, letakkan referensi pada baris tersendiri**, tanpa bullet, heading, tanda kutip, atau karakter dekoratif yang menempel pada path. Contoh:
+  
+  Pola saat ini (melanggar ESLint):
+  
+  src/db/wifi-repo.ts:14-31
+  
+  Bagian tersebut menggunakan pola yang melanggar aturan ESLint karena ...
+- Jangan menulis format seperti `**Pola saat ini — \`src/db/wifi-repo.ts:14-31\`**` karena path berada di dalam format tebal dan inline code sehingga editor/Kilo Code mungkin tidak mengenalinya sebagai referensi file yang dapat diklik.
+- **Gabungkan path dan rentang baris dalam satu referensi.** Contoh: src/store/sandi-store.ts:6-9.
+- Letakkan referensi pada baris tersendiri sebagai teks polos, lalu jelaskan kode pada baris berikutnya. Jika format satu baris diperlukan, path tetap harus berupa teks polos tanpa backtick atau bold.
 - **Jangan pisahkan path dan nomor baris menjadi heading, label, atau bullet terpisah.** Dilarang menggunakan pola seperti heading `Di src/store/sandi-store.ts:` lalu bullet `Baris 6–9: ...`. Jangan menulis `Baris 6–9` secara terpisah dari path.
 - Setiap pembahasan lokasi kode harus memiliki referensinya sendiri. Jika membahas beberapa rentang atau file, ulangi format `path:baris-awal-baris-akhir` untuk setiap rentang yang dibahas.
 - Gunakan path file yang tepat dan nomor baris aktual yang sudah diverifikasi dari file yang dibaca.
 - Tulis referensi sebagai path:baris atau path:baris-awal-baris-akhir. Jangan hanya menulis nama file, nomor baris, atau path tanpa nomor baris jika nomor baris dapat diperiksa.
 - **Jangan mengganti referensi path:baris dengan tautan Markdown, URL GitHub, permalink commit, atau tautan web lainnya.** Tujuannya agar Kilo Code mengenali referensi file dan membuka file pada baris yang dimaksud ketika pengguna mengekliknya.
-- Jangan membungkus referensi path:baris dengan format tautan Markdown. Tampilkan path secara langsung, misalnya `src/fitur/pemutar.tsx:48`.
+- Jangan membungkus referensi path:baris dengan format tautan Markdown maupun inline code. Tampilkan path secara langsung sebagai teks polos, misalnya src/fitur/pemutar.tsx:48.
 - Letakkan referensi sedekat mungkin dengan penjelasan kode yang dirujuk. Untuk blok kode, cantumkan referensi gabungan tepat sebelum atau sesudah blok kode.
 - Jangan menebak nomor baris. Jika nomor baris tidak dapat diverifikasi, jelaskan keterbatasannya dan jangan membuat nomor baris palsu.
 - Bedakan lokasi kode yang benar-benar ada di proyek dengan contoh kode usulan. Contoh usulan yang belum diterapkan tidak boleh diberi path:baris seolah-olah sudah ada di repository. Jika contoh usulan berkaitan dengan kode yang sudah ada, cantumkan referensi lokasi kode sumber secara terpisah dengan format gabungan yang sama.
