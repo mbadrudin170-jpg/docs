@@ -10,6 +10,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 
 ## Konvensi
 
+- [2026-12-07] Penamaan variabel Kilo: setiap variabel baru wajib menggunakan bahasa Indonesia yang alami dan jelas. Gunakan bahasa Inggris hanya jika padanan bahasa Indonesia terdengar janggal, tidak tepat, terlalu panjang, atau membuat maksud kode lebih ambigu. Pertahankan nama resmi API, package, properti, tipe, dan identifier eksternal yang diwajibkan teknologi. Ikuti gaya penamaan bahasa pemrograman (misalnya camelCase) dan konsistensi pola yang sudah ada; jangan mengganti nama variabel lama hanya demi menerjemahkannya tanpa kebutuhan atau izin.
 - [2026-12-07] Aturan logging Kilo: setiap log baru wajib menyertakan nama variabel dan nilai yang relevan; catat hanya variabel yang diperlukan dan samarkan nilai rahasia. Jangan menghapus, mengubah, memindahkan, atau merapikan log yang sudah ada tanpa izin eksplisit pengguna.
 
 - [2026-12-02] Proyek React Native Expo: Kilo tidak perlu mengurutkan atau mengelompokkan entri dependency secara manual; cukup gunakan perintah instalasi melalui terminal agar Expo CLI/package manager mengelola manifest dan lockfile.
@@ -74,7 +75,6 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 
 - [2026-12-01] `docs/script/buat_symlink.sh` — saat membuat symlink standar, `.bash_aliases` di home selalu dihapus terlebih dahulu agar symlink ke `docs/script/.bash_aliases` dapat dibuat.
 - [2026-11-29] Script `docs/script/build_apk` memicu workflow `android.yml` repo `music-r`; repo diturunkan dinamis dari git remote origin agar tidak salah target.
-- [2026-11-29] Pemutar musik memakai `react-native-track-player` + `expo-media-library`; album art Android dibentuk dari `content://media/external/audio/albumart/<albumId>` setelah `Asset.getAlbums()`.
 - [2026-11-30] Script `docs/script/unduh-repo-github.sh` untuk mengunduh dan mengekstrak repositori GitHub sebagai zipball (curl + unzip); argumen: `[-b cabang] [-d folder-tujuan] <link-zip|owner/repo> [...]`.
 
 ## Referensi
