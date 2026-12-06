@@ -1,0 +1,344 @@
+{
+  "Widget custom": {
+    "scope": "dart",
+    "prefix": "/widget",
+    "body": [
+      "Widget ${1:variabel}() {",
+      "  ${2:  // logika}",
+      "  return ${3:Placeholder()};",
+      "}",
+      "$0"
+    ],
+    "description": "deskripsi snippet"
+  },
+  "Widget Card": {
+    "scope": "dart",
+    "prefix": "/card",
+    "body": [
+      "Card(",
+      "  child: ${1:ListTile(",
+      "    title: const Text('${2:Judul}'),",
+      "    subtitle: const Text('${3:Subjudul}'),",
+      "    trailing: const Icon(Icons.${4:chevron_right}),",
+      "  )},",
+      ")",
+      "$0"
+    ],
+    "description": "Widget Card dengan ListTile (judul, subjudul, ikon trailing)"
+  },
+  "Widget Column": {
+    "scope": "dart",
+    "prefix": "/column",
+    "body": [
+      "Column(",
+      "  mainAxisAlignment: MainAxisAlignment.${1:start},",
+      "  crossAxisAlignment: CrossAxisAlignment.${2:center},",
+      "  children: [",
+      "    ${3:const Text('Judul')},",
+      "    $0",
+      "  ],",
+      ")"
+    ],
+    "description": "Widget Column dengan mainAxisAlignment, crossAxisAlignment, dan children"
+  },
+  "Widget Row": {
+    "scope": "dart",
+    "prefix": "/row",
+    "body": [
+      "Row(",
+      "  mainAxisAlignment: MainAxisAlignment.${1:start},",
+      "  crossAxisAlignment: CrossAxisAlignment.${2:center},",
+      "  children: [",
+      "    ${3:const Text('Judul')},",
+      "    $0",
+      "  ],",
+      ")"
+    ],
+    "description": "Widget Row dengan mainAxisAlignment, crossAxisAlignment, dan children"
+  },
+  "Widget ListTile": {
+    "scope": "dart",
+    "prefix": "/listtile",
+    "body": [
+      "ListTile(",
+      "${1:  leading: ${2:const Icon(Icons.person)},}",
+      "${3:  title: ${4:const Text('Judul')},}",
+      "${5:  subtitle: ${6:const Text('Subjudul')},}",
+      "${7:  trailing: ${8:const Icon(Icons.chevron_right)},}",
+      "${9:  onTap: null,}",
+      ")",
+      "$0"
+    ],
+    "description": "Widget ListTile dengan leading, title, subtitle, trailing, dan onTap"
+  },
+  "Widget ListView.builder": {
+    "scope": "dart",
+    "prefix": "/listviewbuilder",
+    "body": [
+      "ListView.builder(",
+      "  itemCount: ${1:items}.${2:length},",
+      "  itemBuilder: (context, index) {",
+      "    final item = ${1:items}[index];",
+      "    return ${3:ListTile(",
+      "      title: Text(item.toString()),",
+      "    )};",
+      "  },",
+      ")",
+      "$0"
+    ],
+    "description": "Widget ListView.builder dengan itemCount dan itemBuilder"
+  },
+  "Fungsi Dart": {
+    "scope": "dart",
+    "prefix": "/fungsi",
+    "body": [
+      "${1:void} ${2:namaFungsi}(${3:String? parameter}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "Fungsi Dart dengan tipe return, nama, parameter, dan isi"
+  },
+  "Widget ListView.separated": {
+    "scope": "dart",
+    "prefix": "/listviewseparated",
+    "body": [
+      "ListView.separated(",
+      "  itemCount: ${1:items}.${2:length},",
+      "  itemBuilder: (context, index) {",
+      "    final item = ${1:items}[index];",
+      "    return ${3:ListTile(",
+      "      title: Text(item.toString()),",
+      "    )};",
+      "  },",
+      "  separatorBuilder: (context, index) => const ${4:Divider()},",
+      ")",
+      "$0"
+    ],
+    "description": "Widget ListView.separated dengan itemCount, itemBuilder, dan separatorBuilder"
+  },
+  "Widget AppBar": {
+    "scope": "dart",
+    "prefix": "/appbar",
+    "body": [
+      "AppBar(",
+      "${1:  title: ${2:const Text('Judul')},}",
+      "  actions: [",
+      "${3:    IconButton(",
+      "      icon: const Icon(Icons.${4:search}),",
+      "      onPressed: () {",
+      "      \\},",
+      "    ),}",
+      "  ],",
+      ")",
+      "$0"
+    ],
+    "description": "Widget AppBar dengan title dan actions (IconButton)"
+  },
+  "TextEditingController": {
+    "scope": "dart",
+    "prefix": "/controller",
+    "body": [
+      "final _${1:nama}Controller = TextEditingController();",
+      "final _${1:nama}FocusNode = FocusNode();",
+      "$0"
+    ],
+    "description": "Deklarasi TextEditingController dan FocusNode (nama sama)"
+  },
+  "Freezed Model (Supabase + Sqflite) Minimal": {
+    "prefix": "/freezed_model",
+    "scope": "dart",
+    "body": [
+      "import 'package:freezed_annotation/freezed_annotation.dart';",
+      "",
+      "part '${TM_FILENAME_BASE}.freezed.dart';",
+      "",
+      "@freezed",
+      "abstract class ${TM_FILENAME_BASE/(?:^|_)([a-z])/${1:/upcase}/g} with _$${TM_FILENAME_BASE/(?:^|_)([a-z])/${1:/upcase}/g} {",
+      "  const ${TM_FILENAME_BASE/(?:^|_)([a-z])/${1:/upcase}/g}._();",
+      "",
+      "  const factory ${TM_FILENAME_BASE/(?:^|_)([a-z])/${1:/upcase}/g}({",
+      "    required String id,",
+      "     ${1:// tambahkan field lain di sini}",
+      "  }) = _${TM_FILENAME_BASE/(?:^|_)([a-z])/${1:/upcase}/g};",
+      "",
+      "}"
+    ],
+    "description": "Freezed model with Supabase & Sqflite, using ParserUtil and NamaKolom constants"
+  },
+  "Freezed State (List Default)": {
+    "scope": "dart",
+    "prefix": "/freezed_state",
+    "body": [
+      "",
+      "import 'package:freezed_annotation/freezed_annotation.dart';",
+      "",
+      "part '${TM_FILENAME_BASE}.freezed.dart';",
+      "",
+      "@freezed",
+      "abstract class ${TM_FILENAME_BASE/(?:^|_)([a-z])/${1:/upcase}/g} with _$${TM_FILENAME_BASE/(?:^|_)([a-z])/${1:/upcase}/g} {",
+      "  const ${TM_FILENAME_BASE/(?:^|_)([a-z])/${1:/upcase}/g}._();",
+      "",
+      "  const factory ${TM_FILENAME_BASE/(?:^|_)([a-z])/${1:/upcase}/g}({",
+      "    @Default([]) List<${TM_FILENAME_BASE/^(.*?)_state$/${1:/capitalize}/g}Model> list${TM_FILENAME_BASE/^(.*?)_state$/${1:/capitalize}/g},",
+      "  }) = _${TM_FILENAME_BASE/(?:^|_)([a-z])/${1:/upcase}/g};",
+      "}"
+    ],
+    "description": "Membuat Freezed state dengan list default kosong, nama file sebagai  name"
+  },
+  "ConsumerWidget": {
+    "prefix": "/ConsumerWidget",
+    "scope": "dart",
+    "body": [
+      "import 'package:material_ui/material_ui.dart';",
+      "import 'package:flutter_riverpod/flutter_riverpod.dart';",
+      "",
+      "class $1 extends ConsumerWidget {",
+      "  const $1({super.key});",
+      "",
+      "  @override",
+      "  Widget build(BuildContext context, WidgetRef ref) {",
+      "    return Scaffold(",
+      "      appBar: AppBar(title: const Text('data')),",
+      "      body: Center(child: Text('$1')),",
+      "    );",
+      "  }",
+      "}"
+    ],
+    "description": "Buat ConsumerWidget baru"
+  },
+  "ConsumerStatefulWidget": {
+    "prefix": "/ConsumerStatefulWidget",
+    "body": [
+      "import 'package:material_ui/material_ui.dart';",
+      "import 'package:flutter_riverpod/flutter_riverpod.dart';",
+      "",
+      "class $1 extends ConsumerStatefulWidget {",
+      "  const $1({super.key});",
+      "",
+      "  @override",
+      "  ConsumerState<$1> createState() => _$1State();",
+      "}",
+      "",
+      "class _$1State extends ConsumerState<$1> {",
+      "  @override",
+      "  void initState() {",
+      "    super.initState();",
+      "    // TODO: implement initState",
+      "  }",
+      "  @override",
+      "  void dispose() {",
+      "    // TODO: implement dispose",
+      "    super.dispose();",
+      "  }",
+      "",
+      "  @override",
+      "  Widget build(BuildContext context) {",
+      "    return Scaffold(",
+      "      appBar: AppBar(title: const Text('data')),",
+      "      body: Center(child: Text('$1')),",
+      "    );",
+      "  }",
+      "",
+      "}"
+    ],
+    "description": "Buat ConsumerStatefulWidget baru",
+    "scope": "dart"
+  },
+  "final v = ref.watch(provider)": {
+    "prefix": "/RefWatchFinal",
+    "body": [
+      "final ${1:variableName} = ref.watch($2Provider);"
+    ],
+    "description": "Buat variabel final dan memantau provider",
+    "scope": "dart"
+  },
+  "final v = ref.watch(provider).value": {
+    "scope": "dart",
+    "prefix": "/refwatchValue",
+    "body": [
+      "final $1 = ref.watch($2Provider).value;$0"
+    ],
+    "description": "final ref watch value"
+  },
+  "final async=ref.watch(provider)": {
+    "scope": "dart",
+    "prefix": "/async value",
+    "body": [
+      "final $1Async=ref.watch($2Provider)"
+    ],
+    "description": ""
+  },
+  "AwaitRefReadNotifier": {
+    "scope": "dart",
+    "prefix": "/refreadNotifier",
+    "body": [
+      "final $1 =await ref.read($2Provider.notifier).$3;$0"
+    ],
+    "description": "AwaitRefReadNotifier"
+  },
+  "AwaitRefReadFuture": {
+    "scope": "dart",
+    "prefix": "/refReadFuture",
+    "body": [
+      "final $1 =await ref.read($2Provider.future);$0"
+    ],
+    "description": ""
+  },
+  "RefListen": {
+    "prefix": "/RefListen",
+    "body": [
+      "ref.listen(${1:provider}, (previous, next) {",
+      "\t$0",
+      "});"
+    ],
+    "description": "Mendengarkan provider",
+    "scope": "dart"
+  },
+  "Riverpod notifier class autoDispose": {
+    "prefix": "/riverpod_notifier",
+    "body": [
+      "import 'package:riverpod_annotation/riverpod_annotation.dart';",
+      "",
+      "part '${TM_FILENAME_BASE}.g.dart';",
+      "",
+      "@riverpod",
+      "class ${1:Nama} extends _$${1:Nama} {",
+      "  @override",
+      "  ${2:String} build() {",
+      "    return ${3:\"\"};",
+      "  }",
+      "}"
+    ],
+    "description": "Buat Notifier class dengan riverpod generator"
+  },
+  "Riverpod provider family keepAlive": {
+    "scope": "dart",
+    "prefix": "/riverpod_provider_family_keepalive",
+    "body": [
+      "import 'package:riverpod_annotation/riverpod_annotation.dart';",
+      "",
+      "part '${TM_FILENAME_BASE}.g.dart';",
+      "",
+      "@Riverpod(keepAlive: true)",
+      "${1:String} ${2:namaProvider}(Ref ref, ${3:String} ${4:parameter}) {",
+      "  return ${5:\"\"};",
+      "}"
+    ],
+    "description": "Buat provider family keepAlive dengan riverpod generator"
+  },
+  "Riverpod provider family autodispose": {
+    "scope": "dart",
+    "prefix": "/riverpod_provider_family_autodispose",
+    "body": [
+      "import 'package:riverpod_annotation/riverpod_annotation.dart';",
+      "",
+      "part '${TM_FILENAME_BASE}.g.dart';",
+      "",
+      "@riverpod",
+      "${1:String} ${2:namaProvider}(Ref ref, ${3:String} ${4:parameter}) {",
+      "  return ${5:\"\"};",
+      "}"
+    ],
+    "description": "Buat provider family autoDispose (default) dengan riverpod generator"
+  }
+}
