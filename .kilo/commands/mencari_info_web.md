@@ -61,9 +61,9 @@ Tool yang diharapkan:
 4. Pilih hasil yang paling relevan **dan paling baru** berdasarkan tanggal publikasi atau pembaruan yang terlihat. Utamakan dokumentasi resmi, spesifikasi, repository resmi, changelog, release notes, dan issue/PR maintainer yang terbaru.
 5. **Baca hanya tautan terbaru yang relevan.** Panggil `webfetch` pada URL terbaru yang paling kuat sebagai sumber. Jangan membuka semua hasil pencarian, tautan lama, salinan artikel, halaman arsip, atau versi dokumentasi terdahulu jika sudah ada sumber terbaru yang mencakup informasi yang sama.
 6. Jika beberapa tautan terbaru membahas aspek berbeda yang memang diperlukan, baca hanya tautan-tautan tersebut. Prioritaskan sumber primer terbaru; sumber komunitas hanya dibaca jika memberi informasi baru yang belum dijelaskan sumber primer.
-7. Setelah menerima hasil pencarian dan konten hasil fetch, baru susun kesimpulan.
 7. Jika tool meminta persetujuan, tunggu dan minta pengguna menyetujui melalui Permission Dock. Jangan menganggap permintaan izin sebagai kegagalan tool.
 8. Jika pencarian/fetch gagal, laporkan error sebenarnya. Jangan mengaku sudah membaca halaman yang hanya menampilkan judul, metadata, atau snippet.
+9. Setelah menerima hasil pencarian dan konten hasil fetch, baru susun kesimpulan.
 
 Bukti riset yang sah:
 - Hasil tool call `websearch` yang benar-benar dieksekusi.
