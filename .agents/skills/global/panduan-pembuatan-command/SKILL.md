@@ -133,6 +133,9 @@ Jangan memaksakan semua bagian pada command sederhana. Gunakan instruksi secukup
 - Jangan mengklaim command dapat memakai tool, browser, konektor, atau akses tertentu sebelum ketersediaannya diperiksa.
 - Hindari instruksi yang saling bertentangan, berulang, terlalu umum, atau membuka banyak interpretasi.
 - Jangan memasukkan seluruh system prompt atau aturan global ke setiap command. Rujuk aturan yang sudah tersedia dan baca hanya yang relevan.
+- Sebelum membuat atau memperbarui command, baca `AGENTS.md` dan aturan repository yang relevan. Perlakukan aturan tersebut sebagai acuan; command hanya mengatur langkah khusus tugas dan tidak boleh membatalkan atau melonggarkan aturan yang lebih luas.
+- Jika command merujuk skill atau aturan lain, pastikan nama dan path benar-benar tersedia. Jangan merujuk skill yang tidak ada seolah-olah wajib dimuat.
+- Audit instruksi command terhadap skill, rules, prompt, dan command terkait. Jika ditemukan konflik, perbaiki seluruh sumber yang bertentangan secara konsisten, bukan hanya salah satunya. Instruksi eksplisit terbaru dari pengguna tetap berlaku untuk ruang lingkup permintaan tersebut.
 
 ## Argumen dan referensi dinamis
 
