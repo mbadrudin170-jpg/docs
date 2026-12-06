@@ -62,14 +62,18 @@ if [ "${#POSITIONAL[@]}" -eq 0 ]; then
   case "$FRAMEWORK" in
     flutter)
       POSITIONAL+=("docs/skills/flutter" "docs/.agents/skills/flutter")
+      POSITIONAL+=("docs/snippets/flutter.code-snippets" "docs/.vscode/flutter.code-snippets")
       ;;
     expo)
       POSITIONAL+=("docs/skills/react_expo" "docs/.agents/skills/react_expo")
+      POSITIONAL+=("docs/snippets/react-expo.code-snippets" "docs/.vscode/react-expo.code-snippets")
       ;;
     *)
       # Default: sertakan kedua skill
       POSITIONAL+=("docs/skills/flutter" "docs/.agents/skills/flutter")
       POSITIONAL+=("docs/skills/react_expo" "docs/.agents/skills/react_expo")
+      POSITIONAL+=("docs/snippets/flutter.code-snippets" "docs/.vscode/flutter.code-snippets")
+      POSITIONAL+=("docs/snippets/react-expo.code-snippets" "docs/.vscode/react-expo.code-snippets")
       ;;
   esac
 fi
