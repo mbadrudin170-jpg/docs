@@ -10,6 +10,8 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 
 ## Konvensi
 
+- [2026-12-07] Aturan logging Kilo: setiap log baru wajib menyertakan nama variabel dan nilai yang relevan; catat hanya variabel yang diperlukan dan samarkan nilai rahasia. Jangan menghapus, mengubah, memindahkan, atau merapikan log yang sudah ada tanpa izin eksplisit pengguna.
+
 - [2026-12-02] Proyek React Native Expo: Kilo tidak perlu mengurutkan atau mengelompokkan entri dependency secara manual; cukup gunakan perintah instalasi melalui terminal agar Expo CLI/package manager mengelola manifest dan lockfile.
 - [2026-11-27] Selalu gunakan bahasa Indonesia dalam komunikasi dan pesan commit.
 - [2026-11-30] Pencarian paket (skill pencari-paket): wajib cek GitHub Issues (`github.com/<owner>/<repo>/issues`) tiap kandidat untuk bug kritis (crash, memory leak, data loss, SIGABRT) yang belum terselesaikan; sertakan link issues pada analisa. Paket dengan bug kritis di-exclude.
