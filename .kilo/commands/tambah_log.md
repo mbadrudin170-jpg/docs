@@ -122,10 +122,9 @@ Gunakan API logging resmi atau logger yang sudah digunakan proyek. Verifikasi ve
 ## 8. Perlindungan perubahan lain
 
 1. Periksa `git diff` setelah perubahan.
-3. Pastikan **setiap file yang berubah termasuk dalam daftar file yang secara eksplisit diizinkan pengguna**.
-4. Pastikan tidak ada perubahan sampingan pada file import, dependency, konfigurasi, generated file, atau file lain.
-5. Jika ditemukan perubahan di luar cakupan yang dibuat oleh pekerjaan ini, jangan menghapus atau memulihkannya secara otomatis. Identifikasi sumber perubahan, pertahankan perubahan pengguna, lalu minta izin untuk tindakan koreksi.
-6. Jangan menyatakan verifikasi berhasil jika pemeriksaan tidak dijalankan atau gagal.
+2. Pastikan **setiap file yang berubah termasuk dalam daftar file yang secara eksplisit diizinkan pengguna**.
+3. Pastikan tidak ada perubahan sampingan pada file import, dependency, konfigurasi, generated file, atau file lain.
+4. Jika ditemukan perubahan di luar cakupan yang dibuat oleh pekerjaan ini, jangan menghapus atau memulihkannya secara otomatis. Identifikasi sumber perubahan, pertahankan perubahan pengguna, lalu minta izin untuk tindakan koreksi.
 
 ## 9. Format laporan
 
