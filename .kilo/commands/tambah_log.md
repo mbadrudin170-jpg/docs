@@ -32,7 +32,11 @@ agent: code
 ## 3. Aturan instrumentasi
 
 - Utamakan bukti diagnostik yang cukup, bukan jumlah log.
-- Setiap log baru wajib menyertakan nama variabel dan nilai relevan. Untuk data rahasia, tetap sertakan nama variabel tetapi samarkan nilainya.
+- **Masukkan variabel yang benar-benar ingin diperiksa secara langsung dengan object shorthand.** Contoh yang diutamakan: `console.log({ ssid, idSsid, daftar });`. Dengan cara ini nama variabel dan nilainya tampil bersama.
+- Jangan membuat properti metadata atau label buatan seperti `tipe: 'completed'`, `fungsi: 'useEffect:opsiSandi'`, atau `jumlah: daftar.length` hanya untuk mempercantik log. Jangan mengganti variabel asli dengan hasil turunan seperti `.length`, kecuali pengguna memang meminta nilai turunan tersebut atau nilai itu penting untuk diagnosis.
+- Jangan membungkus variabel dalam objek dengan nama properti yang dibuat-buat. Gunakan nama variabel asli sebagai shorthand: `{ ssid, idSsid, daftar }`, bukan `{ namaSsid: ssid, jumlah: daftar.length }`.
+- Jika hanya satu nilai yang diperlukan, boleh gunakan `console.log(namaVariabel)`; jika beberapa variabel, utamakan `console.log({ namaVariabel, variabelLain })` agar nama dan nilai mudah dikenali.
+- Setiap log baru wajib menyertakan variabel yang relevan beserta nilainya. Untuk data rahasia, tetap gunakan nama variabel tetapi samarkan nilainya; jangan mencetak nilai rahasia mentah.
 - Catat hanya variabel yang membantu membuktikan alur, keputusan, perubahan state, hasil, atau penyebab kegagalan.
 - Jangan mencatat semua parameter/lokal secara otomatis kecuali pengguna secara eksplisit meminta pencatatan seluruh variabel dalam cakupan yang diizinkan.
 - Jangan mengevaluasi ekspresi dua kali hanya untuk logging. Simpan hasil perhitungan dan gunakan nilai yang sama.
@@ -98,16 +102,32 @@ Gunakan API logging resmi atau logger yang sudah digunakan proyek. Verifikasi ve
 - Jangan menganggap log otomatis hilang di release. Ikuti konfigurasi/filter logger proyek; jangan mengubah kebijakan release tanpa izin.
 - Jangan menghapus log lama yang berisiko membocorkan data. Laporkan lokasi dan risikonya, lalu minta izin untuk mengubahnya.
 
-## 7. Verifikasi dan perlindungan perubahan lain
+## 7. Verifikasi wajib setelah menambahkan log
 
-1. Jalankan pemeriksaan non-build yang diizinkan dan sesuai framework. Jangan menjalankan build lokal atau memicu GitHub Actions.
-2. Periksa `git diff` setelah perubahan.
+**Jangan berhenti setelah menulis log. Periksa setiap log yang ditambahkan dan jalankan pemeriksaan yang sesuai sebelum menyatakan pekerjaan selesai.**
+
+1. Periksa setiap pemanggilan logger: API dan argumennya valid untuk versi framework/logger proyek, semua variabel benar-benar tersedia dalam scope, nama variabel benar, tipe/nullability sesuai, import tersedia, dan tidak ada referensi undefined.
+2. Pastikan object shorthand hanya memakai variabel yang memang ada, misalnya `console.log({ ssid, idSsid, daftar })`. Pastikan tidak ada metadata buatan atau ekspresi turunan yang tidak diminta.
+3. Pastikan logging tidak mengubah alur, nilai return, urutan operasi, timing, perilaku async, atau mengevaluasi ekspresi yang memiliki efek samping lebih dari sekali.
+4. Jalankan pemeriksaan non-build yang tersedia dan sesuai konfigurasi proyek, dengan target sesempit mungkin:
+   - **Flutter/Dart:** jalankan formatter check pada file yang diizinkan, lalu `dart analyze` atau `flutter analyze` sesuai proyek. Jangan menjalankan build.
+   - **Expo/React Native/TypeScript:** jalankan formatter/linter yang dikonfigurasi proyek pada file yang diizinkan, lalu `tsc --noEmit` atau pemeriksaan tipe resmi proyek jika tersedia. Jangan menganggap `tsc` tersedia bila proyek tidak menggunakannya.
+   - **Teknologi lain:** gunakan formatter, linter, analyzer, atau type checker resmi yang benar-benar dikonfigurasi proyek.
+5. Periksa skrip dan konfigurasi proyek terlebih dahulu. Jangan memasang dependency, mengunduh tool, atau mengubah konfigurasi hanya untuk menjalankan pemeriksaan.
+6. Jika pemeriksaan menemukan error, tentukan apakah error berasal dari log baru atau sudah ada sebelumnya. Perbaiki hanya error yang disebabkan oleh log baru dan hanya di file yang diizinkan. Jangan memperbaiki kode bisnis atau error lama yang tidak terkait.
+7. Jika perbaikan membutuhkan perubahan di luar cakupan file, jangan lakukan. Laporkan error dan minta izin.
+8. Jika pemeriksaan tidak tersedia atau tidak dapat dijalankan, laporkan dengan jelas; jangan mengklaim log bebas error atau tervalidasi.
+9. Pemeriksaan statis yang lolos bukan jaminan mutlak bebas dari semua error runtime. Jelaskan batas verifikasi secara akurat.
+
+## 8. Perlindungan perubahan lain
+
+1. Periksa `git diff` setelah perubahan.
 3. Pastikan **setiap file yang berubah termasuk dalam daftar file yang secara eksplisit diizinkan pengguna**.
 4. Pastikan tidak ada perubahan sampingan pada file import, dependency, konfigurasi, generated file, atau file lain.
 5. Jika ditemukan perubahan di luar cakupan yang dibuat oleh pekerjaan ini, jangan menghapus atau memulihkannya secara otomatis. Identifikasi sumber perubahan, pertahankan perubahan pengguna, lalu minta izin untuk tindakan koreksi.
 6. Jangan menyatakan verifikasi berhasil jika pemeriksaan tidak dijalankan atau gagal.
 
-## 8. Format laporan
+## 9. Format laporan
 
 Laporkan secara ringkas:
 
