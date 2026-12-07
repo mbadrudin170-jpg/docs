@@ -3,6 +3,7 @@
 import plugin from '@typescript-eslint/eslint-plugin';
 import parser from '@typescript-eslint/parser';
 import importPlugin from 'eslint-plugin-import';
+import reactNativePlugin from 'eslint-plugin-react-native';
 
 export default [
   {
@@ -23,11 +24,15 @@ export default [
       parser,
       parserOptions: {
         project: ['./tsconfig.json'],
+        ecmaFeatures: {
+          jsx: true,
+        },
       },
     },
     plugins: {
       '@typescript-eslint': plugin,
       import: importPlugin,
+      'react-native': reactNativePlugin,
     },
     rules: {
       /* === TypeScript Runtime Safety (mencegah bug runtime) === */
@@ -72,6 +77,9 @@ export default [
 
       /* === Deprecated API === */
       '@typescript-eslint/no-deprecated': 'warn',
+
+      /* === React Native === */
+      'react-native/no-unused-styles': 'warn',
 
       /* === Unused / Console / Debugger === */
       'no-unused-vars': 'off',
