@@ -34,6 +34,8 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 - [2026-11-29] Aturan ESLint `@typescript-eslint/no-deprecated` diaktifkan untuk mendeteksi API deprecated.
 
 ## Bug dan Perbaikan
+- [2026-12-07] Ditambahkan log diagnostik terased ke `src/app/index.tsx` pada fungsi `mintaIzin`, `muatKapabilitas`, `muatJaringanSaatIni`, `tanganiPindai`, `cobaHubungkanDenganSandi`, `tanganiHubungkanManual`, `tanganiHubungkanOtomatis`, `tutupKoneksi`, `tambahSandiBaru`, `hapusSandi`, dan tiga `useEffect` (load, inisialisasi, opsiSandi). Setiap log mencakup tipe (call_requested/started/completed/failed/skipped/scheduled/cancelled), id pemanggilan, dan variabel relevan tanpa mencatat password. Log lama `console.log({ idPanggilan, daftarSandi, refKoneksiOtomatis })` di `cobaHubungkanDenganSandi` diganti karena mencetak seluruh `daftarSandi` yang berisi password — diganti dengan log terstruktur yang hanya mencatat `sandiDisediakan: 'provided'/'missing'`.
+
 - [2026-12-06] Error TS2322/TS1360 di app.config.ts saat spread ...config dan override name, slug, android — root cause structural type mismatch karena slug tetap string | undefined dari config — perbaikan: override slug dengan nullish coalescing (?? scan_wifi) dan gunakan satisfies ExpoConfig pada objek return
 
 - [2026-12-02] Perbaikan integrasi native module `wifi-scanner`: TypeScript di `src/lib/wifi-scanner.native.ts` diganti dari `NativeModules.WifiScanner` + `NativeEventEmitter` ke `requireOptionalNativeModule` dari `expo` dengan `native.addListener()` untuk event. Semua pemanggilan native menggunakan `requireNative()` dengan penanganan null.
