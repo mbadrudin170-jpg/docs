@@ -71,6 +71,9 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 
 ## Konfigurasi
 
+- [2026-12-08] Dokumentasi ESLint React Native Expo diperluas dengan `eslint-plugin-react-hooks`: `rules-of-hooks`, `exhaustive-deps`, `immutability`, `purity`, `refs`, `set-state-in-effect`, `set-state-in-render`, `static-components`, dan `incompatible-library`. Ditambahkan pula pemeriksaan alur `no-unreachable` dan `no-constant-condition`. Panduan `panduan-eslint` menjelaskan pemeriksaan cleanup timer/listener/subscription, cancellation asynchronous, dan batas ESLint: tidak ada rule yang menjamin bebas memory leak atau bottleneck runtime.
+
+
 - [2026-12-06] Script `docs/script/buat_symlink.sh` diperbarui — menambahkan symlink snippet VS Code ke `docs/.vscode/`: `react-expo.code-snippets` untuk framework expo, `flutter.code-snippets` untuk framework flutter, keduanya untuk default; symlink `docs/.vscode/react-expo.code-snippets` → `../snippets/react-expo.code-snippets` telah dibuat.
 
 - [2026-12-03] `expo-env.d.ts` ditambahi deklarasi module aset gambar statis (`*.png`/`*.jpg`/`*.jpeg`/`*.webp`/`*.gif`/`*.svg`) bertipe `string` agar impor aset diketahui tipe-nya oleh TypeScript, serta titik koma pada deklarasi untuk memenuhi rule ESLint `semi`.
