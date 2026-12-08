@@ -30,6 +30,57 @@ Menstandarkan konfigurasi ESLint v10 flat config (`eslint.config.js`) untuk proy
 - Pengguna ingin melarang type assertion `as` dan menggunakan type guard sebagai penggantinya.
 - Pengguna ingin mengelompokkan rules ESLint berdasarkan kategori dengan komentar.
 
+## Standar konfigurasi `tsconfig.json` untuk Expo
+
+Periksa `tsconfig.json` sebagai bagian dari penyiapan TypeScript dan ESLint type-checked linting. Tujuannya memperketat pemeriksaan saat kompilasi agar kesalahan tipe, nilai nullable, akses indeks, dan alur return lebih cepat terdeteksi.
+
+### Prinsip perubahan
+
+- Pertahankan `extends: "expo/tsconfig.base"` pada proyek Expo. Jangan mengganti konfigurasi dasar Expo dengan konfigurasi TypeScript generik.
+- Baca konfigurasi yang sudah ada sebelum mengubahnya. Pertahankan `paths`, `baseUrl`, `include`, `exclude`, `types`, dan opsi proyek lain yang masih diperlukan.
+- Gabungkan opsi baru ke dalam `compilerOptions`; jangan menimpa seluruh file atau menghapus konfigurasi alias/path.
+- Jangan menambahkan opsi yang sudah dicakup oleh `strict: true` hanya untuk menggandakan konfigurasi. `strict` sudah mengaktifkan antara lain `noImplicitAny`, `strictNullChecks`, `strictFunctionTypes`, dan `strictPropertyInitialization`.
+- Terapkan opsi yang lebih ketat secara bertahap pada proyek lama. Perbaiki diagnostic yang muncul; jangan menyembunyikannya dengan `any`, type assertion, atau suppression tanpa alasan yang terverifikasi.
+
+### Baseline yang direkomendasikan
+
+Gabungkan opsi berikut ke `compilerOptions` yang sudah ada:
+
+```json
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true
+  }
+}
+```
+
+Makna opsi tambahan:
+
+| Opsi | Perlindungan |
+|---|---|
+| `noUncheckedIndexedAccess` | Akses array atau index signature dianggap mungkin menghasilkan `undefined`; wajib tangani indeks di luar rentang atau key yang tidak tersedia. |
+| `exactOptionalPropertyTypes` | Membedakan properti opsional yang tidak diberikan dari properti yang secara eksplisit diberi `undefined`; sesuaikan tipe dan object construction. |
+| `noImplicitReturns` | Memastikan seluruh jalur fungsi mengembalikan nilai ketika return type mengharuskannya. |
+| `noFallthroughCasesInSwitch` | Mendeteksi cabang `switch` yang jatuh ke case berikutnya tanpa penanda alur yang benar. |
+| `noImplicitOverride` | Mewajibkan modifier `override` ketika method/property menimpa anggota class induk. |
+
+`noImplicitAny`, `strictNullChecks`, `strictFunctionTypes`, dan `strictPropertyInitialization` tidak perlu ditulis ulang jika `strict: true` sudah aktif. `forceConsistentCasingInFileNames` boleh dipertahankan bila sudah ada atau diperlukan oleh konfigurasi proyek.
+
+### Verifikasi setelah perubahan
+
+1. Jalankan pemeriksaan tipe proyek, misalnya `npx tsc --noEmit`, sesuai package manager dan script proyek.
+2. Jalankan ESLint pada cakupan yang relevan, terutama jika parser memakai `project: ['./tsconfig.json']`.
+3. Periksa bahwa konfigurasi Expo, alias import, deklarasi tipe aset, serta `include`/`exclude` tetap berfungsi.
+4. Catat diagnostic baru yang disebabkan opsi ketat. Jangan menyatakan konfigurasi valid sebelum pemeriksaan benar-benar dijalankan.
+
+Catatan: `tsconfig` memperkuat pemeriksaan statis, tetapi tidak menjamin bebas memory leak, crash native, kesalahan lifecycle, atau bottleneck performa. Tetap perlukan ESLint, pemeriksaan implementasi, dan pengujian runtime.
+
 ## Format konfigurasi `eslint.config.js`
 
 ```js
