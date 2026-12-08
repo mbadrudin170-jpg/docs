@@ -162,6 +162,90 @@ Ini diterapkan di `src/lib/wifi-scanner.native.ts:152–157` untuk memperbaiki 3
 | Unused/Console/Debugger | `no-unused-vars`                                | off   | Matikan peringatan variabel tidak digunakan |
 | Unused/Console/Debugger | `no-console`                                    | off   | Izinkan `console.log`                       |
 | Unused/Console/Debugger | `no-debugger`                                   | error | Larang `debugger` statement                 |
+| React Hooks              | `react-hooks/rules-of-hooks`                    | error | Memastikan Hooks dipanggil sesuai urutan dan lokasi yang sah |
+| React Hooks              | `react-hooks/exhaustive-deps`                   | error | Mendeteksi dependency Hooks yang hilang dan stale closure |
+| React Hooks              | `react-hooks/immutability`                      | error | Mencegah mutasi props, state, dan nilai immutable |
+| React Hooks              | `react-hooks/purity`                            | error | Mendeteksi operasi tidak murni saat render |
+| React Hooks              | `react-hooks/refs`                              | error | Mencegah pembacaan/penulisan ref pada fase render yang tidak tepat |
+| React Hooks              | `react-hooks/set-state-in-effect`               | error | Mendeteksi setState sinkron di effect yang memicu render tambahan |
+| React Hooks              | `react-hooks/set-state-in-render`               | error | Mencegah pembaruan state saat render |
+| React Hooks              | `react-hooks/static-components`                 | error | Mencegah pembuatan definisi komponen dinamis saat render |
+| React Hooks              | `react-hooks/incompatible-library`              | warn  | Menandai library yang tidak kompatibel dengan optimisasi React Compiler |
+| Correctness              | `no-unreachable`                                | error | Mendeteksi kode yang tidak mungkin dijalankan |
+| Correctness              | `no-constant-condition`                          | error | Mendeteksi kondisi konstan yang berpotensi membuat alur salah atau loop tak berujung |
+
+## Perlindungan Lifecycle, Memory Leak, dan Performa React
+
+### Plugin React Hooks
+
+Gunakan `eslint-plugin-react-hooks` bersama konfigurasi flat ESLint. Plugin resmi React memeriksa Rules of Hooks dan sejumlah pola yang dapat mengganggu correctness serta optimisasi React.
+
+Tambahkan plugin pada konfigurasi:
+
+```js
+import reactHooksPlugin from 'eslint-plugin-react-hooks';
+
+// Di dalam object konfigurasi yang sesuai:
+plugins: {
+  'react-hooks': reactHooksPlugin,
+},
+rules: {
+  'react-hooks/rules-of-hooks': 'error',
+  'react-hooks/exhaustive-deps': 'error',
+  'react-hooks/immutability': 'error',
+  'react-hooks/purity': 'error',
+  'react-hooks/refs': 'error',
+  'react-hooks/set-state-in-effect': 'error',
+  'react-hooks/set-state-in-render': 'error',
+  'react-hooks/static-components': 'error',
+  'react-hooks/incompatible-library': 'warn',
+},
+```
+
+Pastikan `eslint-plugin-react-hooks` terpasang sebagai devDependency pada proyek yang memakai konfigurasi tersebut. Jangan menyalin konfigurasi plugin ke beberapa blok jika preset `reactHooksPlugin.configs.flat.recommended` sudah digunakan; pilih satu pendekatan dan periksa konfigurasi efektif.
+
+### Deteksi pola lifecycle yang berisiko
+
+ESLint tidak dapat membuktikan bahwa semua resource sudah dilepas. Gunakan rule Hooks sebagai pemeriksaan pendukung, lalu telusuri implementasi cleanup secara eksplisit.
+
+Saat memeriksa `useEffect` atau custom Hook yang mengelola resource eksternal, pastikan:
+
+- `setInterval` dan `setTimeout` dibersihkan dengan `clearInterval` / `clearTimeout`.
+- Listener yang dipasang dengan `addEventListener` dilepas dengan `removeEventListener` menggunakan callback yang sama.
+- Subscription store, event emitter, AppState, NetInfo, dan native module memiliki mekanisme unsubscribe/remove yang dipanggil saat cleanup.
+- Koneksi WebSocket atau resource native ditutup/dilepas ketika tidak lagi digunakan.
+- Request asynchronous yang sudah tidak relevan dibatalkan dengan `AbortController` jika API mendukungnya; jika tidak, cegah hasil lama memperbarui state setelah lifecycle tidak lagi aktif.
+- Dependency effect akurat. Jangan mengosongkan dependency array atau menonaktifkan `exhaustive-deps` hanya untuk mencegah effect berjalan ulang.
+
+Contoh cleanup:
+
+```tsx
+useEffect(() => {
+  const intervalId = setInterval(perbaruiData, 1000);
+  const langganan = sumberData.subscribe(tanganiData);
+
+  return () => {
+    clearInterval(intervalId);
+    langganan.unsubscribe();
+  };
+}, [perbaruiData, sumberData, tanganiData]);
+```
+
+Catatan penting: `Promise.race()` yang dipakai sebagai timeout tidak membatalkan Promise atau operasi native yang kalah dalam race. Pembatalan harus diteruskan ke API asal melalui mekanisme cancellation yang benar-benar didukung.
+
+### Perlindungan performa render
+
+- Utamakan data turunan langsung dari props/store daripada menyalin hasil perhitungan ke state melalui effect.
+- Hindari mutasi array/objek state; buat nilai baru agar perubahan dapat dilacak React.
+- Jangan mendefinisikan komponen atau custom Hook di dalam render komponen lain.
+- Jangan membaca atau mengubah ref untuk memengaruhi hasil render.
+- Jangan menambahkan `useMemo` atau `useCallback` secara membabi buta. Gunakan saat ada kebutuhan stabilitas referensi atau perhitungan mahal yang terukur.
+- Jangan menganggap `no-inline-styles` otomatis mempercepat React Native. Rule gaya bukan bukti bahwa render atau layout menjadi lebih cepat.
+- Ukur performa pada perangkat dan alur yang relevan; linter hanya mendeteksi pola statis tertentu.
+
+### Batas kemampuan linter
+
+Tidak ada rule ESLint yang menjamin bebas memory leak, crash, atau bottleneck performa. Linter tidak selalu dapat mengetahui apakah cleanup benar-benar melepaskan resource yang sama, apakah native callback tertinggal, atau apakah request yang dibatalkan masih berjalan di sisi native. Temuan lifecycle harus dilengkapi pemeriksaan kode, pengujian alur mount/unmount, dan observasi runtime.
 
 ## Penanganan `@typescript-eslint/no-explicit-any`
 
