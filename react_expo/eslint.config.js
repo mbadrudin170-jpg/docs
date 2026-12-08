@@ -4,6 +4,7 @@ import plugin from '@typescript-eslint/eslint-plugin';
 import parser from '@typescript-eslint/parser';
 import importPlugin from 'eslint-plugin-import';
 import reactNativePlugin from 'eslint-plugin-react-native';
+import reactHooksPlugin from 'eslint-plugin-react-hooks';
 
 export default [
   {
@@ -33,6 +34,7 @@ export default [
       '@typescript-eslint': plugin,
       import: importPlugin,
       'react-native': reactNativePlugin,
+      'react-hooks': reactHooksPlugin,
     },
     rules: {
       /* === TypeScript Runtime Safety (mencegah bug runtime) === */
@@ -78,8 +80,23 @@ export default [
       /* === Deprecated API === */
       '@typescript-eslint/no-deprecated': 'warn',
 
+      /* === React Hooks: correctness, lifecycle, dan render performance === */
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'error',
+      'react-hooks/immutability': 'error',
+      'react-hooks/purity': 'error',
+      'react-hooks/refs': 'error',
+      'react-hooks/set-state-in-effect': 'error',
+      'react-hooks/set-state-in-render': 'error',
+      'react-hooks/static-components': 'error',
+      'react-hooks/incompatible-library': 'warn',
+
       /* === React Native === */
       'react-native/no-unused-styles': 'warn',
+
+      /* === Control Flow === */
+      'no-unreachable': 'error',
+      'no-constant-condition': 'error',
 
       /* === Unused / Console / Debugger === */
       'no-unused-vars': 'off',
