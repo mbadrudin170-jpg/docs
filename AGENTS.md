@@ -2,17 +2,20 @@
 
 ## Wajib di Awal Setiap Sesi
 
-Sebelum melakukan pekerjaan apa pun, wajib mencari dan membaca file `.agents.md` terlebih dahulu.
+Sebelum melakukan pekerjaan, identifikasi root workspace dan repository aktif, lalu baca instruksi repository serta aturan yang tersedia di folder `.agents/`.
 
-1. Identifikasi root workspace aktif, bukan hanya root repository atau subfolder tempat file yang sedang dikerjakan berada.
-2. Periksa file `.agents.md` pada root workspace aktif. Jika repository yang dikerjakan berada di dalam subfolder atau menjadi submodule, periksa juga root workspace induknya.
-3. Jika file `.agents.md` ditemukan, baca seluruh isinya dan patuhi semua instruksinya selama sesi. Jangan hanya membaca bagian yang tampak relevan.
-4. Bedakan file `.agents.md` dengan folder `.agents/`; keduanya bukan hal yang sama. Jangan menganggap folder `.agents/` menggantikan file `.agents.md`.
-5. Jika file `.agents.md` tidak ditemukan pada root workspace maupun lokasi induk yang relevan, laporkan bahwa file tersebut tidak tersedia. Jangan membuat file pengganti tanpa instruksi pengguna.
-6. Setelah membaca `.agents.md`, lanjutkan dengan membaca `README.md`, `AGENTS.md` repository aktif, `MEMORI.md` jika tersedia, seluruh aturan di `.agents/rules/`, serta skill yang relevan sebelum bekerja.
-7. Jika sesi dimulai ulang, konteks ter-reset, atau berpindah ke workspace lain, ulangi pemeriksaan ini. Jangan mengandalkan isi `.agents.md` dari sesi atau workspace sebelumnya.
+**Repository ini menggunakan folder `.agents/` sebagai lokasi aturan dan skill. Folder tersebut merupakan sumber instruksi; jangan mencari atau membuat file instruksi alternatif sebagai penggantinya.**
 
-Urutan ini wajib dijalankan sebelum analisis, pencarian, pengeditan, atau tindakan lain pada repository.
+1. Identifikasi root workspace aktif, bukan hanya subfolder tempat file yang sedang dikerjakan berada.
+2. Periksa `AGENTS.md` pada root repository aktif dan root workspace induk jika workspace berisi beberapa repository atau submodule.
+3. Periksa keberadaan folder `.agents/` pada repository aktif. Jika folder tersebut berupa symlink, ikuti targetnya dan pastikan target dapat diakses.
+4. Jika folder `.agents/rules/` tersedia, baca seluruh file aturan di dalamnya dan patuhi aturan yang berlaku. Jangan menganggap folder `.agents/` kosong atau tidak tersedia hanya karena tidak ada file instruksi tambahan.
+5. Baca `README.md` dan `MEMORI.md` pada root repository aktif jika tersedia. Gunakan README untuk memahami proyek dan MEMORI untuk konteks/keputusan yang perlu dipertahankan.
+6. Pilih skill yang relevan melalui indeks di `.agents/rules/skill_index/`, lalu baca file `SKILL.md` terkait secara lengkap sebelum menerapkannya. Ikuti fallback pada `.agents/rules/pemuatan_skill.md` jika loader skill gagal.
+7. Jika folder `.agents/` atau bagian yang dibutuhkan tidak tersedia, laporkan path yang tidak ditemukan dan lanjutkan hanya dengan instruksi serta sumber yang benar-benar tersedia. Jangan membuat file atau folder pengganti tanpa instruksi pengguna.
+8. Jika sesi dimulai ulang, konteks ter-reset, atau berpindah workspace/repository, ulangi pemeriksaan terhadap root dan instruksi yang berlaku. Jangan mengandalkan isi dari sesi atau workspace sebelumnya.
+
+Urutan ini wajib dilakukan sebelum analisis, pencarian, pengeditan, atau tindakan lain pada repository.
 
 ## Aturan Wajib
 
@@ -205,6 +208,6 @@ Dengan demikian, buka file pada baris awal bagian yang dibahas. Jangan mengangga
 
 ## Checklist Sebelum Bekerja
 
-- [ ] Folder `.agents` pada root workspace aktif sudah dicari dan dibaca, atau ketidaktersediaannya sudah dicatat.
+- [ ] Folder `.agents/` pada repository/workspace aktif sudah diperiksa; seluruh aturan yang tersedia sudah dibaca, atau keterbatasannya sudah dicatat.
 - [ ] Baca semua aturan yang ada.
 - [ ] Konteks proyek sudah dipahami sebelum melakukan pekerjaan.
