@@ -20,7 +20,7 @@ Urutan ini wajib dilakukan sebelum analisis, pencarian, pengeditan, atau tindaka
 ## Aturan Wajib
 
 1. Selalu gunakan bahasa Indonesia karena saya tidak bisa berbahasa Inggris.
-2. Setelah membaca `.agents.md` pada awal sesi, baca `README.md` di root repository aktif untuk mengetahui konteks proyek.
+2. Setelah membaca `AGENTS.md` dan memeriksa aturan pada folder `.agents/` di awal sesi, baca `README.md` di root repository aktif untuk mengetahui konteks proyek.
 3. Setelah mengerjakan file kode, wajib menjalankan analisis:
    - Flutter: `flutter analyze`
    - Expo: `npx eslint && npx tsc --noEmit`
