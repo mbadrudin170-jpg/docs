@@ -82,7 +82,7 @@ export default [
 
       /* === React Hooks: correctness, lifecycle, dan render performance === */
       'react-hooks/rules-of-hooks': 'error',
-      // 'react-hooks/exhaustive-deps': 'error',
+      'react-hooks/exhaustive-deps': 'error',
       'react-hooks/immutability': 'error',
       'react-hooks/purity': 'error',
       'react-hooks/refs': 'error',
