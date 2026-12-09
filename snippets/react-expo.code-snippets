@@ -19,9 +19,7 @@
   "Use Store Selector": {
     "scope": "javascript,typescript,typescriptreact,javascriptreact",
     "prefix": "/useStore",
-    "body": [
-      "const ${2:getSandiByTipe} = ${1:useSandiStore}((s) => s.${2:getSandiByTipe});$0",
-    ],
+    "body": ["const { ${2:getSandiByTipe} }= ${1:useSandiStore}();$0"],
     "description": "Ambil nilai/selector dari store Zustand secara dinamis",
   },
   "Use Effect": {
