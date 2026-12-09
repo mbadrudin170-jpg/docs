@@ -205,6 +205,6 @@ Dengan demikian, buka file pada baris awal bagian yang dibahas. Jangan mengangga
 
 ## Checklist Sebelum Bekerja
 
-- [ ] File `.agents.md` pada root workspace aktif sudah dicari dan dibaca, atau ketidaktersediaannya sudah dicatat.
+- [ ] Folder `.agents` pada root workspace aktif sudah dicari dan dibaca, atau ketidaktersediaannya sudah dicatat.
 - [ ] Baca semua aturan yang ada.
 - [ ] Konteks proyek sudah dipahami sebelum melakukan pekerjaan.
