@@ -3,8 +3,8 @@
 import plugin from '@typescript-eslint/eslint-plugin';
 import parser from '@typescript-eslint/parser';
 import importPlugin from 'eslint-plugin-import';
-import reactNativePlugin from 'eslint-plugin-react-native';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
+import reactNativePlugin from 'eslint-plugin-react-native';
 
 export default [
   {
