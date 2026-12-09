@@ -85,7 +85,7 @@
     "description": "Buat state dengan useState",
   },
   "styles card": {
-    "scope": "typescript",
+    "scope": "javascript,typescript,typescriptreact,javascriptreact",
     "prefix": "/styles card",
     "body": [
       "\tbackgroundColor: '#ffffff',",
