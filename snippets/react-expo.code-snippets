@@ -84,4 +84,23 @@
     "body": ["const [${1:state}, set${1/(.*)/${1:/capitalize}/}] = useState(${2:''});$0"],
     "description": "Buat state dengan useState",
   },
+  "styles card": {
+    "scope": "typescript",
+    "prefix": "/styles card",
+    "body": [
+      "\tbackgroundColor: '#ffffff',",
+      "\tborderRadius: 12,",
+      "\tborderWidth: 1,",
+      "\tborderColor: '#e0e0e0',",
+      "\tpadding: 16,",
+      "\tmarginBottom: 12,",
+      "\tshadowColor: '#000000',",
+      "\tshadowOffset: { width: 0, height: 2 },",
+      "\tshadowOpacity: 0.1,",
+      "\tshadowRadius: 4,",
+      "\televation: 4,",
+      "$0",
+    ],
+    "description": "Style card dengan bayangan dan radius",
+  },
 }
