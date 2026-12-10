@@ -1,6 +1,6 @@
 ---
 name: setup-tabs-expo-router
-description: Gunakan saat perlu menyiapkan/mengkonfigurasi bottom tab navigation dengan Expo Router (React Native Expo), termasuk pilihan komponen, ikon, opsi valid/invalid, dan custom tab bar button tanpa efek press.
+description: Gunakan saat perlu menyiapkan/mengkonfigurasi bottom tab navigation dengan Expo Router (React Native Expo), termasuk pilihan komponen, ikon, opsi valid/invalid, custom tab bar button, serta pengaturan efek sentuh/ripple tab Android (tanpa efek, ripple terbatas pada tab, atau ripple bulat borderless).
 ---
 
 # Skill Setup Tabs Expo Router
@@ -13,7 +13,7 @@ Menstandarkan penyiapan bottom tab navigation di aplikasi React Native Expo meng
 
 - Membuat atau memperbaiki bottom tab layout di `src/app/(tabs)/_layout.tsx`
 - Memilih opsi `screenOptions` yang valid untuk `BottomTabNavigationOptions` expo-router
-- Menghilangkan atau mengubah efek sentuhan (ripple) pada tab Android
+- Menambah, menghilangkan, membatasi, atau membulatkan efek sentuhan (ripple) pada tab Android, termasuk mendiagnosis tombol tab kustom yang tidak memberi feedback visual saat disentuh
 - Mengintegrasikan tema (light/dark/auto) ke warna tab bar
 - Debugging error TS2322 pada `ref` prop saat menggunakan `TabTrigger` dengan `asChild` di web dan spread slot props ke `Pressable` atau komponen native lainnya
 
@@ -38,11 +38,14 @@ Menstandarkan penyiapan bottom tab navigation di aplikasi React Native Expo meng
    - `tabBarPressedColor`
    - `tabBarPressColorAndroid`
    - `unloadOnBlur`
-7. **Efek sentuhan (ripple) pada tab Android** adalah perilaku native bawaan `@react-navigation/bottom-tabs`, tidak dapat dimatikan via `screenOptions`.
+7. **Efek sentuhan (ripple) pada tab Android** adalah perilaku native bawaan `@react-navigation/bottom-tabs`, tidak dapat dimatikan via `screenOptions`. Pengaturan efek sentuh lanjutan dilakukan pada komponen tombol tab kustom, bukan pada `screenOptions`.
 8. Untuk tombol tab kustom tanpa efek press, gunakan opsi `tabBarButton` yang mengembalikan `Pressable` (bukan `PlatformPressable` bawaan).
-9. Warna tab bar diambil dari `Colors[scheme === 'dark' ? 'dark' : 'light']` via custom `useColorScheme` dari `@/hooks/use-color-scheme`.
-10. `headerShown: false` untuk menyembunyikan header pada tab layout.
-11. Saat menggunakan `TabTrigger` dengan `asChild` di web (`expo-router/ui`), slot props termasuk `ref` akan dilewatkan ke komponen anak. Jika komponen anak (mis. `TabButton`) spread `{...props}` ke `Pressable` atau komponen native lain, properti `ref` akan menyebabkan error TS2322 karena tipe `ref` slot (`Ref<CompositeComponent>`) tidak kompatibel dengan tipe `ref` `Pressable` (`Ref<ReactNativeElement>`). **Selalu ekstrak `ref` dari rest props sebelum spread ke komponen native**, mis.:
+9. **Pressable kustom tanpa `android_ripple` tidak memberi feedback visual** — sentuhan tetap menjalankan `onPress`, tetapi tidak akan muncul ripple maupun perubahan tampilan saat ditekan bila `android_ripple` tidak diisi dan `style` bukan fungsi `({ pressed }) => ...`. Ketiadaan efek ini bukan kegagalan navigasi; periksa konfigurasi `Pressable` pada `TabButton` terlebih dahulu.
+10. **Tampilkan ripple Android dengan `android_ripple`** — tambahkan `android_ripple={{ color: warnaRipple }}` pada `Pressable`. Warna dapat diturunkan dari prop `color` pada renderer `tabBarButton` (tint tab aktif/nonaktif), misalnya nilai `color` (dengan fallback `#808080`) ditambah akhiran alpha `40` menjadi variabel `warnaRipple` seperti pada contoh implementasi di bawah. Pola penambahan akhiran alpha ini hanya aman bila nilai `color` berformat hex 6 digit dari konfigurasi tema proyek; periksa format warna aktual sebelum menggunakannya. Secara default (`borderless` tidak diisi), ripple terpotong pada batas persegi `Pressable` sehingga tampil memenuhi area tab.
+11. **Ripple bulat dengan `borderless` dan `radius`** — gunakan `android_ripple={{ borderless: true, color: warnaRipple, radius: 24 }}`. `borderless: true` membuat ripple menyebar dari titik sentuh melewati batas `Pressable` sebagai lingkaran, sedangkan `radius` membatasi ukuran lingkaran di sekitar titik sentuh/ikon agar tidak melebar ke tab lain; sesuaikan nilai `radius` dengan ukuran tab dan ikon pada proyek. Field yang tersedia pada konfigurasi ripple adalah `color`, `borderless`, `radius`, `foreground`, dan `alpha`. `android_ripple` hanya berlaku di Android; untuk feedback visual di platform lain gunakan fungsi `style` `({ pressed }) => ...` secara terpisah bila diperlukan.
+12. Warna tab bar diambil dari `Colors[scheme === 'dark' ? 'dark' : 'light']` via custom `useColorScheme` dari `@/hooks/use-color-scheme`.
+13. `headerShown: false` untuk menyembunyikan header pada tab layout.
+14. Saat menggunakan `TabTrigger` dengan `asChild` di web (`expo-router/ui`), slot props termasuk `ref` akan dilewatkan ke komponen anak. Jika komponen anak (mis. `TabButton`) spread `{...props}` ke `Pressable` atau komponen native lain, properti `ref` akan menyebabkan error TS2322 karena tipe `ref` slot (`Ref<CompositeComponent>`) tidak kompatibel dengan tipe `ref` `Pressable` (`Ref<ReactNativeElement>`). **Selalu ekstrak `ref` dari rest props sebelum spread ke komponen native**, mis.:
 
 ```tsx
 export function TabButton({ children, isFocused, ref: _ref, ...props }: TabTriggerSlotProps) {
@@ -52,9 +55,9 @@ export function TabButton({ children, isFocused, ref: _ref, ...props }: TabTrigg
 
 Ini berlaku untuk komponen tab web di `src/components/app-tabs.web.tsx` yang menggunakan `Tabs`/`TabTrigger` dari `expo-router/ui`.
 
-12. Saat menggunakan ikon dari `@expo/vector-icons` (mis. `Ionicons`) di `tabBarIcon`, prop `color` dari callback bisa bernilai `null` (TypeScript error TS2322), dan `colors.text` dari theme bisa bertipe `string | number` sementara ikon hanya menerima `string`. Gunakan `String(color ?? colors.text)` untuk mengonversi ke string tanpa type assertion `as string`, yang dilarang oleh ESLint rule `@typescript-eslint/consistent-type-assertions`.
+15. Saat menggunakan ikon dari `@expo/vector-icons` (mis. `Ionicons`) di `tabBarIcon`, prop `color` dari callback bisa bernilai `null` (TypeScript error TS2322), dan `colors.text` dari theme bisa bertipe `string | number` sementara ikon hanya menerima `string`. Gunakan `String(color ?? colors.text)` untuk mengonversi ke string tanpa type assertion `as string`, yang dilarang oleh ESLint rule `@typescript-eslint/consistent-type-assertions`.
 
-13. **Posisi `<Toaster>` dari `sonner-native` di `_layout.tsx`** — `Toaster` harus ditempatkan sebagai anak terakhir di dalam `GestureHandlerRootView` (setelah `AppTabs`) agar toast tidak tertutupi oleh komponen lain di Android. `sonner-native` menggunakan `elevation: 9999` pada `Positioner`, tetapi urutan rendering masih mempengaruhi z-order di Android: komponen yang dirender lebih akhir akan berada di atas. Jika `Toaster` dirender sebelum `AppTabs`, toast akan tertutupi oleh tab bar.
+16. **Posisi `<Toaster>` dari `sonner-native` di `_layout.tsx`** — `Toaster` harus ditempatkan sebagai anak terakhir di dalam `GestureHandlerRootView` (setelah `AppTabs`) agar toast tidak tertutupi oleh komponen lain di Android. `sonner-native` menggunakan `elevation: 9999` pada `Positioner`, tetapi urutan rendering masih mempengaruhi z-order di Android: komponen yang dirender lebih akhir akan berada di atas. Jika `Toaster` dirender sebelum `AppTabs`, toast akan tertutupi oleh tab bar.
 
 ```tsx
 <GestureHandlerRootView style={{ flex: 1 }}>
@@ -83,9 +86,12 @@ type TabButtonProps = {
   [key: string]: any;
 };
 
-function TabButton({ focused, color, onPress, children, style }: TabButtonProps) {
+function TabButton({ color, focused, onPress, children, style }: TabButtonProps) {
+  const warnaRipple = `${color ?? '#808080'}40`;
+
   return (
     <Pressable
+      android_ripple={{ borderless: true, color: warnaRipple, radius: 24 }}
       onPress={onPress}
       style={[
         styles.tabButton,
@@ -148,8 +154,10 @@ const styles = StyleSheet.create({
 - Opsi invalid akan ditangkap oleh TypeScript karena tidak ada dalam tipe `BottomTabNavigationOptions`.
 - Jalankan `npx tsc --noEmit` — pastikan tidak ada error TS2322 pada file tab web (`src/components/app-tabs.web.tsx`) yang menggunakan `asChild` dan spread slot props ke `Pressable`.
 - Jalankan `npx eslint "src/components/app-tabs.web.tsx"` — pastikan lolos tanpa error terkait `ref` prop.
+- Periksa efek sentuh secara visual di Android: tanpa `android_ripple` tab tidak memberi feedback visual, dengan `android_ripple` biasa ripple terpotong pada batas tab, dan dengan `borderless: true` beserta `radius` ripple tampil sebagai lingkaran di sekitar titik sentuh.
 
 ## Referensi
 
 - Expo Router docs — https://docs.expo.dev/router/
 - `@react-navigation/bottom-tabs` `BottomTabNavigationOptions` type — `node_modules/expo-router/build/react-navigation/bottom-tabs/types.d.ts`
+- Tipe konfigurasi ripple `Pressable` pada React Native terpasang — `PressableAndroidRippleConfig` (`color`, `borderless`, `radius`, `foreground`, `alpha`) di `node_modules/react-native/Libraries/Components/Pressable/useAndroidRippleForView.js` dan komentar `@platform android` pada `android_ripple` di `node_modules/react-native/Libraries/Components/Pressable/Pressable.js`

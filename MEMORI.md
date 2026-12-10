@@ -84,6 +84,7 @@ APK Scope: aplikasi Android pribadi untuk analisis APK mendalam (client-server s
 
 ## Konfigurasi
 
+- [2026-12-10] `@expo-google-fonts/inter` ^0.4.2 dan `expo-secure-store` ~58.0.4 dihapus dari `dependencies` via `npm uninstall` — tidak diimpor di `src` (`rg` hanya menemukan entri manifest) dan `knip` menandainya tidak terpakai; `expo-secure-store` sebelumnya tetap terdaftar di autolinking Android sehingga modul native-nya ikut masuk APK release. `npx eslint . && npx tsc --noEmit` lolos setelah penghapusan.
 - [2026-12-10] Test `sandi-repo` ditambahkan di `tests/db/sandi-repo.test.ts:1` (12 test) — mock `@/db/sqlite` pada `tests/db/sandi-repo.test.ts:14` memakai fake `getAllAsync`/`runAsync`/`runSync` bertipe dua generik sesuai `@types/jest` terpasang (`tests/db/sandi-repo.test.ts:10`), helper/schema asli tetap dipakai sehingga teks SQL dan urutan parameter teruji; `@/lib/toast` ikut dimock pada `tests/db/sandi-repo.test.ts:22` karena `sandi-store` menarik `sonner-native` ESM yang gagal dimuat Jest.
 - [2026-12-10] `babel.config.js` dibuat dengan preset `babel-preset-expo` dan plugin lokal `pluginHapusConsoleProduksi` yang hanya aktif pada env production untuk membuang statement `console.log/info/debug` (`warn`/`error` dipertahankan), sedangkan development tetap mempertahankan semua log; plugin lokal inline dipilih daripada dependensi baru agar tidak menambah package. Terverifikasi via `@babel/core`: transform production menghapus `log/info/debug` dan mempertahankan `warn/error`.
 
