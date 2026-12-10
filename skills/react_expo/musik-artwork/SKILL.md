@@ -132,31 +132,32 @@ class AlbumArtModule : Module() {
       val retriever = MediaMetadataRetriever()
 
       try {
-        when (uri.scheme) {
+        val picture = when (uri.scheme) {
           "content" -> {
             val deskriptorAset = context.contentResolver.openAssetFileDescriptor(uri, "r")
               ?: throw IllegalStateException("tidak bisa buka file descriptor")
-            try {
-              val panjangDeklarasi = deskriptorAset.declaredLength
+            // Descriptor wajib tetap terbuka sampai embeddedPicture selesai dibaca.
+            // MediaMetadataRetriever tidak menduplikasi file descriptor yang diberikan,
+            // jadi menutupnya sebelum ekstraksi selesai dapat membuat fd dipakai ulang
+            // pekerjaan lain dan menyebabkan setDataSource gagal (0xFFFFFFEA/0x80000000).
+            deskriptorAset.use { deskriptor ->
+              val panjangDeklarasi = deskriptor.declaredLength
               if (panjangDeklarasi < 0) {
-                retriever.setDataSource(deskriptorAset.fileDescriptor)
+                retriever.setDataSource(deskriptor.fileDescriptor)
               } else {
-                retriever.setDataSource(deskriptorAset.fileDescriptor, deskriptorAset.startOffset, panjangDeklarasi)
+                retriever.setDataSource(deskriptor.fileDescriptor, deskriptor.startOffset, panjangDeklarasi)
               }
-            } finally {
-              deskriptorAset.close()
+              retriever.embeddedPicture
             }
           }
           "file" -> {
             val path = uri.path
               ?: throw IllegalArgumentException("Path file kosong")
             retriever.setDataSource(path)
+            retriever.embeddedPicture
           }
           else -> throw IllegalArgumentException("Skema URI tidak didukung")
-        }
-
-        val picture = retriever.embeddedPicture
-          ?: return@Coroutine null
+        } ?: return@Coroutine null
 
         // Validasi byte gambar dan simpan melalui pengelola cache.
         // Kembalikan URI file lokal setelah penulisan berhasil.
@@ -171,7 +172,7 @@ class AlbumArtModule : Module() {
 Kerangka tersebut menjelaskan alur, bukan implementasi siap tempel. Sesuaikan import, tipe context, exception Expo, dan signature dengan template serta versi Expo Modules API proyek.
 
 Aturan native:
-- Untuk skema `content://`, gunakan `contentResolver.openAssetFileDescriptor(uri, "r")` lalu `retriever.setDataSource(deskriptorAset.fileDescriptor, deskriptorAset.startOffset, panjangDeklarasi)` dengan `panjangDeklarasi = deskriptorAset.declaredLength`; bila nilainya negatif (`UNKNOWN_LENGTH`), pakai overload satu argumen `setDataSource(deskriptorAset.fileDescriptor)`. `startOffset` dan panjang adalah anggota `AssetFileDescriptor`, bukan `ParcelFileDescriptor` — hasil `openFileDescriptor()` tidak memiliki `startOffset`/`size` dan selalu gagal kompilasi Kotlin (`Unresolved reference`). Jangan pakai `retriever.setDataSource(context, uri)` langsung karena gagal pada beberapa content URI dengan kode error `0xFFFFFFEA` / `0x80000000`.
+- Untuk skema `content://`, gunakan `contentResolver.openAssetFileDescriptor(uri, "r")` lalu `retriever.setDataSource(deskriptorAset.fileDescriptor, deskriptorAset.startOffset, panjangDeklarasi)` dengan `panjangDeklarasi = deskriptorAset.declaredLength`; bila nilainya negatif (`UNKNOWN_LENGTH`), pakai overload satu argumen `setDataSource(deskriptorAset.fileDescriptor)`. `startOffset` dan panjang adalah anggota `AssetFileDescriptor`, bukan `ParcelFileDescriptor` — hasil `openFileDescriptor()` tidak memiliki `startOffset`/`size` dan selalu gagal kompilasi Kotlin (`Unresolved reference`). Jangan pakai `retriever.setDataSource(context, uri)` langsung karena gagal pada beberapa content URI dengan kode error `0xFFFFFFEA` / `0x80000000`. Jaga descriptor tetap terbuka (misalnya di dalam blok `use`) sampai `embeddedPicture` selesai dibaca; `MediaMetadataRetriever` tidak menduplikasi fd yang diberikan, menutupnya lebih awal membuat fd dapat dipakai ulang pekerjaan lain dan memicu kegagalan yang sama.
 - Untuk skema `file://`, validasi `uri.path` sebelum memakai overload path.
 - Tolak skema lain dengan error yang jelas. Jangan membuka URL jaringan sebagai file lokal.
 - Panggil `release()` dalam blok `finally` pada seluruh jalur.
