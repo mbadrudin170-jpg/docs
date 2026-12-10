@@ -1,6 +1,6 @@
 ---
 name: pencari-paket
-description: Gunakan saat perlu mencari, membandingkan, atau menganalisis paket npm/dependensi (termasuk keamanan, popularitas, maintenance) via Socket.dev, React Native Directory, atau registry, sebelum menambahkan dependensi baru ke proyek.
+description: Gunakan saat perlu mencari, membandingkan, atau menganalisis paket npm/dependensi (termasuk keamanan, popularitas, maintenance) via Socket.dev, React Native Directory, F-Droid, atau registry, sebelum menambahkan dependensi baru ke proyek.
 ---
 
 # Skill Pencari Paket
@@ -14,6 +14,7 @@ Menstandarkan cara mencari paket npm dan menilai kelayakannya (keamanan, popular
 - Socket.dev: https://socket.dev/npm/package/<nama-paket> (ganti `<nama-paket>` dengan nama paket, contoh: https://socket.dev/npm/package/kashi)
 - npm registry: https://www.npmjs.com/package/<nama-paket>
 - React Native Directory (proyek React Native/Expo): https://reactnative.directory/packages?order=downloads (wajib dicari juga, diurutkan berdasarkan jumlah unduhan; filter platform/Android, New Architecture, dan configPlugin bila relevan — parameter `order=downloads` didukung API resmi directory)
+- F-Droid (cari juga aplikasi/repo Android sumber terbuka yang sudah ada): https://f-droid.org/packages/<packageId>/ (periksa lisensi, anti-features, tautan source code, dan status reproducible build pada halaman paket)
 - GitHub Issues: https://github.com/<owner>/<repo>/issues (wajib cek bug/crash/memory leak untuk tiap kandidat)
 - Dokumentasi Expo: https://docs.expo.dev/ (wajib cek untuk proyek Expo)
 - Dokumentasi React Native: https://reactnative.dev/ (wajib cek untuk proyek RN)
@@ -21,9 +22,9 @@ Menstandarkan cara mencari paket npm dan menilai kelayakannya (keamanan, popular
 ## Langkah
 
 1. Tentukan kebutuhan fitur (mis. lirik, audio, storage).
-2. Cari kandidat dari dua sumber: (a) untuk proyek React Native/Expo, cari juga di React Native Directory (https://reactnative.directory/packages?order=downloads) — urutkan berdasarkan jumlah unduhan dan filter platform (mis. Android), New Architecture, dan config plugin bila relevan; (b) di Socket.dev: `site:socket.dev <topik> npm package` atau langsung URL. Filter: last updated < 2 tahun (wajib).
+2. Cari kandidat dari beberapa sumber: (a) untuk proyek React Native/Expo, cari juga di React Native Directory (https://reactnative.directory/packages?order=downloads) — urutkan berdasarkan jumlah unduhan dan filter platform (mis. Android), New Architecture, dan config plugin bila relevan; (b) di Socket.dev: `site:socket.dev <topik> npm package` atau langsung URL; (c) bila kebutuhan berupa aplikasi Android atau referensi implementasi, cari juga di F-Droid (https://f-droid.org) untuk menemukan aplikasi FLOSS yang sudah ada beserta repo sumber, lisensi, dan anti-features-nya sebelum memutuskan membuat sendiri atau mengadopsi paket. Filter: last updated < 2 tahun (wajib, khusus kandidat paket).
 3. Untuk tiap kandidat, cek:
-   - Selalu sertakan link (Socket.dev/npm, dan React Native Directory bila kandidat ditemukan di sana) untuk analisa.
+   - Selalu sertakan link (Socket.dev/npm, dan React Native Directory/F-Droid bila kandidat ditemukan di sana) untuk analisa.
    - Weekly downloads (popularitas).
    - Last published / maintenance cadence.
    - Alerts (malware, typosquat, install script, dll).
@@ -60,7 +61,7 @@ Catatan kompatibilitas: `expo-network` peerDependencies `expo`/`react`; `netinfo
 
 - Jangan gunakan curl; gunakan `websearch` dan `webfetch` karena curl dibatasi oleh API.
 - Jangan instal paket tanpa persetujuan user.
-- Setiap referensi paket yang dicatat di dokumen (termasuk docs/MEMORI.md) wajib menyertakan link Socket.dev dan npm; untuk proyek React Native/Expo tambahkan juga link React Native Directory bila kandidat berasal dari sana, dan link docs bila relevan.
+- Setiap referensi paket yang dicatat di dokumen (termasuk docs/MEMORI.md) wajib menyertakan link Socket.dev dan npm; untuk proyek React Native/Expo tambahkan juga link React Native Directory bila kandidat berasal dari sana, dan link F-Droid bila kandidat berupa aplikasi Android yang ditemukan di sana, serta link docs bila relevan.
 - Jangan menumpuk daftar paket di skill; cantumkan hanya beberapa nama paket sebagai contoh/referensi.
 - Wajib cek GitHub Issues (`github.com/<owner>/<repo>/issues`) untuk tiap kandidat; catat jumlah open issues, bug kritis (crash, memory leak, data loss, SIGABRT), dan issue terbaru (< 6 bulan). Hindari paket dengan bug kritis yang belum terselesaikan. Sertakan link issues pada analisa.
 
