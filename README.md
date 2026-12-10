@@ -28,23 +28,23 @@ Jangan memuat semua skill tanpa alasan. Pilih berdasarkan pekerjaan yang sedang 
 
 ## Struktur repository
 
-| Path | Fungsi |
-| --- | --- |
-| `AGENTS.md` | Instruksi utama bagi AI agent saat bekerja pada repository ini. |
-| `MEMORI.md` | Memori dan keputusan yang berkaitan dengan konteks repository ini. Jangan menganggap isinya otomatis berlaku untuk semua proyek. |
-| `.agents/rules/` | Aturan kerja global dan aturan pendukung. |
-| `.agents/rules/skill_index/` | Indeks skill global, Flutter, dan React Native Expo. |
-| `.agents/skills/` | Lokasi skill yang dibaca AI agent/Kilo Code. |
-| `.kilo/commands/` | Command Kilo Code untuk pekerjaan berulang. |
-| `.kilo/prompts/` | Prompt yang dapat digunakan dalam alur kerja Kilo Code. |
-| `.kilo/kilo.jsonc` | Konfigurasi Kilo Code. |
-| `skills/` | Kumpulan materi skill berdasarkan teknologi. |
-| `script/` | Skrip pembantu workspace, konfigurasi, pencarian, dan pengelolaan repository. |
-| `flutter/` | Konfigurasi analisis dan referensi teknis Flutter/Dart. |
-| `react_expo/` | Konfigurasi dan referensi teknis React/React Native/Expo. |
-| `musik/` | Catatan dan referensi teknis terkait proyek atau fitur musik. |
-| `.vscode/` | Pengaturan editor, rekomendasi extension, dan snippet. |
-| `keybinding.json` | Konfigurasi keybinding editor. |
+| Path                         | Fungsi                                                                                                                           |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `AGENTS.md`                  | Instruksi utama bagi AI agent saat bekerja pada repository ini.                                                                  |
+| `MEMORI.md`                  | Memori dan keputusan yang berkaitan dengan konteks repository ini. Jangan menganggap isinya otomatis berlaku untuk semua proyek. |
+| `.agents/rules/`             | Aturan kerja global dan aturan pendukung.                                                                                        |
+| `.agents/rules/skill_index/` | Indeks skill global, Flutter, dan React Native Expo.                                                                             |
+| `.agents/skills/`            | Lokasi skill yang dibaca AI agent/Kilo Code.                                                                                     |
+| `.kilo/commands/`            | Command Kilo Code untuk pekerjaan berulang.                                                                                      |
+| `.kilo/prompts/`             | Prompt yang dapat digunakan dalam alur kerja Kilo Code.                                                                          |
+| `.kilo/kilo.jsonc`           | Konfigurasi Kilo Code.                                                                                                           |
+| `skills/`                    | Kumpulan materi skill berdasarkan teknologi.                                                                                     |
+| `script/`                    | Skrip pembantu workspace, konfigurasi, pencarian, dan pengelolaan repository.                                                    |
+| `flutter/`                   | Konfigurasi analisis dan referensi teknis Flutter/Dart.                                                                          |
+| `react_expo/`                | Konfigurasi dan referensi teknis React/React Native/Expo.                                                                        |
+| `musik/`                     | Catatan dan referensi teknis terkait proyek atau fitur musik.                                                                    |
+| `.vscode/`                   | Pengaturan editor, rekomendasi extension, dan snippet.                                                                           |
+| `keybinding.json`            | Konfigurasi keybinding editor.                                                                                                   |
 
 ## Aturan penting
 
