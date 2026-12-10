@@ -2,8 +2,8 @@
 
 # ============================================================
 # SCRIPT: unduh-repo-github.sh
-# TANGGUNG JAWAB: Mengunduh dan mengekstrak repositori GitHub
-#                 sebagai file zip.
+# TANGGUNG JAWAB: Meng-clone dan memperbarui repositori GitHub
+#                 sebagai referensi lokal (clone dangkal).
 # ============================================================
 
 set -euo pipefail
@@ -34,8 +34,8 @@ while IFS= read -r line || [ -n "$line" ]; do
 done < "$LINK_FILE"
 # =====================================================
 
-# Hapus folder referensi_github lama lalu buat baru agar bersih
-rm -rf "$OUTPUT_DIR"
+# Folder referensi_github dipertahankan agar clone yang sudah ada
+# dapat diperbarui di tempat, bukan diunduh ulang dari awal.
 mkdir -p "$OUTPUT_DIR"
 
 usage() {
@@ -44,10 +44,11 @@ usage() {
   echo "Opsi:"
   echo "  -d folder-tujuan Folder tujuan (default: referensi_github/<nama-repo>)"
   echo ""
-  echo "Isi daftar repo di dalam variabel REPO pada baris awal script ini (hanya link)."
+  echo "Isi daftar repo di dalam file link_repo_referensi.md (satu link per baris)."
   echo ""
-  echo "Contoh isi REPO:"
-  echo '  REPO=("https://github.com/koel/player.git" "https://github.com/a/b/archive/refs/heads/main.zip")'
+  echo "Contoh isi file:"
+  echo '  https://github.com/koel/player.git'
+  echo '  https://github.com/owner/repo/archive/refs/heads/master.zip'
   exit 1
 }
 
@@ -60,7 +61,7 @@ done
 shift $((OPTIND - 1))
 
 if [ "${#REPO[@]}" -eq 0 ]; then
-  echo "Variabel REPO kosong. Isi dulu daftar repo di dalam script." >&2
+  echo "Daftar repo kosong. Isi dulu $LINK_FILE." >&2
   usage
 fi
 
@@ -74,23 +75,32 @@ for ENTRY in "${REPO[@]}"; do
     exit 1
   fi
 
-  # Tentukan ZIP_URL dan NAMA_REPO dari entri
+  # Tentukan URL_CLONE, REPO_PATH, NAMA_REPO, dan CABANG_DIPILIH dari entri
+  CABANG_DIPILIH=""
   if [[ "$ENTRY" == *.git ]]; then
     # Link git: https://github.com/owner/repo.git -> owner/repo
     REPO_PATH="$(echo "$ENTRY" | sed -E 's#https?://[^/]+/([^/]+/[^/]+?)\.git$#\1#')"
-    ZIP_URL="https://github.com/$REPO_PATH/archive/refs/heads/main.zip"
+    URL_CLONE="$ENTRY"
     NAMA_REPO="${REPO_PATH##*/}"
   elif [[ "$ENTRY" == *archive/refs/heads* ]]; then
-    # Link zip langsung
-    ZIP_URL="$ENTRY"
-    NAMA_REPO="$(echo "$ENTRY" | sed -E 's#https?://[^/]+/([^/]+)/[^/]+.*#\1#')"
+    # Link zip langsung: ambil owner/repo dan nama branch untuk di-clone
+    REPO_PATH="$(echo "$ENTRY" | sed -E 's#https?://[^/]+/([^/]+/[^/]+)/archive/.*#\1#')"
+    CABANG_DIPILIH="$(echo "$ENTRY" | sed -E 's#.*archive/refs/heads/(.*)\.zip$#\1#')"
+    URL_CLONE="https://github.com/$REPO_PATH.git"
+    NAMA_REPO="${REPO_PATH##*/}"
   elif [[ "$ENTRY" == https://github.com/*/* ]]; then
     # Link plain repo GitHub: https://github.com/owner/repo -> owner/repo
     REPO_PATH="$(echo "$ENTRY" | sed -E 's#https?://github.com/([^/]+/[^/]+?)/?$#\1#')"
-    ZIP_URL="https://github.com/$REPO_PATH/archive/refs/heads/main.zip"
+    URL_CLONE="https://github.com/$REPO_PATH.git"
     NAMA_REPO="${REPO_PATH##*/}"
   else
     echo "Format link tidak dikenali: '$ENTRY'. Gunakan link .git, link zip GitHub, atau link plain repo GitHub." >&2
+    exit 1
+  fi
+
+  # Pastikan owner/repo berhasil diekstrak dari entri
+  if [[ "$REPO_PATH" != */* ]]; then
+    echo "Gagal mengekstrak owner/repo dari: '$ENTRY'" >&2
     exit 1
   fi
 
@@ -110,30 +120,52 @@ for ENTRY in "${REPO[@]}"; do
   done
   TARGET_SEEN[$TARGET_DIR]=1
 
-  ZIP_FILE="/tmp/${NAMA_REPO//\//_}-main.zip"
-
-  echo "Mengunduh $NAMA_REPO dari $ZIP_URL..."
-  curl -fL --progress-bar -o "$ZIP_FILE" "$ZIP_URL" || true
-
-  if [ ! -s "$ZIP_FILE" ]; then
-    echo "Gagal mengunduh '$NAMA_REPO' (404 atau link salah): $ZIP_URL" >&2
-    rm -f "$ZIP_FILE"
-    continue
+  if [ -d "$TARGET_DIR/.git" ]; then
+    # Clone sudah ada: perbarui di tempat ke commit terbaru branch tujuan
+    CABANG_SAAT_INI="$(git -C "$TARGET_DIR" branch --show-current 2>/dev/null || true)"
+    if [ -n "$CABANG_DIPILIH" ]; then
+      CABANG_SAAT_INI="$CABANG_DIPILIH"
+    fi
+    echo "Memperbarui clone '$NAMA_REPO' di $TARGET_DIR..."
+    UPDATE_BERHASIL=1
+    git -C "$TARGET_DIR" remote set-url origin "$URL_CLONE" 2>/dev/null \
+      || git -C "$TARGET_DIR" remote add origin "$URL_CLONE" \
+      || UPDATE_BERHASIL=0
+    if [ "$UPDATE_BERHASIL" -eq 1 ]; then
+      if [ -n "$CABANG_SAAT_INI" ]; then
+        git -C "$TARGET_DIR" fetch --depth 1 origin "$CABANG_SAAT_INI" || UPDATE_BERHASIL=0
+      else
+        git -C "$TARGET_DIR" fetch --depth 1 origin HEAD || UPDATE_BERHASIL=0
+      fi
+    fi
+    if [ "$UPDATE_BERHASIL" -eq 1 ]; then
+      git -C "$TARGET_DIR" reset --hard FETCH_HEAD || UPDATE_BERHASIL=0
+    fi
+    if [ "$UPDATE_BERHASIL" -eq 1 ]; then
+      git -C "$TARGET_DIR" clean -fdx || UPDATE_BERHASIL=0
+    fi
+    if [ "$UPDATE_BERHASIL" -eq 0 ]; then
+      echo "Gagal memperbarui '$NAMA_REPO': $URL_CLONE" >&2
+      continue
+    fi
+  else
+    # Belum ada clone (atau folder lama hasil unzip): clone dangkal baru
+    if [ -e "$TARGET_DIR" ]; then
+      rm -rf "$TARGET_DIR"
+    fi
+    echo "Meng-clone $NAMA_REPO dari $URL_CLONE..."
+    if [ -n "$CABANG_DIPILIH" ]; then
+      if ! git clone --depth 1 --branch "$CABANG_DIPILIH" "$URL_CLONE" "$TARGET_DIR"; then
+        echo "Gagal meng-clone '$NAMA_REPO': $URL_CLONE" >&2
+        continue
+      fi
+    else
+      if ! git clone --depth 1 "$URL_CLONE" "$TARGET_DIR"; then
+        echo "Gagal meng-clone '$NAMA_REPO': $URL_CLONE" >&2
+        continue
+      fi
+    fi
   fi
-
-  echo "Mengekstrak '$NAMA_REPO' ke $TARGET_DIR..."
-  rm -rf "$TARGET_DIR"
-  mkdir -p "$TARGET_DIR"
-  unzip -q "$ZIP_FILE" -d "$TARGET_DIR"
-
-  # Zipball dari GitHub menghasilkan satu folder root (nama-repo-cabang), pindahkan isinya ke tujuan
-  EXTRACTED_DIR="$(find "$TARGET_DIR" -mindepth 1 -maxdepth 1 -type d | head -n1)"
-  if [ -n "$EXTRACTED_DIR" ]; then
-    mv "$EXTRACTED_DIR"/* "$TARGET_DIR"/
-    rmdir "$EXTRACTED_DIR" 2>/dev/null || true
-  fi
-
-  rm -f "$ZIP_FILE"
 
   echo "Selesai '$NAMA_REPO'. Tersimpan di $TARGET_DIR/"
   echo ""
@@ -166,7 +198,7 @@ generate_tree() {
 
   # Daftar subfolder di dalam direktori ini, urut secara alfabetis
   local subdirs
-  subdirs="$(find "$dir" -mindepth 1 -maxdepth 1 -type d | sort)"
+  subdirs="$(find "$dir" -mindepth 1 -maxdepth 1 -type d ! -name .git | sort)"
   local count
   count="$(echo "$subdirs" | grep -c . || true)"
   if [ "$count" -eq 0 ]; then
@@ -185,7 +217,7 @@ generate_tree() {
 
 {
   # Kumpulkan semua folder level 1 di OUTPUT_DIR, urut alfabetis
-  top_levels="$(find "$OUTPUT_DIR" -mindepth 1 -maxdepth 1 -type d | sort)"
+  top_levels="$(find "$OUTPUT_DIR" -mindepth 1 -maxdepth 1 -type d ! -name .git | sort)"
   total="$(echo "$top_levels" | grep -c . || true)"
   idx=0
   while IFS= read -r top; do
@@ -198,7 +230,7 @@ generate_tree() {
     echo "."
 
     # Generate tree untuk folder ini (root tidak perlu link, hanya subfolder)
-    subdirs="$(find "$top" -mindepth 1 -maxdepth 1 -type d | sort)"
+    subdirs="$(find "$top" -mindepth 1 -maxdepth 1 -type d ! -name .git | sort)"
     sub_count="$(echo "$subdirs" | grep -c . || true)"
     s_idx=0
     while IFS= read -r subdir; do
