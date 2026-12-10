@@ -13,7 +13,7 @@
     {
       "label": "Lint dan TypeScript Check",
       "type": "shell",
-      "command": "npx expo lint && npx eslint && npx tsc --noEmit",
+      "command": "npx expo lint --fix && npx eslint --fix && npx tsc --noEmit",
       "group": "test",
       "problemMatcher": ["$eslint-stylish", "$tsc"]
     }
