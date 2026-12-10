@@ -343,6 +343,24 @@ Pilih cache secara spesifik:
 - Expo: cache package manager dan cache Gradle.
   Jangan mengasumsikan cache Android SDK/NDK diperlukan; tambahkan hanya jika manfaat dan key invalidasinya jelas. Hindari menambahkan dua mekanisme cache Gradle yang tumpang tindih tanpa alasan.
 
+### Cache Gradle: manual `actions/cache` vs `setup-gradle`
+
+Pilih **satu** mekanisme cache Gradle per workflow; jangan menumpuknya. Dokumentasi upstream `gradle/actions` secara eksplisit melarang memakai `setup-gradle` bersamaan dengan `actions/cache` untuk Gradle User Home atau `cache: gradle` pada setup-java, karena keduanya mengendalikan direktori yang sama dan dapat saling menginterferensi. Bila cache Gradle User Home sudah dikelola mekanisme lain, nonaktifkan cache bawaan `setup-gradle` (`cache-disabled: true` atau `cache-provider: external`).
+
+- **Manual `actions/cache`:** cache hanya `~/.gradle/caches` dan `~/.gradle/wrapper`, **bukan** seluruh `~/.gradle` (daemon, log, dan file temporer ikut tersimpan dan membengkak tanpa cleanup) dan bukan output build `**/build`. Beri prefix key berbeda per workflow (mis. `gradle-debug`, `gradle-release`) dan `restore-keys` berprefix sama. Ganti prefix key berarti entry cache lama tidak akan ter-restore menurut pola baru; run pertama setelah perubahan key akan dingin (cold).
+- **Penempatan dan key untuk Expo CNG:** step cache diletakkan **setelah** Expo Prebuild, karena direktori `android/` adalah hasil generate. Key memuat lockfile package manager (mis. `package-lock.json`) dan pola Gradle di dalam `android/` (mis. `android/**/*.gradle*`, `android/**/gradle-wrapper.properties`). Pola `hashFiles('**/*.gradle*')` yang dihitung **sebelum** prebuild tidak melihat file Gradle hasil generate (yang ter-hash justru file di `node_modules`/modul lokal), sehingga pola contoh workflow repo referensi dengan `android/` yang ter-commit tidak boleh disalin mentah untuk proyek CNG.
+- **`gradle/actions/setup-gradle@v6`:** tanpa parameter, caching aktif secara default lewat provider **enhanced** (library proprietary `gradle-actions-caching`; gratis untuk repository publik dan *free preview* untuk privat). Provider **basic** yang tersedia sejak v6.1.0 (`cache-provider: basic`) adalah wrapper MIT di atas `actions/cache` yang hanya menyimpan `~/.gradle/caches` dan `~/.gradle/wrapper` dengan **satu** key hash pola `**/*.gradle*` tanpa restore-keys, sehingga exact-miss berarti mulai dari cache kosong. Provider enhanced menyimpan subset yang lebih luas (compiled build scripts, `caches/modules-2`, transforms, local build cache `caches/build-cache-1`, distribusi wrapper, `notifications`), memakai restore berjenjang berbasis OS/job/workflow/git SHA, deduplikasi artefak, dan cache cleanup default `on-success` yang membuang file yang tidak terpakai sebelum menyimpan. Periksa dokumen upstream versi yang benar-benar dipakai saat memilih provider; jangan menjadikan angka versi pada skill ini patokan permanen.
+- **Hanya default branch yang menulis:** kedua provider `setup-gradle` secara default hanya menyimpan cache dari job di default branch; job di branch/tag lain hanya me-restore. `workflow_dispatch` dari default branch tetap menyimpan cache, sedangkan perilaku simpan untuk trigger berbasis tag (mis. `release: published`) wajib diverifikasi dari log run, bukan diasumsikan.
+- **Batas platform GitHub (berlaku untuk semua mekanisme):** entry cache yang tidak diakses selama lebih dari 7 hari dihapus, total cache default dibatasi 10 GB per repository (dapat dinaikkan dengan biaya), eviksi saat penuh dimulai dari yang paling lama tidak diakses, scope restore dibatasi pada branch yang sama atau default branch (run pull request memakai scope merge ref), dan `actions/cache` hanya menyimpan entry baru bila job selesai dengan sukses — build yang gagal tidak menghasilkan entry baru. Beberapa entry besar sekaligus (Gradle, npm, kandidat cache baru) dapat memicu eviction timbal-balik; ukur durasi per-step dari log run sebelum menambah cache baru.
+- **Pengaturan Gradle/RN terkait (bukan path cache baru):** periksa `android/gradle.properties` hasil prebuild sebelum mengklaim build cache aktif — local build cache (`caches/build-cache-1`, yang sudah tercakup path manual) hanya terisi bila `org.gradle.caching=true`. Sejak React Native 0.79 tersedia Gradle configuration cache (`org.gradle.configuration-cache=true`); data configuration cache dapat memuat informasi sensitif, sehingga upstream `setup-gradle` hanya menyimpan data itu bila `cache-encryption-key` disediakan — jangan men-cache direktori proyek `android/.gradle` secara utuh tanpa menilai isi tersebut. Untuk kompilasi C/C++ native yang berulang, React Native merekomendasikan ccache; di CI wajib memakai `compiler_check = content` karena timestamp tidak andal pada file hasil checkout baru, dan build tetap clean untuk menghindari cache beracun.
+- **Belum terverifikasi — jangan jadikan instruksi:** cache Metro untuk bundling JavaScript, cache `node_modules` di luar cache package manager, dan cache Android SDK/NDK belum terbukti manfaatnya dari sumber resmi yang diperiksa. Tambahkan hanya setelah durasi step terkait terukur dari log run dan key invalidasinya jelas; untuk `node_modules`, key juga harus memuat script `postinstall` yang mengubah `node_modules` bila script tersebut ada.
+
+Sumber resmi yang diperiksa pada 2026-12-10:
+- https://docs.gradle.org/current/userguide/github-actions.html
+- https://github.com/gradle/actions/blob/main/docs/setup-gradle.md
+- https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
+- https://reactnative.dev/docs/0.88/build-speed (sesuaikan nomor versi dengan React Native proyek)
+
 ## 5A. Workflow lint dan analisis statis Android/Expo
 
 Workflow lint sebaiknya dipisahkan dari workflow yang menghasilkan APK. Pemeriksaan statis tidak perlu menghasilkan atau mengunggah APK.
@@ -501,6 +519,9 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 - Expo EAS configuration: https://docs.expo.dev/eas/json/
 - Expo Continuous Native Generation: https://docs.expo.dev/workflow/continuous-native-generation/
 - React Native Android build architecture: https://reactnative.dev/docs/build-speed
+- Gradle on GitHub Actions (`setup-gradle` v6, provider enhanced/basic): https://docs.gradle.org/current/userguide/github-actions.html
+- gradle/actions `setup-gradle` (cache providers, cleanup, strategi key): https://github.com/gradle/actions/blob/main/docs/setup-gradle.md
+- GitHub dependency caching (batas 10 GB, eviksi 7 hari, scope branch): https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
 
 ## Checklist
 
@@ -599,18 +620,18 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
+      - name: Expo Prebuild
+        run: CI=1 npx expo prebuild --platform android
+
       - name: Cache Gradle
         uses: actions/cache@v6
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-debug-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-debug-${{ hashFiles('package-lock.json', 'android/**/*.gradle*', 'android/**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-debug-
-
-      - name: Expo Prebuild
-        run: CI=1 npx expo prebuild --platform android
 
       - name: Build APK debug arm64-v8a
         run: cd android && ./gradlew :app:assembleDebug -PreactNativeArchitectures=arm64-v8a
@@ -634,6 +655,7 @@ Catatan penting:
 - `submodules: recursive` diperlukan karena proyek ini menggunakan submodule `docs`.
 - `expo-dev-client` sudah ada di `package.json` dan terpasang via `npm ci`; tidak perlu step instalasi terpisah.
 - `npx expo prebuild --platform android` menghasilkan direktori native karena proyek menggunakan CNG. Jangan tambah `--clean` tanpa memeriksa dampak perubahan native manual.
+- Step Cache Gradle diletakkan **setelah** Prebuild dan key-nya memuat `package-lock.json` serta pola Gradle di dalam `android/`, karena proyek ini CNG sehingga file Gradle tersebut belum ada sebelum prebuild. Lihat subbagian "Cache Gradle: manual `actions/cache` vs `setup-gradle`" di bagian 5.
 - Gradle wrapper berada di dalam direktori `android/` (hasil prebuild), bukan di root repo. Jalankan `./gradlew` dari dalam `android/`, contoh: `cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a`. Jangan panggil `./gradlew` dari root repo karena akan gagal dengan "No such file or directory".
 - Versi GitHub Action (`checkout@v7`, `setup-node@v7`, `setup-java@v6`, `cache@v6`, `upload-artifact@v7`, `setup-android@v4`, `softprops/action-gh-release@v2`) harus diverifikasi dari rilis upstream sebelum digunakan di proyek lain.
 - Artefak APK di-upload dengan `if-no-files-found: error` agar build gagal ditangkap jelas, tidak disamarkan sebagai sukses.
@@ -687,18 +709,18 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
+      - name: Expo Prebuild
+        run: CI=1 npx expo prebuild --platform android
+
       - name: Cache Gradle
         uses: actions/cache@v6
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-release-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-release-${{ hashFiles('package-lock.json', 'android/**/*.gradle*', 'android/**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-release-
-
-      - name: Expo Prebuild
-        run: CI=1 npx expo prebuild --platform android
 
       - name: Build APK release arm64-v8a
         run: cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a
