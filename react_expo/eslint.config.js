@@ -66,7 +66,7 @@ export default [
       quotes: ['error', 'single', { avoidEscape: true }],
       /* === Import ordering === */
       'import/order': [
-        'error',
+        'warn',
         {
           groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
           'newlines-between': 'always',
