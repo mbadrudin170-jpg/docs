@@ -19,7 +19,7 @@ Menstandarkan konfigurasi ESLint v10 flat config (`eslint.config.js`) untuk proy
 ## File yang dikelola
 
 - `eslint.config.js` — konfigurasi ESLint v10 flat config di root proyek
-- `tsconfig.json` — konfigurasi TypeScript (untuk `project` pada ESLint type-checked linting)
+- `tsconfig.json` — konfigurasi TypeScript (untuk `projectService` pada ESLint type-checked linting)
 
 ## Pemicu penggunaan
 
@@ -75,7 +75,7 @@ Makna opsi tambahan:
 ### Verifikasi setelah perubahan
 
 1. Jalankan pemeriksaan tipe proyek, misalnya `npx tsc --noEmit`, sesuai package manager dan script proyek.
-2. Jalankan ESLint pada cakupan yang relevan, terutama jika parser memakai `project: ['./tsconfig.json']`.
+2. Jalankan ESLint pada cakupan yang relevan, terutama jika parser memakai `projectService: true`.
 3. Periksa bahwa konfigurasi Expo, alias import, deklarasi tipe aset, serta `include`/`exclude` tetap berfungsi.
 4. Catat diagnostic baru yang disebabkan opsi ketat. Jangan menyatakan konfigurasi valid sebelum pemeriksaan benar-benar dijalankan.
 
@@ -98,7 +98,7 @@ module.exports = [
     languageOptions: {
       parser,
       parserOptions: {
-        project: ['./tsconfig.json'],
+        projectService: true,
       },
     },
     plugins: {
@@ -669,7 +669,7 @@ Jangan mengubah opsi rule secara otomatis hanya untuk menghilangkan error. Perik
 
 1. Selalu gunakan bahasa Indonesia dalam komunikasi dan isi skill.
 2. File `eslint.config.js` harus berada di root proyek (bukan di subfolder).
-3. `tsconfig.json` harus memiliki `project: ['./tsconfig.json']` pada `parserOptions` agar type-checked linting berfungsi.
+3. `parserOptions` harus memakai `projectService: true` agar type-checked linting berfungsi. Jangan memakai `project: ['./tsconfig.json']` pada TypeScript 6.0: saat ESLint menerapkan perbaikan otomatis (`--fix`/`--fix-dry-run`) lalu file di-parse ulang, program single-run dari `project` membuat internal TypeScript crash `Cannot read properties of undefined (reading 'includes')` di `normalizeSlashes`/`getLocalModuleSpecifier` (microsoft/TypeScript#64412, ditutup *not planned*; terverifikasi pada typescript 6.0.3 + typescript-estree 8.74.0, sedangkan `projectService: true` tidak crash).
 4. `as const` dan `as unknown` masih diizinkan oleh `consistent-type-assertions` (tidak override type checker).
 5. `as any` ditangani oleh rules `no-unsafe-*` (tidak perlu pengecualian tambahan).
 6. Setiap `JSON.parse()` harus divalidasi dengan type guard sebelum digunakan.

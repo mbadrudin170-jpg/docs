@@ -24,7 +24,7 @@ export default [
     languageOptions: {
       parser,
       parserOptions: {
-        project: ['./tsconfig.json'],
+        projectService: true,
         ecmaFeatures: {
           jsx: true,
         },
