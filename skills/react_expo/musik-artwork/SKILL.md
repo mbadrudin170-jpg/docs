@@ -134,12 +134,17 @@ class AlbumArtModule : Module() {
       try {
         when (uri.scheme) {
           "content" -> {
-            val fd = context.contentResolver.openFileDescriptor(uri, "r")
+            val deskriptorAset = context.contentResolver.openAssetFileDescriptor(uri, "r")
               ?: throw IllegalStateException("tidak bisa buka file descriptor")
             try {
-              retriever.setDataSource(fd.fileDescriptor, fd.startOffset, fd.size)
+              val panjangDeklarasi = deskriptorAset.declaredLength
+              if (panjangDeklarasi < 0) {
+                retriever.setDataSource(deskriptorAset.fileDescriptor)
+              } else {
+                retriever.setDataSource(deskriptorAset.fileDescriptor, deskriptorAset.startOffset, panjangDeklarasi)
+              }
             } finally {
-              fd.close()
+              deskriptorAset.close()
             }
           }
           "file" -> {
@@ -166,7 +171,7 @@ class AlbumArtModule : Module() {
 Kerangka tersebut menjelaskan alur, bukan implementasi siap tempel. Sesuaikan import, tipe context, exception Expo, dan signature dengan template serta versi Expo Modules API proyek.
 
 Aturan native:
-- Untuk skema `content://`, gunakan `contentResolver.openFileDescriptor(uri, "r")` lalu `retriever.setDataSource(fd.fileDescriptor, fd.startOffset, fd.size)`. Jangan pakai `retriever.setDataSource(context, uri)` langsung karena gagal pada beberapa content URI dengan kode error `0xFFFFFFEA` / `0x80000000`.
+- Untuk skema `content://`, gunakan `contentResolver.openAssetFileDescriptor(uri, "r")` lalu `retriever.setDataSource(deskriptorAset.fileDescriptor, deskriptorAset.startOffset, panjangDeklarasi)` dengan `panjangDeklarasi = deskriptorAset.declaredLength`; bila nilainya negatif (`UNKNOWN_LENGTH`), pakai overload satu argumen `setDataSource(deskriptorAset.fileDescriptor)`. `startOffset` dan panjang adalah anggota `AssetFileDescriptor`, bukan `ParcelFileDescriptor` — hasil `openFileDescriptor()` tidak memiliki `startOffset`/`size` dan selalu gagal kompilasi Kotlin (`Unresolved reference`). Jangan pakai `retriever.setDataSource(context, uri)` langsung karena gagal pada beberapa content URI dengan kode error `0xFFFFFFEA` / `0x80000000`.
 - Untuk skema `file://`, validasi `uri.path` sebelum memakai overload path.
 - Tolak skema lain dengan error yang jelas. Jangan membuka URL jaringan sebagai file lokal.
 - Panggil `release()` dalam blok `finally` pada seluruh jalur.

@@ -144,10 +144,6 @@ for ENTRY in "${REPO[@]}"; do
     if [ "$UPDATE_BERHASIL" -eq 1 ]; then
       git -C "$TARGET_DIR" clean -fdx || UPDATE_BERHASIL=0
     fi
-    if [ "$UPDATE_BERHASIL" -eq 1 ]; then
-      # Samakan isi submodule dengan commit pin parent (reset/clean tidak menyentuhnya)
-      git -C "$TARGET_DIR" submodule update --init --recursive --force || UPDATE_BERHASIL=0
-    fi
     if [ "$UPDATE_BERHASIL" -eq 0 ]; then
       echo "Gagal memperbarui '$NAMA_REPO': $URL_CLONE" >&2
       continue
@@ -160,22 +156,42 @@ for ENTRY in "${REPO[@]}"; do
     echo "Meng-clone $NAMA_REPO dari $URL_CLONE..."
     if [ -n "$CABANG_DIPILIH" ]; then
       if ! git clone --depth 1 --branch "$CABANG_DIPILIH" --recurse-submodules --shallow-submodules -j 4 "$URL_CLONE" "$TARGET_DIR"; then
-        echo "Gagal meng-clone '$NAMA_REPO': $URL_CLONE" >&2
-        continue
+        if [ -d "$TARGET_DIR/.git" ]; then
+          echo "Peringatan: clone utama '$NAMA_REPO' selesai tetapi submodule gagal di-clone (kemungkinan commit pin tidak lagi tersedia di remote)." >&2
+        else
+          echo "Gagal meng-clone '$NAMA_REPO': $URL_CLONE" >&2
+          continue
+        fi
       fi
     else
       if ! git clone --depth 1 --recurse-submodules --shallow-submodules -j 4 "$URL_CLONE" "$TARGET_DIR"; then
-        echo "Gagal meng-clone '$NAMA_REPO': $URL_CLONE" >&2
-        continue
+        if [ -d "$TARGET_DIR/.git" ]; then
+          echo "Peringatan: clone utama '$NAMA_REPO' selesai tetapi submodule gagal di-clone (kemungkinan commit pin tidak lagi tersedia di remote)." >&2
+        else
+          echo "Gagal meng-clone '$NAMA_REPO': $URL_CLONE" >&2
+          continue
+        fi
       fi
     fi
   fi
 
-  # Peringatkan submodule yang belum terinisialisasi (baris diawali '-')
-  SUBMODULE_BELUM_INIT="$(git -C "$TARGET_DIR" submodule status 2>/dev/null | grep '^-' || true)"
-  if [ -n "$SUBMODULE_BELUM_INIT" ]; then
-    echo "Peringatan: submodule belum terinisialisasi pada '$NAMA_REPO':" >&2
-    echo "$SUBMODULE_BELUM_INIT" >&2
+  # Samakan isi tiap submodule dengan commit pin parent (reset/clean tidak
+  # menyentuhnya), per path agar kegagalan satu submodule (mis. pin sudah
+  # tidak tersedia di remote) tidak menghentikan submodule lainnya.
+  git -C "$TARGET_DIR" submodule status 2>/dev/null | while IFS= read -r baris_submodule; do
+    jalur_submodule="$(echo "$baris_submodule" | sed -E 's/^[-+ ]?[0-9a-f]+ (.+) \(.*\)$/\1/' || true)"
+    if [ -n "$jalur_submodule" ] && [ "$jalur_submodule" != "$baris_submodule" ]; then
+      git -C "$TARGET_DIR" submodule update --init --recursive --force "$jalur_submodule" \
+        || echo "Peringatan: gagal memperbarui submodule '$jalur_submodule' pada '$NAMA_REPO' (kemungkinan commit pin tidak lagi tersedia di remote)." >&2
+    fi
+  done || true
+
+  # Peringatkan submodule yang belum sesuai pin: '-' = belum terinisialisasi,
+  # '+' = commit ter-checkout berbeda dari pin (mis. pin sudah tidak tersedia)
+  SUBMODULE_BELUM_SESUAI="$(git -C "$TARGET_DIR" submodule status 2>/dev/null | grep -E '^[+-]' || true)"
+  if [ -n "$SUBMODULE_BELUM_SESUAI" ]; then
+    echo "Peringatan: submodule belum sesuai pin pada '$NAMA_REPO':" >&2
+    echo "$SUBMODULE_BELUM_SESUAI" >&2
   fi
 
   echo "Selesai '$NAMA_REPO'. Tersimpan di $TARGET_DIR/"
