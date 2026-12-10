@@ -1,6 +1,6 @@
 ---
 name: penyiapan-workflow-android
-description: Gunakan saat pengguna meminta membuat, memperbaiki, membandingkan, atau menganalisis GitHub Actions untuk build APK Android maupun lint dan analisis statis Android/Expo, termasuk Flutter, Expo, Kotlin, Detekt, ktlint, ESLint, TypeScript, EAS, ABI, SDK, cache, dan validasi artefak.
+description: Gunakan saat pengguna meminta membuat, memperbaiki, membandingkan, atau menganalisis GitHub Actions untuk build APK Android, memisahkan identitas APK development dan production (Application ID/App Variants), atau lint dan analisis statis Android/Expo, termasuk Flutter, Expo, Kotlin, Detekt, ktlint, ESLint, TypeScript, EAS, ABI, SDK, cache, dan validasi artefak.
 ---
 
 # Penyiapan Workflow Android
@@ -519,6 +519,7 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 - [ ] Versi setiap GitHub Action diperiksa dari rilis upstream pada tanggal perubahan.
 - [ ] Format APK dipastikan; AAB tidak salah dianggap APK.
 - [ ] APK ditemukan dan divalidasi sebelum upload.
+- [ ] Nama file workflow dan nama artefak sama antara script `build_apk` (`WORKFLOW_FILE`/`ARTIFACT`) dan repository, dan file workflow sudah ada di default branch remote.
 - [ ] Laporan membedakan hasil teruji dan belum terverifikasi.
 ## Kegagalan umum Expo/React Native
 
@@ -527,6 +528,8 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 - `expo-permissions` ^14.4.0 tidak kompatibel dengan Expo SDK 58 (`ExportedModule`/`ExpoMethod` tidak ada) — hapus dependensi jika tidak dipakai di `src`.
 
 - `build_apk` gagal ekstraksi artefak dengan "file exists" karena APK lama di subfolder (`apk/debug/`) tidak terhapus — gunakan `find "$OUTPUT_DIR" -type f -name '*.apk' -delete` sebelum `gh run download`, serta pencarian rekursif untuk rename/download/cloudscreen.
+
+- `build_apk --debug` (atau `--release`) gagal HTTP 404 `workflow <file> not found on the default branch` sebelum build dimulai — penyebab: nama file workflow yang dicari script (`WORKFLOW_FILE`, mis. `android-debug.yml`) tidak ada di default branch remote, baik karena nama file di repository berbeda (mis. workflow masih bernama `android.yml`) maupun karena file workflow baru belum di-commit/push. Diagnosis: bandingkan `WORKFLOW_FILE`/`ARTIFACT` pada script dengan isi `.github/workflows/` dan keberadaan file di default branch remote, mis. `git cat-file -e origin/main:.github/workflows/<file>` atau `git ls-files .github/workflows/`. Perbaikan: samakan nama file workflow dan nama artefak dengan script (atau sebaliknya) seperti pada kontrak di bagian Helper script build APK.
 
 - **Jangan secara manual membuat `android/app/src/main/AndroidManifest.xml` saat proyek menggunakan Expo Prebuild (CNG).** Expo menghasilkan manifest ini otomatis selama prebuild. Membuatnya secara manual menyebabkan `ManifestMerger2$MergeFailureException` pada tugas `:app:processDebugMainManifest` dan build Gradle gagal. Jika file `AndroidManifest.xml` manual sudah ada, hapus sebelum menjalankan prebuild kembali.
 
@@ -544,6 +547,9 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
   - `--debug`: workflow `android-debug.yml`, artefak `apk-debug-arm64`.
   - `--release`: workflow `release.yml`, artefak `apk-release-arm64`.
 - Artefak harus sama dengan `name` pada step `upload-artifact` di workflow yang dipakai.
+- Nama file workflow dan nama artefak adalah kontrak antara script dan repository: keduanya harus sama persis. `gh workflow run`/`gh run list --workflow` mencari workflow berdasarkan nama file, sedangkan `gh run download -n` mencari artefak berdasarkan nama artefak.
+- Prasyarat: file workflow harus sudah ada di default branch remote (mis. `origin/main`) agar script dapat menemukannya. File workflow yang hanya ada di working tree lokal menghasilkan HTTP 404 yang sama seperti nama file yang salah, karena `gh` memeriksa keberadaan workflow di remote, bukan di lokal.
+- Saat membuat atau mengganti nama workflow untuk script ini, samakan kedua sisi: rename file workflow di repository beserta nama artefaknya, atau ubah `WORKFLOW_FILE`/`ARTIFACT` pada script. Pilih satu sisi sebagai sumber kebenaran dan jangan membiarkan keduanya berbeda. Nama tampilan `name:` pada YAML tidak dipakai script; yang menentukan adalah nama file.
 - `expo-dev-client` sudah terpasang lewat `npm ci`; tidak perlu step instalasi terpisah.
 - Batasan ABI memakai `-PreactNativeArchitectures=arm64-v8a` dan harus diverifikasi dari isi APK (`lib/arm64-v8a/` saja).
 
