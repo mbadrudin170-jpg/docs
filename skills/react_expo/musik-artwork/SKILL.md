@@ -153,8 +153,27 @@ class AlbumArtModule : Module() {
           "file" -> {
             val path = uri.path
               ?: throw IllegalArgumentException("Path file kosong")
-            retriever.setDataSource(path)
-            retriever.embeddedPicture
+            val berkas = File(path)
+            if (!berkas.exists() || berkas.length() == 0L) {
+              throw IllegalStateException("berkas audio tidak ada atau kosong: $path")
+            }
+            try {
+              FileInputStream(berkas).use { aliran ->
+                retriever.setDataSource(aliran.fd)
+                retriever.embeddedPicture
+              }
+            } catch (e: Exception) {
+              // Fallback khusus jalur file: cari URI konten MediaStore dari path,
+              // lalu baca dengan retriever baru.
+              val uriKonten = cariUriKontenAudio(context, path) ?: throw e
+              val retrieverCadangan = MediaMetadataRetriever()
+              try {
+                retrieverCadangan.setDataSource(context, uriKonten)
+                retrieverCadangan.embeddedPicture
+              } finally {
+                retrieverCadangan.release()
+              }
+            }
           }
           else -> throw IllegalArgumentException("Skema URI tidak didukung")
         } ?: return@Coroutine null
@@ -173,7 +192,7 @@ Kerangka tersebut menjelaskan alur, bukan implementasi siap tempel. Sesuaikan im
 
 Aturan native:
 - Untuk skema `content://`, gunakan `contentResolver.openAssetFileDescriptor(uri, "r")` lalu `retriever.setDataSource(deskriptorAset.fileDescriptor, deskriptorAset.startOffset, panjangDeklarasi)` dengan `panjangDeklarasi = deskriptorAset.declaredLength`; bila nilainya negatif (`UNKNOWN_LENGTH`), pakai overload satu argumen `setDataSource(deskriptorAset.fileDescriptor)`. `startOffset` dan panjang adalah anggota `AssetFileDescriptor`, bukan `ParcelFileDescriptor` — hasil `openFileDescriptor()` tidak memiliki `startOffset`/`size` dan selalu gagal kompilasi Kotlin (`Unresolved reference`). Jangan pakai `retriever.setDataSource(context, uri)` langsung karena gagal pada beberapa content URI dengan kode error `0xFFFFFFEA` / `0x80000000`. Jaga descriptor tetap terbuka (misalnya di dalam blok `use`) sampai `embeddedPicture` selesai dibaca; `MediaMetadataRetriever` tidak menduplikasi fd yang diberikan, menutupnya lebih awal membuat fd dapat dipakai ulang pekerjaan lain dan memicu kegagalan yang sama.
-- Untuk skema `file://`, validasi `uri.path` sebelum memakai overload path.
+- Untuk skema `file://`, validasi `uri.path`, keberadaan berkas, dan ukuran > 0 terlebih dahulu. `Asset.getUri()` expo-media-library Android mengembalikan `file://` dari kolom DATA MediaStore, jadi kegagalan jalur file tidak melewati cabang `content://` sama sekali. Baca lewat `FileInputStream(berkas).use { retriever.setDataSource(aliran.fd); retriever.embeddedPicture }` dengan aliran tetap terbuka sampai gambar selesai dibaca; bila gagal (mis. `setDataSource failed: status = 0xFFFFFFEA` / `0x80000000` atau akses path mentah ditolak scoped storage), fallback khusus jalur file memakai retriever baru melalui URI konten MediaStore yang dicari dari path (`setDataSource(context, uriKonten)`). Fallback ini hanya untuk jalur file, bukan pengganti jalur utama `content://` di atas.
 - Tolak skema lain dengan error yang jelas. Jangan membuka URL jaringan sebagai file lokal.
 - Panggil `release()` dalam blok `finally` pada seluruh jalur.
 - Tangani `SecurityException`, URI tidak valid, file sudah dihapus, dan kegagalan I/O secara terpisah.
