@@ -93,6 +93,11 @@ HOME_TARGETS=(
   "$HOME/.codeoss/data/CachedExtensionVSIXs"
   "$HOME/.pub-cache"
   "$HOME/.cache/dotslash"
+  # Cache yang dapat diunduh ulang (hasil audit penyimpanan)
+  "$HOME/.npm/_cacache"
+  "$HOME/.npm/_npx"
+  "$HOME/.codeoss/data/User/globalStorage/redhat.java"
+  "$HOME/gopath/pkg/mod"
 )
 
 # ---------- kumpulkan ----------
