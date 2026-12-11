@@ -1,6 +1,6 @@
 ---
 name: proguard-r8-android
-description: Gunakan saat perlu mengaktifkan atau memeriksa ProGuard/R8 (minify, shrinkResources, aturan keep) pada build release Android proyek Expo CNG, termasuk penerapan persisten melalui plugin config, aturan keep modul native, dan invalidasi cache Gradle di GitHub Actions.
+description: Gunakan saat perlu mengaktifkan atau memeriksa ProGuard/R8 (minify, shrinkResources, aturan keep), Gradle build cache, dan core library desugaring pada build Android proyek Expo CNG, termasuk penerapan persisten melalui plugin config, aturan keep modul native/extractor, dan invalidasi cache Gradle di GitHub Actions.
 ---
 
 # Proguard R8 Android
@@ -25,10 +25,11 @@ File yang dihasilkan/diubah oleh pola ini:
 3. **Properti Gradle hasil prebuild** — pada `android/gradle.properties` hasil generate:
    - `android.enableMinifyInReleaseBuilds=true`
    - `android.enableShrinkResourcesInReleaseBuilds=true` (opsional, lihat risiko di bagian Kegagalan umum)
+   - `org.gradle.caching=true` — mengaktifkan local build cache Gradle agar hasil task dapat dipakai ulang antar-build dan ikut tercakup cache CI `~/.gradle/caches` (lihat bagian Desugaring dan cache di bawah)
 4. **Blok aturan keep proyek** — disisipkan plugin ke `android/app/proguard-rules.pro` hasil prebuild, dibatasi penanda awal/akhir agar idempoten (tidak dobel saat prebuild dijalankan ulang).
 5. **Cache key workflow release** — `hashFiles` pada step cache Gradle menyertakan `app.json`, file plugin, `android/gradle.properties`, dan `android/app/proguard-rules.pro` di samping lockfile dan file Gradle yang sudah ada.
 
-Contoh implementasi nyata yang sudah terpasang dan terverifikasi pada proyek ini: `plugins/withProguardR8.js` (fungsi plugin di `plugins/withProguardR8.js:47`, penetapan properti di `plugins/withProguardR8.js:48`, penyisipan aturan di `plugins/withProguardR8.js:62`), terdaftar di `app.json:53`, dengan cache key di `.github/workflows/release.yml:57`.
+Contoh implementasi nyata yang sudah terpasang dan terverifikasi pada proyek ini: `plugins/withProguardR8.js` (fungsi plugin di `plugins/withProguardR8.js:57`, penetapan properti di `plugins/withProguardR8.js:59`, penyisipan aturan di `plugins/withProguardR8.js:73`), terdaftar di `app.json:55`, dengan cache key di `.github/workflows/release.yml:81`. Plugin desugaring pendampingnya di `plugins/withDesugaring.js:34`, terdaftar di `app.json:56`.
 
 ## Pola
 
@@ -65,6 +66,7 @@ function withProguardR8(config) {
   config = withGradleProperties(config, (configMod) => {
     tetapkanPropertiGradle(configMod.modResults, 'android.enableMinifyInReleaseBuilds', 'true');
     tetapkanPropertiGradle(configMod.modResults, 'android.enableShrinkResourcesInReleaseBuilds', 'true');
+    tetapkanPropertiGradle(configMod.modResults, 'org.gradle.caching', 'true');
     return configMod;
   });
 
@@ -103,12 +105,22 @@ Bentuk item properti Gradle pada `modResults` mengikuti tipe `@expo/config-plugi
 3. **Inventarisasi aturan yang sudah ada.** Periksa `consumerProguardFiles` pada library yang dipakai (mis. `expo`, `expo-modules-core`, `react-native-track-player`, `expo-image`) dan aturan template pada file hasil prebuild. Aturan consumer library ikut tergabung ke build aplikasi; jangan menduplikasikannya di aturan proyek dan jangan menambahkan keep menyeluruh (`-keep class ** { *; }`) tanpa bukti kebutuhan.
 4. **Tulis plugin config** mengikuti pola di atas dengan penamaan variabel/identifier baru berbahasa Indonesia (kecuali nama resmi API Expo seperti `withGradleProperties`, `withDangerousMod`, `modResults`, `modRequest`). Daftarkan plugin pada array `plugins` di `app.json` dengan path relatif. Jangan menambah dependensi npm baru hanya untuk ini; `@expo/config-plugins` sudah menjadi bagian dari pohon dependensi Expo — verifikasi keberadaannya di lockfile sebelum mengimpornya.
 5. **Tulis aturan keep proyek seperlunya.** Pola yang terbukti perlu dipertimbangkan:
-   - Modul native lokal Expo: keep eksplisit kelas modulnya (tanpa `allowobfuscation`). Aturan consumer `expo-modules-core` memang men-keep anggota kelas `Module`, tetapi mengizinkan nama kelasnya ter-obfuscation; modul lokal yang dimuat melalui registrasi nama (`META-INF/services`, daftar paket hasil autolinking) dipertahankan namanya secara eksplisit.
+   - Modul native lokal Expo: keep eksplisit kelas modulnya (tanpa `allowobfuscation`). Aturan consumer `expo-modules-core` memang men-keep anggota kelas `Module`, tetapi mengizinkan nama kelasnya ter-obfuscation; modul lokal yang dimuat melalui registrasi nama (`META-INF/services`, daftar paket hasil autolinking) dipertahankan namanya secara eksplisit. Contoh terpasang: `-keep class expo.modules.albumart.AlbumArtModule` dan `-keep class expo.modules.newpipeyt.NewPipeYtModule` di `plugins/withProguardR8.js:34` dan `plugins/withProguardR8.js:36`.
+   - Library yang menjalankan JavaScript/script terbenam dan mendaftarkan service secara tidak langsung (mis. NewPipeExtractor menjalankan Rhino untuk halaman pemain): pertahankan nama kelasnya dengan alasan tertulis di atas aturannya (`-keep class org.schabi.newpipe.extractor.**` dan `-keep class org.mozilla.javascript.**` di `plugins/withProguardR8.js:40`). Keep selebar paket library hanya justified bila pendaftaran/refleksi memang bergantung nama kelas dan dibuktikan dari kode library atau kegagalan runtime — bukan tebakan.
    - Kelas yang benar-benar diakses via refleksi/JNI oleh library tertentu: hanya bila ada bukti dari dokumentasi library, kode library terpasang, atau kegagalan runtime yang dapat direproduksi — bukan tebakan.
    - Sertakan komentar alasan teknis langsung di atas setiap aturan keep.
-6. **Perbarui cache key workflow release** bila workflow memakai `actions/cache` untuk Gradle: masukkan file sumber konfigurasi R8 (`app.json`, file plugin) dan file hasil prebuild yang memengaruhinya (`android/gradle.properties`, `android/app/proguard-rules.pro`) ke dalam `hashFiles`, di samping lockfile dan file Gradle existing. Cache key yang tidak memuat file-file ini dapat memulihkan cache lama yang tidak selaras dengan aturan baru.
+6. **Perbarui cache key workflow release** bila workflow memakai `actions/cache` untuk Gradle: masukkan file sumber konfigurasi R8 (`app.json`, semua file plugin build yang memengaruhi `build.gradle`/`gradle.properties` hasil prebuild — termasuk plugin desugaring pendamping bila ada) dan file hasil prebuild yang memengaruhinya (`android/gradle.properties`, `android/app/proguard-rules.pro`) ke dalam `hashFiles`, di samping lockfile dan file Gradle existing. Cache key yang tidak memuat file-file ini dapat memulihkan cache lama yang tidak selaras dengan aturan baru. Catatan status repo ini: cache key Gradle release di `.github/workflows/release.yml:81` dan debug di `.github/workflows/android-debug.yml:90` sudah memuat `plugins/withProguardR8.js` tetapi belum memuat `plugins/withDesugaring.js` — perubahan plugin desugaring tidak menginvalidasi cache tersebut sampai hashFiles-nya dilengkapi atas instruksi pengguna.
 7. **Verifikasi tanpa build APK** (detail di bagian Verifikasi).
 8. **Catat keputusan** pada `MEMORI.md` proyek: properti yang diaktifkan, isi keep proyek, cara plugin diterapkan, dan status pengujian runtime yang masih menunggu workflow dijalankan pengguna.
+
+## Plugin desugaring pendamping (core library desugaring)
+
+Temuan `NoSuchMethodError` pada API Java yang lebih baru dari API perangkat (mis. `URLEncoder.encode(String, Charset)`, Java 10/API 33, dipanggil library seperti NewPipeExtractor) pada perangkat API < 33 diselesaikan dengan **core library desugaring** — bukan dengan keep rules. Pola persistennya sejajar plugin R8 di atas:
+
+1. **Plugin config terpisah** (contoh terpasang `plugins/withDesugaring.js:34`, terdaftar di `app.json:56`): `withDangerousMod` menyisipkan blok `compileOptions { coreLibraryDesugaringEnabled true }` setelah pembuka blok `android {` pada `android/app/build.gradle` hasil prebuild (template Expo SDK 58 tidak memiliki blok tersebut) dan dependensi `coreLibraryDesugaring("com.android.tools:desugar_jdk_libs_nio:2.1.5")`. Kedua penyisipan dicek keberadaannya (`includes`) sebelum diubah, dan penanda komentar pada `build.gradle` wajib bergaya Groovy (`//`) — komentar `#` membuat Gradle gagal parse.
+2. **Varian `_nio` adalah pilihan pertama** untuk kasus `URLEncoder.encode(String, Charset)` karena pola yang sama dipakai Spotube pada versi extractor yang sama. Tangga cadangan bila varian `_nio` masih gagal di perangkat: varian standar `desugar_jdk_libs:2.1.5`, lalu — sebagai cadangan terakhir — fork extractor dan patch call site ke overload yang tersedia di API lama. Tangga ini adalah keputusan tercatat proyek; jangan melompat langsung ke fork.
+3. **Cache Gradle**: `org.gradle.caching=true` (langkah 4 pola R8) membuat `caches/build-cache-1` ikut tercakup cache CI `~/.gradle/caches`. File plugin desugaring wajib masuk `hashFiles` cache key workflow yang menjalankan prebuild (lihat catatan status pada langkah 6).
+4. Verifikasi plugin desugaring sama seperti plugin R8: `node --check`, prebuild inspeksi dua kali memastikan blok dan dependensi tepat satu kali, lalu hapus folder `android/` hasil inspeksi. Runtime di perangkat tetap belum terverifikasi sampai pengguna menjalankan workflow dan memasang APK baru.
 
 ## Pemicu penggunaan
 
@@ -117,6 +129,7 @@ Bentuk item properti Gradle pada `modResults` mengikuti tipe `@expo/config-plugi
 - Muncul dugaan modul native hilang/rusak saat runtime setelah minify diaktifkan (diagnosis keep rules bersama skill `expo-modules-native-integration`).
 - Perlu memastikan perubahan `android/` pada proyek CNG tidak hilang saat prebuild CI berikutnya.
 - Perubahan aturan keep/properti Gradle perlu menginvalidasi cache Gradle workflow release.
+- Muncul `NoSuchMethodError` runtime untuk API Java baru (mis. `URLEncoder.encode(String, Charset)`) hanya pada perangkat API < 33, atau perlu memeriksa plugin desugaring yang sudah terpasang.
 
 ## Yang tidak dilakukan
 
@@ -169,6 +182,8 @@ Hasil yang belum dapat dibuktikan tanpa workflow berjalan dan pengujian perangka
 - **Modul native tidak ditemukan saat runtime setelah minify.** Penyebab yang perlu ditelusuri berurutan: autolinking tidak mendaftarkan modul (periksa resolusi autolinking dan kontrak modul bersama skill `expo-modules-native-integration`), nama kelas modul ter-obfuscation padahal pemuatan berbasis nama, atau aturan keep library belum tergabung. Jangan langsung menjawab dengan keep menyeluruh; identifikasi kelas dan jalur pendaftarannya dari bukti.
 - **Resource hilang/rusak setelah shrinkResources diaktifkan.** Penyebab: resource diakses via nama (`getIdentifier`) oleh library tertentu. Perbaikan berjenjang: pastikan dulu kegagalannya dari log/runtime, lalu pertimbangkan keep resource yang spesifik, atau — bila risikonya tidak sebanding — nonaktifkan `shrinkResources` saja sambil tetap mempertahankan minify, dan catat alasan keputusannya.
 - **Mengira R8 belum aktif padahal template sudah mengaktifkannya.** Penyebab: menyimpulkan dari kebiasaan versi lama. Perbaikan: baca nilai properti dari hasil prebuild versi terpasang sebelum mengubah apa pun; plugin tetap berguna untuk membuat pengaturan eksplisit dan persisten serta mengaktifkan shrinkResources yang default-nya nonaktif.
+- **`NoSuchMethodError` hanya pada perangkat API < 33.** Penyebab: library memanggil API Java baru (mis. `URLEncoder.encode(String, Charset)`) yang tidak ada di runtime lama; keep rules tidak memperbaikinya. Perbaikan: core library desugaring melalui plugin pendamping (bagian Desugaring), ikuti tangga variannya, dan verifikasi di perangkat setelah APK baru terpasang.
+- **Gradle gagal parse `build.gradle` setelah plugin menyisipkan penanda.** Penyebab: penanda komentar memakai `#` (gaya file properties) di file Groovy. Perbaikan: penanda pada file `.gradle` wajib diawali `//`.
 - **Cache CI lama menutupi aturan baru.** Penyebab: cache key Gradle tidak memuat file plugin/`gradle.properties`/`proguard-rules.pro`. Perbaikan: lengkapi `hashFiles` pada cache key workflow release.
 
 ## Checklist
@@ -186,8 +201,9 @@ Hasil yang belum dapat dibuktikan tanpa workflow berjalan dan pengujian perangka
 
 ## Rujukan di repository ini
 
-- Implementasi nyata pola ini: `plugins/withProguardR8.js:47` (penetapan properti `plugins/withProguardR8.js:51` dan `plugins/withProguardR8.js:56`; penyisipan aturan idempoten `plugins/withProguardR8.js:62` dengan penanda di `plugins/withProguardR8.js:21`, aturan modul lokal di `plugins/withProguardR8.js:31`).
-- Registrasi plugin: `app.json:53`.
-- Cache key workflow release: `.github/workflows/release.yml:57`.
+- Implementasi nyata pola ini: `plugins/withProguardR8.js:57` (penetapan properti Gradle di `plugins/withProguardR8.js:59`, termasuk `org.gradle.caching` di `plugins/withProguardR8.js:69`; penyisipan aturan idempoten di `plugins/withProguardR8.js:73` dengan penanda di `plugins/withProguardR8.js:24`, aturan `AlbumArtModule` di `plugins/withProguardR8.js:34`, `NewPipeYtModule` di `plugins/withProguardR8.js:36`, extractor dan Rhino di `plugins/withProguardR8.js:40`).
+- Plugin desugaring pendamping: `plugins/withDesugaring.js:34` (penanda Groovy di `plugins/withDesugaring.js:30`, dependensi `_nio` di `plugins/withDesugaring.js:31`).
+- Registrasi plugin: `app.json:55` (R8) dan `app.json:56` (desugaring).
+- Cache key workflow release: `.github/workflows/release.yml:81`; cache key workflow debug: `.github/workflows/android-debug.yml:90` (keduanya belum memuat `plugins/withDesugaring.js`).
 - Dokumentasi resmi optimisasi Android (R8/minify/shrink): tautan yang tercantum pada komentar `android/gradle.properties` hasil prebuild, `https://developer.android.com/topic/performance/app-optimization/enable-app-optimization`.
 - Konteks build yang wajib dibaca bersama skill ini: `.agents/skills/global/penyiapan-workflow-android/SKILL.md` dan `.agents/skills/react_expo/expo-modules-native-integration/SKILL.md`.

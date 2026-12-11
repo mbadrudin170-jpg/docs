@@ -33,7 +33,7 @@ Urutan ini wajib dilakukan sebelum analisis, pencarian, pengeditan, atau tindaka
 10. Jadikan file-file di folder `referensi_github` sebagai referensi. Folder tersebut berisi proyek saya yang sudah dibuat.
 11. Dilarang berasumsi liar; semua harus sesuai data terbaru.
 12. Setiap kali menghapus, menambah, mengganti nama, atau memindahkan file/folder, wajib menjalankan `rg` terlebih dahulu untuk mengecek file mana yang merujuk ke file/folder tersebut. Jika `rg` gagal atau tidak terpasang, gunakan fallback `grep` / `grep -r` sesuai skill `ripgrep` (`.agents/skills/global/ripgrep/SKILL.md`). Jika tool `skill` gagal memuat skill tersebut, jangan berhenti atau mengulang loader yang gagal; baca `SKILL.md` langsung melalui `Read` (atau `cat`/`sed`) sesuai `.agents/rules/pemuatan_skill.md`, lalu lanjutkan dengan fallback pencarian. Perbarui semua referensi agar tetap sinkron.
-13. Selalu muat atau baca skill yang sesuai dengan topik. Jika pemanggilan tool `skill` gagal untuk skill apa pun, gunakan fallback pembacaan langsung sesuai `.agents/rules/pemuatan_skill.md`. Di dalam skill terdapat panduan agar pekerjaan dan komunikasi tetap selaras dengan keinginan saya.
+13. **WAJIB SKILLS-FIRST — selalu gunakan skill yang sudah ada terlebih dahulu sebelum bekerja.** Untuk setiap permintaan yang berhubungan dengan repository (analisis, pencarian, pertanyaan tentang kode/dokumentasi, pengeditan, pengujian, perintah terminal, atau pembuatan file), Kilo wajib memeriksa dan memuat skill yang relevan **sebelum** analisis, pencarian, pengeditan, atau tindakan lain, agar pekerjaan selalu selaras dengan keinginan pengguna yang sudah dituangkan di dalam skill. Dilarang mengandalkan ingatan, tebakan, atau pengetahuan umum sebelum pemeriksaan skill selesai. Jika pemanggilan tool `skill` gagal untuk skill apa pun, gunakan fallback pembacaan langsung sesuai `.agents/rules/pemuatan_skill.md`. Prosedur lengkap, pengecualian, dan verifikasinya diatur pada bagian **Wajib Skills-First** di bawah ini.
 14. Semua skill yang terdaftar wajib ditambahkan ke `.agents/rules/skill_index`, disesuaikan dengan folder skill-nya.
 15. Setiap kali memperbaiki skill, wajib memperbarui juga file skill yang ada di folder `.agents/rules/skill_index`.
 16. Baca file-file yang ada di folder `referensi_github` sebagai referensi untuk meningkatkan proyek ini.
@@ -41,6 +41,65 @@ Urutan ini wajib dilakukan sebelum analisis, pencarian, pengeditan, atau tindaka
 18. **Wajib menggunakan tool pengeditan bawaan Kilo Code untuk setiap perubahan kode.** Gunakan `edit` untuk perubahan terarah, `apply_patch` untuk perubahan berbasis diff jika tersedia, dan `write` untuk membuat file baru atau menulis ulang seluruh file. Dilarang menggunakan Python, skrip, atau perintah terminal sebagai pengganti tool pengeditan Kilo Code untuk mengubah kode. Jika tool pengeditan Kilo Code tidak tersedia atau gagal, jangan langsung beralih ke Python atau metode lain; hentikan perubahan dan laporkan kendalanya. Metode alternatif hanya boleh digunakan setelah mendapat persetujuan eksplisit dari pengguna.
 19. **Setiap log wajib menyertakan variabel yang relevan dengan kejadian atau hasil yang dicatat.** Sertakan nama variabel dan nilainya agar konteks log dapat ditelusuri. Pilih hanya variabel yang diperlukan; jangan mencetak seluruh variabel dalam scope, objek/array besar, payload lengkap, atau dump data. Gunakan pesan singkat dan hindari log berulang atau log pada setiap langkah jika tidak memberi informasi baru. **Dilarang menghapus atau mengubah log yang sudah ada tanpa izin eksplisit pengguna**, termasuk log sementara setelah debugging selesai. Jika log dinilai tidak diperlukan, jelaskan alasannya dan minta persetujuan sebelum menghapusnya.
 20. Instruksi dalam command, skill, prompt, snippet, atau konfigurasi turunan wajib selaras dengan aturan global dan aturan repository. Jangan membuat instruksi turunan yang melonggarkan atau membatalkan aturan tersebut. Jika menemukan konflik, telusuri semua sumber yang terkait lalu perbaiki instruksi yang bertentangan secara konsisten. Instruksi eksplisit terbaru dari pengguna berlaku untuk ruang lingkup permintaan tersebut.
+
+## Wajib Skills-First
+
+Skill yang sudah ada merupakan perwujudan keinginan dan konvensi pengguna. Kilo dilarang bekerja dengan caranya sendiri sebelum memeriksa skill yang tersedia.
+
+### 1. Kapan prosedur ini wajib
+
+Prosedur ini wajib dijalankan di awal setiap permintaan yang berhubungan dengan repository, termasuk tetapi tidak terbatas pada:
+
+- Analisis kode, pencarian file/teks, dan pertanyaan tentang kode atau dokumentasi.
+- Pengeditan, pembuatan, penghapusan, atau pemindahan file/folder.
+- Pembuatan atau perubahan konfigurasi, command, rule, skill, workflow, script, atau dokumentasi.
+- Pengujian, analisis statis (lint, typecheck, analyze), perintah terminal, dan pengelolaan dependensi.
+- Debugging, perencanaan fitur, refactor, dan peninjauan hasil pekerjaan.
+
+Prosedur ini tidak diperlukan hanya untuk sapaan atau percakapan yang sama sekali tidak berhubungan dengan repository. Begitu percakapan beralih ke pekerjaan repository, pemeriksaan skill wajib dijalankan sebelum melanjutkan.
+
+### 2. Prosedur wajib sebelum bekerja
+
+Untuk setiap permintaan repository, Kilo wajib melakukan urutan berikut sebelum analisis, pencarian, pertanyaan klarifikasi yang bergantung pada kode, pengeditan, atau perintah lain:
+
+1. Turunkan kata kunci topik dari permintaan pengguna dan konteks file yang sedang dikerjakan.
+2. Periksa indeks skill di `.agents/rules/skill_index/` sesuai tipe repository — `global_md.md` untuk semua repository, ditambah `react_expo.md` untuk Expo/React Native atau `flutter.md` untuk Flutter — serta daftar skill yang tersedia pada sesi (`available_skills`). Jangan hanya mengandalkan ingatan tentang skill yang pernah dimuat pada sesi sebelumnya.
+3. Tentukan seluruh skill yang relevan dengan topik. Jika beberapa skill relevan, muat semuanya; jangan memilih satu lalu mengabaikan yang lain.
+4. Muat setiap skill relevan melalui tool `skill` dan baca seluruh isi `SKILL.md` sampai selesai sebelum menerapkannya.
+5. Jika tool `skill` gagal memuat skill apa pun, jangan berhenti, jangan mengulang loader yang sama tanpa mengatasi penyebab gagalnya, dan jangan menyatakan skill tidak dapat dimuat. Gunakan fallback `.agents/rules/pemuatan_skill.md`: baca file `SKILL.md` langsung melalui `Read` (atau `cat`/`sed`) pada path dari indeks/metadata skill, lalu patuhi seluruh isinya. Nyatakan skill benar-benar tidak dapat dimuat hanya jika file tidak ditemukan atau seluruh metode pembacaan langsung gagal, dengan menyebutkan path dan error nyata yang terjadi.
+6. Terapkan seluruh instruksi wajib di dalam skill yang dimuat, termasuk checklist, urutan kerja, pemeriksaan referensi, larangan, dan langkah verifikasi di dalamnya. Dilarang menerapkan skill secara sebagian atau hanya membaca ringkasannya.
+7. Catat skill yang dimuat untuk dilaporkan pada akhir pekerjaan (nama skill dan path `SKILL.md`-nya).
+
+### 3. Larangan
+
+- Dilarang melakukan analisis, pencarian, pengeditan, pengujian, atau perintah terminal sebelum pemeriksaan skill pada langkah 2 selesai.
+- Dilarang melewatkan pemeriksaan skill dengan alasan tugas terlihat kecil, sederhana, terburu-buru, atau sudah pernah dikerjakan sebelumnya.
+- Dilarang mengandalkan ingatan sesi sebelumnya, tebakan, atau pengetahuan umum sebagai pengganti pemeriksaan indeks dan pembacaan `SKILL.md` pada sesi berjalan.
+- Dilarang mengarang skill yang tidak ada, atau mengklaim skill sudah dimuat padahal isi `SKILL.md` belum dibaca lengkap.
+- Dilarang mengabaikan instruksi di dalam skill yang sudah dimuat. Jika isi skill bertentangan dengan kondisi kode saat ini, verifikasi kondisi tersebut pada file aktual lalu laporkan perbedaannya; jangan menimpanya secara diam-diam.
+- Dilarang menunggu pengguna menyebutkan nama skill. Kilo wajib menemukan dan memuat skill yang relevan sendiri berdasarkan indeks.
+
+### 4. Jika tidak ada skill yang relevan
+
+1. Nyatakan secara eksplisit di laporan akhir bahwa indeks di `.agents/rules/skill_index/` dan daftar `available_skills` sudah diperiksa dan tidak ditemukan skill yang cocok dengan topik pekerjaan.
+2. Lanjutkan pekerjaan hanya berdasarkan `AGENTS.md`, file aturan di `.agents/rules/`, `README.md`, `MEMORI.md`, dan kondisi file aktual repository.
+3. Jangan membuat skill baru hanya karena tidak ditemukan skill yang cocok, kecuali pengguna memintanya. Jika pola kerja baru dinilai layak menjadi skill, usulkan kepada pengguna terlebih dahulu.
+
+### 5. Konflik antar-skill atau dengan aturan lain
+
+1. Jika dua skill yang dimuat saling bertentangan, ikuti yang paling spesifik untuk topik pekerjaan, dan laporkan konflik tersebut kepada pengguna.
+2. Instruksi eksplisit terbaru dari pengguna berlaku untuk ruang lingkup permintaan tersebut, tetapi konfliknya tetap dilaporkan.
+3. Jangan melonggarkan atau membatalkan aturan global/proyek dengan alasan skill yang dimuat; telusuri seluruh sumber terkait lalu perbaiki secara konsisten (lihat aturan 20).
+
+### 6. Verifikasi dan pelaporan
+
+Sebelum menyatakan pekerjaan selesai, Kilo wajib memeriksa:
+
+1. Apakah pemeriksaan indeks skill dan pemuatan skill relevan sudah dilakukan sebelum analisis/pengeditan dimulai.
+2. Apakah ada instruksi wajib di dalam skill yang belum diterapkan atau belum diverifikasi.
+3. Apakah indeks skill `.agents/rules/skill_index/` perlu diperbarui karena skill berubah (lihat aturan 14–15).
+
+Laporan akhir pekerjaan yang berhubungan dengan repository wajib menyebutkan skill yang dimuat dan diterapkan (atau pernyataan tidak adanya skill relevan sesuai butir 4), beserta hasil verifikasi yang diwajibkan skill tersebut. Jika pemeriksaan atau pemuatan skill tidak dapat dilakukan, laporkan hambatan tersebut secara jujur dan jangan mengklaim pekerjaan sudah sesuai skill.
 
 ## Integritas Linter dan Static Analysis
 
@@ -210,4 +269,5 @@ Dengan demikian, buka file pada baris awal bagian yang dibahas. Jangan mengangga
 
 - [ ] Folder `.agents/` pada repository/workspace aktif sudah diperiksa; seluruh aturan yang tersedia sudah dibaca, atau keterbatasannya sudah dicatat.
 - [ ] Baca semua aturan yang ada.
+- [ ] Indeks skill di `.agents/rules/skill_index/` dan daftar `available_skills` sudah diperiksa; skill relevan sudah dimuat penuh (atau dinyatakan tidak ada yang cocok) sebelum analisis/pengeditan dimulai, sesuai bagian **Wajib Skills-First**.
 - [ ] Konteks proyek sudah dipahami sebelum melakukan pekerjaan.

@@ -190,13 +190,35 @@ Aturan dan batasan pola ini:
 - Perubahan Kotlin dan pendaftaran `Events` hanya berlaku setelah APK/development build dibuat ulang; reload Metro/JavaScript saja tidak cukup.
 - Contoh pola ini di repo ini: callback downloader di `modules/newpipe-yt/android/src/main/java/expo/modules/newpipeyt/NewPipeHttpDownloader.kt:23`, titik log `httpMulai` di baris 41, `httpSelesai` di baris 65, `httpGagal` di baris 80, dan `cookieDisimpan` di baris 98; pendaftaran `Events("onLog")`, `sendEvent`, dan penerusan callback saat init di `modules/newpipe-yt/android/src/main/java/expo/modules/newpipeyt/NewPipeYtModule.kt:20`, `:36`, dan `:146`; tipe payload dan listener TypeScript di `modules/newpipe-yt/src/NewPipeYt.types.ts:12` serta `modules/newpipe-yt/index.ts:14`. Status verifikasi contoh tersebut adalah kode terverifikasi dari file aktual; tampilnya log di perangkat tetap memerlukan APK baru yang dipasang pengguna.
 
+## Pola fallback wrapper bila modul tidak tersedia
+
+Tidak semua modul wajib ada di setiap binary: binary lama (sebelum rebuild), platform non-Android, atau modul opsional membuat `requireOptionalNativeModule` mengembalikan `null`. Untuk modul **opsional** yang pemakainya punya jalur cadangan (mis. pencarian/stream jatuh ke backend), wrapper TypeScript mengembalikan nilai aman kosong (`[]` untuk daftar, `null` untuk URL tunggal) alih-alih melempar error, agar pemanggil bisa jatuh ke jalur cadangan:
+
+```ts
+const nativeModule = requireOptionalNativeModule<NewPipeYtModule>('NewPipeYt');
+
+export async function cariLaguNewPipe(query: string): Promise<HasilCariNewPipe[]> {
+  const modulTersedia = Platform.OS === 'android' && nativeModule !== null;
+  if (!modulTersedia) return [];
+  try {
+    return await nativeModule.cariLagu(query);
+  } catch (error) {
+    console.error('[newpipe-yt] cariLaguNewPipe gagal query=', query, error);
+    return [];
+  }
+}
+```
+
+Contoh terpasang: `cariLaguNewPipe` di `modules/newpipe-yt/index.ts:24` dan `ambilUrlStreamNewPipe` di `modules/newpipe-yt/index.ts:43` (URL kosong dari native juga dinormalkan menjadi `null` di `modules/newpipe-yt/index.ts:62`, agar pemanggil tidak perlu membedakan string kosong). Bedakan dari modul **wajib**: untuk modul yang tidak punya jalur cadangan tetap pakai `requireNative()` yang melempar saat modul absen, supaya kegagalan terlihat jelas dan tidak tertelan sebagai data kosong. Kegagalan native pada jalur opsional tetap dicatat dengan variabel relevan (query, jumlah hasil, ada/tidaknya stream) sesuai aturan log proyek.
+
 ## Langkah integrasi
 
 1. **Periksa konfigurasi autolinking**
    - Pastikan `package.json` di root Expo memiliki `expo.autolinking.nativeModulesDir` yang mengarah ke direktori modul native (mis. `"./modules"`).
    - Pastikan `expo-module.config.json` di dalam direktori modul mendaftarkan platform Android dan nama kelas Kotlin lengkap.
    - Pastikan file `META-INF/services/expo.modules.kotlin.modules.Module` mencantumkan nama kelas Kotlin.
-   - **Pastikan direktori Android modul memiliki `build.gradle`** dengan `apply plugin: 'com.android.library'` dan `apply plugin: 'expo-module-gradle-plugin'`. Tanpa file ini, modul tidak akan dikompilasi oleh Gradle dan tidak akan terdaftar di binary Android.
+    - **Pastikan direktori Android modul memiliki `build.gradle`** dengan `apply plugin: 'com.android.library'` dan `apply plugin: 'expo-module-gradle-plugin'`. Tanpa file ini, modul tidak akan dikompilasi oleh Gradle dan tidak akan terdaftar di binary Android.
+    - Bila library Java yang dipakai modul memanggil API Java baru yang belum ada di Android API rendah (mis. `URLEncoder.encode(String, Charset)`) sehingga runtime melempar `NoSuchMethodError` pada API < 33, perbaikan persistennya adalah core library desugaring di level aplikasi — ikuti bagian desugaring pada skill `proguard-r8-android`, bukan patch kelas library di dalam modul.
 
 2. **Verifikasi kecocokan nama modul**
    - `Name("NamaModul")` di Kotlin harus sama dengan string yang dikirim ke `requireOptionalNativeModule('NamaModul')` di TypeScript.
@@ -212,8 +234,8 @@ Aturan dan batasan pola ini:
 4. **Implementasi TypeScript**
    - Ganti `NativeModules.NamaModul` dengan `requireOptionalNativeModule<...>('NamaModul')`.
    - Ganti `new NativeEventEmitter()` dengan `native.addListener('namaEvent', listener)`.
-   - Setiap fungsi publik memanggil `requireNative()` sebelum mengakses native module.
-   - Simpan dan hapus subscription event dengan benar.
+    - Setiap fungsi publik memanggil `requireNative()` sebelum mengakses native module — kecuali modul opsional berpola fallback (bagian "Pola fallback wrapper bila modul tidak tersedia"), yang memeriksa `nativeModule !== null` dan platform lalu mengembalikan nilai aman kosong.
+    - Simpan dan hapus subscription event dengan benar.
 
 5. **Verifikasi**
    - Pastikan tidak ada sisa `NativeModules` atau `NativeEventEmitter` yang merujuk ke modul Expo Modules API.
