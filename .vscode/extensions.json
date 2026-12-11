@@ -11,7 +11,7 @@
     // global
     "esbenp.prettier-vscode",
     "github.vscode-github-actions",
-    "kilocode.kilo-code",
+    // "kilocode.kilo-code",
     "kilocode.kilo-code-v2",
     "redhat.vscode-yaml"
   ]
