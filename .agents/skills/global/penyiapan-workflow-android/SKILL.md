@@ -155,7 +155,7 @@ Gunakan bagian ini ketika APK development/debug dan APK production/release harus
 Jika proyek Expo menggunakan GitHub Actions + Gradle:
 
 1. Periksa app.json, app.config.js, atau app.config.ts yang sudah ada. Baca seluruh konfigurasi sebelum mengubahnya.
-2. Jika diperlukan, gunakan Dynamic App Configuration (app.config.ts) untuk membaca variabel lingkungan seperti APP_VARIANT. Pertahankan konfigurasi dasar dengan menerima config dari ConfigContext dan menyebarkan properti yang sudah ada; jangan menghapus plugins, permissions, scheme, icon, version, atau pengaturan lain.
+2. Jika diperlukan, gunakan Dynamic App Configuration (app.config.ts) untuk membaca variabel lingkungan seperti APP_VARIANT. Pertahankan konfigurasi dasar dengan menerima config dari ConfigContext dan menyebarkan properti yang sudah ada; jangan menghapus plugins, permissions, scheme, icon, version, atau pengaturan lain. `app.json` boleh tetap dipertahankan sebagai konfigurasi dasar statis — Dynamic App Configuration menerimanya sebagai `config` dari ConfigContext, sehingga seluruh isi `app.json` tidak perlu dipindahkan ke `app.config.ts` (pola ini terverifikasi pada repo music-r, dengan `app.config.ts` hanya meng-override `name` dan `android.package`).
 3. Jadikan Application ID production yang saat ini berlaku sebagai nilai production. Tentukan Application ID development yang berbeda secara eksplisit dan valid. Jangan menebak package name; ambil dari konfigurasi proyek.
 4. Contoh konseptual pola konfigurasi:
 
@@ -163,14 +163,16 @@ Jika proyek Expo menggunakan GitHub Actions + Gradle:
 import type { ExpoConfig, ConfigContext } from 'expo/config';
 
 export default ({ config }: ConfigContext): ExpoConfig => {
-  const isDevelopment = process.env.APP_VARIANT === 'development';
+  const varianDevelopment = process.env.APP_VARIANT === 'development';
+  const namaAplikasi = config.name ?? 'nama-aplikasi';
 
   return {
     ...config,
-    name: isDevelopment ? \`${config.name} Dev\` : config.name,
+    slug: config.slug ?? 'nama-app',
+    name: varianDevelopment ? `${namaAplikasi} Dev` : namaAplikasi,
     android: {
       ...config.android,
-      package: isDevelopment
+      package: varianDevelopment
         ? 'com.example.app.dev'
         : 'com.example.app',
     },
@@ -178,7 +180,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
 };
 ~~~
 
-Ganti kedua Application ID contoh dengan nilai proyek yang sudah diverifikasi. Pastikan nilai production sama persis dengan Application ID rilis sebelumnya.
+Ganti kedua Application ID contoh dengan nilai proyek yang sudah diverifikasi. Pastikan nilai production sama persis dengan Application ID rilis sebelumnya. Fallback `??` untuk `name` dan `slug` juga harus memakai nilai dari `app.json` proyek yang bersangkutan, bukan nilai contoh di atas.
 
 #### GitHub Actions + Gradle
 
@@ -201,6 +203,8 @@ Ganti kedua Application ID contoh dengan nilai proyek yang sudah diverifikasi. P
   run: CI=1 npx expo prebuild --platform android
 ~~~
 
+- Jadikan production sebagai cabang default bila `APP_VARIANT` kosong atau bernilai selain `development`, dan tetapkan `APP_VARIANT: development` secara eksplisit hanya pada workflow/varian yang memang harus memakai Application ID berbeda. Dengan begitu, build lokal dan job CI yang tidak menghasilkan APK terpasang (lint/compile) tetap memakai Application ID production tanpa perubahan perilaku.
+- Sertakan file Dynamic App Configuration (`app.config.ts`/`app.config.js`) pada `hashFiles` key cache Gradle di kedua workflow build, karena file tersebut mengubah hasil Prebuild (`applicationId` dan nama aplikasi) tanpa mengubah lockfile maupun `app.json`; tanpa itu, cache Gradle dapat ter-restore dari konfigurasi varian lama.
 - Jalankan task Gradle sesuai jenis build proyek setelah Prebuild. Jangan menganggap task assembleDebug otomatis membuat Application ID berbeda dari assembleRelease; pemisahan harus berasal dari konfigurasi varian yang benar-benar diterapkan atau konfigurasi Gradle product flavor yang memang sudah dibuat.
 - Jika workflow menjalankan Gradle langsung tanpa Expo Prebuild, pastikan konfigurasi native yang sudah ada memang mengatur Application ID per varian. Jangan mengandalkan APP_VARIANT bila tidak ada kode/config yang membacanya.
 - Jangan menambahkan eas.json atau profil EAS untuk mengubah build yang sepenuhnya dijalankan oleh GitHub Actions + Gradle. Konfigurasi EAS hanya berlaku pada alur EAS yang benar-benar digunakan.
@@ -221,6 +225,8 @@ Periksa nilai android.package pada kedua hasil:
 - Production harus tetap sama dengan Application ID rilis yang sudah ada.
 - Nama aplikasi boleh berbeda, tetapi bukan pengganti pemisahan Application ID.
 
+Untuk verifikasi yang lebih kuat dari `expo config` pada proyek CNG, jalankan Prebuild inspeksi secara terpisah per varian (satu varian per run, lalu hapus folder `android/` hasil generate di antara run), lalu periksa `applicationId` pada `android/app/build.gradle` hasil generate dan `app_name` pada `strings.xml` sesuai varian sebelum folder inspeksi dihapus. Inspeksi Prebuild ini bukan build APK dan hanya berlaku untuk proyek CNG — jangan menghapus direktori native yang dikelola manual pada proyek bare workflow.
+
 Setelah pengguna menjalankan workflow, periksa metadata APK yang dihasilkan (misalnya dengan Android SDK apkanalyzer atau aapt) untuk memastikan Application ID di dalam APK benar-benar sesuai varian. Jangan menyimpulkan hasil benar hanya dari YAML workflow atau output konfigurasi sebelum Prebuild.
 
 Jika kedua APK sudah terpasang, pastikan keduanya muncul sebagai dua aplikasi terpisah dan dapat dibuka. Jangan menghapus aplikasi production pengguna sebagai langkah verifikasi rutin.
@@ -232,6 +238,7 @@ Jika kedua APK sudah terpasang, pastikan keduanya muncul sebagai dua aplikasi te
 - Jika production tidak dapat memperbarui instalasi lama setelah perubahan, pastikan Application ID production tidak berubah dan signing certificate tetap cocok.
 - Jika menggunakan Firebase, satu file google-services.json mungkin tidak mencakup dua package. Periksa dukungan beberapa client/package atau konfigurasi per varian sebelum build.
 - Jika proyek menggunakan native directory yang dikelola manual, jangan menganggap perubahan app.config.ts otomatis mengubah seluruh konfigurasi native. Periksa strategi CNG/bare workflow dan sumber konfigurasi Application ID terlebih dahulu.
+- Pada Dynamic App Configuration TypeScript yang mengembalikan `ExpoConfig`, properti `name` dan `slug` pada config masukan yang diterima dari ConfigContext bertipe opsional (`string | undefined`): meng-override `name` dari `config.name` memicu `TS2322`, dan `slug` hasil spread `...config` juga tidak kompatibel dengan `slug` wajib pada `ExpoConfig` sehingga error yang sama muncul berikutnya. Perbaiki dengan meng-override keduanya memakai nullish coalescing (`config.name ?? '<name di app.json>'` dan `config.slug ?? '<slug di app.json>'`) sesuai nilai proyek, tanpa suppression, cast, atau perubahan konfigurasi TypeScript/linter. Pola ini terverifikasi pada repo music-r (`app.config.ts`, `npx tsc --noEmit` lolos 0 error setelah perbaikan).
 
 Dokumentasi resmi:
 

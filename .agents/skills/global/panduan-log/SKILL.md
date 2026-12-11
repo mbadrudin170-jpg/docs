@@ -1,6 +1,6 @@
 ---
 name: panduan-log
-description: Gunakan saat perlu menambah, mengubah, atau meninjau log diagnostik (console.log/console.error) pada kode proyek, termasuk bentuk object shorthand berisi variabel saja, pemilihan variabel yang relevan, perlindungan data sensitif, dan larangan mengubah log lama tanpa izin.
+description: Gunakan saat perlu menambah, mengubah, atau meninjau log diagnostik pada kode proyek, termasuk bentuk object shorthand berisi variabel saja, pemilihan variabel yang relevan, perlindungan data sensitif, larangan mengubah log lama tanpa izin, serta pemakaian logger bersama react-native-logs per namespace (logUtama/helper log, variabel berawalan log, dan lokasi file:baris dari plugin Babel) bila tersedia di proyek.
 ---
 
 # Panduan Log
@@ -12,7 +12,8 @@ Menstandarkan log diagnostik pada kode proyek agar:
 - setiap log langsung menunjukkan variabel dan nilai yang relevan dengan kejadian yang dicatat;
 - bentuk log konsisten dan mudah ditelusuri kembali ke variabel aslinya di kode;
 - tidak ada data sensitif, isi payload penuh, atau dump objek/array besar yang ikut tercetak;
-- log lama yang sudah ada tidak berubah diam-diam saat log baru ditambahkan di sekitarnya.
+- log lama yang sudah ada tidak berubah diam-diam saat log baru ditambahkan di sekitarnya;
+- bila proyek menyediakan logger bersama, log baru memakai namespace logger area tersebut tanpa mengubah bentuk variabel yang dicatat.
 
 ## Format yang dipakai
 
