@@ -132,7 +132,12 @@
     ],
   },
   "skills": {
-    "paths": [".agents/skills", ".agents/skills/global"],
+    "paths": [
+      ".agents/skills",
+      ".agents/skills/global",
+      ".agents/skills/react_expo",
+      " .agents/skills/flutter",
+    ],
   },
   "web_search": true,
 }
