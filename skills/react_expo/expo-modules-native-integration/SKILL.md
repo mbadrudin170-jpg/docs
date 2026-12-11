@@ -15,6 +15,7 @@ Pemicu penggunaan:
 - Perlu menerima hasil broadcast sistem Android (mis. `SCAN_RESULTS_AVAILABLE_ACTION`) dan mengirimkannya ke JavaScript.
 - Perlu meminta izin runtime Android (mis. Wi-Fi, lokasi) melalui `ActivityResultLauncher`.
 - Memverifikasi autolinking dan kecocokan nama modul antara `Name()` di Kotlin, `expo-module.config.json`, dan `requireOptionalNativeModule('NamaModul')` di TypeScript.
+- Log native (Kotlin) perlu tampil di terminal Metro/TypeScript pada sesi tanpa emulator/adb, termasuk log yang berasal dari kelas pembantu non-`Module` (mis. downloader HTTP atau klien jaringan internal).
 
 Di luar cakupan: Hybrid Object (react-native-nitro-modules), TurboModule lama (React Native bridge non-Expo), dan modul native iOS/Web tanpa implementasi Android.
 
@@ -132,6 +133,63 @@ Aturan:
 - Operator `!~` **tidak valid di Kotlin**. Gunakan `!capabilities.matches(Regex("pattern"))` sebagai penggantinya.
 - Jangan mencatat password Wi-Fi, token, atau kredensial lainnya dalam `Log.d` native. Ganti nilai sebenarnya dengan marker seperti `"provided"` atau `"null"`.
 
+## Meneruskan Log Native ke TypeScript
+
+Gunakan pola ini saat log Kotlin harus terlihat di terminal Metro (mis. sesi tunnel tanpa emulator/adb). `Log.d`/`println` Kotlin hanya masuk logcat dan tidak muncul di Metro tanpa adb, jadi log yang targetnya terminal Metro wajib lewat event Expo Modules API. Pola ini terdiri dari tiga lapis:
+
+1. **Kelas pembantu tidak mengenal Expo.** Kelas non-`Module` (downloader, klien jaringan, dsb.) menerima callback log lewat constructor dan memanggilnya di titik-titik penting:
+
+   ```kotlin
+   class PembantuLog(
+     private val kirimLog: (titik: String, pesan: String) -> Unit = { _, _ -> }
+   ) {
+     // di titik penting:
+     kirimLog("httpMulai", "metode=$metodeHttp host=$host path=$path")
+   }
+   ```
+
+   Default `{ _, _ -> }` adalah no-op: bila kelas ini dibangun tanpa callback, log hilang diam-diam. Pastikan titik konstruksi satu-satunya meneruskan callback modul.
+2. **Kotlin `Module()` meneruskan callback ke `sendEvent`.** Daftarkan event log di `ModuleDefinition` dengan `Events("onLog")` (wajib; tanpa pendaftaran ini `sendEvent` tidak sampai ke JavaScript), sediakan method penerus yang kegagalannya tidak menggagalkan fitur utama, lalu teruskan method itu saat kelas pembantu dibuat:
+
+   ```kotlin
+   override fun definition() = ModuleDefinition {
+     Name("NamaModul")
+     Events("onLog")
+     // ...
+   }
+
+   private fun kirimLog(titik: String, pesan: String) {
+     try {
+       sendEvent("onLog", mapOf("titik" to titik, "pesan" to pesan))
+     } catch (_: Exception) {
+       // Log tidak boleh menggagalkan fitur utama.
+     }
+   }
+
+   // Saat kelas pembantu dibuat (mis. diteruskan ke fungsi init library):
+   PembantuLog { titik, pesan -> kirimLog(titik, pesan) }
+   ```
+
+3. **TypeScript mendengarkan satu kali di level modul.** Definisikan tipe payload log (mis. `{ titik: string; pesan: string }`) dengan kunci yang sama persis dengan map Kotlin, lalu daftarkan listener di level atas file wrapper — sekali saat modul dimuat, sebelum fungsi native mana pun dipanggil — dan cetak lewat `console.log` agar tampil di Metro:
+
+   ```ts
+   try {
+     nativeModule?.addListener('onLog', (data) => {
+       console.log('[nama-modul native] titik=', data.titik, 'pesan=', data.pesan);
+     });
+   } catch (error) {
+     console.error('[nama-modul] gagal mendaftarkan listener onLog', error);
+   }
+   ```
+
+Aturan dan batasan pola ini:
+
+- Listener log bersifat global dan sengaja hidup selama aplikasi berjalan, jadi subscription-nya tidak perlu disimpan/dihapus dan **tidak dipasang ulang pada setiap pemanggilan fungsi**. Ini pengecualian dari aturan penyimpanan subscription di bagian Pola TypeScript, yang tetap berlaku untuk listener hasil operasi (mis. hasil scan) yang harus dibersihkan.
+- Pembungkus `try/catch` pada pendaftaran listener menjaga binary lama tanpa event `onLog` tetap bisa dimuat normal; pada binary lama itu log tidak muncul, tetapi fitur dan jalur fallback tetap berjalan.
+- Setiap pesan log wajib menyertakan variabel yang relevan dengan kejadian (nama dan nilai); jangan mencatat payload lengkap, objek besar, isi cookie, URL penuh yang memuat tanda tangan/kedaluwarsa, token, atau password. Cukup ciri ringkasnya, misalnya nama cookie, jumlah item, panjang body, metode/host/path, kode respons, dan durasi.
+- Perubahan Kotlin dan pendaftaran `Events` hanya berlaku setelah APK/development build dibuat ulang; reload Metro/JavaScript saja tidak cukup.
+- Contoh pola ini di repo ini: callback downloader di `modules/newpipe-yt/android/src/main/java/expo/modules/newpipeyt/NewPipeHttpDownloader.kt:23`, titik log `httpMulai` di baris 41, `httpSelesai` di baris 65, `httpGagal` di baris 80, dan `cookieDisimpan` di baris 98; pendaftaran `Events("onLog")`, `sendEvent`, dan penerusan callback saat init di `modules/newpipe-yt/android/src/main/java/expo/modules/newpipeyt/NewPipeYtModule.kt:20`, `:36`, dan `:146`; tipe payload dan listener TypeScript di `modules/newpipe-yt/src/NewPipeYt.types.ts:12` serta `modules/newpipe-yt/index.ts:14`. Status verifikasi contoh tersebut adalah kode terverifikasi dari file aktual; tampilnya log di perangkat tetap memerlukan APK baru yang dipasang pengguna.
+
 ## Langkah integrasi
 
 1. **Periksa konfigurasi autolinking**
@@ -147,6 +205,7 @@ Aturan:
 3. **Implementasi Kotlin**
    - Tambahkan `Events(...)` untuk setiap event yang akan dikirim ke JavaScript.
    - Implementasikan fungsi native sebagai `AsyncFunction`.
+   - Untuk log native yang harus tampil di Metro, ikuti bagian "Meneruskan Log Native ke TypeScript" (callback kelas pembantu → `Events("onLog")`/`sendEvent` → listener `addListener` sekali di level modul wrapper).
    - Implementasikan `BroadcastReceiver` jika perlu menerima hasil broadcast sistem.
    - Implementasikan permintaan izin via `ActivityResultLauncher` jika diperlukan.
 
@@ -169,6 +228,7 @@ Aturan:
 - Hasil pemindaian atau broadcast sistem tidak diterima oleh TypeScript.
 - Error "Native module X tidak ditemukan" saat runtime meski build berhasil.
 - Modul native tidak tersedia saat aplikasi berjalan meski `expo-module.config.json` sudah terdaftar — periksa apakah `build.gradle` Android modul sudah ada.
+- Log Kotlin (`Log.d`/`println`) tidak terlihat di terminal Metro pada sesi tanpa emulator/adb, atau log dari kelas pembantu non-`Module` perlu diteruskan ke TypeScript.
 
 ## Yang tidak dilakukan
 

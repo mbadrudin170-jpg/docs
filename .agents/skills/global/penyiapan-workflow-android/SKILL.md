@@ -1,6 +1,6 @@
 ---
 name: penyiapan-workflow-android
-description: Gunakan saat pengguna meminta membuat, memperbaiki, membandingkan, atau menganalisis GitHub Actions untuk build APK Android, memisahkan identitas APK development dan production (Application ID/App Variants), atau lint dan analisis statis Android/Expo, termasuk Flutter, Expo, Kotlin, Detekt, ktlint, ESLint, TypeScript, EAS, ABI, SDK, cache, dan validasi artefak.
+description: Gunakan saat pengguna meminta membuat, memperbaiki, membandingkan, atau menganalisis GitHub Actions untuk build APK Android, memisahkan identitas APK development dan production (Application ID/App Variants), atau lint dan analisis statis Android/Expo, termasuk Flutter, Expo, Kotlin, Java, Detekt, ktlint, ESLint, TypeScript, EAS, ABI, SDK, cache, dan validasi artefak.
 ---
 
 # Penyiapan Workflow Android
@@ -376,7 +376,7 @@ Pola lima job yang telah diterapkan pada repository referensi `mbadrudin170-jpg/
 1. **ESLint** — instal dependency JavaScript dengan lockfile, lalu jalankan `npx eslint .`.
 2. **TypeScript** — instal dependency, lalu jalankan `npx tsc --noEmit`.
 3. **Android Lint** — siapkan Node.js, Java, Android SDK, dan cache Gradle; instal dependency; jika proyek Expo memakai CNG, hasilkan proyek Android dengan Prebuild; lalu jalankan task Android Lint yang benar-benar tersedia, misalnya `:app:lintDebug`.
-4. **Kotlin Compile** — siapkan toolchain Android dan dependency yang diperlukan; untuk Expo CNG, jalankan Prebuild; lalu jalankan task kompilasi Kotlin yang sesuai, misalnya `:app:compileDebugKotlin`.
+4. **Kotlin/Java Compile** — siapkan toolchain Android dan dependency yang diperlukan; untuk Expo CNG, jalankan Prebuild; lalu jalankan task kompilasi Kotlin yang sesuai, misalnya `:app:compileDebugKotlin`. Jika pengguna juga meminta pemeriksaan Java, tambahkan task JavaCompile varian yang sama dalam invokasi Gradle yang sama, misalnya `:app:compileDebugJavaWithJavac`; task ini ikut memeriksa source Java template aplikasi dan dependency native meskipun tidak ada source Java di modul lokal proyek. Nama task adalah detail implementasi AGP — verifikasi dari daftar task proyek (`./gradlew :app:tasks`) pada run pertama, jangan diasumsikan permanen.
 5. **Detekt dan ktlint** — jalankan Detekt untuk analisis statis Kotlin dan ktlint untuk aturan format/style pada direktori source Kotlin yang relevan.
 
 Kelima job tersebut harus berdiri sendiri tanpa `needs:` yang membuatnya saling menunggu. Dengan begitu, kegagalan ESLint tidak mencegah TypeScript, Android Lint, Kotlin Compile, atau Detekt/ktlint dijalankan. GitHub Actions dapat menampilkan hasil tiap job secara terpisah. Jika tujuan pengguna memang ingin semua hasil diagnostik terkumpul, jangan menggabungkan kelima pemeriksaan menjadi satu rangkaian step dalam satu job yang berhenti pada error pertama.
@@ -392,9 +392,10 @@ Kelima job tersebut harus berdiri sendiri tanpa `needs:` yang membuatnya saling 
 - Pada Expo dengan Continuous Native Generation (CNG), jalankan instalasi dependency terlebih dahulu, lalu `CI=1 npx expo prebuild --platform android --no-install` jika opsi tersebut didukung oleh versi Expo CLI proyek. `--no-install` menghindari instalasi dependency kedua setelah langkah instalasi terkunci.
 - Jangan menjalankan Prebuild untuk proyek yang mengelola direktori `android/` secara langsung (bare/native-managed), kecuali ada alasan yang telah diverifikasi. Jangan menggunakan `--clean` sebelum memeriksa apakah perubahan native manual akan terhapus.
 - Nama task Gradle seperti `:app:lintDebug` dan `:app:compileDebugKotlin` adalah contoh dari proyek Expo Android, bukan task universal. Periksa task yang tersedia, plugin Gradle, modul, dan varian proyek terlebih dahulu.
+- Periksa `lintOptions`/`lint { abortOnError }` pada `build.gradle` proyek app dan setiap modul lokal (termasuk modul Expo lokal di `modules/*/android/build.gradle`) sebelum mengandalkan job Android Lint sebagai gerbang kegagalan. Nilai `false` pada modul lokal berarti temuan lint modul tersebut tidak menggagalkan build — analisis tetap berjalan, tetapi job tidak boleh dilaporkan sebagai bukti modul bebas temuan lint; pasangkan job lint dengan job kompilasi Kotlin/Java agar error kompilasi modul tetap tertangkap. Nilai bawaan AGP adalah `true` (https://developer.android.com/studio/write/lint). Untuk proyek CNG, periksa blok lint pada `android/app/build.gradle` hasil inspeksi prebuild per versi template (inspeksi versi yang dipakai saat itu, lalu hapus folder hasil inspeksi) dan jangan jadikan hasil inspeksi satu versi sebagai asumsi permanen.
 - Detekt dan ktlint harus diarahkan ke source Kotlin yang benar-benar dimiliki proyek. Jangan mengasumsikan semua proyek memakai path `modules/<nama-modul>/android/src/main/java`; periksa struktur source aktual.
 - Jika Detekt CLI atau ktlint diunduh langsung, gunakan versi yang dipilih secara eksplisit, URL rilis upstream, unduhan yang gagal secara tegas, dan verifikasi kompatibilitas dengan versi Kotlin serta konfigurasi proyek. Jangan menjadikan versi contoh sebagai versi permanen.
-- Cache Gradle dapat digunakan pada job yang menjalankan Gradle. Key cache perlu memasukkan file yang memengaruhi dependency dan konfigurasi Gradle, seperti wrapper, file Gradle, serta lockfile yang relevan. Pisahkan key per job bila diperlukan untuk menghindari cache yang tidak cocok; jangan menambahkan cache berlebihan tanpa manfaat jelas.
+- Cache Gradle dapat digunakan pada job yang menjalankan Gradle. Key cache perlu memasukkan file yang memengaruhi dependency dan konfigurasi Gradle, seperti wrapper, file Gradle, serta lockfile yang relevan. Pisahkan key per job bila diperlukan untuk menghindari cache yang tidak cocok; jangan menambahkan cache berlebihan tanpa manfaat jelas. Dua job paralel dengan input hash yang sama (mis. job lint dan job kompilasi dalam workflow yang sama) wajib memakai prefix key berbeda per job (mis. `gradle-ci-lint` dan `gradle-ci-compile`) karena entry cache hanya dapat disimpan sekali per exact key; `restore-keys` masing-masing memakai prefix jobnya sendiri.
 - Setup Node.js, Java, Android SDK, dan cache hanya pada job yang membutuhkannya. Setiap job berjalan pada runner terpisah sehingga dependency dan hasil Prebuild tidak otomatis dibagikan antar-job.
 
 ### Trigger, permission, dan biaya CI
@@ -409,7 +410,7 @@ Kelima job tersebut harus berdiri sendiri tanpa `needs:` yang membuatnya saling 
 ### Integritas hasil pemeriksaan
 
 - Pertahankan aturan ESLint, TypeScript, Android Lint, Detekt, dan ktlint. Perbaiki akar masalah pada source; jangan menghapus rule, menurunkan severity, mengecualikan file, atau menambahkan suppression hanya untuk membuat CI hijau.
-- Bedakan fungsi pemeriksaan: ESLint memeriksa aturan JavaScript/TypeScript yang dikonfigurasi; TypeScript memeriksa tipe; Android Lint memeriksa diagnostic Android; Kotlin Compile membuktikan source Kotlin dapat dikompilasi pada task/varian tersebut; Detekt menganalisis pola/kualitas kode Kotlin; ktlint memeriksa konvensi format Kotlin.
+- Bedakan fungsi pemeriksaan: ESLint memeriksa aturan JavaScript/TypeScript yang dikonfigurasi; TypeScript memeriksa tipe; Android Lint memeriksa diagnostic Android; Kotlin/Java Compile membuktikan source Kotlin (dan Java, bila task JavaCompile varian ikut dijalankan) dapat dikompilasi pada task/varian tersebut; Detekt menganalisis pola/kualitas kode Kotlin; ktlint memeriksa konvensi format Kotlin.
 - Lolosnya Kotlin Compile tidak membuktikan seluruh pemeriksaan Detekt/ktlint lolos. Lolosnya Android Lint juga tidak menggantikan pemeriksaan ESLint atau TypeScript.
 - Jika suatu job gagal, baca diagnostic lengkap dan konfigurasi terkait. Jangan menganggap seluruh kode Kotlin atau TSX bermasalah hanya berdasarkan satu job yang gagal.
 - Catat job yang gagal dan job yang berhasil secara terpisah. Jika job tidak berjalan atau dibatalkan, jangan melaporkannya sebagai lulus.
@@ -542,6 +543,7 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 - [ ] `expo-dev-client` serta native dependencies sudah tercatat dalam manifest dan lockfile; CI hanya menggunakan instalasi terkunci.
 - [ ] Expo local module memakai `expo-module.config.json` sesuai skema; Android memakai array `modules` berisi nama kelas lengkap.
 - [ ] Expo Autolinking berhasil menemukan dan me-resolve modul untuk Android sebelum Gradle build.
+- [ ] `abortOnError` lint proyek app dan modul lokal sudah diperiksa sebelum job Android Lint dijadikan gerbang kegagalan.
 - [ ] Native module menggunakan API async ketika operasi berpotensi memblokir thread dan JS menerima tipe Promise yang sesuai.
 - [ ] Versi setiap GitHub Action diperiksa dari rilis upstream pada tanggal perubahan.
 - [ ] Format APK dipastikan; AAB tidak salah dianggap APK.

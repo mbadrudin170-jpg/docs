@@ -17,7 +17,7 @@ Repository ini **bukan source code aplikasi**. Repository proyek dapat menggunak
 Saat mulai bekerja pada repository yang menggunakan konfigurasi ini:
 
 1. Pastikan root workspace dan repository aktif.
-2. Periksa keberadaan `.agents.md` pada root workspace dan lokasi induk yang relevan.
+2. Periksa keberadaan folder `.agents/` pada root workspace dan lokasi induk yang relevan.
 3. Baca `README.md`, `AGENTS.md`, dan `MEMORI.md` pada repository aktif jika tersedia.
 4. Baca seluruh aturan yang berlaku di `.agents/rules/`.
 5. Pilih skill melalui indeks di `.agents/rules/skill_index/`, lalu baca `SKILL.md` yang relevan secara lengkap.
@@ -34,15 +34,15 @@ Jangan memuat semua skill tanpa alasan. Pilih berdasarkan pekerjaan yang sedang 
 | `MEMORI.md`                  | Memori dan keputusan yang berkaitan dengan konteks repository ini. Jangan menganggap isinya otomatis berlaku untuk semua proyek. |
 | `.agents/rules/`             | Aturan kerja global dan aturan pendukung.                                                                                        |
 | `.agents/rules/skill_index/` | Indeks skill global, Flutter, dan React Native Expo.                                                                             |
-| `.agents/skills/`            | Lokasi skill yang dibaca AI agent/Kilo Code.                                                                                     |
+| `.agents/skills/`            | Skill global di `.agents/skills/global/`; skill React Native Expo terhubung dari `skills/react_expo/`.                          |
 | `.kilo/commands/`            | Command Kilo Code untuk pekerjaan berulang.                                                                                      |
 | `.kilo/prompts/`             | Prompt yang dapat digunakan dalam alur kerja Kilo Code.                                                                          |
 | `.kilo/kilo.jsonc`           | Konfigurasi Kilo Code.                                                                                                           |
-| `skills/`                    | Kumpulan materi skill berdasarkan teknologi.                                                                                     |
+| `skills/`                    | Materi skill berdasarkan teknologi: Flutter di `skills/flutter/` dan React Native Expo di `skills/react_expo/`.                  |
 | `script/`                    | Skrip pembantu workspace, konfigurasi, pencarian, dan pengelolaan repository.                                                    |
 | `flutter/`                   | Konfigurasi analisis dan referensi teknis Flutter/Dart.                                                                          |
 | `react_expo/`                | Konfigurasi dan referensi teknis React/React Native/Expo.                                                                        |
-| `musik/`                     | Catatan dan referensi teknis terkait proyek atau fitur musik.                                                                    |
+| `snippets/`                  | Snippet editor untuk Flutter dan React Native Expo (`snippets/flutter.code-snippets`, `snippets/react-expo.code-snippets`).     |
 | `.vscode/`                   | Pengaturan editor, rekomendasi extension, dan snippet.                                                                           |
 | `keybinding.json`            | Konfigurasi keybinding editor.                                                                                                   |
 
