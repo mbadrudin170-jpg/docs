@@ -1,0 +1,36 @@
+{
+  "agents": {
+    "code": {
+      "model": {
+        "providerID": "kilo",
+        "model": "meta/muse-ember-1.1:free"
+      }
+    },
+    "ask": {
+      "model": {
+        "providerID": "kilo",
+        "model": "meta/muse-ember-1.1:free"
+      }
+    },
+    "debug": {
+      "disabled": true,
+      "hidden": true
+    },
+    "plan": {
+      "disabled": true,
+      "hidden": true
+    }
+  },
+  "instructions": [
+    "AGENTS.md",
+    ".agents/rules/pemuatan_skill.md"
+  ],
+  "commit_message": {
+    "prompt": "saya tidak bisa bahasa inggris jadi gunakan bahasa indonesia untuk pesan commitnya"
+  },
+  "terminal_command_display": "collapsed",
+  "reasoning_display": "preview",
+  "code_edit_display": "collapsed",
+  "mcp_tool_display": "collapsed",
+  "code_mode_display": "collapsed"
+}

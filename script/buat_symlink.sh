@@ -50,6 +50,7 @@ if [ "${#POSITIONAL[@]}" -eq 0 ]; then
     "docs/script/.bash_aliases" ".bash_aliases"
     "docs/.agents" ".agents"
     "docs/.kilo" ".kilo"
+    "docs/.kilo2" ".kilo2"
     "docs/.prettierrc" ".prettierrc"
     "docs/.vscode" ".vscode"
     "docs/AGENTS.md" "AGENTS.md"

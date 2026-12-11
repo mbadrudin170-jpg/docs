@@ -11,11 +11,6 @@
     "when": "editorTextFocus && foldingEnabled"
   },
   {
-    "key": "meta+`",
-    "command": "kilo-code.new.addToContext",
-    "when": "editorHasSelection && editorTextFocus"
-  },
-  {
     "key": "meta+2",
     "command": "editor.action.rename",
     "when": "editorHasRenameProvider && editorTextFocus && !editorReadonly"
@@ -111,13 +106,13 @@
     "when": "inDebugMode && !focusedSessionIsAttach"
   },
   {
-    "key": "meta+/",
-    "command": "editor.action.blockComment",
-    "when": "editorTextFocus && !editorReadonly"
+    "key": "meta+`",
+    "command": "kilo-code.v2.addToContext",
+    "when": "editorHasSelection && editorTextFocus"
   },
   {
-    "key": "ctrl+shift+a",
-    "command": "-editor.action.blockComment",
-    "when": "editorTextFocus && !editorReadonly"
+    "key": "ctrl+k ctrl+a",
+    "command": "-kilo-code.v2.addToContext",
+    "when": "editorHasSelection && editorTextFocus"
   }
 ]
