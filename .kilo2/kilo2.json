@@ -32,5 +32,11 @@
   "reasoning_display": "preview",
   "code_edit_display": "collapsed",
   "mcp_tool_display": "collapsed",
-  "code_mode_display": "collapsed"
+  "code_mode_display": "collapsed",
+  "indexing": {
+    "enabled": true,
+    "provider": "kilo",
+    "model": null,
+    "dimension": null
+  }
 }
