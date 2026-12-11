@@ -1,6 +1,6 @@
 ---
 name: panduan-log
-description: Gunakan saat perlu menambah, mengubah, atau meninjau log diagnostik pada kode proyek, termasuk kewajiban memakai logger bersama `log` dari `shared_react_native/src/log/logger.ts` pada setiap file yang ditambah log (bukan `console.*` baru), memakai `ambilPesanKesalahan` dari file yang sama untuk pesan error hasil tangkapan alih-alih derivasi manual atau pencatatan objek Error utuh, bentuk object shorthand berisi variabel saja, pemilihan variabel yang relevan, perlindungan data sensitif, dan larangan mengubah log lama tanpa izin.
+description: Gunakan saat perlu menambah, mengubah, atau meninjau log diagnostik pada kode proyek, termasuk kewajiban memakai logger bersama `log` dari `shared_react_native/src/log/logger.ts` pada setiap file yang ditambah log (bukan `console.*` baru), memakai `ambilPesanKesalahan` dari file yang sama untuk pesan error hasil tangkapan alih-alih derivasi manual atau pencatatan objek Error utuh, kewajiban menjadikan setiap nilai yang akan dicatat sebagai variabel terlebih dahulu lalu memasukkannya ke log, bentuk object shorthand berisi variabel saja, pemilihan variabel yang relevan, perlindungan data sensitif, dan larangan mengubah log lama tanpa izin.
 ---
 
 # Panduan Log
@@ -10,6 +10,7 @@ description: Gunakan saat perlu menambah, mengubah, atau meninjau log diagnostik
 Menstandarkan log diagnostik pada kode proyek agar:
 
 - setiap log langsung menunjukkan variabel dan nilai yang relevan dengan kejadian yang dicatat;
+- setiap nilai yang akan dicatat dijadikan variabel terlebih dahulu — termasuk nilai hasil ekspresi seperti akses properti, panjang array/string, konversi boolean, hasil panggilan helper/fungsi, dan nilai ternary — lalu variabel itulah yang dimasukkan ke log;
 - bentuk log konsisten dan mudah ditelusuri kembali ke variabel aslinya di kode;
 - tidak ada data sensitif, isi payload penuh, atau dump objek/array besar yang ikut tercetak;
 - log lama yang sudah ada tidak berubah diam-diam saat log baru ditambahkan di sekitarnya;
@@ -23,7 +24,12 @@ Setiap file yang ditambah log wajib mengimpor logger bersama dari `shared_react_
 ```ts
 import { log } from '<jalur-relatif-dari-file-pemanggil-ke-root-proyek>/shared_react_native/src/log/logger';
 
-log.info({ namaVariabel, variabelLain });
+// Nilai yang masih berupa ekspresi dijadikan variabel bantu terlebih dahulu.
+const jumlahHasil = hasilGabungan.length;
+const punyaUrl = !!track.url;
+
+// Variabel itulah yang dimasukkan ke log sebagai object shorthand.
+log.info({ namaVariabel, jumlahHasil, punyaUrl });
 ```
 
 Ketentuan bentuk ini:
@@ -31,6 +37,7 @@ Ketentuan bentuk ini:
 - Impor memakai path relatif langsung ke file tersebut, disesuaikan dengan kedalaman folder file pemanggil (mis. `../../shared_react_native/src/log/logger` dari `src/app/pemutar-musik.tsx:17`, `../../../shared_react_native/src/log/logger` dari `src/app/(tabs)/explore.tsx:12`); jangan memakai alias `@shared` karena alias tersebut tidak terdaftar pada `tsconfig.json:5` (hanya `@/*` yang terdaftar), dan jangan mengimpor `react-native-logs` langsung untuk membuat logger sendiri per file.
 - Logger dipakai langsung sebagai `log.debug(...)`/`log.info(...)`/`log.warn(...)`/`log.error(...)` sesuai cabang kejadian (`info` untuk hasil normal, `error` untuk cabang gagal seperti `src/app/(tabs)/explore.tsx:77`); jangan membuat namespace per area (`const log<Area> = log('...')`), helper `logUtama`, atau helper `log(namaNamespace)` baru — pola tersebut sudah tidak berlaku mengikuti entri logger bersama pada `MEMORI.md:119`, dan contoh namespace pada komentar `shared_react_native/src/log/logger.ts:4` jangan diikuti.
 - Hanya variabel — tanpa string label, tanpa prefix titik seperti `[Modul.fungsi]`, dan tanpa metadata buatan seperti `tipe`, `fungsi`, atau `alasan`. Jangan menulis argumen kedua berupa string/label.
+- Setiap nilai yang akan dicatat wajib sudah menjadi variabel sebelum panggilan log. Bila nilai yang dimaksud masih berupa ekspresi — akses properti (`track.id`), panjang (`hasil.length`, `streamUrl.length`), konversi (`!!track.url`, `String(...)`), hasil helper/fungsi (`ambilPesanKesalahan(e)`), ternary, literal bermakna, atau template string — buat variabel bantu untuknya pada pernyataan tersendiri sebelum log, lalu masukkan variabel itu ke object shorthand. Argumen log dilarang berisi nilai inline berbentuk `kunci: ekspresi`, akses properti, panggilan fungsi/helper, operator, ternary, ataupun literal. Nilai yang sudah berupa variabel sederhana dalam scope dipakai langsung apa adanya; jangan membuat variabel salinan yang tidak menambah makna hanya untuk mematuhi bentuk ini.
 - Nama properti pada objek adalah nama variabel aslinya, sehingga pembaca langsung tahu nilai variabel mana yang tercatat.
 - Error hasil tangkapan (`catch`) wajib diturunkan menjadi variabel string lewat `ambilPesanKesalahan(e)` dari `shared_react_native/src/log/logger.ts:35` sebelum dicatat (mis. `const pesanKesalahan = ambilPesanKesalahan(e);` lalu `log.error({ pesanKesalahan })`); jangan mencatat objek error utuh seperti `{ e }` — objek `Error` selalu terserialisasi menjadi `{}` oleh logger sehingga pesannya hilang — dan jangan menulis ulang derivasi manualnya (ternary `instanceof Error`, konversi `String(...)`, pemeriksaan bentuk) di tiap titik log. Helper yang sama mencakup `Error` (message kosong memakai name), objek bermessage ala `DOMException` dari timeout yang tidak selalu `instanceof Error`, string, dan fallback `String(...)`. Panggil helper sebagai pernyataan tersendiri, bukan inline di dalam object literal log: `{ ambilPesanKesalahan(e) }` bukan sintaks properti yang valid, dan `{ pesanKesalahan: ambilPesanKesalahan(e) }` melanggar bentuk shorthand berisi variabel saja. Pengecualian: objek event non-error yang memang plain dan terserialisasi baik (mis. event error `expo-image` di `src/components/artwork.tsx:44`) tetap dicatat apa adanya bersama variabel relevan yang menyertainya.
 - Satu log berisi hanya variabel yang diperlukan untuk menjelaskan titik tersebut; jangan mencetak seluruh variabel dalam scope, objek/array besar, payload lengkap, atau dump data sekaligus.
@@ -79,6 +86,11 @@ console.error({ e });
 // Label teks dan nilai yang dipisah argumen — selain variabel, dibuang.
 log.info('[Explore.ketukLagu] mulai', { id: track.id });
 
+// Nilai masih ekspresi inline di dalam argumen log — dilarang; jadikan variabel dulu.
+// (Yang benar: const id = track.id; const punyaUrl = !!track.url; lalu log.info({ id, punyaUrl }).)
+log.info({ id: track.id, punyaUrl: !!track.url });
+log.info({ q, jumlahHasil: hasilGabungan.length });
+
 // Namespace/helper logger per area dan logger buatan sendiri per file — dilarang.
 const logExplore = log('EXPLORE');
 
@@ -101,10 +113,10 @@ log.info({ hasilGabungan });
 
 1. **Baca konteks sebelum menulis log.** Baca aturan log proyek (mis. butir logging pada `AGENTS.md`), file target, dan log yang sudah ada di sekitar titik yang akan disentuh (`grep -n "console\.\|log\.\(debug\|info\|warn\|error\)" <file>`). Catat bentuk log existing dan apakah file target sudah mengimpor `log` dari `shared_react_native/src/log/logger.ts`; log lama tidak ikut berubah.
 2. **Tentukan titik log yang memberi informasi baru.** Tempatkan log pada perubahan state, hasil akhir sebuah operasi, dan cabang sukses/gagal yang penting. Hindari log pada setiap langkah atau setiap ketikan jika isinya hanya mengulang nilai yang sama tanpa informasi baru.
-3. **Pilih variabel yang relevan dari scope titik tersebut.** Utamakan variabel asli yang tersedia di tempat panggilan (parameter, hasil operasi, variabel status), bukan merekonstruksi nilai dari objek besar. Turunkan variabel bantu seperlunya bila nilai yang dicatat adalah simpulan langsung (mis. `jumlahHasil = hasil.length`, `punyaUrl = !!track.url`, `panjangStreamUrl = streamUrl.length`, `pesanKesalahan = ambilPesanKesalahan(e)` untuk error hasil tangkapan).
-4. **Samarkan data sensitif sebelum mencatat.** Jangan mencetak kata sandi, token, cookie, atau URL bertanda tangan secara penuh. Ganti dengan bentuk yang tetap dapat ditelusuri perilakunya: boolean ada/tidak (`punyaUrl`), panjang string (`panjangStreamUrl`), atau marker (`'provided'`/`'missing'`).
+3. **Jadikan setiap nilai yang akan dicatat sebagai variabel, dari scope titik log tersebut.** Utamakan variabel asli yang sudah tersedia di tempat panggilan (parameter, hasil operasi, variabel status) dan pakai langsung apa adanya. Bila nilai yang ingin dicatat masih berupa ekspresi — bukan merekonstruksi nilai dari objek besar di dalam log — turunkan variabel bantu untuknya sebelum titik log (mis. `const id = track.id`, `const jumlahHasil = hasil.length`, `const punyaUrl = !!track.url`, `const panjangStreamUrl = streamUrl.length`, `const pesanKesalahan = ambilPesanKesalahan(e)` untuk error hasil tangkapan, variabel marker untuk ternary, hasil konversi `String(...)`). Variabel bantulah yang masuk ke log; ekspresinya tidak ditulis inline di dalam argumen log.
+4. **Samarkan data sensitif sebelum mencatat, sebagai variabel.** Jangan mencetak kata sandi, token, cookie, atau URL bertanda tangan secara penuh. Ganti dengan bentuk yang tetap dapat ditelusuri perilakunya: boolean ada/tidak (`punyaUrl`), panjang string (`panjangStreamUrl`), atau marker (`'provided'`/`'missing'`) — hasil samaran itu pun dibuat menjadi variabel terlebih dahulu, bukan ditulis sebagai literal/ekspresi inline di dalam argumen log.
 5. **Impor logger bersama bila belum ada.** Tambahkan atau pastikan `import { log } from '<jalur-relatif-sesuai-kedalaman-file>/shared_react_native/src/log/logger';` pada file target (tanpa alias `@shared` yang tidak terdaftar pada `tsconfig.json:5`), lalu pakai `log` itu langsung. Bila file `shared_react_native/src/log/logger.ts` tidak tersedia di checkout, laporkan hambatan tersebut — jangan diam-diam membuat logger lokal pengganti atau kembali ke `console.*` baru.
-6. **Tulis log lewat logger bersama dalam bentuk object shorthand.** Panggil `log.info({...})`/`log.error({...})`/`log.debug({...})`/`log.warn({...})` dengan satu argumen object shorthand; setiap properti hanya berisi variabel, buang semua string label dan metadata buatan, dan jangan menulis properti `lokasi` manual (plugin Babel `babel-plugin-lokasi-log.js:1` yang menyisipkannya).
+6. **Tulis log lewat logger bersama dalam bentuk object shorthand berisi variabel saja.** Sebelum memanggil log, pastikan setiap nilai yang akan dicatat sudah menjadi variabel (langkah 3) — tidak ada ekspresi, akses properti, panggilan fungsi/helper, ternary, literal, atau template string yang ditulis inline sebagai nilai di dalam argumen. Panggil `log.info({...})`/`log.error({...})`/`log.debug({...})`/`log.warn({...})` dengan satu argumen object shorthand; setiap properti hanya berisi variabel, buang semua string label dan metadata buatan, dan jangan menulis properti `lokasi` manual (plugin Babel `babel-plugin-lokasi-log.js:1` yang menyisipkannya).
 7. **Jangan mengubah log lama tanpa izin eksplisit.** Menambah log baru di dekat log lama tidak mengubah teks, bentuk, maupun keberadaan log lama, dan tidak memigrasi `console.*` lama ke `log.*`. Bila log lama dinilai tidak diperlukan atau bentuknya harus diubah, jelaskan alasannya dan minta persetujuan pengguna untuk log dan lokasi yang spesifik terlebih dahulu; izin mengedit kode di sekitarnya bukan persetujuan mengubah log.
 8. **Verifikasi** sesuai bagian Verifikasi di bawah, lalu laporkan log baru yang ditambahkan beserta variabelnya.
 
@@ -112,6 +124,7 @@ log.info({ hasilGabungan });
 
 - Pengguna meminta menambah log diagnostik pada suatu file/fungsi/handler — termasuk file TypeScript/TSX mana pun, yang wajib lewat logger bersama `shared_react_native/src/log/logger.ts`.
 - Pengguna meminta log yang sudah ada dirapikan bentuknya menjadi variabel saja.
+- Pengguna meminta setiap nilai yang masuk ke log dijadikan variabel terlebih dahulu, atau meninjau log baru/lama agar tidak ada nilai ekspresi inline (properti, panjang, panggilan helper, ternary) di dalam argumen log.
 - Hasil operasi penting (pencarian, navigasi, pemuatan, jaringan, penyimpanan) perlu ditelusuri dari terminal/log runtime.
 - Terjadi kegagalan yang penyebabnya hanya dapat dibedakan dari nilai variabel pada titik cabang tertentu.
 - Meninjau apakah log pada kode yang disentuh sudah memenuhi standar logging proyek.
@@ -123,6 +136,7 @@ log.info({ hasilGabungan });
 - Jangan menulis properti `lokasi` secara manual pada argumen log; plugin Babel lokal yang menyisipkannya.
 - Jangan memigrasi log lama `console.*` ke `log.*` hanya karena skill ini mewajibkan logger bersama untuk log baru; migrasi tetap memerlukan izin eksplisit per log/lokasi.
 - Jangan menambahkan string label, prefix titik, atau metadata buatan ke log baru.
+- Jangan menulis nilai inline sebagai isi argumen log — bentuk `kunci: ekspresi`, akses properti (`track.id`), `.length`, panggilan fungsi/helper (`ambilPesanKesalahan(e)`), operator (`!!x`), ternary, literal bermakna, atau template string; jadikan setiap nilai tersebut variabel pada pernyataan tersendiri sebelum panggilan log, lalu masukkan variabelnya sebagai object shorthand. Pengecualian hanya log kosong `log.info({})` untuk titik tanpa nilai.
 - Jangan mencetak seluruh isi scope, objek/array besar, payload respons penuh, atau daftar hasil sekaligus hanya agar log terlihat lengkap.
 - Jangan mencetak nilai sensitif secara penuh: kata sandi, token, cookie, header otorisasi, atau URL bertanda tangan.
 - Jangan menghapus, mengubah, memindahkan, atau merapikan log yang sudah ada tanpa izin eksplisit pengguna untuk log dan lokasi tersebut.
@@ -135,19 +149,20 @@ log.info({ hasilGabungan });
 1. Selalu gunakan bahasa Indonesia dalam komunikasi dan isi skill. Nama resmi API/identifier existing dipertahankan apa adanya.
 2. Setiap log baru pada file TypeScript/TSX wajib memakai logger bersama `{ log }` dari `shared_react_native/src/log/logger.ts`, diimpor dengan path relatif langsung ke file tersebut dan dipanggil langsung sebagai `log.debug(...)`/`log.info(...)`/`log.warn(...)`/`log.error(...)`; `console.*` baru untuk log diagnostik dilarang. Bila file logger bersama tidak tersedia di checkout, laporkan hambatannya — jangan membuat logger lokal pengganti atau fallback `console.*` tanpa izin pengguna.
 3. Setiap log baru wajib menyertakan nama variabel dan nilainya, dalam bentuk object shorthand berisi variabel saja, dengan satu argumen.
-4. Error hasil tangkapan wajib dicatat lewat variabel string `pesanKesalahan` yang diturunkan dengan `ambilPesanKesalahan(e)` dari `shared_react_native/src/log/logger.ts:35` (diimpor bersama `log`); dilarang mencatat objek error utuh (`{ e }`), menulis ulang derivasi manualnya per titik, atau memanggil helper inline di dalam object literal log. Pengecualian hanya untuk objek event non-error yang plain dan terserialisasi baik, yang tetap boleh dicatat apa adanya bersama variabel relevan.
-5. Pilih hanya variabel yang diperlukan pada titik log tersebut; jangan mencetak seluruh variabel dalam scope, objek/array besar, payload lengkap, atau dump data.
-6. Data sensitif wajib disamarkan menjadi boolean, panjang nilai, atau marker; nilai penuhnya tidak boleh masuk log.
-7. Log lama dilarang diubah, dihapus, atau dimigrasi ke logger bersama tanpa izin eksplisit pengguna; bila dinilai tidak diperlukan, jelaskan alasannya dan minta persetujuan sebelum mengubahnya.
-8. Identifier baru yang dibuat untuk keperluan log (mis. `jumlahHasil`, `punyaUrl`, `panjangStreamUrl`, `pesanKesalahan`) wajib berbahasa Indonesia yang alami mengikuti konvensi bahasa pemrograman.
-9. Log ditempatkan pada titik perubahan/hasil/cabang penting dan bersifat singkat; hindari log berulang yang tidak memberi informasi baru.
-10. Setiap perubahan log wajib diverifikasi dengan audit bentuk log file target dan pemeriksaan statis yang diwajibkan aturan repository.
+4. Setiap nilai yang akan dicatat wajib dijadikan variabel terlebih dahulu sebelum panggilan log, lalu variabel itulah yang dimasukkan ke log. Nilai yang masih berupa ekspresi — akses properti, `.length`, konversi (`!!x`, `String(...)`), hasil panggilan helper/fungsi, ternary/marker, literal bermakna, atau template string — wajib diturunkan menjadi variabel bantu pada pernyataan tersendiri sebelum titik log; dilarang menulis nilai inline dalam argumen log dalam bentuk apa pun (`kunci: ekspresi`, `objek.properti`, panggilan fungsi, operator, ternary, literal). Nilai yang sudah berupa variabel sederhana dalam scope dipakai langsung tanpa variabel salinan yang tidak menambah makna. Pengecualian hanya log kosong `log.info({})` untuk titik tanpa nilai.
+5. Error hasil tangkapan wajib dicatat lewat variabel string `pesanKesalahan` yang diturunkan dengan `ambilPesanKesalahan(e)` dari `shared_react_native/src/log/logger.ts:35` (diimpor bersama `log`); dilarang mencatat objek error utuh (`{ e }`), menulis ulang derivasi manualnya per titik, atau memanggil helper inline di dalam object literal log. Pengecualian hanya untuk objek event non-error yang plain dan terserialisasi baik, yang tetap boleh dicatat apa adanya bersama variabel relevan.
+6. Pilih hanya variabel yang diperlukan pada titik log tersebut; jangan mencetak seluruh variabel dalam scope, objek/array besar, payload lengkap, atau dump data.
+7. Data sensitif wajib disamarkan menjadi boolean, panjang nilai, atau marker sebagai variabel; nilai penuhnya tidak boleh masuk log.
+8. Log lama dilarang diubah, dihapus, atau dimigrasi ke logger bersama tanpa izin eksplisit pengguna; bila dinilai tidak diperlukan, jelaskan alasannya dan minta persetujuan sebelum mengubahnya.
+9. Identifier baru yang dibuat untuk keperluan log (mis. `jumlahHasil`, `punyaUrl`, `panjangStreamUrl`, `pesanKesalahan`) wajib berbahasa Indonesia yang alami mengikuti konvensi bahasa pemrograman.
+10. Log ditempatkan pada titik perubahan/hasil/cabang penting dan bersifat singkat; hindari log berulang yang tidak memberi informasi baru.
+11. Setiap perubahan log wajib diverifikasi dengan audit bentuk log file target dan pemeriksaan statis yang diwajibkan aturan repository.
 
 ## Verifikasi
 
 Setelah menambah atau mengubah log, jalankan pemeriksaan non-build yang relevan:
 
-1. **Audit bentuk log:** `grep -n "console\.\|log\.\(debug\|info\|warn\|error\)\|shared_react_native/src/log/logger" <file-target>` — pastikan (a) file mengimpor `{ log }` dari `shared_react_native/src/log/logger.ts` dengan path relatif yang benar, (b) log baru hanya lewat `log.*` berisi object shorthand variabel tanpa label teks dan tanpa properti `lokasi` manual, error tangkapan lewat `pesanKesalahan` dari `ambilPesanKesalahan(e)`, (c) tidak ada `console.*` baru, dan (d) log lama yang tidak disetujui perubahannya tetap utuh.
+1. **Audit bentuk log:** `grep -n "console\.\|log\.\(debug\|info\|warn\|error\)\|shared_react_native/src/log/logger" <file-target>` — pastikan (a) file mengimpor `{ log }` dari `shared_react_native/src/log/logger.ts` dengan path relatif yang benar, (b) log baru hanya lewat `log.*` berisi object shorthand variabel tanpa label teks dan tanpa properti `lokasi` manual, tidak ada nilai ekspresi inline di dalam argumen log (bentuk `kunci: ekspresi`, akses properti, `.length`, panggilan fungsi/helper, operator, ternary, literal bermakna, atau template string) — setiap nilai yang berasal dari ekspresi sudah menjadi variabel sebelum panggilan, error tangkapan lewat `pesanKesalahan` dari `ambilPesanKesalahan(e)`, (c) tidak ada `console.*` baru, dan (d) log lama yang tidak disetujui perubahannya tetap utuh.
 2. **Lint dan tipe:** jalankan pemeriksaan statis yang diwajibkan aturan repository untuk file yang diubah (mis. ESLint pada file target dan `tsc --noEmit` untuk proyek TypeScript).
 3. **Runtime bila relevan:** bila log dimaksudkan untuk diagnosis runtime (mis. terminal Metro), sebutkan rangkaian variabel yang akan muncul pada tiap cabang (sukses, gagal, tanpa data) agar pengguna dapat mencocokkannya dengan output nyata. Jangan mengklaim cabang tertentu sudah teruji runtime bila pengguna belum menjalankannya.
 
@@ -155,7 +170,7 @@ Setelah menambah atau mengubah log, jalankan pemeriksaan non-build yang relevan:
 
 - [ ] Konteks dibaca: aturan logging proyek, file target, log existing di sekitar titik perubahan, dan status impor logger bersama pada file target.
 - [ ] File target mengimpor `{ log }` dari `shared_react_native/src/log/logger.ts` dengan path relatif yang benar (tanpa alias `@shared`), log baru memakainya langsung tanpa namespace/helper baru, dan tidak ada `console.*` baru.
-- [ ] Log baru hanya berisi satu argumen object shorthand variabel asli; tidak ada label teks, metadata buatan, argumen kedua, atau properti `lokasi` manual.
+- [ ] Log baru hanya berisi satu argumen object shorthand variabel asli; setiap nilai yang berasal dari ekspresi (properti, `.length`, konversi, panggilan helper/fungsi, ternary/marker, literal) sudah dijadikan variabel sebelum panggilan — tidak ada nilai inline `kunci: ekspresi` di dalam argumen; tidak ada label teks, metadata buatan, argumen kedua, atau properti `lokasi` manual.
 - [ ] Error hasil tangkapan dicatat lewat `pesanKesalahan` dari `ambilPesanKesalahan(e)`; tidak ada `{ e }`, derivasi ternary manual, atau panggilan helper inline di dalam object literal log.
 - [ ] Variabel yang dicatat relevan dan minimal; tidak ada dump objek/array/payload utuh.
 - [ ] Data sensitif disamarkan (boolean, panjang, atau marker), bukan nilai penuh.
