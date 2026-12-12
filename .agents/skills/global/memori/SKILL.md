@@ -59,47 +59,53 @@ Untuk memori yang merangkum konteks pengguna, gunakan pola kategori seperti beri
 
 ### Gambaran Umum
 
-Paragraf ringkas tentang lingkungan, perangkat, dan konteks umum pengguna.
+Paragraf tunggal tentang lingkungan, perangkat, dan konteks umum pengguna.
 
 ### Alur Kerja dan Preferensi Teknis
 
-Paragraf tentang workflow, batasan, kebiasaan teknis, dan keputusan kerja.
+Paragraf tunggal tentang workflow, batasan, kebiasaan teknis, dan keputusan kerja.
 
 ### Komunikasi dan Bantuan Kode
 
-Paragraf tentang bahasa, gaya jawaban, format rujukan kode, dan preferensi bantuan.
+Paragraf tunggal tentang bahasa, gaya jawaban, format rujukan kode, dan preferensi bantuan.
 
 ### Proyek `nama_proyek`
 
-Paragraf atau beberapa paragraf tentang teknologi, arsitektur, fitur, status, serta path penting proyek.
+Paragraf tunggal tentang teknologi, arsitektur, fitur, status, serta path penting proyek.
 
 ### Proyek Aplikasi Lain
 
-Kelompokkan proyek lain yang masih relevan.
+Paragraf tunggal yang mengelompokkan proyek lain yang masih relevan.
 
 ### Desain dan Pemilihan Pustaka
 
-Preferensi UI, arsitektur komponen, dan pertimbangan pemilihan pustaka.
+Paragraf tunggal tentang preferensi UI, arsitektur komponen, dan pertimbangan pemilihan pustaka.
 
 ### Riset dan Referensi Teknis
 
-Metode riset, sumber yang dipercaya, dan pola pencarian referensi.
+Paragraf tunggal tentang metode riset, sumber yang dipercaya, dan pola pencarian referensi.
 ```
 
-Sesuaikan kategori dengan fakta yang benar-benar tersedia. Jangan membuat heading kosong hanya untuk mengikuti contoh. Untuk repository yang memiliki banyak keputusan teknis, pertahankan catatan keputusan/bug/konfigurasi yang sudah ada di bawah kategori proyek atau kategori tematik yang sesuai. Entri kronologis tetap boleh digunakan sebagai riwayat perubahan di dalam kategori tersebut.
+**Aturan format wajib:**
+1. Setiap section (setiap heading yang memiliki isi) wajib berisi tepat satu paragraf. Subsection boleh digunakan untuk memisahkan topik; masing-masing subsection juga hanya boleh memiliki satu paragraf.
+2. Dilarang menggunakan daftar bullet, daftar bernomor, atau satu baris terpisah untuk setiap fakta, termasuk format `- [YYYY-MM-DD]`.
+3. Tanggal keputusan/perubahan wajib ditulis inline sebagai bagian dari paragraf, misalnya `Pada 10 Desember 2026, ...`. Jangan menghilangkan tanggal saat mengubah format.
+4. Jika satu section memuat beberapa fakta atau perubahan, gabungkan menjadi kalimat-kalimat berurutan dalam paragraf yang sama. Pisahkan kalimat dengan tanda baca yang sesuai, bukan dengan bullet atau baris baru.
+5. Pertahankan urutan kronologis terbaru lebih dahulu jika isi section merupakan riwayat perubahan.
+6. Gunakan kategori deskriptif dan subsection tematik agar fakta yang berbeda tetap mudah ditemukan meskipun ditulis dalam satu paragraf.
+7. Jangan membuat heading kosong atau paragraf deskripsi kategori yang hanya mengulang nama heading.
 
-Gunakan paragraf deskriptif untuk konteks yang saling berkaitan dan daftar bertanggal untuk keputusan atau perubahan yang perlu ditelusuri. Hindari satu daftar kronologis besar yang mencampur preferensi pengguna, konfigurasi, dan riwayat proyek.
+**Pola paragraf adalah aturan penyajian, bukan alasan untuk menghapus atau mengganti isi memori lama.** Saat menata ulang, pertahankan seluruh fakta, tanggal, alasan, path, status verifikasi, dan referensi yang masih berlaku.
 
-**Pola kategori adalah cara mengelompokkan informasi, bukan alasan untuk menghapus atau mengganti isi memori lama.**
 
 ## Prosedur pembaruan
 
 1. Baca `MEMORI.md` di root proyek terlebih dahulu. Jika tidak ada, buat dengan struktur minimal.
 2. Tentukan bagian yang tepat untuk informasi baru.
 3. Periksa duplikasi: jika informasi sudah ada, perbarui entri yang ada (tanggal dan isi) alih-alih menambah duplikat. Gunakan `reply_to`/konteks jika perlu, tetapi cukup edit langsung.
-4. Tambahkan entri baru dengan format `- [YYYY-MM-DD] ...`. Gunakan tanggal hari ini dari konteks sistem, bukan tanggal asumsi.
-5. Jaga entri ringkas: satu baris per fakta; maksimal ~2 kalimat. Pecah menjadi beberapa entri jika perlu.
-6. Pertahankan urutan kronologis terbaru di atas dalam setiap bagian (terbaru dulu).
+4. Tambahkan informasi baru sebagai kalimat di dalam paragraf section yang sesuai. Awali kalimat dengan tanggal inline `Pada 10 Desember 2026, ...` menggunakan tanggal hari ini dari konteks sistem, bukan tanggal asumsi.
+5. Setiap section harus tetap tepat satu paragraf; jangan menambahkan bullet, daftar bernomor, atau baris fakta terpisah. Jika paragraf panjang, rapikan susunan kalimat tanpa menghilangkan detail penting.
+6. Pertahankan urutan kronologis terbaru lebih dahulu di dalam paragraf jika mencatat riwayat perubahan.
 7. Jangan menulis ulang seluruh file; gunakan edit minimal pada bagian yang relevan. Jika diperlukan penataan kategori, pindahkan entri tanpa menghilangkan fakta, tanggal, alasan, path, status verifikasi, atau referensi yang masih berlaku.
 8. Setelah memperbarui, verifikasi file terbaca dengan benar (tidak rusak format Markdown).
 
@@ -113,18 +119,22 @@ Gunakan paragraf deskriptif untuk konteks yang saling berkaitan dan daftar berta
 6. Jangan mencatat hal yang bersifat sementara atau hanya relevan untuk satu tugas kecuali diminta pengguna.
 7. Perubahan memori tidak memerlukan commit kecuali pengguna memintanya. Jangan commit otomatis.
 
-## Format entri
+## Format Entri
 
-- Awali dengan tanggal dalam kurung siku: `[YYYY-MM-DD]`.
-- Gunakan em dash (`—`) untuk memisahkan fakta dan alasan.
+- Tulis setiap section sebagai tepat satu paragraf.
+- Tulis tanggal secara inline di awal kalimat, misalnya `Pada 10 Desember 2026, ...`.
+- Gunakan em dash (`—`) untuk memisahkan fakta dan alasan jika membantu keterbacaan.
+- Gabungkan beberapa fakta dalam satu paragraf dengan kalimat yang jelas dan tanda baca yang tepat.
+- Jangan gunakan bullet, daftar bernomor, atau format `- [YYYY-MM-DD]`.
 - Gunakan istilah teknis yang konsisten dengan proyek.
 - Hindari opini; catat fakta dan keputusan.
 
 Contoh:
 
-```
-- [2026-11-27] Backend memakai SQLite dan filesystem — keputusan awal untuk biaya rendah.
-- [2026-11-27] `expo-dev-client` wajib ada sebelum Development Build — jangan install diam-diam di CI.
+```markdown
+### Konfigurasi
+
+Pada 27 November 2026, backend memakai SQLite dan filesystem sebagai keputusan awal untuk menjaga biaya tetap rendah. Pada 28 November 2026, `expo-dev-client` ditetapkan wajib tersedia sebelum Development Build dan tidak boleh dipasang diam-diam di CI.
 ```
 
 ## Checklist
