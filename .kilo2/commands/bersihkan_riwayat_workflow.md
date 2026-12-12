@@ -167,7 +167,7 @@ Setelah pengguna selesai memilih workflow dan jawaban pertama berhasil dipetakan
 5. Gabungkan hasil seluruh workflow terpilih ke satu daftar. Pertahankan `workflow_id` pada setiap run, kaitkan dengan nama dan path workflow yang sesuai, lalu hilangkan duplikasi berdasarkan ID run jika ada.
 6. Terapkan filter dengan urutan berikut:
    - Pertama, sisihkan semua run yang `status`-nya bukan `completed`.
-   - Kedua, terapkan seluruh seluruh jenis hasil yang dipilih pada pertanyaan kedua sesuai pemetaan di bagian 4.
+   - Kedua, terapkan seluruh jenis hasil yang dipilih pada pertanyaan kedua sesuai pemetaan di bagian 4.
    - Ketiga, jika argumen `sebelum=YYYY-MM-DD` diberikan, pilih hanya run dengan waktu pembuatan sebelum tanggal tersebut. Validasi format tanggal dan zona waktunya; jangan mengubah tanggal secara diam-diam.
 7. Argumen `riwayat=lengkap` berarti mengambil seluruh halaman riwayat untuk setiap workflow terpilih, tetapi tidak mengubah filter jenis hasil. Jika argumen tidak cocok dengan format yang didukung, jelaskan dan jangan menebak.
 8. Jika pagination salah satu workflow gagal atau hasilnya terpotong, jangan mengklaim daftar gabungan sudah lengkap. Laporkan workflow yang berhasil dan gagal diambil; jangan menghapus sampai cakupan yang akan dihapus dapat dijelaskan dengan pasti.
@@ -182,7 +182,7 @@ Setelah pengguna selesai memilih workflow dan jawaban pertama berhasil dipetakan
    | ID | Workflow | Workflow ID | Judul run | Status | Kesimpulan | Dibuat | Branch | Tautan |
    |---:|---|---:|---|---|---|---|---|---|
 
-4. Tampilkan repository target, seluruh workflow yang dipilih (nama, path, dan ID), jenis hasil yang dipilih pada pertanyaan kedua, filter tanggal/riwayat yang diterapkan, jumlah kandidat per workflow dan total, jumlah run yang dilewati, serta alasan run dilewati.
+4. Tampilkan repository target, seluruh workflow yang dipilih (nama, path, dan ID), seluruh jenis hasil yang dipilih pada pertanyaan kedua, filter tanggal/riwayat yang diterapkan, jumlah kandidat per workflow dan total, jumlah run yang dilewati, serta alasan run dilewati.
 5. Jika tidak ada kandidat, berhenti. Jangan memanggil endpoint penghapusan.
 6. Jika kandidat lebih dari 50, pecah menjadi kelompok maksimal 50 run. Setiap kelompok harus mendapat persetujuan terpisah.
 
@@ -209,7 +209,7 @@ Setelah konfirmasi yang tepat diterima:
 
    `gh api "repos/OWNER/REPO/actions/runs/RUN_ID" --jq '{id, status, conclusion, created_at, html_url}'`
 
-2. Pastikan ID masih berada pada repository target, `workflow_id` masih termasuk ID workflow yang dipilih, statusnya tetap `completed`, kesimpulannya masih sesuai dengan jenis hasil yang dipilih pada pertanyaan kedua, dan ID tersebut termasuk daftar run yang disetujui untuk workflow tersebut.
+2. Pastikan ID masih berada pada repository target, `workflow_id` masih termasuk ID workflow yang dipilih, statusnya tetap `completed`, kesimpulannya masih cocok dengan minimal satu kategori yang dipilih pada pertanyaan kedua, atau memenuhi cakupan `Semua` jika opsi tersebut dipilih, dan ID tersebut termasuk daftar run yang disetujui untuk workflow tersebut.
 3. Jika satu run tidak lagi memenuhi syarat, lewati run tersebut dan catat alasannya.
 4. Hapus satu per satu hanya menggunakan ID yang sudah disetujui:
 
