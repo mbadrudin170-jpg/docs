@@ -11,14 +11,14 @@ Argumen opsional: `$ARGUMENTS`.
 
 ## Bentuk pemanggilan
 
-- `/bersihkan-riwayat-workflow` — verifikasi repository, ambil daftar workflow dari GitHub, lalu tampilkan menu pilihan workflow menggunakan tool `question`. Setelah workflow dipilih, tampilkan maksimal 100 run terbaru dari workflow tersebut.
-- `/bersihkan-riwayat-workflow gagal` — tampilkan menu pilihan workflow terlebih dahulu, lalu batasi kandidat pada run selesai yang gagal, dibatalkan, timeout, atau mengalami kegagalan saat startup.
-- `/bersihkan-riwayat-workflow semua` — tampilkan menu pilihan workflow terlebih dahulu, lalu tinjau seluruh run selesai dari workflow yang dipilih.
-- `/bersihkan-riwayat-workflow workflow=android-debug.yml` — gunakan argumen untuk menyaring pilihan workflow berdasarkan nama atau file, tetapi tetap tampilkan pilihan yang cocok melalui tool `question`.
-- `/bersihkan-riwayat-workflow sebelum=2026-01-01` — tampilkan menu pilihan workflow terlebih dahulu, lalu batasi run yang dibuat sebelum tanggal tersebut.
+- `/bersihkan-riwayat-workflow` — verifikasi repository, ambil daftar workflow dari GitHub, lalu tampilkan menu multi-pilihan menggunakan tool `question`. Pengguna dapat memilih beberapa workflow sekaligus.
+- `/bersihkan-riwayat-workflow gagal` — tampilkan menu multi-pilihan workflow terlebih dahulu, lalu batasi kandidat pada run selesai yang gagal, dibatalkan, timeout, atau mengalami kegagalan saat startup.
+- `/bersihkan-riwayat-workflow semua` — tampilkan menu multi-pilihan workflow terlebih dahulu, lalu tinjau seluruh run selesai dari semua workflow yang dipilih.
+- `/bersihkan-riwayat-workflow workflow=android-debug.yml` — gunakan argumen untuk menyaring opsi workflow berdasarkan nama atau file, tetapi tetap tampilkan hasilnya melalui tool `question`. Beberapa workflow yang cocok boleh dipilih sekaligus.
+- `/bersihkan-riwayat-workflow sebelum=2026-01-01` — tampilkan menu multi-pilihan workflow terlebih dahulu, lalu batasi run yang dibuat sebelum tanggal tersebut.
 - Filter dapat digabung, misalnya `gagal workflow=android-debug.yml sebelum=2026-01-01`.
 
-Argumen hanya menyaring workflow atau daftar kandidat. Argumen `semua`, `gagal`, dan `workflow=...` bukan persetujuan untuk menghapus. Pilihan workflow juga bukan persetujuan penghapusan; persetujuan final tetap wajib diberikan setelah ID run ditampilkan.
+Argumen hanya menyaring workflow atau daftar kandidat. Argumen `semua`, `gagal`, dan `workflow=...` bukan persetujuan untuk menghapus. Pilihan workflow juga bukan persetujuan penghapusan; persetujuan final tetap wajib diberikan setelah ID run ditampilkan. Argumen `semua` berarti seluruh riwayat dari workflow terpilih, bukan memilih seluruh workflow. Untuk memilih semua workflow, gunakan opsi khusus `Semua workflow` pada menu.
 
 ## Batas keamanan
 
@@ -49,45 +49,80 @@ Argumen hanya menyaring workflow atau daftar kandidat. Argumen `semua`, `gagal`,
 3. Jika GitHub CLI tidak tersedia atau belum terautentikasi, berhenti dan laporkan hambatannya. Jangan memasang tool, mengubah konfigurasi autentikasi, atau meminta token secara otomatis.
 4. Pastikan akun memiliki akses baca untuk melihat run. Penghapusan memerlukan akses tulis repository dan izin GitHub Actions yang sesuai.
 
-### 3. Pilih workflow dengan tool question
+### 3. Pilih satu atau beberapa workflow dengan tool question
 
-Sebelum mengambil riwayat run, tampilkan menu pemilihan workflow. Pengguna harus menentukan workflow yang riwayatnya ingin ditinjau.
+Sebelum mengambil riwayat run, tampilkan satu menu pilihan jamak. Pengguna harus dapat memilih satu workflow, beberapa workflow, atau semua workflow dari daftar yang tersedia.
 
 1. Ambil daftar workflow dari GitHub dengan pagination:
 
    `gh api --paginate "repos/OWNER/REPO/actions/workflows?per_page=100" --jq '.workflows[] | {id, name, path, state, html_url}'`
 
 2. Ganti `OWNER/REPO` dengan repository yang telah diverifikasi pada tahap 1. Jangan memakai nama workflow yang ditebak atau hanya ditemukan dari nama file lokal.
-3. Jika argumen `workflow=...` diberikan, saring daftar berdasarkan nama atau path workflow. Cocokkan secara tepat terlebih dahulu. Jika hasilnya ambigu, tampilkan seluruh kecocokan. Jangan memilih salah satu secara otomatis.
+3. Jika argumen `workflow=...` diberikan, saring daftar berdasarkan nama atau path workflow. Cocokkan secara tepat terlebih dahulu. Jika ada beberapa kecocokan, tampilkan semuanya agar pengguna dapat memilih beberapa opsi. Jangan memilih otomatis.
 4. Jika tidak ada workflow yang cocok, berhenti dan laporkan bahwa workflow tidak ditemukan. Jika GitHub gagal mengembalikan daftar workflow secara lengkap, jangan tampilkan pilihan seolah-olah daftar tersebut lengkap.
-5. Gunakan tool `question` milik Kilo Code untuk menampilkan pilihan dinamis dari hasil GitHub. Jangan memakai tool lama `ask_followup_question`, pertanyaan teks biasa, atau meminta pengguna mengetik nama workflow sebagai pengganti menu pilihan.
-6. Isi menu dengan satu opsi untuk setiap workflow yang benar-benar dikembalikan GitHub. Label opsi harus menyertakan nama workflow dan path file, misalnya `Build APK Debug — .github/workflows/android-debug.yml`. Sertakan ID workflow pada informasi pendamping agar pilihan dapat dipetakan secara pasti ke ID.
-7. Tambahkan dua opsi khusus:
-   - `Semua workflow` — berarti riwayat dari semua workflow yang terdaftar pada repository aktif.
-   - `Batal` — menghentikan command tanpa mengambil daftar run atau menghapus apa pun.
-8. Ajukan satu pilihan workflow. Pilihan bawaan harus kosong; jangan memilih workflow pertama secara otomatis. Jelaskan bahwa pemilihan ini hanya menentukan cakupan pemeriksaan, bukan menyetujui penghapusan.
-9. Jika tool `question` tidak tersedia, gagal dipanggil, atau hasil jawaban tidak dapat dipetakan ke salah satu opsi yang ditampilkan, berhenti tanpa menghapus. Jangan mengganti menu interaktif dengan tebakan.
-10. Simpan pilihan sebagai ID workflow yang berasal dari hasil GitHub. Untuk opsi `Semua workflow`, tandai cakupan sebagai seluruh workflow; jangan mengubahnya menjadi satu ID tertentu.
+5. Buat satu opsi untuk setiap workflow yang benar-benar dikembalikan GitHub. Setiap label harus unik; gunakan nama workflow beserta nama file workflow jika diperlukan. Letakkan path lengkap dan ID workflow pada deskripsi opsi agar pilihan dapat dipetakan tanpa ambigu.
+6. Tambahkan dua opsi khusus:
+   - `Semua workflow` — memilih seluruh workflow dari daftar GitHub pada repository aktif. Opsi ini harus dipilih sendirian dan tidak boleh digabung dengan opsi workflow tertentu.
+   - `Batal` — menghentikan command tanpa mengambil riwayat run atau menghapus apa pun. Opsi ini juga harus dipilih sendirian.
+7. Panggil tool `question` dengan satu pertanyaan dan properti `multiple: true`. Gunakan bentuk input berikut; ganti contoh opsi dengan seluruh daftar workflow hasil GitHub:
 
-### 4. Ambil daftar run sesuai workflow yang dipilih
+   ~~~json
+   {
+     "questions": [
+       {
+         "question": "Workflow mana yang riwayatnya ingin dibersihkan? Anda dapat memilih lebih dari satu.",
+         "header": "Pilih workflow",
+         "options": [
+           {
+             "label": "Build APK Debug [android-debug.yml]",
+             "description": "Path: .github/workflows/android-debug.yml | Workflow ID: 123456"
+           },
+           {
+             "label": "Lint Kotlin [lint-kotlin.yml]",
+             "description": "Path: .github/workflows/lint-kotlin.yml | Workflow ID: 789012"
+           },
+           {
+             "label": "Semua workflow",
+             "description": "Pilih sendirian untuk memilih seluruh workflow yang terdaftar."
+           },
+           {
+             "label": "Batal",
+             "description": "Hentikan command tanpa perubahan."
+           }
+         ],
+         "multiple": true
+       }
+     ]
+   }
+   ~~~
 
-1. Jika satu workflow dipilih, ambil run hanya dari endpoint workflow tersebut:
+8. Tool `question` mengembalikan pilihan dalam `answers`, berupa array label. Baca seluruh label dari jawaban pertanyaan pertama, lalu cocokkan setiap label secara persis dengan opsi yang dikirim. Jangan mengandalkan urutan opsi atau menebak ID dari teks jawaban.
+9. Perlakukan hasil pilihan sebagai berikut:
+   - Satu atau beberapa label workflow: petakan semuanya ke ID workflow masing-masing dan simpan daftar ID terpilih.
+   - Hanya label `Semua workflow`: petakan seluruh workflow yang dikembalikan GitHub ke daftar ID terpilih.
+   - Hanya label `Batal`, jawaban kosong, atau pertanyaan ditolak: hentikan command.
+   - Label `Semua workflow` digabung dengan opsi lain, atau `Batal` digabung dengan opsi lain: anggap pilihan tidak valid dan hentikan command. Jangan menebak maksud pengguna.
+   - Label yang tidak ada pada opsi yang dikirim: hentikan command tanpa mengambil riwayat atau menghapus apa pun.
+10. Jika tool `question` tidak tersedia, gagal dipanggil, atau hasil jawaban tidak dapat dipetakan, berhenti tanpa menghapus. Jangan mengganti menu multi-pilihan dengan pertanyaan teks biasa atau pemilihan otomatis.
+11. Tampilkan ringkasan workflow terpilih berupa nama, path, dan ID sebelum mengambil riwayat run. Tegaskan bahwa pemilihan ini hanya menentukan cakupan pemeriksaan, bukan menyetujui penghapusan.
+
+### 4. Ambil daftar run dari setiap workflow yang dipilih
+
+1. Untuk setiap ID workflow yang terpilih, ambil seluruh halaman run dari endpoint workflow tersebut:
 
    `gh api --paginate "repos/OWNER/REPO/actions/workflows/WORKFLOW_ID/runs?per_page=100" --jq '.workflow_runs[] | {id, name, display_title, status, conclusion, created_at, head_branch, event, html_url, workflow_id}'`
 
-2. Ganti `WORKFLOW_ID` dengan ID dari opsi yang dipilih melalui tool `question`. Jangan menggunakan endpoint daftar run repository secara umum untuk pilihan satu workflow.
-3. Jika opsi `Semua workflow` dipilih, gunakan endpoint daftar run repository:
-
-   `gh api --paginate --jq '.workflow_runs[] | {id, name, display_title, status, conclusion, created_at, head_branch, event, html_url, workflow_id}' "repos/OWNER/REPO/actions/runs?per_page=100"`
-
-4. Tanpa argumen filter, tampilkan maksimal 100 run terbaru dalam cakupan workflow yang dipilih. Jika pengguna memberi argumen `semua`, ambil seluruh halaman riwayat yang tersedia.
-5. Terapkan filter argumen setelah data diambil:
+2. Ganti `WORKFLOW_ID` dengan setiap ID yang berasal dari jawaban tool `question`. Jalankan pengambilan untuk setiap workflow terpilih; jangan menggunakan endpoint daftar run repository secara umum untuk menggantikan pilihan jamak.
+3. Jika opsi `Semua workflow` dipilih, lakukan langkah yang sama untuk setiap ID workflow pada daftar GitHub. Jangan memasukkan run dari workflow yang tidak termasuk daftar tersebut.
+4. Tanpa argumen filter, ambil maksimal 100 run terbaru untuk setiap workflow terpilih. Jika pengguna memberi argumen `semua`, ambil seluruh halaman riwayat yang tersedia untuk setiap workflow terpilih.
+5. Gabungkan hasil seluruh workflow terpilih ke satu daftar. Pertahankan `workflow_id` pada setiap run, kaitkan dengan nama dan path workflow yang sesuai, lalu hilangkan duplikasi berdasarkan ID run jika ada.
+6. Terapkan filter argumen setelah data digabung:
    - `gagal`: hanya run berstatus `completed` dengan kesimpulan `failure`, `cancelled`, `timed_out`, atau `startup_failure`.
    - `sebelum=YYYY-MM-DD`: pilih run dengan waktu pembuatan sebelum tanggal tersebut. Validasi format tanggal dan zona waktunya; jangan mengubah tanggal secara diam-diam.
-   - `semua`: semua run berstatus `completed` dalam cakupan workflow yang dipilih.
+   - `semua`: semua run berstatus `completed` dari seluruh workflow yang dipilih.
    - Jika argumen tidak cocok dengan format yang didukung, jelaskan dan jangan menebak filter.
-6. Jika pagination gagal atau hasil terpotong, tampilkan batas cakupan yang berhasil diambil. Jangan menyebutnya seluruh riwayat.
-7. Jangan memasukkan run dari workflow lain ketika pengguna memilih satu workflow, meskipun nama run atau judulnya mirip.
+7. Jika pagination salah satu workflow gagal atau hasilnya terpotong, jangan mengklaim daftar gabungan sudah lengkap. Laporkan workflow yang berhasil dan gagal diambil; jangan menghapus sampai cakupan yang akan dihapus dapat dijelaskan dengan pasti.
+8. Jangan memasukkan run dari workflow yang tidak dipilih, meskipun nama run atau judulnya mirip.
 
 ### 5. Susun daftar kandidat
 
@@ -95,10 +130,10 @@ Sebelum mengambil riwayat run, tampilkan menu pemilihan workflow. Pengguna harus
 2. Jangan masukkan run yang statusnya tidak diketahui atau berubah ketika diperiksa ulang.
 3. Tampilkan tabel berisi:
 
-   | ID | Workflow | Judul run | Status | Kesimpulan | Dibuat | Branch | Tautan |
-   |---:|---|---|---|---|---|---|---|
+   | ID | Workflow | Workflow ID | Judul run | Status | Kesimpulan | Dibuat | Branch | Tautan |
+   |---:|---|---:|---|---|---|---|---|---|
 
-4. Tampilkan repository target, workflow yang dipilih (nama, path, dan ID) atau keterangan semua workflow, filter yang diterapkan, jumlah kandidat, jumlah run yang dilewati, serta alasan run dilewati.
+4. Tampilkan repository target, seluruh workflow yang dipilih (nama, path, dan ID), filter yang diterapkan, jumlah kandidat per workflow dan total, jumlah run yang dilewati, serta alasan run dilewati.
 5. Jika tidak ada kandidat, berhenti. Jangan memanggil endpoint penghapusan.
 6. Jika kandidat lebih dari 50, pecah menjadi kelompok maksimal 50 run. Setiap kelompok harus mendapat persetujuan terpisah.
 
@@ -107,9 +142,9 @@ Sebelum mengambil riwayat run, tampilkan menu pemilihan workflow. Pengguna harus
 Tampilkan ringkasan yang menyebutkan secara eksplisit:
 
 - Identitas repository `OWNER/REPO`.
-- Workflow yang dipilih: nama workflow, path file, dan ID workflow. Jika opsi `Semua workflow` dipilih, tuliskan bahwa cakupan mencakup seluruh workflow pada repository.
+- Seluruh workflow yang dipilih: nama workflow, path file, dan ID setiap workflow. Jika opsi `Semua workflow` dipilih, tampilkan seluruh workflow yang tercakup.
 - Jumlah run yang akan dihapus pada kelompok saat ini.
-- Semua ID run yang akan dihapus.
+- Semua ID run yang akan dihapus, dikelompokkan berdasarkan workflow.
 - Filter yang digunakan.
 - Peringatan bahwa tindakan ini menghapus riwayat run dan tidak dapat dibatalkan melalui command ini.
 
@@ -125,7 +160,7 @@ Setelah konfirmasi yang tepat diterima:
 
    `gh api "repos/OWNER/REPO/actions/runs/RUN_ID" --jq '{id, status, conclusion, created_at, html_url}'`
 
-2. Pastikan ID masih berada pada repository target, statusnya tetap `completed`, dan ID tersebut termasuk daftar yang disetujui.
+2. Pastikan ID masih berada pada repository target, `workflow_id` masih termasuk ID workflow yang dipilih, statusnya tetap `completed`, dan ID tersebut termasuk daftar run yang disetujui untuk workflow tersebut.
 3. Jika satu run tidak lagi memenuhi syarat, lewati run tersebut dan catat alasannya.
 4. Hapus satu per satu hanya menggunakan ID yang sudah disetujui:
 
@@ -147,6 +182,7 @@ Setelah konfirmasi yang tepat diterima:
 
 - **Repository tidak cocok:** hentikan proses dan laporkan identitas remote serta identitas GitHub yang berbeda tanpa mengubah target.
 - **Daftar workflow tidak tersedia atau tool question gagal:** hentikan proses tanpa menghapus. Jangan memilih workflow pertama atau mengganti menu dengan tebakan.
+- **Pilihan multi-workflow tidak valid:** jika `Semua workflow` atau `Batal` digabung dengan opsi lain, atau ada jawaban yang tidak cocok dengan label opsi, hentikan proses tanpa mengambil atau menghapus run.
 - **Akun tidak terautentikasi:** berhenti; jangan meminta token rahasia.
 - **Izin tidak cukup:** berhenti; jelaskan bahwa penghapusan memerlukan akses tulis repository dan izin Actions yang sesuai.
 - **Run aktif atau status tidak jelas:** lewati; jangan membatalkan run untuk membuatnya dapat dihapus.
@@ -159,9 +195,10 @@ Sebelum menyelesaikan command, pastikan:
 
 - [ ] Repository target sudah diverifikasi.
 - [ ] Daftar workflow berasal dari GitHub dan workflow dipilih melalui tool `question`.
-- [ ] Nama, path, dan ID workflow yang dipilih cocok dengan hasil GitHub.
-- [ ] Daftar run hanya berasal dari workflow yang dipilih atau seluruh workflow bila opsi itu dipilih.
-- [ ] Ringkasan konfirmasi memuat workflow yang dipilih beserta ID-nya.
+- [ ] Semua workflow terpilih cocok dengan opsi dan ID yang berasal dari hasil GitHub.
+- [ ] Jawaban `question` diperlakukan sebagai beberapa label; hanya label yang persis cocok dengan opsi yang dipetakan.
+- [ ] Daftar run hanya berasal dari seluruh workflow yang dipilih; tidak ada workflow lain yang ikut tercakup.
+- [ ] Ringkasan konfirmasi memuat semua workflow terpilih beserta ID-nya dan daftar ID run yang dikelompokkan per workflow.
 - [ ] Daftar run dan filter berasal dari GitHub, bukan tebakan.
 - [ ] Run yang tidak berstatus `completed` tidak dihapus.
 - [ ] Daftar ID dan jumlah yang akan dihapus sudah ditampilkan.
