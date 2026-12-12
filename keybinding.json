@@ -106,7 +106,7 @@
     "when": "inDebugMode && !focusedSessionIsAttach"
   },
   {
-    "key": "meta+`",
+    "key": "meta+q",
     "command": "kilo-code.v2.addToContext",
     "when": "editorHasSelection && editorTextFocus"
   },
@@ -114,5 +114,13 @@
     "key": "ctrl+k ctrl+a",
     "command": "-kilo-code.v2.addToContext",
     "when": "editorHasSelection && editorTextFocus"
+  },
+  {
+    "key": "meta+x",
+    "command": "kilo-code.v2.improveCode"
+  },
+  {
+    "key": "meta+r",
+    "command": "kilo-code.v2.restartServer"
   }
 ]
