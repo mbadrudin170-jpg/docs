@@ -30,6 +30,7 @@ Urutan ini wajib dilakukan sebelum analisis, pencarian, pengeditan, atau tindaka
    - **Dilarang menggunakan bullet, daftar bernomor, atau format `- [YYYY-MM-DD]`.** Tanggal keputusan/perubahan harus ditulis inline, misalnya `Pada 10 Desember 2026, ...`, tanpa menghilangkan riwayat atau urutan kronologis.
    - **Dilarang mengganti seluruh isi `MEMORI.md` hanya untuk mengubah format.** Pertahankan semua informasi, riwayat, keputusan, detail teknis, tanggal, path, dan referensi lama yang masih relevan. Saat menata ulang, pindahkan dan kelompokkan isinya tanpa menghilangkan fakta.
    - Perbarui bagian yang relevan secara selektif; hapus informasi hanya jika terbukti tidak berlaku atau pengguna secara eksplisit meminta penghapusan.
+   - **Kilo boleh menambahkan section atau subsection baru bila diperlukan.** Jika informasi tidak cocok dengan kategori yang tersedia, merupakan topik mandiri, atau perlu dipisahkan agar struktur tetap jelas, buat heading deskriptif baru. Jangan memaksakan fakta ke section yang tidak sesuai, tetapi periksa duplikasi terlebih dahulu dan jangan membuat heading kosong atau terlalu sempit. Section baru tetap wajib mengikuti format satu paragraf per section tanpa bullet atau daftar bernomor.
 5. Baca terlebih dahulu semua file yang ada di `.agents/rules` dan patuhi semua aturan di dalamnya.
 6. Semua skill, aturan, dan perintah bersifat global; sesuaikan dengan tipe repo, yaitu Expo atau Flutter.
 7. Sebelum mengedit, baca terlebih dahulu file yang akan diedit.
