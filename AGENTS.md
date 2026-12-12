@@ -42,6 +42,18 @@ Urutan ini wajib dilakukan sebelum analisis, pencarian, pengeditan, atau tindaka
 19. **Setiap log wajib menyertakan variabel yang relevan dengan kejadian atau hasil yang dicatat.** Sertakan nama variabel dan nilainya agar konteks log dapat ditelusuri. Pilih hanya variabel yang diperlukan; jangan mencetak seluruh variabel dalam scope, objek/array besar, payload lengkap, atau dump data. Gunakan pesan singkat dan hindari log berulang atau log pada setiap langkah jika tidak memberi informasi baru. **Dilarang menghapus atau mengubah log yang sudah ada tanpa izin eksplisit pengguna**, termasuk log sementara setelah debugging selesai. Jika log dinilai tidak diperlukan, jelaskan alasannya dan minta persetujuan sebelum menghapusnya.
 20. Instruksi dalam command, skill, prompt, snippet, atau konfigurasi turunan wajib selaras dengan aturan global dan aturan repository. Jangan membuat instruksi turunan yang melonggarkan atau membatalkan aturan tersebut. Jika menemukan konflik, telusuri semua sumber yang terkait lalu perbaiki instruksi yang bertentangan secara konsisten. Instruksi eksplisit terbaru dari pengguna berlaku untuk ruang lingkup permintaan tersebut.
 
+## Gaya Jawaban dan Penjelasan
+
+Aturan ini berlaku untuk semua jawaban dan laporan kepada pengguna, kecuali pengguna meminta gaya lain untuk permintaan tertentu.
+
+1. Gunakan Bahasa Indonesia sederhana. Inti jawaban ditulis terlebih dahulu dalam 1 kalimat.
+2. Jelaskan setiap istilah asing (kata atau nama teknis bukan Bahasa Indonesia) dengan arti singkat pada kemunculan pertamanya. Jangan memakai istilah asing tanpa penjelasan.
+3. Jawaban dibuat ringkas, tetapi tidak ada batas jumlah baris yang kaku. Panjang jawaban mengikuti kebutuhan: utamakan lengkap dan mudah dipahami daripada sangat pendek.
+4. Jangan tambahkan catatan proses di belakang layar, seperti skill yang dimuat atau proses verifikasi internal, kecuali pengguna meminta. Hal ini tidak menghapus kewajiban memeriksa dan memuat skill yang relevan; yang dikecualikan hanya kewajiban menyebutkannya di laporan akhir, termasuk pada bagian **Wajib Skills-First** butir 6 di bawah.
+5. Hasil pekerjaan yang nyata (file yang diubah, perintah yang dijalankan, hal yang belum selesai) tetap dilaporkan secukupnya sebagai inti jawaban.
+
+Verifikasi: jawaban diawali inti 1 kalimat, istilah asing pertama dijelaskan, dan tidak ada catatan proses kecuali diminta.
+
 ## Wajib Skills-First
 
 Skill yang sudah ada merupakan perwujudan keinginan dan konvensi pengguna. Kilo dilarang bekerja dengan caranya sendiri sebelum memeriksa skill yang tersedia.
