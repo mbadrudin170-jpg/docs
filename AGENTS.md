@@ -24,7 +24,12 @@ Urutan ini wajib dilakukan sebelum analisis, pencarian, pengeditan, atau tindaka
 3. Setelah mengerjakan file kode, wajib menjalankan analisis:
    - Flutter: `flutter analyze`
    - Expo: `npx eslint && npx tsc --noEmit`
-4. Wajib selalu memperbarui `MEMORI.md` di root jika mendapatkan informasi terbaru dari saya.
+4. Wajib memperbarui `MEMORI.md` di root jika memperoleh informasi baru yang berguna untuk sesi mendatang. Ikuti skill `.agents/skills/global/memori/SKILL.md`:
+   - Kelompokkan konteks dengan heading kategori deskriptif, misalnya gambaran umum, alur kerja dan preferensi teknis, komunikasi, proyek, desain/pustaka, serta riset/referensi; sesuaikan kategori dengan isi sebenarnya.
+   - Gunakan paragraf deskriptif untuk konteks dan preferensi yang saling berkaitan; gunakan daftar bertanggal untuk keputusan atau perubahan yang perlu dilacak.
+   - Jangan mencampur semua informasi ke satu daftar kronologis besar jika dapat dikelompokkan secara tematik.
+   - **Dilarang mengganti seluruh isi `MEMORI.md` hanya untuk mengubah format.** Pertahankan semua informasi, riwayat, keputusan, detail teknis, tanggal, path, dan referensi lama yang masih relevan. Saat menata ulang, pindahkan dan kelompokkan isinya tanpa menghilangkan fakta.
+   - Perbarui bagian yang relevan secara selektif; hapus informasi hanya jika terbukti tidak berlaku atau pengguna secara eksplisit meminta penghapusan.
 5. Baca terlebih dahulu semua file yang ada di `.agents/rules` dan patuhi semua aturan di dalamnya.
 6. Semua skill, aturan, dan perintah bersifat global; sesuaikan dengan tipe repo, yaitu Expo atau Flutter.
 7. Sebelum mengedit, baca terlebih dahulu file yang akan diedit.
