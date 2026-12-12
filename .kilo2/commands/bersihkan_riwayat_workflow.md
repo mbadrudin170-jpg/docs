@@ -202,7 +202,7 @@ Sebelum menyelesaikan command, pastikan:
 - [ ] Daftar run dan filter berasal dari GitHub, bukan tebakan.
 - [ ] Run yang tidak berstatus `completed` tidak dihapus.
 - [ ] Daftar ID dan jumlah yang akan dihapus sudah ditampilkan.
-- [ ] Persetujuan eksplisit cocok dengan repository dan jumlah run yang tepat.
+- [ ] Persetujuan eksplisit cocok dengan repository, daftar ID workflow terpilih, daftar ID run pada kelompok saat ini, dan jumlah run yang tepat.
 - [ ] Setiap ID diperiksa ulang sebelum dihapus.
 - [ ] Hasil setiap penghapusan dicatat dan diverifikasi.
 - [ ] Tidak ada workflow yang dipicu, diulang, atau dibatalkan.
