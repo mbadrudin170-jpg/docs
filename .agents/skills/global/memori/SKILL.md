@@ -90,14 +90,15 @@ Paragraf tunggal tentang metode riset, sumber yang dipercaya, dan pola pencarian
 
 **Aturan format wajib:**
 1. Setiap section (setiap heading yang memiliki isi) wajib berisi tepat satu paragraf. Subsection boleh digunakan untuk memisahkan topik; masing-masing subsection juga hanya boleh memiliki satu paragraf.
-2. Dilarang menggunakan daftar bullet, daftar bernomor, atau satu baris terpisah untuk setiap fakta, termasuk format `- [YYYY-MM-DD]`.
-3. Tanggal keputusan/perubahan wajib ditulis inline sebagai bagian dari paragraf, misalnya `Pada 10 Desember 2026, ...`. Jangan menghilangkan tanggal saat mengubah format.
-4. Jika satu section memuat beberapa fakta atau perubahan, gabungkan menjadi kalimat-kalimat berurutan dalam paragraf yang sama. Pisahkan kalimat dengan tanda baca yang sesuai, bukan dengan bullet atau baris baru.
-5. Pertahankan urutan kronologis terbaru lebih dahulu jika isi section merupakan riwayat perubahan.
-6. Gunakan kategori deskriptif dan subsection tematik agar fakta yang berbeda tetap mudah ditemukan meskipun ditulis dalam satu paragraf.
-7. Jangan membuat heading kosong atau paragraf deskripsi kategori yang hanya mengulang nama heading.
+2. Dilarang menggunakan daftar bullet, daftar bernomor, atau satu baris terpisah untuk setiap fakta.
+3. **Dilarang mencantumkan tanggal pada isi section atau paragraf mana pun.** Jangan memakai awalan seperti `Pada 10 Desember 2026,`, format `[YYYY-MM-DD]`, atau penanda tanggal lain di dalam isi.
+4. Satu-satunya lokasi tanggal pembaruan adalah bagian paling atas dokumen, tepat di bawah judul utama, dengan format `> Diperbarui: YYYY-MM-DD`.
+5. Setiap kali Kilo membuat, mengubah, menambahkan, menghapus, atau menata ulang isi `MEMORI.md`, Kilo wajib memperbarui tanggal pada bagian atas menggunakan tanggal sistem saat perubahan dilakukan. Jangan memakai tanggal asumsi atau tanggal dari isi catatan.
+6. Jika satu section memuat beberapa fakta atau perubahan, gabungkan menjadi kalimat-kalimat berurutan dalam paragraf yang sama. Pisahkan kalimat dengan tanda baca yang sesuai, bukan dengan bullet atau baris baru.
+7. Gunakan kategori deskriptif dan subsection tematik agar fakta yang berbeda tetap mudah ditemukan meskipun ditulis dalam satu paragraf.
+8. Jangan membuat heading kosong atau paragraf deskripsi kategori yang hanya mengulang nama heading.
 
-**Pola paragraf adalah aturan penyajian, bukan alasan untuk menghapus atau mengganti isi memori lama.** Saat menata ulang, pertahankan seluruh fakta, tanggal, alasan, path, status verifikasi, dan referensi yang masih berlaku.
+**Pola paragraf adalah aturan penyajian, bukan alasan untuk menghapus atau mengganti isi memori lama.** Saat menata ulang, pertahankan seluruh fakta, alasan, path, status verifikasi, dan referensi yang masih berlaku. Hilangkan tanggal yang tertanam pada isi tanpa menghilangkan substansi keputusan atau perubahan.
 
 
 ## Prosedur pembaruan
@@ -105,11 +106,11 @@ Paragraf tunggal tentang metode riset, sumber yang dipercaya, dan pola pencarian
 1. Baca `MEMORI.md` di root proyek terlebih dahulu. Jika tidak ada, buat dengan struktur minimal.
 2. Tentukan bagian yang tepat untuk informasi baru. Jika tidak ada section yang sesuai, buat section atau subsection baru dengan nama deskriptif; jangan memaksakan informasi ke kategori yang tidak relevan. Pastikan topiknya belum tercakup dan section baru memiliki isi yang cukup bermakna.
 3. Periksa duplikasi: jika informasi sudah ada, perbarui entri yang ada (tanggal dan isi) alih-alih menambah duplikat. Gunakan `reply_to`/konteks jika perlu, tetapi cukup edit langsung.
-4. Tambahkan informasi baru sebagai kalimat di dalam paragraf section yang sesuai. Awali kalimat dengan tanggal inline `Pada 10 Desember 2026, ...` menggunakan tanggal hari ini dari konteks sistem, bukan tanggal asumsi.
-5. Setiap section harus tetap tepat satu paragraf; jangan menambahkan bullet, daftar bernomor, atau baris fakta terpisah. Jika paragraf panjang, rapikan susunan kalimat tanpa menghilangkan detail penting.
-6. Pertahankan urutan kronologis terbaru lebih dahulu di dalam paragraf jika mencatat riwayat perubahan.
-7. Jangan menulis ulang seluruh file; gunakan edit minimal pada bagian yang relevan. Jika diperlukan penataan kategori, pindahkan entri tanpa menghilangkan fakta, tanggal, alasan, path, status verifikasi, atau referensi yang masih berlaku.
-8. Setelah memperbarui, verifikasi file terbaca dengan benar (tidak rusak format Markdown).
+4. Tambahkan informasi baru sebagai kalimat di dalam paragraf section yang sesuai tanpa mencantumkan tanggal pada isi paragraf.
+5. Perbarui penanda tanggal di bagian paling atas menjadi tanggal sistem saat ini dengan format `> Diperbarui: YYYY-MM-DD`. Lakukan ini pada setiap perubahan isi, bukan hanya saat pertama kali membuat file.
+6. Setiap section harus tetap tepat satu paragraf; jangan menambahkan bullet, daftar bernomor, atau baris fakta terpisah. Jika paragraf panjang, rapikan susunan kalimat tanpa menghilangkan detail penting.
+7. Jangan menulis ulang seluruh file; gunakan edit minimal pada bagian yang relevan. Jika diperlukan penataan kategori, pindahkan entri tanpa menghilangkan fakta, alasan, path, status verifikasi, atau referensi yang masih berlaku.
+8. Setelah memperbarui, verifikasi file terbaca dengan benar (tidak rusak format Markdown), tanggal hanya muncul pada penanda pembaruan di bagian atas, dan penandanya sesuai tanggal sistem.
 
 ## Aturan wajib
 
@@ -117,14 +118,14 @@ Paragraf tunggal tentang metode riset, sumber yang dipercaya, dan pola pencarian
 2. Jangan mencatat secret atau nilai sensitif; catat hanya lokasi/kunci, bukan nilainya.
 3. Jangan menimpa informasi lama yang masih valid; tambahkan atau perbarui secara selektif. Perubahan format tidak boleh menghapus riwayat, keputusan, detail teknis, maupun konteks yang masih relevan.
 4. Jangan mengarang tanggal, versi, atau fakta. Gunakan hanya yang terverifikasi dari kode/konfigurasi/eksekusi.
-5. Jika informasi kontradiktif dengan memori lama, perbarui entri lama dengan catatan perubahan (mis. "diperbarui: ...") alih-alih menghapus tanpa jejak.
+5. Jika informasi kontradiktif dengan memori lama, perbarui kalimat terkait tanpa menambahkan tanggal ke isi; pertahankan konteks perubahan melalui uraian faktual, bukan penanda tanggal inline.
 6. Jangan mencatat hal yang bersifat sementara atau hanya relevan untuk satu tugas kecuali diminta pengguna.
 7. Perubahan memori tidak memerlukan commit kecuali pengguna memintanya. Jangan commit otomatis.
 
 ## Format Entri
 
 - Tulis setiap section sebagai tepat satu paragraf.
-- Tulis tanggal secara inline di awal kalimat, misalnya `Pada 10 Desember 2026, ...`.
+- Jangan tulis tanggal pada isi section atau paragraf. Tanggal hanya dicantumkan pada penanda `> Diperbarui: YYYY-MM-DD` di bagian paling atas dokumen.
 - Gunakan em dash (`—`) untuk memisahkan fakta dan alasan jika membantu keterbacaan.
 - Gabungkan beberapa fakta dalam satu paragraf dengan kalimat yang jelas dan tanda baca yang tepat.
 - Jangan gunakan bullet, daftar bernomor, atau format `- [YYYY-MM-DD]`.
@@ -136,7 +137,7 @@ Contoh:
 ```markdown
 ### Konfigurasi
 
-Pada 27 November 2026, backend memakai SQLite dan filesystem sebagai keputusan awal untuk menjaga biaya tetap rendah. Pada 28 November 2026, `expo-dev-client` ditetapkan wajib tersedia sebelum Development Build dan tidak boleh dipasang diam-diam di CI.
+Backend memakai SQLite dan filesystem sebagai keputusan awal untuk menjaga biaya tetap rendah. `expo-dev-client` wajib tersedia sebelum Development Build dan tidak boleh dipasang diam-diam di CI.
 ```
 
 ## Checklist
@@ -146,5 +147,6 @@ Pada 27 November 2026, backend memakai SQLite dan filesystem sebagai keputusan a
 - [ ] Tidak ada duplikasi atau secret.
 - [ ] Format kategori deskriptif digunakan sesuai konteks, tanpa menghilangkan isi lama.
 - [ ] Seluruh informasi lama yang masih relevan tetap dipertahankan saat penataan ulang.
-- [ ] Tanggal menggunakan tanggal sistem.
+- [ ] Penanda `> Diperbarui: YYYY-MM-DD` di bagian paling atas memakai tanggal sistem saat perubahan terakhir.
+- [ ] Tidak ada tanggal pada isi section atau paragraf.
 - [ ] File terbaca dengan benar setelah edit.
