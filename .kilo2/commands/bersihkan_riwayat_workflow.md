@@ -26,7 +26,7 @@ Argumen `riwayat=lengkap` hanya mengatur kedalaman riwayat yang diperiksa, bukan
 3. Jangan memulai, mengulang, membatalkan, atau memicu workflow. Command ini hanya mengelola riwayat run yang sudah ada.
 4. Jangan menghapus run dengan status selain `completed`, termasuk `queued`, `waiting`, `pending`, `requested`, dan `in_progress`, meskipun run tersebut sudah lama.
 5. Jangan menghapus apa pun sebelum menampilkan kandidat dan memperoleh persetujuan eksplisit untuk repository serta daftar ID yang tepat.
-6. Jangan menafsirkan pemanggilan command, argumen `semua`, atau persetujuan untuk tugas lain sebagai izin penghapusan.
+6. Jangan menafsirkan pemanggilan command, jawaban `Semua` pada pertanyaan workflow atau jenis hasil, maupun persetujuan untuk tugas lain sebagai izin penghapusan.
 7. Jangan mencetak token, secret, atau kredensial. Gunakan autentikasi tersimpan GitHub CLI; jangan meminta pengguna menempelkan token ke percakapan atau terminal.
 8. Jika repository, autentikasi, izin, atau status run tidak dapat diverifikasi, berhenti tanpa menghapus.
 
