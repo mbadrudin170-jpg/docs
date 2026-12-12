@@ -40,11 +40,26 @@ Deskripsi diambil dari frontmatter `description` di file `SKILL.md` skill terseb
 5. Jika skill baru adalah builtin, tambahkan ke `global_md.md` dengan keterangan `builtin`.
 6. Simpan file.
 
+## Audit Kelengkapan Inventaris Skill
+
+Gunakan prosedur ini saat pengguna meminta audit indeks, atau saat menambah, menghapus, memindahkan, mengganti nama, maupun memperbarui metadata skill.
+
+1. Identifikasi lokasi sumber skill yang benar-benar digunakan oleh repository. Periksa apakah .agents/skills/ atau subfolder teknologinya berupa symlink; ikuti targetnya dan inventarisasi direktori sumber yang sebenarnya.
+2. Temukan seluruh file bernama SKILL.md pada kelompok global, flutter, dan react_expo yang tersedia. Jangan menganggap struktur folder tertentu tanpa memeriksa repository.
+3. Bandingkan inventaris file dengan seluruh indeks:
+   - Setiap SKILL.md harus memiliki tepat satu entri pada indeks kelompok yang benar.
+   - Setiap entri harus menunjuk ke file yang benar-benar ada.
+   - Nilai name dan description harus sesuai dengan frontmatter file sumber.
+   - Tidak boleh ada nama, path, atau pendaftaran ganda.
+   - Skill builtin harus dibedakan dari skill yang memiliki file lokal.
+4. Laporkan file skill yang belum terdaftar, entri yang menunjuk ke file hilang, metadata yang tidak cocok, serta duplikasi. Jangan menganggap inventaris lengkap jika symlink target atau direktori sumber gagal diakses.
+5. Perbaiki hanya ketidaksesuaian yang diminta atau termasuk ruang lingkup tugas, lalu periksa ulang hubungan satu-ke-satu antara file skill dan indeks.
+
 ## Aturan wajib
 
 1. Selalu gunakan bahasa Indonesia.
 2. Setiap skill yang terdaftar wajib ada di `.agents/rules/skill_index` sesuai folder skillnya.
-3. Setiap kali menggunakan skill, wajib perbarui file skill di `.agents/rules/skill_index`.
+3. Perbarui indeks ketika skill ditambah, dihapus, dipindahkan, diganti nama, atau metadata `name`/`description`-nya berubah. Penggunaan skill secara normal tidak mengharuskan perubahan indeks.
 4. Jangan membuat file `kustom.md` di luar `skill_index`; gunakan struktur yang ada.
 5. Sesuaikan daftar skill dengan tipe repo (expo atau flutter).
 6. **AI wajib secara otomatis memuat (load) skill yang relevan dengan topik pekerjaan tanpa menunggu pengguna meminta.** Jika ada skill yang cocok dengan topik, muat terlebih dahulu sebelum bekerja. Jangan meminta pengguna untuk menyebutkan nama skill.

@@ -1,6 +1,6 @@
 # Skill Index — React Native Expo
 
-Semua skill di bawah ini wajib terdaftar dan dimuat sesuai topik pekerjaan.
+Semua entri skill di bawah ini wajib dievaluasi satu per satu untuk setiap permintaan yang menggunakan cakupan indeks ini. Muat seluruh skill yang relevan, termasuk skill pendukung; jangan berhenti pada kecocokan pertama. Evaluasi seluruh entri tidak berarti memuat semua skill tanpa alasan.
 
 - `expo-modules-native-integration` — Gunakan saat mengintegrasikan native module Expo Modules API (Kotlin) dengan TypeScript di React Native Expo, termasuk requireOptionalNativeModule, Events/sendEvent/addListener, BroadcastReceiver, ActivityResultLauncher, dan verifikasi autolinking serta kecocokan nama modul. — `.agents/skills/react_expo/expo-modules-native-integration/SKILL.md`
 - `musik-artwork` — Gunakan saat menangani cover album pada pemutar musik React Native Expo, khususnya ekstraksi gambar tertanam Android melalui Kotlin, integrasi Local Expo Module, cache lokal, fallback gambar, dan debugging expo-media-library. — `.agents/skills/react_expo/musik-artwork/SKILL.md`

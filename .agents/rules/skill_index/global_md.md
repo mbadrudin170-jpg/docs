@@ -1,6 +1,6 @@
 # Skill Index — Global
 
-Semua skill di bawah ini wajib terdaftar dan dimuat sesuai topik pekerjaan.
+Semua entri skill di bawah ini wajib dievaluasi satu per satu untuk setiap permintaan yang menggunakan cakupan indeks ini. Muat seluruh skill yang relevan, termasuk skill pendukung; jangan berhenti pada kecocokan pertama. Evaluasi seluruh entri tidak berarti memuat semua skill tanpa alasan.
 
 - `git-submodule` — Gunakan saat perlu membuat, memeriksa, memperbarui, sinkronisasi, atau menghapus git submodule (gitmodul) di proyek ini, termasuk submodule `docs`, pointer commit, dan status working tree. — `.agents/skills/global/git-submodule/SKILL.md`
 - `memori` — Gunakan saat menemukan informasi berguna yang perlu dipertahankan antar sesi, seperti keputusan arsitektur, konvensi, konfigurasi penting, root cause bug, batasan, konteks proyek yang tidak cukup dijelaskan oleh kode, maupun informasi baru mengenai keperibadian/preferensi pengguna. Mengatur MEMORI.md dengan kategori deskriptif dan tepat satu paragraf per section tanpa tanggal di isi; tanggal dan waktu pembaruan hanya berada di bagian paling atas dengan zona Asia/Jakarta (WIB), format `YYYY-MM-DD HH:mm:ss WIB (Asia/Jakarta)`, dan wajib diperbarui setiap kali isi memori berubah. Kilo boleh menambah section/subsection deskriptif bila kategori yang ada tidak sesuai atau topik mandiri perlu dipisahkan. Sifatnya global untuk semua jenis repo (Flutter/Expo dan lain-lain). — `.agents/skills/global/memori/SKILL.md`
