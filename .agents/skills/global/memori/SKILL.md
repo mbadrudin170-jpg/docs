@@ -48,36 +48,49 @@ Jangan gunakan skill ini hanya untuk narasi progres rutin atau ringkasan tugas y
 - Hipotesis yang belum diverifikasi (catat sebagai "belum terverifikasi" hanya jika bernilai).
 - Duplikasi entri yang sudah ada.
 
-## Struktur file
+## Struktur dan Pola Memori
 
-Gunakan struktur berikut. Jaga urutan dan judul konsisten agar mudah dicari.
+Gunakan heading kategori deskriptif berdasarkan isi dan kebutuhan repository, bukan template kronologis kaku yang memaksa semua informasi masuk ke kategori teknis yang sama.
+
+Untuk memori yang merangkum konteks pengguna, gunakan pola kategori seperti berikut bila relevan:
 
 ```markdown
-# Memori Proyek
+# Memori Pengguna dan Proyek
 
-## Ringkasan
-Satu paragraf singkat tentang proyek dan status terkini.
+### Gambaran Umum
 
-## Keputusan
-- [YYYY-MM-DD] Keputusan — alasan singkat.
+Paragraf ringkas tentang lingkungan, perangkat, dan konteks umum pengguna.
 
-## Konvensi
-- [YYYY-MM-DD] Konvensi — konteks.
+### Alur Kerja dan Preferensi Teknis
 
-## Batasan
-- [YYYY-MM-DD] Batasan — dampak.
+Paragraf tentang workflow, batasan, kebiasaan teknis, dan keputusan kerja.
 
-## Bug dan Perbaikan
-- [YYYY-MM-DD] Masalah — root cause — perbaikan.
+### Komunikasi dan Bantuan Kode
 
-## Konfigurasi
-- [YYYY-MM-DD] Item — lokasi/nilai non-rahasia.
+Paragraf tentang bahasa, gaya jawaban, format rujukan kode, dan preferensi bantuan.
 
-## Referensi
-- [YYYY-MM-DD] Topik — URL.
+### Proyek `nama_proyek`
+
+Paragraf atau beberapa paragraf tentang teknologi, arsitektur, fitur, status, serta path penting proyek.
+
+### Proyek Aplikasi Lain
+
+Kelompokkan proyek lain yang masih relevan.
+
+### Desain dan Pemilihan Pustaka
+
+Preferensi UI, arsitektur komponen, dan pertimbangan pemilihan pustaka.
+
+### Riset dan Referensi Teknis
+
+Metode riset, sumber yang dipercaya, dan pola pencarian referensi.
 ```
 
-Jika sebuah bagian kosong, biarkan judulnya dengan catatan "Belum ada." Jangan hapus judul bagian.
+Sesuaikan kategori dengan fakta yang benar-benar tersedia. Jangan membuat heading kosong hanya untuk mengikuti contoh. Untuk repository yang memiliki banyak keputusan teknis, pertahankan catatan keputusan/bug/konfigurasi yang sudah ada di bawah kategori proyek atau kategori tematik yang sesuai. Entri kronologis tetap boleh digunakan sebagai riwayat perubahan di dalam kategori tersebut.
+
+Gunakan paragraf deskriptif untuk konteks yang saling berkaitan dan daftar bertanggal untuk keputusan atau perubahan yang perlu ditelusuri. Hindari satu daftar kronologis besar yang mencampur preferensi pengguna, konfigurasi, dan riwayat proyek.
+
+**Pola kategori adalah cara mengelompokkan informasi, bukan alasan untuk menghapus atau mengganti isi memori lama.**
 
 ## Prosedur pembaruan
 
@@ -87,14 +100,14 @@ Jika sebuah bagian kosong, biarkan judulnya dengan catatan "Belum ada." Jangan h
 4. Tambahkan entri baru dengan format `- [YYYY-MM-DD] ...`. Gunakan tanggal hari ini dari konteks sistem, bukan tanggal asumsi.
 5. Jaga entri ringkas: satu baris per fakta; maksimal ~2 kalimat. Pecah menjadi beberapa entri jika perlu.
 6. Pertahankan urutan kronologis terbaru di atas dalam setiap bagian (terbaru dulu).
-7. Jangan menulis ulang seluruh file; gunakan edit minimal pada bagian yang relevan.
+7. Jangan menulis ulang seluruh file; gunakan edit minimal pada bagian yang relevan. Jika diperlukan penataan kategori, pindahkan entri tanpa menghilangkan fakta, tanggal, alasan, path, status verifikasi, atau referensi yang masih berlaku.
 8. Setelah memperbarui, verifikasi file terbaca dengan benar (tidak rusak format Markdown).
 
 ## Aturan wajib
 
 1. Selalu gunakan bahasa Indonesia.
 2. Jangan mencatat secret atau nilai sensitif; catat hanya lokasi/kunci, bukan nilainya.
-3. Jangan menimpa informasi lama yang masih valid; tambahkan atau perbarui secara selektif.
+3. Jangan menimpa informasi lama yang masih valid; tambahkan atau perbarui secara selektif. Perubahan format tidak boleh menghapus riwayat, keputusan, detail teknis, maupun konteks yang masih relevan.
 4. Jangan mengarang tanggal, versi, atau fakta. Gunakan hanya yang terverifikasi dari kode/konfigurasi/eksekusi.
 5. Jika informasi kontradiktif dengan memori lama, perbarui entri lama dengan catatan perubahan (mis. "diperbarui: ...") alih-alih menghapus tanpa jejak.
 6. Jangan mencatat hal yang bersifat sementara atau hanya relevan untuk satu tugas kecuali diminta pengguna.
@@ -119,6 +132,7 @@ Contoh:
 - [ ] `MEMORI.md` di root proyek dibaca sebelum edit.
 - [ ] Informasi baru terverifikasi dan berguna jangka panjang.
 - [ ] Tidak ada duplikasi atau secret.
-- [ ] Format dan struktur dipertahankan.
+- [ ] Format kategori deskriptif digunakan sesuai konteks, tanpa menghilangkan isi lama.
+- [ ] Seluruh informasi lama yang masih relevan tetap dipertahankan saat penataan ulang.
 - [ ] Tanggal menggunakan tanggal sistem.
 - [ ] File terbaca dengan benar setelah edit.
