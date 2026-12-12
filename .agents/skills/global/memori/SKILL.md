@@ -52,6 +52,8 @@ Jangan gunakan skill ini hanya untuk narasi progres rutin atau ringkasan tugas y
 
 Gunakan heading kategori deskriptif berdasarkan isi dan kebutuhan repository, bukan template kronologis kaku yang memaksa semua informasi masuk ke kategori teknis yang sama.
 
+**Struktur section bersifat fleksibel.** Kilo boleh dan wajib menambahkan heading section atau subsection baru apabila informasi penting tidak cocok secara tepat dengan kategori yang tersedia, membentuk topik mandiri yang perlu dipisahkan, atau section yang ada sudah terlalu luas sehingga pengelompokan baru membuat memori lebih jelas. Jangan memaksakan informasi ke kategori yang tidak sesuai hanya demi mempertahankan daftar heading lama. Sebelum membuat heading, periksa apakah topiknya sudah tercakup; hindari heading duplikat, terlalu spesifik untuk satu fakta sementara, atau kosong. Section baru tetap harus mengikuti seluruh aturan format: satu paragraf untuk setiap heading yang berisi informasi, tanpa bullet atau daftar bernomor.
+
 Untuk memori yang merangkum konteks pengguna, gunakan pola kategori seperti berikut bila relevan:
 
 ```markdown
@@ -101,7 +103,7 @@ Paragraf tunggal tentang metode riset, sumber yang dipercaya, dan pola pencarian
 ## Prosedur pembaruan
 
 1. Baca `MEMORI.md` di root proyek terlebih dahulu. Jika tidak ada, buat dengan struktur minimal.
-2. Tentukan bagian yang tepat untuk informasi baru.
+2. Tentukan bagian yang tepat untuk informasi baru. Jika tidak ada section yang sesuai, buat section atau subsection baru dengan nama deskriptif; jangan memaksakan informasi ke kategori yang tidak relevan. Pastikan topiknya belum tercakup dan section baru memiliki isi yang cukup bermakna.
 3. Periksa duplikasi: jika informasi sudah ada, perbarui entri yang ada (tanggal dan isi) alih-alih menambah duplikat. Gunakan `reply_to`/konteks jika perlu, tetapi cukup edit langsung.
 4. Tambahkan informasi baru sebagai kalimat di dalam paragraf section yang sesuai. Awali kalimat dengan tanggal inline `Pada 10 Desember 2026, ...` menggunakan tanggal hari ini dari konteks sistem, bukan tanggal asumsi.
 5. Setiap section harus tetap tepat satu paragraf; jangan menambahkan bullet, daftar bernomor, atau baris fakta terpisah. Jika paragraf panjang, rapikan susunan kalimat tanpa menghilangkan detail penting.
