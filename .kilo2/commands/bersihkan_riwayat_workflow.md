@@ -107,6 +107,7 @@ Sebelum mengambil riwayat run, tampilkan menu pemilihan workflow. Pengguna harus
 Tampilkan ringkasan yang menyebutkan secara eksplisit:
 
 - Identitas repository `OWNER/REPO`.
+- Workflow yang dipilih: nama workflow, path file, dan ID workflow. Jika opsi `Semua workflow` dipilih, tuliskan bahwa cakupan mencakup seluruh workflow pada repository.
 - Jumlah run yang akan dihapus pada kelompok saat ini.
 - Semua ID run yang akan dihapus.
 - Filter yang digunakan.
@@ -144,7 +145,8 @@ Setelah konfirmasi yang tepat diterima:
 
 ## Penanganan kegagalan
 
-- **Repository tidak cocok:** hentikan proses dan laporkan identitas remote serta identitas GitHub yang berbeda tanpa mengubah target.\n- **Daftar workflow tidak tersedia atau tool question gagal:** hentikan proses tanpa menghapus. Jangan memilih workflow pertama atau mengganti menu dengan tebakan.
+- **Repository tidak cocok:** hentikan proses dan laporkan identitas remote serta identitas GitHub yang berbeda tanpa mengubah target.
+- **Daftar workflow tidak tersedia atau tool question gagal:** hentikan proses tanpa menghapus. Jangan memilih workflow pertama atau mengganti menu dengan tebakan.
 - **Akun tidak terautentikasi:** berhenti; jangan meminta token rahasia.
 - **Izin tidak cukup:** berhenti; jelaskan bahwa penghapusan memerlukan akses tulis repository dan izin Actions yang sesuai.
 - **Run aktif atau status tidak jelas:** lewati; jangan membatalkan run untuk membuatnya dapat dihapus.
@@ -156,7 +158,11 @@ Setelah konfirmasi yang tepat diterima:
 Sebelum menyelesaikan command, pastikan:
 
 - [ ] Repository target sudah diverifikasi.
-- [ ] Daftar workflow berasal dari GitHub dan workflow dipilih melalui tool `question`.\n- [ ] Daftar run hanya berasal dari workflow yang dipilih atau seluruh workflow bila opsi itu dipilih.\n- [ ] Daftar run dan filter berasal dari GitHub, bukan tebakan.
+- [ ] Daftar workflow berasal dari GitHub dan workflow dipilih melalui tool `question`.
+- [ ] Nama, path, dan ID workflow yang dipilih cocok dengan hasil GitHub.
+- [ ] Daftar run hanya berasal dari workflow yang dipilih atau seluruh workflow bila opsi itu dipilih.
+- [ ] Ringkasan konfirmasi memuat workflow yang dipilih beserta ID-nya.
+- [ ] Daftar run dan filter berasal dari GitHub, bukan tebakan.
 - [ ] Run yang tidak berstatus `completed` tidak dihapus.
 - [ ] Daftar ID dan jumlah yang akan dihapus sudah ditampilkan.
 - [ ] Persetujuan eksplisit cocok dengan repository dan jumlah run yang tepat.
