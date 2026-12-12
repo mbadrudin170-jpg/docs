@@ -39,5 +39,13 @@
     "model": null,
     "dimension": null
   },
-  "default_agent": "ask"
+  "default_agent": "ask",
+  "skills": [
+    ".agents/skills/global",
+    ".agents/skills/react_expo",
+    ".agents/skills/flutter"
+  ],
+  "watcher": {
+    "ignore": ["node_modules/**", "**/node_modules/**"]
+  }
 }
