@@ -44,6 +44,9 @@
     "**/ios/build/**": true,
     "**/dist/**": true,
     "**/coverage/**": true
+  },
+  "files.exclude": {
+    "**/.*": false
   }
   // "git.autofetchPeriod": 100
 }
