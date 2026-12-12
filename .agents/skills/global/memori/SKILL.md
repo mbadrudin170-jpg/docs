@@ -1,6 +1,7 @@
 ---
 name: memori
-description: Gunakan saat menemukan informasi berguna yang perlu dipertahankan antar sesi, seperti keputusan arsitektur, konvensi, konfigurasi penting, root cause bug, batasan, konteks proyek yang tidak cukup dijelaskan oleh kode, maupun informasi baru mengenai keperibadian/preferensi pengguna. Skill ini mengatur pembaruan MEMORI.md di root proyek secara aman, ringkas, dan tanpa duplikasi. Sifatnya global: berlaku untuk semua jenis repo (Flutter/Expo dan lain-lain), tidak terkait submodule docs tertentu.
+description: >-
+  Gunakan saat menemukan informasi berguna yang perlu dipertahankan antar sesi, seperti keputusan arsitektur, konvensi, konfigurasi penting, root cause bug, batasan, konteks proyek yang tidak cukup dijelaskan oleh kode, maupun informasi baru mengenai keperibadian/preferensi pengguna. Skill ini mengatur pembaruan MEMORI.md di root proyek secara aman, ringkas, dan tanpa duplikasi. Sifatnya global: berlaku untuk semua jenis repo (Flutter/Expo dan lain-lain), tidak terkait submodule docs tertentu.
 ---
 
 # Memori Proyek
