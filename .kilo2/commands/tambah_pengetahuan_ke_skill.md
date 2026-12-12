@@ -26,8 +26,18 @@ Sebelum melakukan perubahan:
 1. Identifikasi repositori dan direktori kerja aktif.
 2. Baca \`README.md\` di root repositori.
 3. Baca instruksi proyek yang berlaku, termasuk \`AGENTS.md\` dan seluruh aturan di \`.agents/rules/\`.
-4. Periksa struktur direktori skill dan indeks skill.
-5. Identifikasi lokasi seluruh skill yang relevan.
+4. Inventarisasi seluruh skill dan file indeks sebelum memilih skill target:
+   - Temukan seluruh direktori skill dari README, konfigurasi, aturan, indeks, dan struktur repositori aktual. Jangan mengasumsikan skill hanya berada di satu direktori.
+   - Gunakan `find` atau alat setara untuk mencari semua file bernama `SKILL.md` pada direktori skill yang ditemukan. Contoh pencarian dari root repositori:
+     ```bash
+     find . -type d \( -name .git -o -name node_modules -o -name build -o -name dist -o -name .dart_tool -o -name coverage \) -prune -o -type f -name SKILL.md -print
+     ```
+   - Periksa direktori skill yang berupa symlink secara terpisah. Baca target symlink yang sebenarnya tanpa mengikuti symlink secara rekursif atau menimbulkan loop; jangan menghitung satu skill yang sama sebagai beberapa skill hanya karena memiliki alias path.
+   - Buat inventaris seluruh skill yang ditemukan, minimal berisi path `SKILL.md`, nilai frontmatter `name`, dan `description`. Baca frontmatter setiap skill untuk menyusun inventaris; jangan hanya mengandalkan nama folder.
+   - Temukan seluruh direktori indeks skill dari struktur dan aturan repositori. Daftar semua file di setiap direktori indeks menggunakan `find` atau alat setara, lalu baca isi lengkap setiap file indeks. Jangan hanya membaca file indeks yang diperkirakan relevan.
+   - Jika direktori indeks memiliki subdirektori, inventarisasi dan periksa file di dalamnya juga. Abaikan hanya file non-indeks yang jelas tidak relevan berdasarkan format dan aturan repositori.
+   - Catat daftar skill dan daftar file indeks yang telah diperiksa. Jika ada lokasi yang tidak dapat diakses atau pembacaan terpotong, nyatakan keterbatasannya.
+5. Setelah inventaris selesai, identifikasi lokasi seluruh skill yang berpotensi relevan. Jangan menentukan skill target sebelum daftar skill, metadata, dan seluruh isi file indeks diperiksa.
 6. Baca \`SKILL.md\` dari skill yang berpotensi menjadi target.
 7. Baca skill pengelola indeks (misalnya \`skill-index\`) jika tersedia dan ikuti prosedurnya.
 
@@ -154,7 +164,7 @@ Setelah memeriksa atau memperbarui frontmatter, **wajib periksa dan sinkronkan i
 
 Prosedur:
 
-1. Baca aturan dan skill pengelola indeks yang tersedia, terutama \`.agents/rules/skill_index/\` dan \`skill-index\`.
+1. Baca kembali seluruh file indeks skill yang telah diinventarisasi, bukan hanya file yang diperkirakan sesuai. Baca juga aturan pemeliharaan indeks dan skill pengelola indeks (misalnya `skill-index`) jika tersedia. Jika ada file indeks baru atau berubah sejak inventaris awal, baca ulang file tersebut sebelum mengedit.
 2. Temukan file indeks yang sesuai dengan lokasi/kategori skill target. Jangan mengasumsikan semua proyek hanya memiliki indeks Flutter, global, atau Expo; ikuti struktur indeks aktual.
 3. Cari entri skill target berdasarkan \`name\`, lokasi file, dan path skill.
 4. Pastikan entri indeks memiliki nama, deskripsi, dan path yang benar sesuai format indeks.
