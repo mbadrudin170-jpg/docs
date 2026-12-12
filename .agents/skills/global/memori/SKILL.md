@@ -92,8 +92,8 @@ Paragraf tunggal tentang metode riset, sumber yang dipercaya, dan pola pencarian
 1. Setiap section (setiap heading yang memiliki isi) wajib berisi tepat satu paragraf. Subsection boleh digunakan untuk memisahkan topik; masing-masing subsection juga hanya boleh memiliki satu paragraf.
 2. Dilarang menggunakan daftar bullet, daftar bernomor, atau satu baris terpisah untuk setiap fakta.
 3. **Dilarang mencantumkan tanggal pada isi section atau paragraf mana pun.** Jangan memakai awalan seperti `Pada 10 Desember 2026,`, format `[YYYY-MM-DD]`, atau penanda tanggal lain di dalam isi.
-4. Satu-satunya lokasi tanggal pembaruan adalah bagian paling atas dokumen, tepat di bawah judul utama, dengan format `> Diperbarui: YYYY-MM-DD`.
-5. Setiap kali Kilo membuat, mengubah, menambahkan, menghapus, atau menata ulang isi `MEMORI.md`, Kilo wajib memperbarui tanggal pada bagian atas menggunakan tanggal sistem saat perubahan dilakukan. Jangan memakai tanggal asumsi atau tanggal dari isi catatan.
+4. Satu-satunya lokasi tanggal pembaruan adalah bagian paling atas dokumen, tepat di bawah judul utama, dengan format `> Diperbarui: YYYY-MM-DD HH:mm:ss WIB (Asia/Jakarta)`.
+5. Setiap kali Kilo membuat, mengubah, menambahkan, menghapus, atau menata ulang isi `MEMORI.md`, Kilo wajib memperbarui tanggal pada bagian atas menggunakan tanggal dan waktu sistem saat perubahan dilakukan, dikonversi ke zona waktu `Asia/Jakarta` (WIB, UTC+07:00). Jangan memakai tanggal asumsi atau tanggal dari isi catatan.
 6. Jika satu section memuat beberapa fakta atau perubahan, gabungkan menjadi kalimat-kalimat berurutan dalam paragraf yang sama. Pisahkan kalimat dengan tanda baca yang sesuai, bukan dengan bullet atau baris baru.
 7. Gunakan kategori deskriptif dan subsection tematik agar fakta yang berbeda tetap mudah ditemukan meskipun ditulis dalam satu paragraf.
 8. Jangan membuat heading kosong atau paragraf deskripsi kategori yang hanya mengulang nama heading.
@@ -107,7 +107,7 @@ Paragraf tunggal tentang metode riset, sumber yang dipercaya, dan pola pencarian
 2. Tentukan bagian yang tepat untuk informasi baru. Jika tidak ada section yang sesuai, buat section atau subsection baru dengan nama deskriptif; jangan memaksakan informasi ke kategori yang tidak relevan. Pastikan topiknya belum tercakup dan section baru memiliki isi yang cukup bermakna.
 3. Periksa duplikasi: jika informasi sudah ada, perbarui isi entri yang ada alih-alih menambah duplikat. Jangan menambahkan tanggal ke dalam paragraf. Gunakan `reply_to`/konteks jika perlu, tetapi cukup edit langsung.
 4. Tambahkan informasi baru sebagai kalimat di dalam paragraf section yang sesuai tanpa mencantumkan tanggal pada isi paragraf.
-5. Perbarui penanda tanggal di bagian paling atas menjadi tanggal sistem saat ini dengan format `> Diperbarui: YYYY-MM-DD`. Lakukan ini pada setiap perubahan isi, bukan hanya saat pertama kali membuat file.
+5. Perbarui penanda tanggal di bagian paling atas menjadi tanggal sistem saat ini dengan format `> Diperbarui: YYYY-MM-DD HH:mm:ss WIB (Asia/Jakarta)`. Lakukan ini pada setiap perubahan isi, bukan hanya saat pertama kali membuat file.
 6. Setiap section harus tetap tepat satu paragraf; jangan menambahkan bullet, daftar bernomor, atau baris fakta terpisah. Jika paragraf panjang, rapikan susunan kalimat tanpa menghilangkan detail penting.
 7. Jangan menulis ulang seluruh file; gunakan edit minimal pada bagian yang relevan. Jika diperlukan penataan kategori, pindahkan entri tanpa menghilangkan fakta, alasan, path, status verifikasi, atau referensi yang masih berlaku.
 8. Setelah memperbarui, verifikasi file terbaca dengan benar (tidak rusak format Markdown), tanggal hanya muncul pada penanda pembaruan di bagian atas, dan penandanya sesuai tanggal sistem.
@@ -125,7 +125,7 @@ Paragraf tunggal tentang metode riset, sumber yang dipercaya, dan pola pencarian
 ## Format Entri
 
 - Tulis setiap section sebagai tepat satu paragraf.
-- Jangan tulis tanggal pada isi section atau paragraf. Tanggal hanya dicantumkan pada penanda `> Diperbarui: YYYY-MM-DD` di bagian paling atas dokumen.
+- Jangan tulis tanggal pada isi section atau paragraf. Tanggal dan waktu hanya dicantumkan pada penanda `> Diperbarui: YYYY-MM-DD HH:mm:ss WIB (Asia/Jakarta)` di bagian paling atas dokumen.
 - Gunakan em dash (`—`) untuk memisahkan fakta dan alasan jika membantu keterbacaan.
 - Gabungkan beberapa fakta dalam satu paragraf dengan kalimat yang jelas dan tanda baca yang tepat.
 - Jangan gunakan bullet, daftar bernomor, atau format `- [YYYY-MM-DD]`.
@@ -147,6 +147,6 @@ Backend memakai SQLite dan filesystem sebagai keputusan awal untuk menjaga biaya
 - [ ] Tidak ada duplikasi atau secret.
 - [ ] Format kategori deskriptif digunakan sesuai konteks, tanpa menghilangkan isi lama.
 - [ ] Seluruh informasi lama yang masih relevan tetap dipertahankan saat penataan ulang.
-- [ ] Penanda `> Diperbarui: YYYY-MM-DD` di bagian paling atas memakai tanggal sistem saat perubahan terakhir.
+- [ ] Penanda `> Diperbarui: YYYY-MM-DD HH:mm:ss WIB (Asia/Jakarta)` di bagian paling atas memakai tanggal dan waktu sistem zona Asia/Jakarta saat perubahan terakhir.
 - [ ] Tidak ada tanggal pada isi section atau paragraf.
 - [ ] File terbaca dengan benar setelah edit.
