@@ -46,6 +46,15 @@
     ".agents/skills/flutter"
   ],
   "watcher": {
-    "ignore": ["node_modules/**", "**/node_modules/**"]
+    "ignore": [
+      "node_modules/**",
+      "**/node_modules/**",
+      ".git/**",
+      ".expo/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      "*.log"
+    ]
   }
 }
