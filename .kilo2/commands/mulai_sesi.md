@@ -1,6 +1,6 @@
 ---
 description: Memulai sesi kerja dengan memeriksa repository, dokumentasi, dan seluruh aturan tanpa mengubah file
-agent: code
+agent: ask
 ---
 
 # Mulai Sesi
@@ -109,33 +109,39 @@ Setelah pemeriksaan selesai:
 ## Format Laporan
 
 ### Status Sesi
+
 - Tujuan/topik utama yang dipahami, atau nyatakan belum ditentukan.
 - Usulan judul sesi jika diperlukan.
 - Status kesiapan: siap menunggu instruksi atau ada hambatan.
 
 ### Workspace dan Repository
+
 - Root workspace.
 - Repository aktif dan repository terkait.
 - Branch aktif dan branch referensi utama.
 - Commit HEAD.
 
 ### Dokumentasi dan Aturan
+
 - README, AGENTS.md, dan MEMORI.md yang dibaca.
 - Daftar file aturan yang berhasil dibaca.
 - Aturan atau dokumen yang tidak tersedia/gagal dibaca.
 - Konflik aturan yang ditemukan, jika ada.
 
 ### Kondisi Git
+
 - Status perubahan lokal, termasuk staged, modified, dan untracked.
 - Status submodule.
 - Catatan perubahan yang sudah ada sebelum pekerjaan dimulai.
 
 ### Kesiapan Pekerjaan
+
 - Lokasi indeks skill dan kategori skill yang tersedia.
 - Skill belum dimuat karena tugas konkret belum ditentukan, jika berlaku.
 - Hambatan atau hal yang perlu diketahui sebelum pekerjaan dimulai.
 
 ### Penutup
+
 Akhiri dengan menyatakan bahwa pemeriksaan awal selesai dan AI menunggu instruksi berikutnya. Jangan memulai pekerjaan secara otomatis.
 
 ## Verifikasi Read-only
