@@ -1,8 +1,8 @@
 # Memori Pengguna dan Proyek
 
-> Diperbarui: 2026-12-12
+> Diperbarui: 2026-12-12 20:20:16 WIB (Asia/Jakarta)
 >
-> Memori ini menggabungkan konteks pengguna, preferensi kerja, dan riwayat teknis proyek. Isi setiap section tidak mencantumkan tanggal pada catatan; tanggal pembaruan dokumen dicatat hanya pada bagian atas. Setiap kali Kilo mengubah memori, Kilo wajib memperbarui tanggal pada bagian atas. Status yang belum diverifikasi tetap ditandai.
+> Memori ini menggabungkan konteks pengguna, preferensi kerja, dan riwayat teknis proyek. Isi setiap section tidak mencantumkan tanggal pada catatan; waktu pembaruan dokumen dicatat hanya pada bagian atas menggunakan zona waktu Asia/Jakarta (WIB). Setiap kali Kilo mengubah memori, Kilo wajib memperbarui tanggal dan waktu pada bagian atas. Status yang belum diverifikasi tetap ditandai.
 
 ### Gambaran Umum
 
