@@ -1,6 +1,6 @@
 ---
 name: setup-tabs-expo-router
-description: Gunakan saat perlu menyiapkan/mengkonfigurasi bottom tab navigation dengan Expo Router (React Native Expo), termasuk pilihan komponen, ikon, opsi valid/invalid, custom tab bar button, serta pengaturan efek sentuh/ripple tab Android (tanpa efek, ripple terbatas pada tab, atau ripple bulat borderless).
+description: Gunakan saat perlu menyiapkan/mengkonfigurasi bottom tab navigation dengan Expo Router (React Native Expo), termasuk pilihan komponen, ikon tab, opsi valid/invalid, custom tab bar button, pengaturan efek sentuh/ripple tab Android (tanpa efek, ripple terbatas pada tab, atau ripple bulat borderless), serta menyeragamkan semua ikon komponen proyek ke Ionicons dari @expo/vector-icons.
 ---
 
 # Skill Setup Tabs Expo Router
@@ -16,6 +16,7 @@ Menstandarkan penyiapan bottom tab navigation di aplikasi React Native Expo meng
 - Menambah, menghilangkan, membatasi, atau membulatkan efek sentuhan (ripple) pada tab Android, termasuk mendiagnosis tombol tab kustom yang tidak memberi feedback visual saat disentuh
 - Mengintegrasikan tema (light/dark/auto) ke warna tab bar
 - Debugging error TS2322 pada `ref` prop saat menggunakan `TabTrigger` dengan `asChild` di web dan spread slot props ke `Pressable` atau komponen native lainnya
+- Menyeragamkan kelompok ikon di semua komponen proyek ke Ionicons atau memeriksa sisa ikon `MaterialIcons`/`MaterialCommunityIcons`
 
 ## File yang relevan
 
@@ -58,6 +59,10 @@ Ini berlaku bila proyek benar-benar memakai `Tabs`/`TabTrigger` dari `expo-route
 15. Saat menggunakan ikon dari `@expo/vector-icons` (mis. `Ionicons`) di `tabBarIcon`, prop `color` dari callback bisa bernilai `null` (TypeScript error TS2322), dan `colors.text` dari theme bisa bertipe `string | number` sementara ikon hanya menerima `string`. Gunakan `String(color ?? colors.text)` untuk mengonversi ke string tanpa type assertion `as string`, yang dilarang oleh ESLint rule `@typescript-eslint/consistent-type-assertions`.
 
 16. **Posisi `<Toaster>` dari `sonner-native` — hanya bila proyek memakainya.** Bila ada, tempatkan `Toaster` sebagai anak terakhir di dalam `GestureHandlerRootView` (setelah tab bar) agar toast tidak tertutupi komponen lain di Android. `sonner-native` menggunakan `elevation: 9999` pada `Positioner`, tetapi urutan rendering tetap memengaruhi z-order di Android: komponen yang dirender lebih akhir berada di atas. Periksa dulu dari layout aktual apakah `Toaster` dan `GestureHandlerRootView` benar-benar dipakai; jangan menambahkan pola ini ke proyek yang tidak memakai `sonner-native`.
+
+17. **Semua ikon proyek memakai Ionicons** — impor bernama `import { Ionicons } from '@expo/vector-icons';` seperti pada ikon tab (aturan 3), termasuk ikon di luar tab bar seperti tombol kembali, placeholder gambar, dan ikon pencarian. Jangan memakai `MaterialIcons` atau `MaterialCommunityIcons` dari paket yang sama, baik untuk ikon baru maupun sisa ikon lama.
+18. **Verifikasi nama ikon pengganti ke Ionicons pada glyphmap versi terpasang** — ejaan nama bisa berbeda dari Material, jadi periksa `node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/Ionicons.json` pada versi terpasang; jangan menebak nama dari ingatan. Contoh yang sudah terverifikasi pada versi terpasang proyek ini: `arrow-back` tetap `arrow-back`, `search` tetap `search`, sedangkan `music-note` (Material) menjadi `musical-note` (Ionicons bentuk tunggal; `musical-notes` adalah bentuk ganda).
+19. **Mock tes mengikuti bentuk impor** — bila komponen memakai impor bernama Ionicons dan tes perlu mengejeknya, gunakan `jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null }));`. Jangan mengejek subpath `@expo/vector-icons/MaterialIcons` untuk komponen yang sudah memakai Ionicons.
 
 ## Contoh implementasi (`src/app/(tabs)/_layout.tsx`)
 
@@ -134,9 +139,11 @@ const styles = StyleSheet.create({
 - Opsi invalid akan ditangkap oleh TypeScript karena tidak ada dalam tipe `BottomTabNavigationOptions`.
 - Bila proyek benar-benar memakai tab web `expo-router/ui` dengan `asChild`, jalankan `npx tsc --noEmit` dan ESLint pada file komponen web tersebut — pastikan tidak ada error TS2322 terkait `ref` prop (aturan 14). Jangan menjalankan pemeriksaan pada file yang tidak ada di proyek.
 - Periksa efek sentuh secara visual di Android: tanpa `android_ripple` tab tidak memberi feedback visual, dengan `android_ripple` biasa ripple terpotong pada batas tab, dan dengan `borderless: true` beserta `radius` ripple tampil sebagai lingkaran di sekitar titik sentuh.
+- Bila menyeragamkan ikon (aturan 17–19), pencarian `MaterialIcons|MaterialCommunityIcons` di `src/` dan `test/` harus nol hasil, nama setiap ikon pengganti harus ada pada glyphmap Ionicons terpasang, dan tes komponen yang ikonnya diganti harus lulus.
 
 ## Referensi
 
 - Expo Router docs — https://docs.expo.dev/router/
 - `@react-navigation/bottom-tabs` `BottomTabNavigationOptions` type — `node_modules/expo-router/build/react-navigation/bottom-tabs/types.d.ts`
 - Tipe konfigurasi ripple `Pressable` pada React Native terpasang — `PressableAndroidRippleConfig` (`color`, `borderless`, `radius`, `foreground`, `alpha`) di `node_modules/react-native/Libraries/Components/Pressable/useAndroidRippleForView.js` dan komentar `@platform android` pada `android_ripple` di `node_modules/react-native/Libraries/Components/Pressable/Pressable.js`
+- Glyphmap Ionicons versi terpasang untuk memeriksa nama ikon yang valid — `node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/Ionicons.json`

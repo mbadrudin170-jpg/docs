@@ -1,6 +1,6 @@
 ---
 name: pengelolaan-boilerplate
-description: Gunakan saat perlu membuat, meninjau, atau mengurangi boilerplate (kode kerangka/template berulang) pada proyek Flutter, Expo, maupun repo lain, termasuk memilih antara snippet, template file, helper bersama, komponen bersama, generator resmi, dan perubahan persisten pada file hasil generate.
+description: Gunakan saat perlu membuat, meninjau, atau mengurangi boilerplate (kode kerangka/template berulang) pada proyek Flutter, Expo, maupun repo lain, termasuk memilih antara snippet, template file, helper bersama, komponen bersama, generator resmi, perubahan persisten pada file hasil generate, dan merapikan urutan deklarasi kerangka komponen (pengelompokan useState, useRef, dan selektor store).
 ---
 
 # Pengelolaan Boilerplate
@@ -59,6 +59,44 @@ function buatKunciPenyimpanan(nama: string): string {
 - Perubahan pada folder hasil prebuild → simpan perubahan persistennya di plugin config/generator, agar tidak hilang saat generate ulang.
 - Dua blok kode yang mirip tetapi validasi dan penanganan errornya berbeda → bukan boilerplate; biarkan terpisah per kasus.
 
+## Pola urutan deklarasi kerangka komponen
+
+Saat membuat komponen/layar baru yang kerangkanya selalu sama, atau merapikan susunan deklarasi di awal komponen yang sudah ada, kelompokkan deklarasi per jenisnya dengan satu baris kosong antar kelompok:
+
+1. Hook tema/konteks yang berdiri sendiri (mis. `useTheme`) bila tidak bergantung pada deklarasi lain.
+2. Kelompok `useState`.
+3. Kelompok `useRef`.
+4. Selektor state eksternal/store: nilai yang dibaca dulu, lalu aksi dan setter-nya.
+5. Nilai turunan tetap diletakkan setelah deklarasi yang menjadi sumbernya, dan callback/effect setelah deklarasi yang dipakainya.
+
+Contoh kerangka setelah dirapikan (perhatikan kelompok dan baris kosong antar kelompok):
+
+```tsx
+export default function Explore() {
+  const tema = useTheme();
+
+  const [query, setQuery] = useState('');
+  const [hasil, setHasil] = useState<Lagu[]>([]);
+  // state kelompok useState lainnya
+
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hasilRef = useRef<Lagu[]>([]);
+  // ref kelompok useRef lainnya
+
+  const antreanAktif = useMusikState((s) => s.antreanAktif);
+  const currentIndex = useMusikState((s) => s.currentIndex);
+  const loadAndPlay = useMusikState((s) => s.loadAndPlay);
+  // selektor store lainnya: nilai dulu, lalu aksi
+}
+```
+
+Saat merapikan file yang sudah ada, hanya susunan kelompoknya yang diubah:
+
+- Pertahankan urutan relatif di dalam tiap kelompok; jangan mengganti nama, nilai awal, atau isi deklarasi saat perapian urutan.
+- Periksa ketergantungan inisialisasi terlebih dahulu: jangan memindahkan deklarasi yang inisialisasinya mereferensikan `const` lokal lain ke atas `const` tersebut.
+- Semua pemanggilan hook harus tetap tanpa syarat pada urutan statis yang sama di setiap render; pengelompokan ulang hanya untuk hook di tingkat atas komponen, bukan memindahkannya ke dalam kondisi, loop, atau callback.
+- Verifikasi perapian dengan membandingkan himpunan baris deklarasi sebelum dan sesudah (mis. urutkan baris deklarasi lalu bandingkan; hasilnya harus sama selain baris kosong), kemudian jalankan pemeriksaan statis repo yang relevan.
+
 ## Langkah
 
 1. Telusuri pola yang sudah ada terlebih dahulu: cari template, snippet, helper, komponen bersama, dan file sejenis (mis. dengan `rg`) agar tidak membuat mekanisme kedua untuk hal yang sama. Jangan berasumsi tanpa memeriksa data terbaru.
@@ -75,6 +113,7 @@ function buatKunciPenyimpanan(nama: string): string {
 - Pengguna mengeluhkan kode berulang dan ingin mengurangi boilerplate/duplikasi.
 - Perlu meninjau apakah pola berulang sebaiknya menjadi snippet, template file, helper bersama, komponen bersama, atau dibiarkan ditulis langsung.
 - Perlu menangani perubahan yang harus persisten pada file hasil generate.
+- Pengguna meminta merapikan urutan deklarasi di awal komponen (mis. mengelompokkan `useState`, `useRef`, dan selektor store) tanpa mengubah perilaku.
 
 ## Yang tidak dilakukan
 
@@ -99,3 +138,4 @@ function buatKunciPenyimpanan(nama: string): string {
 8. Terapkan pada satu contoh, verifikasi perilaku dan pemeriksaan statis repo, baru sebarkan ke kasus yang benar-benar identik.
 9. Jangan mengorbankan validasi, keamanan tipe, dan integritas linter demi menyingkat template.
 10. Bila repo memiliki `skill_index`, dokumentasi konvensi, atau file memori, perbarui rujukannya secara sinkron dengan boilerplate/template yang dibuat.
+11. Saat merapikan urutan deklarasi kerangka komponen, pertahankan urutan relatif di dalam tiap kelompok, hormati ketergantungan inisialisasi antar deklarasi, dan verifikasi himpunan deklarasi tidak berubah sebelum pemeriksaan statis (lihat bagian Pola urutan deklarasi kerangka komponen).
