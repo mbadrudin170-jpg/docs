@@ -26,8 +26,8 @@ Urutan ini wajib dilakukan sebelum analisis, pencarian, pengeditan, atau tindaka
    - Expo: `npx eslint && npx tsc --noEmit`
 4. Wajib memperbarui `MEMORI.md` di root jika memperoleh informasi baru yang berguna untuk sesi mendatang. Ikuti skill `.agents/skills/global/memori/SKILL.md`:
    - Kelompokkan konteks dengan heading kategori deskriptif, misalnya gambaran umum, alur kerja dan preferensi teknis, komunikasi, proyek, desain/pustaka, serta riset/referensi; sesuaikan kategori dengan isi sebenarnya.
-   - Gunakan paragraf deskriptif untuk konteks dan preferensi yang saling berkaitan; gunakan daftar bertanggal untuk keputusan atau perubahan yang perlu dilacak.
-   - Jangan mencampur semua informasi ke satu daftar kronologis besar jika dapat dikelompokkan secara tematik.
+   - **Setiap section wajib tepat satu paragraf.** Gabungkan seluruh fakta dalam section menjadi kalimat-kalimat di paragraf yang sama; subsection boleh dipakai untuk memisahkan topik dan masing-masing juga wajib satu paragraf.
+   - **Dilarang menggunakan bullet, daftar bernomor, atau format `- [YYYY-MM-DD]`.** Tanggal keputusan/perubahan harus ditulis inline, misalnya `Pada 10 Desember 2026, ...`, tanpa menghilangkan riwayat atau urutan kronologis.
    - **Dilarang mengganti seluruh isi `MEMORI.md` hanya untuk mengubah format.** Pertahankan semua informasi, riwayat, keputusan, detail teknis, tanggal, path, dan referensi lama yang masih relevan. Saat menata ulang, pindahkan dan kelompokkan isinya tanpa menghilangkan fakta.
    - Perbarui bagian yang relevan secara selektif; hapus informasi hanya jika terbukti tidak berlaku atau pengguna secara eksplisit meminta penghapusan.
 5. Baca terlebih dahulu semua file yang ada di `.agents/rules` dan patuhi semua aturan di dalamnya.
