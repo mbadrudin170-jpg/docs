@@ -11,11 +11,11 @@ Menambahkan pengetahuan baru yang relevan, terverifikasi, dan dapat digunakan ke
 
 Setiap pembaruan skill wajib menjaga tiga bagian tetap selaras:
 
-1. Isi dan prosedur di file \`SKILL.md\`.
-2. Metadata \`name\` dan \`description\` pada frontmatter \`SKILL.md\`.
-3. Entri skill yang sesuai di folder \`.agents/rules/skill_index/\`.
+1. Isi dan prosedur di file `SKILL.md`.
+2. Metadata `name` dan `description` pada frontmatter `SKILL.md`.
+3. Entri skill yang sesuai di folder `.agents/rules/skill_index/`.
 
-**Jangan berhenti setelah memperbarui isi \`SKILL.md\`. Evaluasi metadata dan verifikasi indeks skill sebagai bagian wajib dari pekerjaan.**
+**Jangan berhenti setelah memperbarui isi `SKILL.md`. Evaluasi metadata dan verifikasi indeks skill sebagai bagian wajib dari pekerjaan.**
 
 Command ini berlaku lintas proyek, repositori, bahasa, framework, SDK, dan teknologi. Temukan lokasi skill serta indeks dari struktur aktual; jangan mengunci command pada satu framework atau pola direktori tertentu.
 
@@ -24,13 +24,13 @@ Command ini berlaku lintas proyek, repositori, bahasa, framework, SDK, dan tekno
 Sebelum melakukan perubahan:
 
 1. Identifikasi repositori dan direktori kerja aktif.
-2. Baca \`README.md\` di root repositori.
-3. Baca instruksi proyek yang berlaku, termasuk \`AGENTS.md\` dan seluruh aturan di \`.agents/rules/\`.
+2. Baca `README.md` di root repositori.
+3. Baca instruksi proyek yang berlaku, termasuk `AGENTS.md` dan seluruh aturan di `.agents/rules/`.
 4. Inventarisasi seluruh skill dan file indeks sebelum memilih skill target:
    - Temukan seluruh direktori skill dari README, konfigurasi, aturan, indeks, dan struktur repositori aktual. Jangan mengasumsikan skill hanya berada di satu direktori.
    - Gunakan `find` atau alat setara untuk mencari semua file bernama `SKILL.md` pada direktori skill yang ditemukan. Contoh pencarian dari root repositori:
      ```bash
-     find . -type d \( -name .git -o -name node_modules -o -name build -o -name dist -o -name .dart_tool -o -name coverage \) -prune -o -type f -name SKILL.md -print
+     find . -type d -name .git -prune -o -type d -name node_modules -prune -o -type d -name build -prune -o -type d -name dist -prune -o -type d -name .dart_tool -prune -o -type d -name coverage -prune -o -type f -name SKILL.md -print
      ```
    - Periksa direktori skill yang berupa symlink secara terpisah. Baca target symlink yang sebenarnya tanpa mengikuti symlink secara rekursif atau menimbulkan loop; jangan menghitung satu skill yang sama sebagai beberapa skill hanya karena memiliki alias path.
    - Buat inventaris seluruh skill yang ditemukan, minimal berisi path `SKILL.md`, nilai frontmatter `name`, dan `description`. Baca frontmatter setiap skill untuk menyusun inventaris; jangan hanya mengandalkan nama folder.
@@ -38,8 +38,8 @@ Sebelum melakukan perubahan:
    - Jika direktori indeks memiliki subdirektori, inventarisasi dan periksa file di dalamnya juga. Abaikan hanya file non-indeks yang jelas tidak relevan berdasarkan format dan aturan repositori.
    - Catat daftar skill dan daftar file indeks yang telah diperiksa. Jika ada lokasi yang tidak dapat diakses atau pembacaan terpotong, nyatakan keterbatasannya.
 5. Setelah inventaris selesai, identifikasi lokasi seluruh skill yang berpotensi relevan. Jangan menentukan skill target sebelum daftar skill, metadata, dan seluruh isi file indeks diperiksa.
-6. Baca \`SKILL.md\` dari skill yang berpotensi menjadi target.
-7. Baca skill pengelola indeks (misalnya \`skill-index\`) jika tersedia dan ikuti prosedurnya.
+6. Baca `SKILL.md` dari skill yang berpotensi menjadi target.
+7. Baca skill pengelola indeks (misalnya `skill-index`) jika tersedia dan ikuti prosedurnya.
 
 Jika repositori menggunakan submodule, gunakan kondisi submodule sesuai SHA yang dipatok oleh repositori induk.
 
@@ -99,7 +99,7 @@ Jika pengetahuan berasal dari eksperimen, cantumkan konteks dan hasil eksperimen
 
 ## 5. Periksa isi skill sebelum mengedit
 
-Baca seluruh \`SKILL.md\` target dan file referensi yang berkaitan.
+Baca seluruh `SKILL.md` target dan file referensi yang berkaitan.
 
 Periksa:
 
@@ -108,7 +108,7 @@ Periksa:
 - Apakah pengetahuan baru mengubah prosedur yang sudah ada?
 - Apakah pengetahuan lebih tepat ditempatkan di file referensi terpisah?
 - Apakah perubahan berpotensi membuat instruksi berulang atau saling bertentangan?
-- Apakah \`name\` dan \`description\` pada frontmatter masih menggambarkan skill setelah pembaruan?
+- Apakah `name` dan `description` pada frontmatter masih menggambarkan skill setelah pembaruan?
 
 Jangan sekadar menambahkan paragraf baru tanpa memeriksa struktur isi yang sudah tersedia.
 
@@ -133,42 +133,56 @@ Pisahkan informasi berdasarkan sifatnya:
 - **Referensi:** dokumentasi atau sumber pendukung.
 - **Batasan:** kondisi ketika informasi tidak berlaku.
 
-Gunakan file referensi terpisah apabila materi terlalu panjang untuk dimasukkan langsung ke \`SKILL.md\`. Pastikan file tersebut dirujuk dengan benar dari skill.
+Gunakan file referensi terpisah apabila materi terlalu panjang untuk dimasukkan langsung ke `SKILL.md`. Pastikan file tersebut dirujuk dengan benar dari skill.
 
-## 7. Evaluasi dan perbarui metadata frontmatter
+## 7. Standar penulisan SKILL.md tanpa karakter garis miring terbalik
 
-Setelah isi skill diperbarui, **wajib evaluasi frontmatter \`SKILL.md\` target**.
+Aturan ini wajib diterapkan pada seluruh isi file SKILL.md yang dibuat atau diperbarui melalui command ini, bukan hanya pada paragraf pengetahuan baru.
+
+1. **Jangan gunakan karakter U+005C (garis miring terbalik) di mana pun dalam file SKILL.md.** Larangan ini mencakup frontmatter, judul, paragraf, daftar, tabel, tautan, path, contoh kode, perintah terminal, dan blok kode.
+2. Tulis Markdown menggunakan sintaks normal. Gunakan satu tanda backtick langsung untuk inline code dan tiga tanda backtick langsung untuk code fence. Jangan menambahkan karakter escape sebelum tanda backtick.
+3. Jangan meng-escape tanda baca atau sintaks Markdown seperti backtick, tanda bintang, garis bawah, kurung, kurung siku, atau delimiter code fence. Tulis sintaks Markdown secara langsung agar dirender dengan benar.
+4. Jika contoh teks, konfigurasi, atau kode biasanya membutuhkan karakter U+005C, susun ulang contoh agar tidak membutuhkannya. Utamakan penjelasan dalam kalimat, format kutipan yang sesuai, atau contoh alternatif yang tetap benar secara teknis. Jangan mengubah makna kode hanya untuk menghilangkan karakter tersebut.
+5. Gunakan garis miring biasa untuk pemisah direktori pada semua path. Hindari path bergaya Windows, regex yang membutuhkan escape, dan perintah shell yang membutuhkan escape. Tulis perintah shell dalam satu baris atau susun ulang argumennya agar tidak memerlukan karakter U+005C.
+6. Jangan menyalin karakter U+005C dari dokumentasi, log, source code, atau percakapan ke dalam SKILL.md. Bila contoh sumber memuat karakter tersebut, jelaskan perilakunya dengan cara lain tanpa menyalin karakter itu.
+7. Setelah memperbarui skill, periksa seluruh isi file SKILL.md dari awal sampai akhir, termasuk bagian lama yang tidak diedit. Cari karakter U+005C secara literal. Hasil pemeriksaan wajib nol karakter.
+8. Jika karakter U+005C masih ditemukan, ubah bagian terkait dengan representasi yang benar tanpa karakter tersebut, lalu periksa ulang seluruh file. Jangan menyatakan pembaruan berhasil selama masih ada satu karakter pun.
+9. Jika suatu informasi teknis tidak dapat dijelaskan secara benar tanpa karakter U+005C, jangan menyisipkan karakter tersebut secara diam-diam. Laporkan bagian yang tidak dapat direpresentasikan dan minta keputusan pengguna sebelum menyelesaikan pembaruan.
+
+## 8. Evaluasi dan perbarui metadata frontmatter
+
+Setelah isi skill diperbarui, **wajib evaluasi frontmatter `SKILL.md` target**.
 
 Frontmatter minimal harus memiliki:
 
-- \`name\`: identitas skill yang stabil dan sesuai nama/fungsi skill.
-- \`description\`: ringkasan spesifik mengenai kapan skill digunakan, tugas yang ditangani, serta teknologi atau cakupan yang relevan.
+- `name`: identitas skill yang stabil dan sesuai nama/fungsi skill.
+- `description`: ringkasan spesifik mengenai kapan skill digunakan, tugas yang ditangani, serta teknologi atau cakupan yang relevan.
 
 Aturan pembaruan:
 
 1. Bandingkan metadata lama dengan isi skill setelah pembaruan.
-2. Perbarui \`description\` jika tujuan, pemicu penggunaan, tanggung jawab, cakupan teknologi, atau kemampuan utama skill berubah.
-3. Jika hanya menambahkan detail pengetahuan yang tidak mengubah tujuan maupun pemicu skill, pertahankan \`description\` yang lama.
+2. Perbarui `description` jika tujuan, pemicu penggunaan, tanggung jawab, cakupan teknologi, atau kemampuan utama skill berubah.
+3. Jika hanya menambahkan detail pengetahuan yang tidak mengubah tujuan maupun pemicu skill, pertahankan `description` yang lama.
 4. Jangan membiarkan deskripsi lama ketika isi skill sudah memiliki cakupan atau pemicu baru.
 5. Tulis deskripsi ringkas, spesifik, dan berorientasi pemicu penggunaan. Jelaskan kapan AI harus memuat skill dan pekerjaan apa yang ditangani.
-6. Jangan memasukkan seluruh prosedur atau isi skill ke dalam \`description\`.
+6. Jangan memasukkan seluruh prosedur atau isi skill ke dalam `description`.
 7. Jangan menyalin deskripsi dari skill lain atau membuat deskripsi generik yang sama untuk beberapa skill.
-8. Pertahankan \`name\` agar stabil. Ubah hanya jika identitas skill memang berubah dan perubahan nama tersebut diperlukan; jangan mengganti nama hanya karena ada pengetahuan baru.
-9. Pastikan format YAML frontmatter valid dan nilai \`name\` serta \`description\` tidak kosong.
+8. Pertahankan `name` agar stabil. Ubah hanya jika identitas skill memang berubah dan perubahan nama tersebut diperlukan; jangan mengganti nama hanya karena ada pengetahuan baru.
+9. Pastikan format YAML frontmatter valid dan nilai `name` serta `description` tidak kosong.
 
-**Hasil tahap ini wajib dinyatakan secara eksplisit:** \`description\` diperbarui beserta alasannya, atau dipertahankan karena cakupan dan pemicu penggunaan tidak berubah.
+**Hasil tahap ini wajib dinyatakan secara eksplisit:** `description` diperbarui beserta alasannya, atau dipertahankan karena cakupan dan pemicu penggunaan tidak berubah.
 
-## 8. Sinkronkan folder indeks skill
+## 9. Sinkronkan folder indeks skill
 
-Setelah memeriksa atau memperbarui frontmatter, **wajib periksa dan sinkronkan indeks skill**. Langkah ini tidak boleh dilewati meskipun \`description\` tidak berubah.
+Setelah memeriksa atau memperbarui frontmatter, **wajib periksa dan sinkronkan indeks skill**. Langkah ini tidak boleh dilewati meskipun `description` tidak berubah.
 
 Prosedur:
 
 1. Baca kembali seluruh file indeks skill yang telah diinventarisasi, bukan hanya file yang diperkirakan sesuai. Baca juga aturan pemeliharaan indeks dan skill pengelola indeks (misalnya `skill-index`) jika tersedia. Jika ada file indeks baru atau berubah sejak inventaris awal, baca ulang file tersebut sebelum mengedit.
 2. Temukan file indeks yang sesuai dengan lokasi/kategori skill target. Jangan mengasumsikan semua proyek hanya memiliki indeks Flutter, global, atau Expo; ikuti struktur indeks aktual.
-3. Cari entri skill target berdasarkan \`name\`, lokasi file, dan path skill.
+3. Cari entri skill target berdasarkan `name`, lokasi file, dan path skill.
 4. Pastikan entri indeks memiliki nama, deskripsi, dan path yang benar sesuai format indeks.
-5. **Deskripsi pada indeks wajib sama persis dengan nilai \`description\` terbaru di frontmatter \`SKILL.md\`.** Jangan menulis ulang dengan parafrasa, memendekkan, atau menggunakan deskripsi lama.
+5. **Deskripsi pada indeks wajib sama persis dengan nilai `description` terbaru di frontmatter `SKILL.md`.** Jangan menulis ulang dengan parafrasa, memendekkan, atau menggunakan deskripsi lama.
 6. Jika deskripsi frontmatter berubah, ganti deskripsi lama pada entri indeks yang sesuai.
 7. Jika deskripsi tidak berubah, tetap verifikasi bahwa deskripsi indeks sudah sama persis.
 8. Jika skill belum terdaftar, tambahkan satu entri pada file indeks yang benar.
@@ -177,21 +191,21 @@ Prosedur:
 
 Gunakan format yang ditetapkan oleh indeks proyek. Bila formatnya mengikuti pola berikut, nilai deskripsi harus diambil langsung dari frontmatter:
 
-\`\`\`markdown
-- \`nama-skill\` — deskripsi persis dari frontmatter — \`.agents/skills/<kategori>/<nama-skill>/SKILL.md\`
-\`\`\`
+```markdown
+- `nama-skill` — deskripsi persis dari frontmatter — `.agents/skills/<kategori>/<nama-skill>/SKILL.md`
+```
 
 Peta file indeks harus ditemukan dari struktur aktual. Contoh umum pada repository yang memilikinya:
 
-- Skill global → \`.agents/rules/skill_index/global_md.md\`
-- Skill Flutter → \`.agents/rules/skill_index/flutter.md\`
-- Skill React Native Expo → \`.agents/rules/skill_index/react_expo.md\`
+- Skill global → `.agents/rules/skill_index/global_md.md`
+- Skill Flutter → `.agents/rules/skill_index/flutter.md`
+- Skill React Native Expo → `.agents/rules/skill_index/react_expo.md`
 
 Contoh tersebut bukan daftar kategori tetap. Jika proyek menggunakan susunan lain, ikuti susunan yang benar-benar tersedia.
 
-**Satu pembaruan skill dapat memerlukan perubahan lebih dari satu file:** \`SKILL.md\`, file referensi skill bila diperlukan, dan file indeks skill yang sesuai. Semua perubahan tersebut merupakan satu pekerjaan sinkronisasi.
+**Satu pembaruan skill dapat memerlukan perubahan lebih dari satu file:** `SKILL.md`, file referensi skill bila diperlukan, dan file indeks skill yang sesuai. Semua perubahan tersebut merupakan satu pekerjaan sinkronisasi.
 
-## 9. Jaga kualitas dan cakupan skill
+## 10. Jaga kualitas dan cakupan skill
 
 Pastikan perubahan:
 
@@ -206,12 +220,12 @@ Pastikan perubahan:
 
 Jangan mengganti seluruh isi skill jika penambahan atau perbaikan terarah sudah cukup.
 
-## 10. Verifikasi seluruh perubahan
+## 11. Verifikasi seluruh perubahan
 
 Setelah mengedit, lakukan pemeriksaan terhadap semua file terkait:
 
-1. Baca kembali bagian \`SKILL.md\` yang diubah.
-2. Periksa frontmatter dan pastikan \`name\` serta \`description\` valid.
+1. Baca kembali bagian `SKILL.md` yang diubah.
+2. Periksa frontmatter dan pastikan `name` serta `description` valid.
 3. Baca kembali entri pada file indeks yang sesuai.
 4. Bandingkan deskripsi indeks dengan frontmatter secara persis.
 5. Pastikan path indeks menuju file skill yang benar.
@@ -220,6 +234,7 @@ Setelah mengedit, lakukan pemeriksaan terhadap semua file terkait:
 8. Periksa konsistensi instruksi, duplikasi, dan konflik.
 9. Jalankan pemeriksaan format yang tersedia jika diperlukan.
 10. Periksa diff/status Git agar hanya file skill dan referensi/indeks yang memang diperlukan yang berubah.
+11. Pastikan seluruh isi SKILL.md target tidak mengandung karakter U+005C; hasil pencarian literal wajib nol.
 
 Jangan menyatakan sinkronisasi berhasil sebelum file indeks benar-benar diperiksa.
 
@@ -232,7 +247,7 @@ Jangan menghapus atau menimpa perubahan pengguna yang sudah ada.
 - Jangan mengubah kode aplikasi atau konfigurasi proyek.
 - Jangan mengubah aturan global maupun aturan proyek.
 - Jangan membuat skill baru tanpa instruksi pengguna.
-- Jangan mengubah \`name\` tanpa alasan perubahan identitas skill yang jelas.
+- Jangan mengubah `name` tanpa alasan perubahan identitas skill yang jelas.
 - Jangan memasukkan informasi yang belum terverifikasi sebagai fakta.
 - Jangan menyimpan seluruh riwayat percakapan ke dalam skill.
 - Jangan menambahkan pengetahuan yang hanya berlaku untuk satu sesi dan tidak memiliki manfaat penggunaan ulang.
@@ -257,8 +272,8 @@ Sampaikan:
 
 **Metadata skill**
 
-- \`name\` sebelum dan sesudah (jika berubah).
-- \`description\` sebelum dan sesudah.
+- `name` sebelum dan sesudah (jika berubah).
+- `description` sebelum dan sesudah.
 - Alasan deskripsi diperbarui atau dipertahankan.
 
 **Indeks skill**
@@ -278,9 +293,10 @@ Sampaikan:
 - Hasil pemeriksaan isi dan metadata.
 - Hasil perbandingan deskripsi frontmatter dengan indeks.
 - Hasil pemeriksaan duplikasi dan konflik.
+- Hasil pencarian literal karakter U+005C pada seluruh isi SKILL.md target; wajib nol.
 
 **Status**
 
-- Berhasil: pengetahuan tersimpan, metadata telah dievaluasi, dan indeks telah diverifikasi/sinkron.
+- Berhasil: pengetahuan tersimpan, metadata telah dievaluasi, indeks telah diverifikasi/sinkron, dan seluruh isi SKILL.md target bebas dari karakter U+005C.
 - Sebagian: pengetahuan tersimpan tetapi metadata atau indeks belum dapat disinkronkan; jelaskan penyebabnya.
 - Tidak ada perubahan: pengetahuan sudah tersedia atau belum layak dimasukkan ke skill.
