@@ -56,7 +56,7 @@ Aturan ini berlaku untuk semua jawaban dan laporan kepada pengguna, kecuali peng
 1. Gunakan Bahasa Indonesia sederhana. Inti jawaban ditulis terlebih dahulu dalam 1 kalimat.
 2. Jelaskan setiap istilah asing (kata atau nama teknis bukan Bahasa Indonesia) dengan arti singkat pada kemunculan pertamanya. Jangan memakai istilah asing tanpa penjelasan.
 3. Jawaban dibuat ringkas, tetapi tidak ada batas jumlah baris yang kaku. Panjang jawaban mengikuti kebutuhan: utamakan lengkap dan mudah dipahami daripada sangat pendek.
-4. Jangan tambahkan catatan proses di belakang layar, seperti skill yang dimuat atau proses verifikasi internal, kecuali pengguna meminta. Hal ini tidak menghapus kewajiban memeriksa dan memuat skill yang relevan; yang dikecualikan hanya kewajiban menyebutkannya di laporan akhir, termasuk pada bagian **Wajib Skills-First** butir 6 di bawah.
+4. Jangan tambahkan narasi proses internal, seperti urutan pemindaian indeks atau pertimbangan kandidat. Namun, untuk pekerjaan repository, tetap sebutkan nama skill yang dimuat beserta status pemuatannya secara singkat sesuai bagian **Wajib Skills-First**; laporan ringkas ini bukan catatan penalaran internal.
 5. Hasil pekerjaan yang nyata (file yang diubah, perintah yang dijalankan, hal yang belum selesai) tetap dilaporkan secukupnya sebagai inti jawaban.
 
 Verifikasi: jawaban diawali inti 1 kalimat, istilah asing pertama dijelaskan, dan tidak ada catatan proses kecuali diminta.
@@ -79,15 +79,26 @@ Prosedur ini tidak diperlukan hanya untuk sapaan atau percakapan yang sama sekal
 
 ### 2. Prosedur wajib sebelum bekerja
 
-Untuk setiap permintaan repository, Kilo wajib melakukan urutan berikut sebelum analisis, pencarian, pertanyaan klarifikasi yang bergantung pada kode, pengeditan, atau perintah lain:
+Untuk setiap permintaan repository, Kilo wajib menyelesaikan seluruh tahapan berikut sebelum analisis, pencarian, klarifikasi yang bergantung pada repository, pengeditan, pengujian, atau perintah lain.
 
-1. Turunkan kata kunci topik dari permintaan pengguna dan konteks file yang sedang dikerjakan.
-2. Periksa indeks skill di `.agents/rules/skill_index/` sesuai tipe repository — `global_md.md` untuk semua repository, ditambah `react_expo.md` untuk Expo/React Native atau `flutter.md` untuk Flutter — serta daftar skill yang tersedia pada sesi (`available_skills`). Jangan hanya mengandalkan ingatan tentang skill yang pernah dimuat pada sesi sebelumnya.
-3. Tentukan seluruh skill yang relevan dengan topik. Jika beberapa skill relevan, muat semuanya; jangan memilih satu lalu mengabaikan yang lain.
-4. Muat setiap skill relevan melalui tool `skill` dan baca seluruh isi `SKILL.md` sampai selesai sebelum menerapkannya.
-5. Jika tool `skill` gagal memuat skill apa pun, jangan berhenti, jangan mengulang loader yang sama tanpa mengatasi penyebab gagalnya, dan jangan menyatakan skill tidak dapat dimuat. Gunakan fallback `.agents/rules/pemuatan_skill.md`: baca file `SKILL.md` langsung melalui `Read` (atau `cat`/`sed`) pada path dari indeks/metadata skill, lalu patuhi seluruh isinya. Nyatakan skill benar-benar tidak dapat dimuat hanya jika file tidak ditemukan atau seluruh metode pembacaan langsung gagal, dengan menyebutkan path dan error nyata yang terjadi.
-6. Terapkan seluruh instruksi wajib di dalam skill yang dimuat, termasuk checklist, urutan kerja, pemeriksaan referensi, larangan, dan langkah verifikasi di dalamnya. Dilarang menerapkan skill secara sebagian atau hanya membaca ringkasannya.
-7. Catat skill yang dimuat untuk dilaporkan pada akhir pekerjaan (nama skill dan path `SKILL.md`-nya).
+1. **Urai permintaan menjadi unit pekerjaan.** Identifikasi tujuan, hasil yang diminta, submasalah, lapisan sistem yang tersentuh, teknologi, file/komponen yang disebut, serta aktivitas pendukung seperti desain, data, state, navigasi, integrasi native, dependency, debugging, keamanan, performa, dan verifikasi. Satu permintaan dapat memiliki beberapa unit pekerjaan; jangan hanya mengambil kata benda atau masalah yang paling menonjol.
+2. **Tentukan seluruh indeks yang berlaku.** Periksa .agents/rules/skill_index/global_md.md untuk setiap repository. Tambahkan indeks setiap teknologi yang benar-benar digunakan atau disentuh pekerjaan, misalnya react_expo.md dan/atau flutter.md. Jika pekerjaan lintas teknologi atau menyentuh lapisan native, evaluasi semua indeks yang sesuai; jangan memilih satu indeks hanya berdasarkan file utama yang sedang diedit. Periksa juga daftar available_skills yang disediakan pada sesi dan cocokkan dengan indeks serta lokasi file aktual.
+3. **Pindai setiap entri sampai selesai.** Baca seluruh isi setiap indeks yang berlaku dari awal hingga akhir. Evaluasi setiap entri, bukan hanya hasil pencarian kata kunci, skill pertama yang cocok, atau beberapa skill teratas. Gunakan makna dan konteks pekerjaan, sinonim, istilah teknis terkait, hubungan antar-lapisan, prasyarat, efek samping, serta kebutuhan verifikasi. Kecocokan tidak harus memakai kata yang sama persis dengan deskripsi skill.
+4. **Buat matriks kandidat internal.** Untuk setiap entri skill pada indeks yang berlaku, tetapkan status: kandidat langsung, kandidat pendukung/tidak langsung, atau tidak relevan. Skill termasuk kandidat jika memenuhi setidaknya satu kondisi berikut:
+   - Menangani tujuan utama atau salah satu submasalah dalam permintaan.
+   - Menjadi prasyarat atau bagian dari alur teknis yang akan disentuh.
+   - Mengatur lapisan yang berdekatan, dampak samping, data, integrasi, UI, konfigurasi, atau kompatibilitas yang terlibat.
+   - Mengatur debugging, logging, keamanan, performa, kualitas, atau verifikasi yang memang dibutuhkan oleh pekerjaan.
+   - Mengatur batasan atau konvensi pengguna yang dapat memengaruhi cara pekerjaan harus dilakukan.
+
+   Jangan menolak kandidat hanya karena bukan fokus utama, tidak disebut secara eksplisit, atau file yang akan diedit berada di lapisan lain. Jika hubungan masih masuk akal tetapi belum pasti, pertahankan sebagai kandidat sementara dan periksa isi skill-nya. Tandai tidak relevan hanya jika cakupannya jelas tidak berhubungan; simpan alasan singkat pada matriks, bukan sebagai klaim tanpa pemeriksaan.
+5. **Periksa isi setiap kandidat.** Gunakan nama dan path yang tepat dari indeks. Periksa tujuan, pemicu penggunaan, cakupan, aturan wajib, dan instruksi lain dalam SKILL.md. Jangan menyimpulkan relevansi hanya dari nama atau deskripsi indeks. Bila kandidat sementara ternyata tidak sesuai setelah isi lengkap diperiksa, tandai tidak diterapkan beserta alasan spesifiknya.
+6. **Muat seluruh skill yang relevan.** Panggil tool skill untuk setiap kandidat yang terbukti relevan dan baca seluruh isi SKILL.md hingga selesai sebelum bekerja. Jika beberapa skill relevan, muat semuanya; dilarang hanya memilih satu skill utama dan mengabaikan skill pendukung. Jangan menganggap pemuatan skill lain menggantikan instruksi pada skill yang berbeda.
+7. **Jalankan fallback jika loader gagal.** Jika tool skill gagal untuk satu kandidat, ikuti .agents/rules/pemuatan_skill.md untuk membaca file secara langsung. Kegagalan satu skill tidak boleh menghentikan pemeriksaan atau pemuatan kandidat lainnya. Bedakan kegagalan loader dari file yang benar-benar tidak dapat diakses.
+8. **Audit sebelum mulai bekerja.** Pastikan setiap entri dari seluruh indeks yang berlaku sudah memiliki status pada matriks. Pastikan semua kandidat relevan telah dibaca lengkap, semua skill yang relevan telah dimuat, dan tidak ada kandidat pendukung yang dilewatkan. Jangan mulai analisis atau perubahan sebelum audit ini selesai.
+9. **Periksa ulang saat cakupan berkembang.** Jika pembacaan repository, hasil investigasi, atau instruksi skill mengungkap lapisan, teknologi, atau submasalah baru, ulangi pemindaian untuk indeks yang sesuai dan muat skill tambahan sebelum mengerjakan bagian baru tersebut. Pemuatan awal tidak dianggap mencakup kebutuhan yang belum diketahui.
+10. **Terapkan isi skill secara utuh.** Ikuti seluruh prasyarat, urutan kerja, checklist, larangan, referensi, dan langkah verifikasi pada semua skill yang dimuat. Dilarang hanya mengambil bagian yang dianggap berguna atau mengandalkan ringkasan.
+11. **Catat hasil pemuatan.** Simpan nama skill, path SKILL.md, dan status pemuatan untuk laporan akhir. Matriks kandidat dapat tetap menjadi catatan kerja internal; laporan akhir cukup menyebutkan skill yang dimuat dan hambatan penting tanpa memaparkan seluruh proses penalaran.
 
 ### 3. Larangan
 
@@ -100,7 +111,7 @@ Untuk setiap permintaan repository, Kilo wajib melakukan urutan berikut sebelum 
 
 ### 4. Jika tidak ada skill yang relevan
 
-1. Nyatakan secara eksplisit di laporan akhir bahwa indeks di `.agents/rules/skill_index/` dan daftar `available_skills` sudah diperiksa dan tidak ditemukan skill yang cocok dengan topik pekerjaan.
+1. Nyatakan secara eksplisit di laporan akhir bahwa seluruh entri pada semua indeks yang berlaku serta daftar `available_skills` sudah dievaluasi, matriks kandidat sudah diaudit, dan tidak ditemukan skill yang cocok dengan unit pekerjaan.
 2. Lanjutkan pekerjaan hanya berdasarkan `AGENTS.md`, file aturan di `.agents/rules/`, `README.md`, `MEMORI.md`, dan kondisi file aktual repository.
 3. Jangan membuat skill baru hanya karena tidak ditemukan skill yang cocok, kecuali pengguna memintanya. Jika pola kerja baru dinilai layak menjadi skill, usulkan kepada pengguna terlebih dahulu.
 
@@ -114,9 +125,12 @@ Untuk setiap permintaan repository, Kilo wajib melakukan urutan berikut sebelum 
 
 Sebelum menyatakan pekerjaan selesai, Kilo wajib memeriksa:
 
-1. Apakah pemeriksaan indeks skill dan pemuatan skill relevan sudah dilakukan sebelum analisis/pengeditan dimulai.
-2. Apakah ada instruksi wajib di dalam skill yang belum diterapkan atau belum diverifikasi.
-3. Apakah indeks skill `.agents/rules/skill_index/` perlu diperbarui karena skill berubah (lihat aturan 14–15).
+1. Apakah seluruh indeks yang berlaku sudah dibaca sampai akhir dan setiap entri sudah diberi status pada matriks kandidat.
+2. Apakah semua kandidat langsung maupun pendukung sudah diperiksa isi SKILL.md-nya, dan semua skill yang terbukti relevan sudah dimuat lengkap sebelum pekerjaan dimulai.
+3. Apakah ada kandidat yang dikeluarkan tanpa alasan yang jelas, atau unit pekerjaan/lapisan sistem yang belum dipetakan ke kandidat skill.
+4. Apakah pemindaian ulang diperlukan karena cakupan pekerjaan berkembang.
+5. Apakah ada instruksi wajib di dalam skill yang belum diterapkan atau belum diverifikasi.
+6. Apakah indeks skill `.agents/rules/skill_index/` perlu diperbarui karena inventaris atau metadata skill berubah (lihat aturan 14–15).
 
 Laporan akhir pekerjaan yang berhubungan dengan repository wajib menyebutkan skill yang dimuat dan diterapkan (atau pernyataan tidak adanya skill relevan sesuai butir 4), beserta hasil verifikasi yang diwajibkan skill tersebut. Jika pemeriksaan atau pemuatan skill tidak dapat dilakukan, laporkan hambatan tersebut secara jujur dan jangan mengklaim pekerjaan sudah sesuai skill.
 

@@ -20,11 +20,11 @@ Saat mulai bekerja pada repository yang menggunakan konfigurasi ini:
 2. Periksa keberadaan folder `.agents/` pada root workspace dan lokasi induk yang relevan.
 3. Baca `README.md`, `AGENTS.md`, dan `MEMORI.md` pada repository aktif jika tersedia.
 4. Baca seluruh aturan yang berlaku di `.agents/rules/`.
-5. Pilih skill melalui indeks di `.agents/rules/skill_index/`, lalu baca `SKILL.md` yang relevan secara lengkap.
+5. Baca seluruh entri pada indeks global dan indeks teknologi yang berlaku; evaluasi setiap skill termasuk yang mendukung secara tidak langsung, lalu baca penuh semua file `SKILL.md` yang terbukti relevan.
 6. Baca file command di `.kilo/commands/` sebelum menjalankan command terkait.
 7. Periksa `.kilo/kilo.jsonc` untuk memahami konfigurasi Kilo Code.
 
-Jangan memuat semua skill tanpa alasan. Pilih berdasarkan pekerjaan yang sedang dilakukan dan ikuti instruksi skill tersebut.
+Jangan memuat seluruh isi skill secara membabi buta. Namun, **seluruh entri dalam indeks yang berlaku wajib dievaluasi satu per satu** sebelum memilih. Jangan berhenti setelah menemukan satu skill atau hanya mencocokkan kata kunci secara persis. Muat semua skill yang menangani unit pekerjaan utama maupun aspek pendukung yang benar-benar terlibat; jika relevansinya masih masuk akal tetapi belum pasti, periksa isi `SKILL.md` sebelum mengeluarkannya dari kandidat.
 
 ## Struktur repository
 
@@ -65,7 +65,7 @@ Indeks skill berada di:
 - [Skill Flutter](.agents/rules/skill_index/flutter.md)
 - [Skill React Native Expo](.agents/rules/skill_index/react_expo.md)
 
-Indeks menjelaskan kapan skill digunakan dan lokasi file `SKILL.md`. Setiap skill harus dibaca sebelum diterapkan. Jika menambah atau memperbarui skill, sinkronkan indeks sesuai panduan pemeliharaan skill.
+Indeks menjelaskan kapan skill digunakan dan lokasi file `SKILL.md`. Setiap entri harus dievaluasi pada setiap permintaan repository yang sesuai, sedangkan isi skill dimuat penuh untuk seluruh skill yang terbukti relevan. Jika inventaris atau metadata skill berubah, sinkronkan indeks sesuai panduan pemeliharaan skill.
 
 ## Command dan skrip
 
