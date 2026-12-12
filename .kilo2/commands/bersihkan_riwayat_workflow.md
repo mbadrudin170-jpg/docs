@@ -11,14 +11,13 @@ Argumen opsional: `$ARGUMENTS`.
 
 ## Bentuk pemanggilan
 
-- `/bersihkan-riwayat-workflow` — verifikasi repository, ambil daftar workflow dari GitHub, lalu tampilkan menu multi-pilihan menggunakan tool `question`. Pengguna dapat memilih beberapa workflow sekaligus.
-- `/bersihkan-riwayat-workflow gagal` — tampilkan menu multi-pilihan workflow terlebih dahulu, lalu batasi kandidat pada run selesai yang gagal, dibatalkan, timeout, atau mengalami kegagalan saat startup.
-- `/bersihkan-riwayat-workflow semua` — tampilkan menu multi-pilihan workflow terlebih dahulu, lalu tinjau seluruh run selesai dari semua workflow yang dipilih.
-- `/bersihkan-riwayat-workflow workflow=android-debug.yml` — gunakan argumen untuk menyaring opsi workflow berdasarkan nama atau file, tetapi tetap tampilkan hasilnya melalui tool `question`. Beberapa workflow yang cocok boleh dipilih sekaligus.
-- `/bersihkan-riwayat-workflow sebelum=2026-01-01` — tampilkan menu multi-pilihan workflow terlebih dahulu, lalu batasi run yang dibuat sebelum tanggal tersebut.
-- Filter dapat digabung, misalnya `gagal workflow=android-debug.yml sebelum=2026-01-01`.
+- `/bersihkan-riwayat-workflow` — pilih satu atau beberapa workflow, lalu pilih jenis hasil run melalui pertanyaan kedua.
+- `/bersihkan-riwayat-workflow riwayat=lengkap` — gunakan seluruh riwayat yang masih tersedia untuk workflow terpilih.
+- `/bersihkan-riwayat-workflow workflow=android-debug.yml` — saring pilihan workflow berdasarkan nama atau file; beberapa workflow yang cocok tetap dapat dipilih sekaligus.
+- `/bersihkan-riwayat-workflow sebelum=2026-01-01` — batasi kandidat pada run yang dibuat sebelum tanggal tersebut.
+- Filter dapat digabung, misalnya `workflow=android-debug.yml riwayat=lengkap sebelum=2026-01-01`.
 
-Argumen hanya menyaring workflow atau daftar kandidat. Argumen `semua`, `gagal`, dan `workflow=...` bukan persetujuan untuk menghapus. Pilihan workflow juga bukan persetujuan penghapusan; persetujuan final tetap wajib diberikan setelah ID run ditampilkan. Argumen `semua` berarti seluruh riwayat dari workflow terpilih, bukan memilih seluruh workflow. Untuk memilih semua workflow, gunakan opsi khusus `Semua workflow` pada menu.
+Argumen `riwayat=lengkap` hanya mengatur kedalaman riwayat yang diperiksa, bukan jenis hasil run. Jenis hasil selalu dipilih melalui pertanyaan kedua: `Gagal`, `Sukses`, `Dibatalkan`, atau `Semua`. Argumen lama `gagal` dan `semua` tidak lagi dipakai sebagai filter; jangan menafsirkannya sebagai jawaban pertanyaan kedua. Pemilihan workflow maupun jenis hasil bukan persetujuan penghapusan. Persetujuan final tetap wajib diberikan setelah daftar ID run ditampilkan.
 
 ## Batas keamanan
 
@@ -106,25 +105,75 @@ Sebelum mengambil riwayat run, tampilkan satu menu pilihan jamak. Pengguna harus
 10. Jika tool `question` tidak tersedia, gagal dipanggil, atau hasil jawaban tidak dapat dipetakan, berhenti tanpa menghapus. Jangan mengganti menu multi-pilihan dengan pertanyaan teks biasa atau pemilihan otomatis.
 11. Tampilkan ringkasan workflow terpilih berupa nama, path, dan ID sebelum mengambil riwayat run. Tegaskan bahwa pemilihan ini hanya menentukan cakupan pemeriksaan, bukan menyetujui penghapusan.
 
-### 4. Ambil daftar run dari setiap workflow yang dipilih
+### 4. Pilih jenis hasil run dengan question kedua
+
+Setelah pengguna selesai memilih workflow dan jawaban pertama berhasil dipetakan ke daftar ID workflow, ajukan pertanyaan kedua melalui pemanggilan tool `question` yang terpisah. Jangan menggabungkan pertanyaan kedua dalam pemanggilan pertama; pertanyaan kedua hanya boleh muncul setelah pilihan workflow pertama diketahui.
+
+1. Tampilkan satu pertanyaan pilihan tunggal dengan empat opsi berikut:
+
+   ~~~json
+   {
+     "questions": [
+       {
+         "question": "Riwayat dengan hasil apa yang ingin dihapus?",
+         "header": "Pilih hasil",
+         "options": [
+           {
+             "label": "Gagal",
+             "description": "Run selesai dengan kesimpulan failure, timed_out, atau startup_failure."
+           },
+           {
+             "label": "Sukses",
+             "description": "Run selesai dengan kesimpulan success."
+           },
+           {
+             "label": "Dibatalkan",
+             "description": "Run selesai dengan kesimpulan cancelled."
+           },
+           {
+             "label": "Semua",
+             "description": "Semua run yang sudah selesai, apa pun kesimpulannya."
+           }
+         ],
+         "multiple": false
+       }
+     ]
+   }
+   ~~~
+
+2. Properti `multiple: false` wajib digunakan karena pengguna memilih satu jenis hasil yang berlaku untuk seluruh workflow terpilih. Jangan mengubahnya menjadi pilihan jamak.
+3. Tool `question` mengembalikan jawaban dalam `answers`; ambil array pada pertanyaan pertama dari pemanggilan kedua. Pastikan tepat satu label dipilih dan label tersebut sama persis dengan salah satu opsi di atas.
+4. Simpan jenis hasil yang dipilih sebagai satu filter untuk seluruh workflow terpilih. Jangan meminta jenis hasil berbeda untuk setiap workflow.
+5. Terapkan arti setiap pilihan berdasarkan field `status` dan `conclusion` dari GitHub:
+   - `Gagal`: hanya run dengan `status=completed` dan `conclusion` berupa `failure`, `timed_out`, atau `startup_failure`.
+   - `Sukses`: hanya run dengan `status=completed` dan `conclusion=success`.
+   - `Dibatalkan`: hanya run dengan `status=completed` dan `conclusion=cancelled`.
+   - `Semua`: setiap run dengan `status=completed`, apa pun nilai `conclusion`-nya, termasuk `action_required`, `neutral`, `skipped`, `stale`, atau kesimpulan lain yang dikembalikan GitHub.
+6. Jangan menganggap `action_required`, `neutral`, `skipped`, atau `stale` sebagai `Gagal`; nilai tersebut hanya ikut terpilih jika pengguna memilih `Semua`.
+7. Apa pun jenis hasil yang dipilih, jangan pernah memasukkan run yang statusnya bukan `completed`. Run `queued`, `waiting`, `pending`, `requested`, atau `in_progress` tetap dikecualikan, termasuk ketika pengguna memilih `Semua`.
+8. Jika jawaban kosong, lebih dari satu label, tidak cocok dengan opsi, atau pertanyaan ditolak, hentikan command tanpa mengambil atau menghapus run. Jangan memilih opsi pertama sebagai pengganti.
+9. Jika tool `question` tidak tersedia atau gagal dipanggil, hentikan command tanpa menghapus apa pun. Jangan mengganti pilihan interaktif dengan pertanyaan teks biasa atau tebakan.
+10. Tampilkan ringkasan workflow terpilih beserta jenis hasil yang dipilih sebelum mengambil daftar run. Tegaskan bahwa kedua pilihan ini hanya menentukan cakupan pemeriksaan, bukan memberi izin penghapusan.
+
+### 5. Ambil daftar run dari setiap workflow yang dipilih
 
 1. Untuk setiap ID workflow yang terpilih, ambil seluruh halaman run dari endpoint workflow tersebut:
 
    `gh api --paginate "repos/OWNER/REPO/actions/workflows/WORKFLOW_ID/runs?per_page=100" --jq '.workflow_runs[] | {id, name, display_title, status, conclusion, created_at, head_branch, event, html_url, workflow_id}'`
 
-2. Ganti `WORKFLOW_ID` dengan setiap ID yang berasal dari jawaban tool `question`. Jalankan pengambilan untuk setiap workflow terpilih; jangan menggunakan endpoint daftar run repository secara umum untuk menggantikan pilihan jamak.
-3. Jika opsi `Semua workflow` dipilih, lakukan langkah yang sama untuk setiap ID workflow pada daftar GitHub. Jangan memasukkan run dari workflow yang tidak termasuk daftar tersebut.
-4. Tanpa argumen filter, ambil maksimal 100 run terbaru untuk setiap workflow terpilih. Jika pengguna memberi argumen `semua`, ambil seluruh halaman riwayat yang tersedia untuk setiap workflow terpilih.
+2. Ganti `WORKFLOW_ID` dengan setiap ID yang berasal dari jawaban pertanyaan pertama. Jalankan pengambilan untuk setiap workflow terpilih; jangan menggunakan endpoint daftar run repository secara umum untuk menggantikan pilihan jamak.
+3. Jika opsi `Semua workflow` dipilih pada pertanyaan pertama, lakukan pengambilan yang sama untuk setiap ID workflow yang dikembalikan GitHub. Jangan memasukkan run dari workflow lain.
+4. Secara default, ambil maksimal 100 run terbaru untuk setiap workflow terpilih sebelum menerapkan filter jenis hasil. Jika pengguna memberi argumen `riwayat=lengkap`, ambil seluruh halaman riwayat yang masih tersedia untuk setiap workflow terpilih.
 5. Gabungkan hasil seluruh workflow terpilih ke satu daftar. Pertahankan `workflow_id` pada setiap run, kaitkan dengan nama dan path workflow yang sesuai, lalu hilangkan duplikasi berdasarkan ID run jika ada.
-6. Terapkan filter argumen setelah data digabung:
-   - `gagal`: hanya run berstatus `completed` dengan kesimpulan `failure`, `cancelled`, `timed_out`, atau `startup_failure`.
-   - `sebelum=YYYY-MM-DD`: pilih run dengan waktu pembuatan sebelum tanggal tersebut. Validasi format tanggal dan zona waktunya; jangan mengubah tanggal secara diam-diam.
-   - `semua`: semua run berstatus `completed` dari seluruh workflow yang dipilih.
-   - Jika argumen tidak cocok dengan format yang didukung, jelaskan dan jangan menebak filter.
-7. Jika pagination salah satu workflow gagal atau hasilnya terpotong, jangan mengklaim daftar gabungan sudah lengkap. Laporkan workflow yang berhasil dan gagal diambil; jangan menghapus sampai cakupan yang akan dihapus dapat dijelaskan dengan pasti.
-8. Jangan memasukkan run dari workflow yang tidak dipilih, meskipun nama run atau judulnya mirip.
+6. Terapkan filter dengan urutan berikut:
+   - Pertama, sisihkan semua run yang `status`-nya bukan `completed`.
+   - Kedua, terapkan jenis hasil yang dipilih pada pertanyaan kedua sesuai pemetaan di bagian 4.
+   - Ketiga, jika argumen `sebelum=YYYY-MM-DD` diberikan, pilih hanya run dengan waktu pembuatan sebelum tanggal tersebut. Validasi format tanggal dan zona waktunya; jangan mengubah tanggal secara diam-diam.
+7. Argumen `riwayat=lengkap` berarti mengambil seluruh halaman riwayat untuk setiap workflow terpilih, tetapi tidak mengubah filter jenis hasil. Jika argumen tidak cocok dengan format yang didukung, jelaskan dan jangan menebak.
+8. Jika pagination salah satu workflow gagal atau hasilnya terpotong, jangan mengklaim daftar gabungan sudah lengkap. Laporkan workflow yang berhasil dan gagal diambil; jangan menghapus sampai cakupan yang akan dihapus dapat dijelaskan dengan pasti.
+9. Jangan memasukkan run dari workflow yang tidak dipilih, meskipun nama run atau judulnya mirip.
 
-### 5. Susun daftar kandidat
+### 6. Susun daftar kandidat
 
 1. Hanya masukkan run dengan status `completed` sebagai kandidat penghapusan.
 2. Jangan masukkan run yang statusnya tidak diketahui atau berubah ketika diperiksa ulang.
@@ -133,11 +182,11 @@ Sebelum mengambil riwayat run, tampilkan satu menu pilihan jamak. Pengguna harus
    | ID | Workflow | Workflow ID | Judul run | Status | Kesimpulan | Dibuat | Branch | Tautan |
    |---:|---|---:|---|---|---|---|---|---|
 
-4. Tampilkan repository target, seluruh workflow yang dipilih (nama, path, dan ID), filter yang diterapkan, jumlah kandidat per workflow dan total, jumlah run yang dilewati, serta alasan run dilewati.
+4. Tampilkan repository target, seluruh workflow yang dipilih (nama, path, dan ID), jenis hasil yang dipilih pada pertanyaan kedua, filter tanggal/riwayat yang diterapkan, jumlah kandidat per workflow dan total, jumlah run yang dilewati, serta alasan run dilewati.
 5. Jika tidak ada kandidat, berhenti. Jangan memanggil endpoint penghapusan.
 6. Jika kandidat lebih dari 50, pecah menjadi kelompok maksimal 50 run. Setiap kelompok harus mendapat persetujuan terpisah.
 
-### 6. Minta persetujuan sebelum menghapus
+### 7. Minta persetujuan sebelum menghapus
 
 Tampilkan ringkasan yang menyebutkan secara eksplisit:
 
@@ -145,14 +194,14 @@ Tampilkan ringkasan yang menyebutkan secara eksplisit:
 - Seluruh workflow yang dipilih: nama workflow, path file, dan ID setiap workflow. Jika opsi `Semua workflow` dipilih, tampilkan seluruh workflow yang tercakup.
 - Jumlah run yang akan dihapus pada kelompok saat ini.
 - Semua ID run yang akan dihapus, dikelompokkan berdasarkan workflow.
-- Filter yang digunakan.
+- Jenis hasil yang dipilih pada pertanyaan kedua dan seluruh filter tambahan yang digunakan.
 - Peringatan bahwa tindakan ini menghapus riwayat run dan tidak dapat dibatalkan melalui command ini.
 
 Lalu minta pengguna mengetik konfirmasi persis `HAPUS <jumlah> RUN` untuk kelompok tersebut. Contoh: `HAPUS 12 RUN`.
 
 Jika pengguna menjawab selain konfirmasi persis tersebut, membatalkan, mengganti filter, atau tidak memberi persetujuan, jangan menghapus. Jika cakupan berubah, ambil ulang daftar run dan minta persetujuan baru.
 
-### 7. Hapus hanya ID yang disetujui
+### 8. Hapus hanya ID yang disetujui
 
 Setelah konfirmasi yang tepat diterima:
 
@@ -160,7 +209,7 @@ Setelah konfirmasi yang tepat diterima:
 
    `gh api "repos/OWNER/REPO/actions/runs/RUN_ID" --jq '{id, status, conclusion, created_at, html_url}'`
 
-2. Pastikan ID masih berada pada repository target, `workflow_id` masih termasuk ID workflow yang dipilih, statusnya tetap `completed`, dan ID tersebut termasuk daftar run yang disetujui untuk workflow tersebut.
+2. Pastikan ID masih berada pada repository target, `workflow_id` masih termasuk ID workflow yang dipilih, statusnya tetap `completed`, kesimpulannya masih sesuai dengan jenis hasil yang dipilih pada pertanyaan kedua, dan ID tersebut termasuk daftar run yang disetujui untuk workflow tersebut.
 3. Jika satu run tidak lagi memenuhi syarat, lewati run tersebut dan catat alasannya.
 4. Hapus satu per satu hanya menggunakan ID yang sudah disetujui:
 
@@ -170,7 +219,7 @@ Setelah konfirmasi yang tepat diterima:
 6. Jangan menggunakan perintah yang menghapus seluruh repository, semua artefak, cache, atau seluruh workflow.
 7. Jangan menggunakan `gh workflow run`, API `workflow_dispatch`, atau perintah rerun dalam proses pembersihan.
 
-### 8. Verifikasi dan laporkan
+### 9. Verifikasi dan laporkan
 
 1. Periksa ulang setiap ID yang berhasil dihapus. Respons `404` saat mengambil detail run dapat menjadi bukti run sudah tidak tersedia; bedakan dari error autentikasi, rate limit, dan gangguan jaringan.
 2. Laporkan jumlah berhasil, gagal, dilewati, dan belum terverifikasi.
@@ -183,6 +232,7 @@ Setelah konfirmasi yang tepat diterima:
 - **Repository tidak cocok:** hentikan proses dan laporkan identitas remote serta identitas GitHub yang berbeda tanpa mengubah target.
 - **Daftar workflow tidak tersedia atau tool question gagal:** hentikan proses tanpa menghapus. Jangan memilih workflow pertama atau mengganti menu dengan tebakan.
 - **Pilihan multi-workflow tidak valid:** jika `Semua workflow` atau `Batal` digabung dengan opsi lain, atau ada jawaban yang tidak cocok dengan label opsi, hentikan proses tanpa mengambil atau menghapus run.
+- **Pilihan jenis hasil tidak valid:** jika pertanyaan kedua menghasilkan jawaban kosong, lebih dari satu label, label tidak dikenal, atau ditolak, hentikan proses tanpa mengambil atau menghapus run.
 - **Akun tidak terautentikasi:** berhenti; jangan meminta token rahasia.
 - **Izin tidak cukup:** berhenti; jelaskan bahwa penghapusan memerlukan akses tulis repository dan izin Actions yang sesuai.
 - **Run aktif atau status tidak jelas:** lewati; jangan membatalkan run untuk membuatnya dapat dihapus.
@@ -197,8 +247,12 @@ Sebelum menyelesaikan command, pastikan:
 - [ ] Daftar workflow berasal dari GitHub dan workflow dipilih melalui tool `question`.
 - [ ] Semua workflow terpilih cocok dengan opsi dan ID yang berasal dari hasil GitHub.
 - [ ] Jawaban `question` diperlakukan sebagai beberapa label; hanya label yang persis cocok dengan opsi yang dipetakan.
+- [ ] Pertanyaan kedua memakai `multiple: false` dan hanya menerima satu jenis hasil: Gagal, Sukses, Dibatalkan, atau Semua.
+- [ ] Jenis hasil diterapkan ke semua workflow terpilih menggunakan field `status` dan `conclusion`.
 - [ ] Daftar run hanya berasal dari seluruh workflow yang dipilih; tidak ada workflow lain yang ikut tercakup.
 - [ ] Ringkasan konfirmasi memuat semua workflow terpilih beserta ID-nya dan daftar ID run yang dikelompokkan per workflow.
+- [ ] Run difilter sesuai jenis hasil yang dipilih: Gagal, Sukses, Dibatalkan, atau Semua.
+- [ ] Run yang tidak berstatus `completed` tetap dikecualikan, termasuk saat memilih Semua.
 - [ ] Daftar run dan filter berasal dari GitHub, bukan tebakan.
 - [ ] Run yang tidak berstatus `completed` tidak dihapus.
 - [ ] Daftar ID dan jumlah yang akan dihapus sudah ditampilkan.
