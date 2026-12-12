@@ -105,7 +105,7 @@ Paragraf tunggal tentang metode riset, sumber yang dipercaya, dan pola pencarian
 
 1. Baca `MEMORI.md` di root proyek terlebih dahulu. Jika tidak ada, buat dengan struktur minimal.
 2. Tentukan bagian yang tepat untuk informasi baru. Jika tidak ada section yang sesuai, buat section atau subsection baru dengan nama deskriptif; jangan memaksakan informasi ke kategori yang tidak relevan. Pastikan topiknya belum tercakup dan section baru memiliki isi yang cukup bermakna.
-3. Periksa duplikasi: jika informasi sudah ada, perbarui entri yang ada (tanggal dan isi) alih-alih menambah duplikat. Gunakan `reply_to`/konteks jika perlu, tetapi cukup edit langsung.
+3. Periksa duplikasi: jika informasi sudah ada, perbarui isi entri yang ada alih-alih menambah duplikat. Jangan menambahkan tanggal ke dalam paragraf. Gunakan `reply_to`/konteks jika perlu, tetapi cukup edit langsung.
 4. Tambahkan informasi baru sebagai kalimat di dalam paragraf section yang sesuai tanpa mencantumkan tanggal pada isi paragraf.
 5. Perbarui penanda tanggal di bagian paling atas menjadi tanggal sistem saat ini dengan format `> Diperbarui: YYYY-MM-DD`. Lakukan ini pada setiap perubahan isi, bukan hanya saat pertama kali membuat file.
 6. Setiap section harus tetap tepat satu paragraf; jangan menambahkan bullet, daftar bernomor, atau baris fakta terpisah. Jika paragraf panjang, rapikan susunan kalimat tanpa menghilangkan detail penting.
