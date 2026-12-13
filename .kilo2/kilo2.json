@@ -17,8 +17,8 @@
       "hidden": true
     },
     "plan": {
-      "disabled": true,
-      "hidden": true
+      "disabled": false,
+      "hidden": false
     }
   },
   "instructions": [
