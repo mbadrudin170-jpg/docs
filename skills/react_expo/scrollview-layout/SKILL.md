@@ -1,6 +1,6 @@
 ---
 name: scrollview-layout
-description: Gunakan saat menangani layout, spacing, dan debugging ScrollView dan daftar virtualized (LegendList/FlatList) pada React Native Expo, termasuk ScrollView horizontal, contentContainerStyle, style, flexGrow, recycleItems, dan pemeriksaan tinggi atau ruang kosong.
+description: Gunakan saat menangani layout, spacing, dan debugging ScrollView dan daftar virtualized (LegendList/FlatList) pada React Native Expo, termasuk ScrollView horizontal, contentContainerStyle, style, flexGrow, recycleItems, pemeriksaan tinggi atau ruang kosong, serta mempertahankan posisi gulir tiap daftar saat berpindah tab atas tanpa mencopot daftar.
 ---
 
 # Skill: scrollview-layout
@@ -18,6 +18,7 @@ Gunakan skill ini saat:
 - `ScrollView` horizontal digunakan untuk baris tombol atau chip.
 - Daftar lagu/hasil pencarian di-render dengan `LegendList` atau `FlatList` dan perlu memilih `recycleItems`, `estimatedItemSize`, atau perilaku daur ulang baris.
 - Muncul warning `[legend-list] recycleItems was not provided` atau baris daftar berkedip/berubah isi saat di-scroll.
+- Pengguna berpindah antar tab atas dan posisi gulir tiap daftar diharapkan tetap, atau daftar terlihat kembali ke atas setiap tab diganti.
 
 ## Pengetahuan Utama
 
@@ -47,14 +48,14 @@ Gunakan skill ini saat:
 
 ## Daftar virtualized: LegendList
 
-Proyek ini memakai `LegendList` dari `@legendapp/list/react-native` untuk daftar lagu (`src/app/(tabs)/index.tsx:103`) dan hasil pencarian (`src/app/(tabs)/explore.tsx:110`). API-nya drop-in dari `FlatList` (`data`/`keyExtractor`/`renderItem` sama), tetapi ada keputusan eksplisit yang wajib diambil:
+Proyek ini memakai `LegendList` dari `@legendapp/list/react-native` untuk daftar lagu (`src/app/(tabs)/index.tsx:105`) dan hasil pencarian (`src/app/(tabs)/explore.tsx:267`). API-nya drop-in dari `FlatList` (`data`/`keyExtractor`/`renderItem` sama), tetapi ada keputusan eksplisit yang wajib diambil:
 
-1. **Selalu tulis `recycleItems` secara eksplisit.** Tanpa prop itu library memperingatkan `[legend-list] recycleItems was not provided` dan berperilaku default `false` (remount-on-reuse). Kedua daftar di proyek ini memakai `recycleItems` (`true`): daftar lagu di `src/app/(tabs)/index.tsx:107` dan hasil pencarian di `src/app/(tabs)/explore.tsx:113`.
+1. **Selalu tulis `recycleItems` secara eksplisit.** Tanpa prop itu library memperingatkan `[legend-list] recycleItems was not provided` dan berperilaku default `false` (remount-on-reuse). Daftar lagu di `src/app/(tabs)/index.tsx:109`, hasil pencarian di `src/app/(tabs)/explore.tsx:271`, dan daftar antrean di `src/app/(tabs)/explore.tsx:312` memakai `recycleItems` (`true`).
 2. **`recycleItems` hanya aman bila barisnya recycle-aware:**
    - Komponen baris di-`memo` murni berdasarkan props (mis. `RowItem` di `src/app/(tabs)/index.tsx`) agar perbandingan dangkal bekerja saat view dipakai ulang.
    - State lokal baris (mis. kegagalan gambar di `src/components/artwork.tsx`) wajib terkunci per-URI/data, bukan state bebas yang tertinggal dari item sebelumnya saat view didaur ulang.
    - Callback `renderItem` yang berupa closure inline baru pada setiap render tidak masalah selama props baris yang diteruskan ke komponen memo stabil; bila komponen baris membaca store/hook sendiri, pastikan nilai yang dibacanya memang per-item.
-3. **Beri `estimatedItemSize`** yang mendekati tinggi baris aktual (mis. `72` untuk baris lagu di `src/app/(tabs)/index.tsx:109`) agar estimasi awal scroll dan posisi item tidak melompat.
+3. **Beri `estimatedItemSize`** yang mendekati tinggi baris aktual (mis. `72` untuk baris lagu di `src/app/(tabs)/index.tsx:111`) agar estimasi awal scroll dan posisi item tidak melompat.
 4. Bila baris tidak dapat dibuat recycle-aware (state lokal kompleks per baris), pilih `recycleItems={false}` secara eksplisit — itu keputusan sadar dengan konsekuensi remount, bukan membiarkan default library yang memperingatkan.
 5. `keyExtractor` tetap wajib stabil per item (`(t) => t.id`); `recycleItems` tidak menggantikan kunci yang benar.
 
@@ -68,8 +69,53 @@ Proyek ini memakai `LegendList` dari `@legendapp/list/react-native` untuk daftar
 />
 ```
 
+### Mempertahankan posisi gulir antar tab atas
+
+Bila layar mempunyai tab atas dan tiap tab menampilkan daftar virtualized yang posisinya harus bertahan saat berpindah tab, jangan memakai percabangan yang mencopot daftar tidak aktif. Percabangan seperti itu memasang ulang daftar tujuan dari atas sehingga offset gulirnya hilang. Pakai pola kedua panel tetap terpasang berikut:
+
+1. **Bungkus semua panel dalam satu wadah yang mengisi sisa ruang.** Beri wadah `flex: 1` dan beri tiap panel posisi menumpuk penuh mengisi wadah, misalnya `position: 'absolute'` dengan `top: 0`, `right: 0`, `bottom: 0`, dan `left: 0` pada gaya panel.
+2. **Sembunyikan panel tidak aktif dengan transparansi penuh, bukan dengan `display`.** Panel aktif tampil normal. Panel tidak aktif memakai `opacity: 0` untuk tetap berukuran penuh tetapi tidak terlihat, `pointerEvents: 'none'` agar sentuhan melewatinya, `accessibilityElementsHidden` bernilai `true`, dan `importantForAccessibility: 'no-hide-descendants'` agar daftar tersembunyi tidak terbaca oleh pembaca layar.
+3. **Jangan memakai `display: 'none'` (atau bersembunyi dengan `display: 'flex'` lawan `display: 'none'`) untuk panel yang berisi `LegendList`.** Panel `display: 'none'` terukur berukuran nol. Pada versi terpasang `@legendapp/list` 3.9.4 jalur New Architecture menerapkan ukuran nol itu ke cache ukuran baris di `processContainerLayout`, sehingga total tinggi daftar menyusut dan posisi gulir runtuh saat panel disembunyikan lalu kembali, ditambah panel yang keluar dari aliran tata letak membuat tinggi panel aktif berubah setiap pindah tab. Issue resmi LegendApp/legend-list nomor 567 mencatat mekanisme subpohon `display: none` yang sama pada jalur web versi 3.6.0. Transparansi penuh menghindari keduanya karena komponen daftar dan penampil gulir native-nya tidak pernah dicopot dan ukurannya tidak pernah nol.
+4. **Pindahkan keadaan kosong ke dalam daftar.** Keadaan kosong, misalnya antrean kosong, memakai `ListEmptyComponent` pada `LegendList` panel tersebut, bukan percabangan di luar daftar yang mencopot daftar saat data kosong lalu memasangnya lagi saat data terisi. Contoh terpasang ada pada daftar antrean Explore di `src/app/(tabs)/explore.tsx:313`.
+5. **Beri tiap `LegendList` gaya `flex: 1` yang eksplisit** agar tingginya selalu mengisi panel menumpuknya, seperti pada `src/app/(tabs)/explore.tsx:268` dan `src/app/(tabs)/explore.tsx:309`.
+6. **Pertahankan pendahulu pola ini hanya bila terpaksa.** Bila panel tetap terpasang terbukti bermasalah di perangkat, cadangan yang terverifikasi pada API terpasang adalah menyimpan offset terakhir tiap daftar dari peristiwa gulir lalu memulihkannya dengan `scrollToOffset` beranimasi mati, dengan pola panggilan yang sudah ada presedennya pada daftar Beranda di `src/app/(tabs)/index.tsx:60`. Cadangan ini lebih rumit dan bergantung pada estimasi tinggi baris, jadi hanya dipakai sesudah pola panel tetap terpasang terbukti bermasalah pada pengujian perangkat.
+7. **Periksa prasyarat induk.** Pola ini hanya mempertahankan posisi selama layar induk tidak mencopot layar tersebut. Pada tab bawah Expo Router, `lazy: true` tanpa `unmountOnBlur` di `src/app/(tabs)/_layout.tsx:33` berarti layar tetap terpasang sesudah kunjungan pertama selama aplikasi berjalan, sedangkan mendorong layar baru di atas tab bawah tidak mencopot tab di bawahnya.
+
+Contoh pola panel (disederhanakan dari Explore terpasang):
+
+```tsx
+<View style={gaya.wadahPanel}>
+  <View
+    pointerEvents={tabAktif === 'satu' ? 'auto' : 'none'}
+    accessibilityElementsHidden={tabAktif !== 'satu'}
+    importantForAccessibility={tabAktif === 'satu' ? 'auto' : 'no-hide-descendants'}
+    style={[gaya.panel, tabAktif !== 'satu' ? gaya.panelNonaktif : undefined]}
+  >
+    <LegendList style={gaya.daftarIsiPanel} data={daftarSatu} keyExtractor={(t) => t.id} recycleItems renderItem={renderSatu} />
+  </View>
+  <View
+    pointerEvents={tabAktif === 'dua' ? 'auto' : 'none'}
+    accessibilityElementsHidden={tabAktif !== 'dua'}
+    importantForAccessibility={tabAktif === 'dua' ? 'auto' : 'no-hide-descendants'}
+    style={[gaya.panel, tabAktif !== 'dua' ? gaya.panelNonaktif : undefined]}
+  >
+    <LegendList
+      style={gaya.daftarIsiPanel}
+      data={daftarDua}
+      keyExtractor={(t) => t.id}
+      recycleItems
+      ListEmptyComponent={<TeksKosong />}
+      renderItem={renderDua}
+    />
+  </View>
+</View>
+```
+
+dengan gaya panelnya `position: 'absolute'` dan keempat sisi bernilai `0`, `panelNonaktif` hanya berisi `opacity: 0`, dan `daftarIsiPanel` berisi `flex: 1`. Perilaku gulir perangkat untuk pola ini masih harus dibuktikan dengan uji bolak-balik tab pada development build, termasuk kemungkinan `onEndReached` terpicu dari daftar yang tersembunyi dan lompatan penampilan pertama yang mungkin membutuhkan `estimatedItemSize`.
+
 ## Batasan
 
 - Jangan menambahkan warna debugging secara permanen.
 - Jangan mengubah tinggi `ScrollView` dengan nilai tetap jika dapat menyebabkan konten terpotong.
 - Sesuaikan spacing dengan ukuran teks dan padding aktual.
+- Jangan menyembunyikan panel berisi `LegendList` dengan `display: 'none'` supaya posisi gulir bertahan; pakai transparansi penuh pada panel yang tetap terpasang penuh ukurannya.
