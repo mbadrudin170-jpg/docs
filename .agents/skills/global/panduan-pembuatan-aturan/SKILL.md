@@ -179,7 +179,7 @@ Jangan mewajibkan test, build, atau command yang tidak tersedia atau dilarang ol
 4. **Tentukan cakupan.** Pilih global, teknologi, atau proyek.
 5. **Tentukan lokasi.** Gunakan file aturan yang memang dibaca oleh agent. Jangan membuat lokasi baru tanpa memeriksa konvensi repository.
 6. **Rancang butir aturan.** Tuliskan tindakan, pemicu, batasan, dan hasil yang diharapkan.
-7. **Periksa konflik.** Bandingkan dengan aturan induk, aturan lain, instruksi agent, serta workflow yang berlaku.
+7. **Periksa konflik dan tetapkan pemilik topik.** Bandingkan dengan aturan induk, aturan lain, instruksi agent, serta workflow yang berlaku. Untuk setiap topik, tetapkan tepat satu pemilik normatif (teks kewajiban) dan tempatkan detail prosedural hanya di pemilik itu; berkas lain cukup merujuk ke pemilik tersebut tanpa menyalin perintah yang sama. Contoh yang bertentangan dengan teks kewajiban wajib diperbaiki mengikuti praktik nyata proyek, bukan diikuti; bagian contoh negatif yang sengaja memuat pola terlarang diberi label jelas dan dikecualikan secara eksplisit dari pemeriksaan grep.
 8. **Perbarui secara minimal.** Tambahkan atau ubah bagian yang diperlukan tanpa menulis ulang konten yang tidak terkait.
 9. **Perbarui referensi dan registrasi Kilo.** Sinkronkan tautan serta indeks yang merujuk pada aturan. Jika membuat file aturan baru, daftarkan path file tersebut pada `.kilo/kilo.jsonc` bagian `instructions` sesuai prosedur registrasi wajib di bawah.
 10. **Sinkronkan salinan .clinerules.** Setiap kali rules/aturan diubah, wajib menjalankan `docs/script/buat_clinerules.sh` sebelum pekerjaan dinyatakan selesai agar `.clinerules/rules` selaras penuh dengan `docs/.agents/rules` (termasuk `skill_index/`), lalu verifikasi hasilnya dengan `diff -rq` yang kosong dan `git status` yang hanya menunjukkan perubahan yang diharapkan. Jangan mengedit salinan di `.clinerules/` sebagai sumber utama. Kewajiban ini juga berlaku saat aturan baru mewajibkan perubahan skill/command: jalankan script yang sama setelah seluruh sumber kanoniknya selesai diubah.
@@ -272,4 +272,5 @@ Gunakan skill ini saat pengguna atau agent perlu:
 9. Sinkronkan referensi atau indeks yang diwajibkan oleh struktur repository.
 10. Jika membuat file aturan baru, tambahkan path-nya ke `.kilo/kilo.jsonc` bagian `instructions` dan verifikasi file serta entri tersebut.
 11. Setiap kali mengubah rules/aturan (termasuk file di `.agents/rules/skill_index/`), wajib menjalankan `docs/script/buat_clinerules.sh` sebelum menyatakan pekerjaan selesai, lalu verifikasi salinan di `.clinerules/rules` selaras penuh dengan sumbernya.
-12. Verifikasi hasil dan laporkan keterbatasan secara jujur.
+12. Tetapkan tepat satu pemilik topik untuk setiap kewajiban; berkas lain cukup merujuk ke pemilik tersebut dan dilarang menyalin perintah yang sama dengan rumusan berbeda. Contoh positif yang bertentangan dengan teks kewajiban wajib diperbaiki; contoh negatif wajib diberi label jelas.
+13. Verifikasi hasil dan laporkan keterbatasan secara jujur.

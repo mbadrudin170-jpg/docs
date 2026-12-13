@@ -37,6 +37,8 @@ Pisahkan tanggung jawab berikut:
 import { requireOptionalNativeModule } from 'expo'
 import { Platform } from 'react-native'
 
+import { log } from '<jalur-relatif-ke-root-proyek>/shared_react_native/src/log/logger'
+
 interface NamaModulNative {
   fungsiContoh(param: string): Promise<void>
   addListener(eventName: string, listener: (data: any) => void): { remove(): void }
@@ -47,9 +49,9 @@ const NamaModul = requireOptionalNativeModule<NamaModulNative>('NamaModul')
 
 function requireNative(): NamaModulNative {
   if (!NamaModul) {
-    const msg = 'Native module NamaModul tidak ditemukan dalam binary Android.'
-    console.error('[native] ' + msg)
-    throw new Error(msg)
+    const pesanKesalahan = 'Native module NamaModul tidak ditemukan dalam binary Android.'
+    log.error({ pesanKesalahan })
+    throw new Error(pesanKesalahan)
   }
   return NamaModul
 }
@@ -170,15 +172,17 @@ Pola ini **wajib** untuk setiap fungsi Kotlin/Java baru atau yang diubah pada mo
    PembantuLog { titik, pesan -> kirimLog(titik, pesan) }
    ```
 
-3. **TypeScript mendengarkan satu kali di level modul.** Definisikan tipe payload log (mis. `{ titik: string; pesan: string }`) dengan kunci yang sama persis dengan map Kotlin, lalu daftarkan listener di level atas file wrapper — sekali saat modul dimuat, sebelum fungsi native mana pun dipanggil — dan cetak lewat `console.log` agar tampil di Metro:
+3. **TypeScript mendengarkan satu kali di level modul.** Definisikan tipe payload log (mis. `{ titik: string; pesan: string }`) dengan kunci yang sama persis dengan map Kotlin, lalu daftarkan listener di level atas file wrapper — sekali saat modul dimuat, sebelum fungsi native mana pun dipanggil — dan cetak lewat logger bersama `log` agar tampil di Metro. Cara mencetak log (bentuk object shorthand berisi variabel saja, tanpa label teks, tanpa argumen kedua, dan tanpa `console.*` baru) mengikuti skill `panduan-log`; bagian ini hanya mengatur mekanisme penerusan event, bukan bentuk pencetakannya:
 
    ```ts
    try {
      nativeModule?.addListener('onLog', (data) => {
-       console.log('[nama-modul native] titik=', data.titik, 'pesan=', data.pesan);
+       const { titik, pesan } = data;
+       log.info({ titik, pesan });
      });
-   } catch (error) {
-     console.error('[nama-modul] gagal mendaftarkan listener onLog', error);
+   } catch (e) {
+     const pesanKesalahan = ambilPesanKesalahan(e);
+     log.error({ pesanKesalahan });
    }
    ```
 
@@ -202,8 +206,9 @@ export async function cariLaguNewPipe(query: string): Promise<HasilCariNewPipe[]
   if (!modulTersedia) return [];
   try {
     return await nativeModule.cariLagu(query);
-  } catch (error) {
-    console.error('[newpipe-yt] cariLaguNewPipe gagal query=', query, error);
+  } catch (e) {
+    const pesanKesalahan = ambilPesanKesalahan(e);
+    log.error({ query, pesanKesalahan });
     return [];
   }
 }
