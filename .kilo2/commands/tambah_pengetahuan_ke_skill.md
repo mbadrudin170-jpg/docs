@@ -235,6 +235,7 @@ Setelah mengedit, lakukan pemeriksaan terhadap semua file terkait:
 9. Jalankan pemeriksaan format yang tersedia jika diperlukan.
 10. Periksa diff/status Git agar hanya file skill dan referensi/indeks yang memang diperlukan yang berubah.
 11. Pastikan seluruh isi SKILL.md target tidak mengandung karakter U+005C; hasil pencarian literal wajib nol.
+12. Wajib menjalankan `docs/script/buat_clinerules.sh` setelah skill atau indeksnya berubah, sebelum menyatakan pembaruan berhasil, lalu verifikasi salinan di `.cline/skills` dan `.clinerules/rules` selaras penuh dengan sumber kanoniknya.
 
 Jangan menyatakan sinkronisasi berhasil sebelum file indeks benar-benar diperiksa.
 

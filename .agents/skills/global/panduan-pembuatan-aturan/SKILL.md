@@ -182,8 +182,9 @@ Jangan mewajibkan test, build, atau command yang tidak tersedia atau dilarang ol
 7. **Periksa konflik.** Bandingkan dengan aturan induk, aturan lain, instruksi agent, serta workflow yang berlaku.
 8. **Perbarui secara minimal.** Tambahkan atau ubah bagian yang diperlukan tanpa menulis ulang konten yang tidak terkait.
 9. **Perbarui referensi dan registrasi Kilo.** Sinkronkan tautan serta indeks yang merujuk pada aturan. Jika membuat file aturan baru, daftarkan path file tersebut pada `.kilo/kilo.jsonc` bagian `instructions` sesuai prosedur registrasi wajib di bawah.
-10. **Verifikasi.** Baca ulang hasil, periksa format, konflik, duplikasi, cakupan, dan bukti penerapan.
-11. **Laporkan.** Jelaskan aturan yang berubah, lokasi, cakupan, alasan, dan keterbatasan verifikasi.
+10. **Sinkronkan salinan .clinerules.** Setiap kali rules/aturan diubah, wajib menjalankan `docs/script/buat_clinerules.sh` sebelum pekerjaan dinyatakan selesai agar `.clinerules/rules` selaras penuh dengan `docs/.agents/rules` (termasuk `skill_index/`), lalu verifikasi hasilnya dengan `diff -rq` yang kosong dan `git status` yang hanya menunjukkan perubahan yang diharapkan. Jangan mengedit salinan di `.clinerules/` sebagai sumber utama.
+11. **Verifikasi.** Baca ulang hasil, periksa format, konflik, duplikasi, cakupan, dan bukti penerapan.
+12. **Laporkan.** Jelaskan aturan yang berubah, lokasi, cakupan, alasan, dan keterbatasan verifikasi.
 
 
 ## Registrasi Wajib File Aturan Baru pada Kilo
@@ -270,4 +271,5 @@ Gunakan skill ini saat pengguna atau agent perlu:
 8. Pertahankan konten lama yang masih valid dan lakukan perubahan sekecil mungkin.
 9. Sinkronkan referensi atau indeks yang diwajibkan oleh struktur repository.
 10. Jika membuat file aturan baru, tambahkan path-nya ke `.kilo/kilo.jsonc` bagian `instructions` dan verifikasi file serta entri tersebut.
-11. Verifikasi hasil dan laporkan keterbatasan secara jujur.
+11. Setiap kali mengubah rules/aturan (termasuk file di `.agents/rules/skill_index/`), wajib menjalankan `docs/script/buat_clinerules.sh` sebelum menyatakan pekerjaan selesai, lalu verifikasi salinan di `.clinerules/rules` selaras penuh dengan sumbernya.
+12. Verifikasi hasil dan laporkan keterbatasan secara jujur.

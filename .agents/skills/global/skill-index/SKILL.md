@@ -39,6 +39,7 @@ Deskripsi diambil dari frontmatter `description` di file `SKILL.md` skill terseb
 4. Tambahkan entri skill baru dengan format: \`nama-skill\` — deskripsi — path.
 5. Jika skill baru adalah builtin, tambahkan ke `global_md.md` dengan keterangan `builtin`.
 6. Simpan file.
+7. Setiap kali pendaftaran atau audit mengubah skill atau entri indeksnya, wajib menjalankan `docs/script/buat_clinerules.sh` sebelum pekerjaan dinyatakan selesai agar salinan datar di `.cline/skills` dan salinan di `.clinerules/rules` (termasuk `skill_index/`) selaras penuh dengan sumber kanoniknya, lalu verifikasi hasilnya.
 
 ## Audit Kelengkapan Inventaris Skill
 
@@ -64,6 +65,7 @@ Gunakan prosedur ini saat pengguna meminta audit indeks, atau saat menambah, men
 5. Sesuaikan daftar skill dengan tipe repo (expo atau flutter).
 6. **AI wajib secara otomatis memuat (load) skill yang relevan dengan topik pekerjaan tanpa menunggu pengguna meminta.** Jika ada skill yang cocok dengan topik, muat terlebih dahulu sebelum bekerja. Jangan meminta pengguna untuk menyebutkan nama skill.
 7. **Dilarang menyalin dan menempel deskripsi dari skill lain.** Setiap entri skill di skill_index harus memiliki deskripsi sendiri yang diambil dari frontmatter `description` di file `SKILL.md` milik skill tersebut. Jangan menyalin deskripsi dari skill lain, jangan duplikasi deskripsi, dan jangan buat deskripsi yang sama untuk beberapa skill berbeda.
+8. Setiap kali mengubah skill atau entri `skill_index`, wajib menjalankan `docs/script/buat_clinerules.sh` sebelum pekerjaan dinyatakan selesai, lalu verifikasi salinan di `.cline/skills` dan `.clinerules/rules` selaras penuh dengan sumber kanoniknya.
 
 ## Pemicu penggunaan
 

@@ -80,6 +80,7 @@ Untuk builtin (mis. `kilo-config`), tambahkan keterangan `builtin`.
 4. Setiap skill baru wajib terdaftar di `.agents/rules/skill_index` sesuai foldernya.
 5. Setiap kali menggunakan skill, wajib memuat/membaca file `SKILL.md`-nya terlebih dahulu.
 6. Jangan membuat file kustom di luar `.agents/rules/skill_index/`.
+7. Setiap kali membuat, memperbarui, menghapus, memindahkan, mengganti nama, atau mengubah metadata skill (termasuk sinkronisasi entri di `skill_index`), wajib menjalankan `docs/script/buat_clinerules.sh` sebelum pekerjaan dinyatakan selesai agar salinan datar di `.cline/skills` dan salinan rules di `.clinerules/rules` selaras penuh dengan sumber kanoniknya, lalu verifikasi hasilnya (jumlah file dan isi salinan sama dengan sumber). Jangan mengedit salinan di `.cline/skills/` sebagai sumber utama.
 
 ## Pemicu penggunaan
 
