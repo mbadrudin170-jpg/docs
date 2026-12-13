@@ -109,6 +109,23 @@ log.info({ track });
 log.info({ hasilGabungan });
 ```
 
+## Log Kotlin/Java yang Diteruskan ke TypeScript
+
+Log native Kotlin/Java yang perlu terlihat di terminal Metro wajib **diteruskan ke TypeScript**, bukan hanya ditulis ke logcat lewat `Log.d`/`Timber`/`println`, karena sesi pengembangan berjalan lewat tunnel Metro tanpa emulator/adb. Pola wajibnya mengikuti skill `expo-modules-native-integration` bagian **Meneruskan Log Native ke TypeScript**:
+
+1. **Kelas pembantu tidak mengenal Expo.** Kelas non-`Module` menerima callback log lewat constructor dan memanggilnya di titik-titik penting; default callback no-op hanya boleh dipakai bila titik konstruksi satu-satunya benar-benar meneruskan callback modul.
+2. **Kotlin `Module()` meneruskan callback ke `sendEvent`.** Daftarkan `Events("onLog")` di `ModuleDefinition`, kirim payload `{ titik, pesan }` yang sama persis dengan kunci yang didengarkan TypeScript, dan pastikan kegagalan pengiriman tidak menggagalkan fitur utama.
+3. **TypeScript mendengarkan sekali di level modul.** Tipe payload dan listener `addListener('onLog', ...)`/`onNativeLog` yang sama didaftarkan satu kali saat wrapper dimuat, sebelum fungsi native mana pun dipanggil, lalu dicetak lewat logger bersama `log` (bukan `console.*` baru). Subscription listener log ini bersifat global selama aplikasi berjalan dan tidak dipasang ulang per panggilan.
+
+Setiap fungsi Kotlin/Java baru atau yang diubah wajib berlog pada titik-titik berikut, dengan variabel relevan (nama dan nilai) pada setiap pesan:
+
+- titik masuk fungsi dan ringkasan argumen yang aman;
+- tepat sebelum operasi native/I/O yang dapat gagal (pembacaan field, pembuatan efek/objek sistem, buka berkas, panggilan SDK/library);
+- hasil sesudah operasi dan cabang sukses, gagal, serta tanpa data/null/kosong;
+- setiap blok `catch`/exception, termasuk exception yang semula ditelan diam-diam — exception tersebut wajib dicatat (pesan dan, bila aman, jenis/penyebabnya), tidak boleh dilewati dalam blok kosong.
+
+Data sensitif wajib disamarkan sebelum diteruskan: token, cookie, header otorisasi, sandi, URL bertanda tangan, dan isi payload penuh diganti boolean ada/tidak, panjang nilai, jumlah item, atau marker. Log `Log.d`/`Timber` lokal boleh tetap ada sebagai pelengkap logcat, tetapi **tidak menggantikan** kewajiban penerusan ke TypeScript untuk diagnosis lewat Metro. Perubahan Kotlin dan pendaftaran `Events` hanya berlaku setelah APK/development build dibuat ulang; reload Metro/JavaScript saja tidak cukup.
+
 ## Langkah
 
 1. **Baca konteks sebelum menulis log.** Baca aturan log proyek (mis. butir logging pada `AGENTS.md`), file target, dan log yang sudah ada di sekitar titik yang akan disentuh (`grep -n "console\.\|log\.\(debug\|info\|warn\|error\)" <file>`). Catat bentuk log existing dan apakah file target sudah mengimpor `log` dari `shared_react_native/src/log/logger.ts`; log lama tidak ikut berubah.
@@ -141,7 +158,7 @@ log.info({ hasilGabungan });
 - Jangan mencetak nilai sensitif secara penuh: kata sandi, token, cookie, header otorisasi, atau URL bertanda tangan.
 - Jangan menghapus, mengubah, memindahkan, atau merapikan log yang sudah ada tanpa izin eksplisit pengguna untuk log dan lokasi tersebut.
 - Jangan mengganti negatif pembersihan log dengan sekadar memindahkannya ke file/lokasi lain; laporkan penilaian dan minta persetujuan bila penghapusan memang diusulkan.
-- Jangan menambahkan log pada setiap baris atau setiap ketikan pengguna bila nilainya tidak berubah dan tidak memberi informasi baru.
+- Jangan menambahkan log pada setiap baris atau setiap ketikan pengguna bila nilainya tidak berubah dan tidak memberi informasi baru. Pada kode Kotlin/Java, kewajiban log mencakup titik masuk, sebelum/sesudah operasi native/I/O, cabang sukses/gagal/tanpa data, dan setiap catch — bukan setiap baris pernyataan biasa; log yang hanya masuk logcat (`Log.d`/`Timber`/`println`) tanpa diteruskan ke TypeScript tidak memenuhi kewajiban diagnosis lewat Metro untuk modul yang lognya perlu terlihat di terminal Metro.
 - Jangan memakai log sebagai pengganti penanganan error; cabang gagal tetap harus ditangani (mis. kembali, menampilkan alert, atau meneruskan error sesuai kontrak fungsi).
 
 ## Aturan wajib
@@ -157,6 +174,7 @@ log.info({ hasilGabungan });
 9. Identifier baru yang dibuat untuk keperluan log (mis. `jumlahHasil`, `punyaUrl`, `panjangStreamUrl`, `pesanKesalahan`) wajib berbahasa Indonesia yang alami mengikuti konvensi bahasa pemrograman.
 10. Log ditempatkan pada titik perubahan/hasil/cabang penting dan bersifat singkat; hindari log berulang yang tidak memberi informasi baru.
 11. Setiap perubahan log wajib diverifikasi dengan audit bentuk log file target dan pemeriksaan statis yang diwajibkan aturan repository.
+12. Setiap fungsi Kotlin/Java baru atau yang diubah pada modul native wajib berlog pada titik masuk, sebelum/sesudah operasi native/I/O, cabang sukses/gagal/tanpa data, dan setiap catch, lalu meneruskan log tersebut ke TypeScript lewat pola `onLog` pada skill `expo-modules-native-integration` agar bug terlihat dari terminal Metro dalam satu APK — bukan hanya `Log.d`/`Timber`/`println` di logcat. Penerusan yang gagal tidak boleh menggagalkan fitur utama, dan data sensitif wajib disamarkan.
 
 ## Verifikasi
 

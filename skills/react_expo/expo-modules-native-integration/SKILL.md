@@ -135,7 +135,7 @@ Aturan:
 
 ## Meneruskan Log Native ke TypeScript
 
-Gunakan pola ini saat log Kotlin harus terlihat di terminal Metro (mis. sesi tunnel tanpa emulator/adb). `Log.d`/`println` Kotlin hanya masuk logcat dan tidak muncul di Metro tanpa adb, jadi log yang targetnya terminal Metro wajib lewat event Expo Modules API. Pola ini terdiri dari tiga lapis:
+Pola ini **wajib** untuk setiap fungsi Kotlin/Java baru atau yang diubah pada modul native: log wajib ditempatkan pada titik masuk, sebelum/sesudah operasi native/I/O, cabang sukses/gagal/tanpa data, dan setiap catch/exception (termasuk exception yang semula ditelan diam-diam), lalu diteruskan ke TypeScript lewat event di bawah agar bug terlihat dari terminal Metro dalam satu APK, bukan hanya dari logcat. `Log.d`/`println` Kotlin hanya masuk logcat dan tidak muncul di Metro tanpa adb, jadi log yang targetnya terminal Metro wajib lewat event Expo Modules API. Pola ini terdiri dari tiga lapis:
 
 1. **Kelas pembantu tidak mengenal Expo.** Kelas non-`Module` (downloader, klien jaringan, dsb.) menerima callback log lewat constructor dan memanggilnya di titik-titik penting:
 
@@ -227,7 +227,7 @@ Contoh terpasang: `cariLaguNewPipe` di `modules/newpipe-yt/index.ts:24` dan `amb
 3. **Implementasi Kotlin**
    - Tambahkan `Events(...)` untuk setiap event yang akan dikirim ke JavaScript.
    - Implementasikan fungsi native sebagai `AsyncFunction`.
-   - Untuk log native yang harus tampil di Metro, ikuti bagian "Meneruskan Log Native ke TypeScript" (callback kelas pembantu → `Events("onLog")`/`sendEvent` → listener `addListener` sekali di level modul wrapper).
+   - Untuk log native yang harus tampil di Metro, ikuti bagian "Meneruskan Log Native ke TypeScript" (callback kelas pembantu → `Events("onLog")`/`sendEvent` → listener `addListener` sekali di level modul wrapper). Setiap fungsi Kotlin/Java baru atau yang diubah wajib berlog pada titik masuk, sebelum/sesudah operasi native/I/O, cabang sukses/gagal/tanpa data, dan setiap catch, dengan variabel relevan pada setiap pesan.
    - Implementasikan `BroadcastReceiver` jika perlu menerima hasil broadcast sistem.
    - Implementasikan permintaan izin via `ActivityResultLauncher` jika diperlukan.
 
