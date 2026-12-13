@@ -9,6 +9,10 @@
 #                   docs/.agents/rules   -> .clinerules/rules
 #                   docs/.kilo2/commands -> .clinerules/workflows
 #                   docs/.agents/skills  -> .cline/skills
+#                     (folder skill setiap kategori sumber
+#                     diratakan langsung: contoh hasil akhir
+#                     .cline/skills/data-dummy/SKILL.md; symlink
+#                     kategori sumber diikuti isinya)
 #                 Script tidak menjalankan git add/commit/push
 #                 dan tidak memperbarui submodule otomatis.
 # ============================================================
@@ -37,15 +41,82 @@ hitung_file() {
   echo "$jumlah"
 }
 
+# hitung_file_mengikuti_symlink $1
+# Seperti hitung_file, tetapi symlink folder di dalam sumber dihitung
+# sebagai isinya (find -L). Dipakai hanya untuk pasangan skills agar
+# jumlah sumber yang dilaporkan sama dengan jumlah file nyata hasil
+# salinannya yang telah didereferensi.
+hitung_file_mengikuti_symlink() {
+  local folder="$1"
+  local jumlah=0
+  local berkas
+  while IFS= read -r -d '' berkas; do
+    jumlah=$((jumlah + 1))
+  done < <(find -L "$folder" -type f -print0)
+  echo "$jumlah"
+}
+
 # Selaraskan $2 persis dengan $1: hapus isi lama tujuan, lalu salin isi
 # sumber. Hanya isi di dalam folder tujuan yang disentuh; folder
-# sumber tidak pernah diubah.
+# sumber tidak pernah diubah. Symlink di dalam sumber disalin apa
+# adanya (-P bawaan cp -a).
 selaraskan_folder() {
   local sumber="$1"
   local tujuan="$2"
   mkdir -p -- "$tujuan"
   find "$tujuan" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
   cp -a -- "$sumber"/. "$tujuan"/
+}
+
+# selaraskan_skills_datar $1 $2
+# Khusus pasangan skills: setiap folder skill dari kategori sumber
+# (mis. global/, flutter/, react_expo/) disalin langsung ke tujuan
+# TANPA tingkat kategori, sehingga bentuknya menjadi
+# $2/<nama-skill>/... (mis. .cline/skills/data-dummy/SKILL.md).
+# Isi lama tujuan dihapus lebih dahulu (sinkronisasi penuh). Nama
+# folder skill yang bentrok antar-kategori membuat script berhenti
+# dengan pesan berisi kategori dan nama yang bentrok. Symlink
+# kategori sumber (flutter, react_expo) diikuti isinya (cp -aL per
+# kategori); folder sumber tidak pernah diubah.
+selaraskan_skills_datar() {
+  local sumber="$1"
+  local tujuan="$2"
+  mkdir -p -- "$tujuan"
+  find "$tujuan" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+
+  local kategori
+  local folder_skill
+  local nama_skill
+  for kategori in "$sumber"/*; do
+    if [ ! -d "$kategori" ]; then
+      continue
+    fi
+    for folder_skill in "$kategori"/*; do
+      if [ ! -d "$folder_skill" ]; then
+        continue
+      fi
+      nama_skill="$(basename -- "$folder_skill")"
+      if [ -e "$tujuan/$nama_skill" ] || [ -L "$tujuan/$nama_skill" ]; then
+        echo "Nama folder skill bentrok saat diratakan: kategori=${kategori} nama_skill=$nama_skill tujuan=$tujuan/$nama_skill" >&2
+        echo "Script berhenti tanpa menyelesaikan penyalinan skills." >&2
+        exit 1
+      fi
+      cp -aL -- "$folder_skill" "$tujuan/$nama_skill"
+    done
+  done
+}
+
+# Hitung jumlah folder skill langsung di dalam $1 (level pertama).
+hitung_folder_skill() {
+  local folder="$1"
+  local jumlah=0
+  local entri
+  for entri in "$folder"/*; do
+    if [ -d "$entri" ]; then
+      jumlah=$((jumlah + 1))
+    fi
+  done
+  echo "$jumlah"
 }
 
 DRY_RUN=false
@@ -59,7 +130,10 @@ Membuat folder .clinerules dan .cline nyata di root proyek, lalu
 menyelaraskan tiga subfolder persis dengan sumbernya:
   docs/.agents/rules   -> .clinerules/rules (termasuk skill_index/)
   docs/.kilo2/commands -> .clinerules/workflows
-  docs/.agents/skills  -> .cline/skills (termasuk global/)
+  docs/.agents/skills  -> .cline/skills (folder skill setiap kategori
+                          sumber diratakan langsung, contoh hasil
+                          .cline/skills/data-dummy/SKILL.md; symlink
+                          kategori sumber diikuti isinya)
 Setiap run menjalankan sinkronisasi penuh: file yang hanya ada di
 tujuan ikut dihapus. Isi lain di dalam .cline tidak disentuh.
 
@@ -156,7 +230,9 @@ cd "$PROJECT_DIR"
 
 jumlah_sumber_rules="$(hitung_file "$SUMBER_RULES_DIR")"
 jumlah_sumber_commands="$(hitung_file "$SUMBER_COMMANDS_DIR")"
-jumlah_sumber_skills="$(hitung_file "$SUMBER_SKILLS_DIR")"
+# Skills dihitung mengikuti symlink folder sumber (flutter,
+# react_expo) karena salinannya didereferensi menjadi folder nyata.
+jumlah_sumber_skills="$(hitung_file_mengikuti_symlink "$SUMBER_SKILLS_DIR")"
 
 echo "SUMBER_RULES_DIR=$SUMBER_RULES_DIR"
 echo "SUMBER_COMMANDS_DIR=$SUMBER_COMMANDS_DIR"
@@ -177,7 +253,7 @@ if [ "$DRY_RUN" = true ]; then
   echo "[dry-run] mkdir -p $TUJUAN_RULES_DIR $TUJUAN_WORKFLOWS_DIR $TUJUAN_SKILLS_DIR"
   echo "[dry-run] selaraskan $TUJUAN_RULES_DIR persis dengan $SUMBER_RULES_DIR"
   echo "[dry-run] selaraskan $TUJUAN_WORKFLOWS_DIR persis dengan $SUMBER_COMMANDS_DIR"
-  echo "[dry-run] selaraskan $TUJUAN_SKILLS_DIR persis dengan $SUMBER_SKILLS_DIR"
+  echo "[dry-run] ratakan folder skill dari setiap kategori di $SUMBER_SKILLS_DIR langsung ke $TUJUAN_SKILLS_DIR (contoh: $TUJUAN_SKILLS_DIR/data-dummy/SKILL.md; symlink kategori sumber diikuti isinya)"
   echo "[dry-run] file yang hanya ada di tujuan ikut dihapus; isi sumber disalin (jumlah_sumber_rules=$jumlah_sumber_rules, jumlah_sumber_commands=$jumlah_sumber_commands, jumlah_sumber_skills=$jumlah_sumber_skills)"
   echo "[dry-run] isi lain di dalam $TUJUAN_CLINE_INDUK tidak disentuh"
   echo "Mode preview: tidak ada yang diubah."
@@ -196,11 +272,14 @@ done
 
 selaraskan_folder "$SUMBER_RULES_DIR" "$TUJUAN_RULES_DIR"
 selaraskan_folder "$SUMBER_COMMANDS_DIR" "$TUJUAN_WORKFLOWS_DIR"
-selaraskan_folder "$SUMBER_SKILLS_DIR" "$TUJUAN_SKILLS_DIR"
+# Pasangan skills diratakan: folder skill dari global/, flutter/,
+# dan react_expo/ langsung menjadi folder di .cline/skills.
+selaraskan_skills_datar "$SUMBER_SKILLS_DIR" "$TUJUAN_SKILLS_DIR"
 
 jumlah_tujuan_rules="$(hitung_file "$TUJUAN_RULES_DIR")"
 jumlah_tujuan_workflows="$(hitung_file "$TUJUAN_WORKFLOWS_DIR")"
 jumlah_tujuan_skills="$(hitung_file "$TUJUAN_SKILLS_DIR")"
+jumlah_folder_tujuan_skills="$(hitung_folder_skill "$TUJUAN_SKILLS_DIR")"
 
 echo "Selesai menyelaraskan."
 echo "SUMBER_RULES_DIR=$SUMBER_RULES_DIR"
@@ -215,3 +294,4 @@ echo "jumlah_sumber_commands=$jumlah_sumber_commands"
 echo "jumlah_tujuan_workflows=$jumlah_tujuan_workflows"
 echo "jumlah_sumber_skills=$jumlah_sumber_skills"
 echo "jumlah_tujuan_skills=$jumlah_tujuan_skills"
+echo "jumlah_folder_tujuan_skills=$jumlah_folder_tujuan_skills"
