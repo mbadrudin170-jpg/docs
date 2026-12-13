@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # ============================================================
 # SCRIPT: buat_clinerules.sh
-# TANGGUNG JAWAB: Membuat folder .clinerules nyata di root
-#                 proyek, lalu menyelaraskan dua subfolder
-#                 persis dengan sumbernya (sinkronisasi penuh:
-#                 file yang hanya ada di tujuan ikut dihapus):
-#                   docs/.agents/rules  -> .clinerules/rules
+# TANGGUNG JAWAB: Membuat folder .clinerules dan .cline nyata
+#                 di root proyek, lalu menyelaraskan tiga
+#                 subfolder persis dengan sumbernya
+#                 (sinkronisasi penuh: file yang hanya ada di
+#                 tujuan ikut dihapus):
+#                   docs/.agents/rules   -> .clinerules/rules
 #                   docs/.kilo2/commands -> .clinerules/workflows
+#                   docs/.agents/skills  -> .cline/skills
 #                 Script tidak menjalankan git add/commit/push
 #                 dan tidak memperbarui submodule otomatis.
 # ============================================================
@@ -17,9 +19,12 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 SUMBER_RULES_DIR="$PROJECT_DIR/docs/.agents/rules"
 SUMBER_COMMANDS_DIR="$PROJECT_DIR/docs/.kilo2/commands"
+SUMBER_SKILLS_DIR="$PROJECT_DIR/docs/.agents/skills"
 TUJUAN_INDUK="$PROJECT_DIR/.clinerules"
 TUJUAN_RULES_DIR="$TUJUAN_INDUK/rules"
 TUJUAN_WORKFLOWS_DIR="$TUJUAN_INDUK/workflows"
+TUJUAN_CLINE_INDUK="$PROJECT_DIR/.cline"
+TUJUAN_SKILLS_DIR="$TUJUAN_CLINE_INDUK/skills"
 
 # Hitung jumlah file (termasuk di subfolder) pada folder $1.
 hitung_file() {
@@ -50,12 +55,13 @@ tampilkan_bantuan() {
   cat <<USAGE
 Penggunaan: $0 [opsi]
 
-Membuat folder .clinerules nyata di root proyek, lalu menyelaraskan
-dua subfolder persis dengan sumbernya:
+Membuat folder .clinerules dan .cline nyata di root proyek, lalu
+menyelaraskan tiga subfolder persis dengan sumbernya:
   docs/.agents/rules   -> .clinerules/rules (termasuk skill_index/)
   docs/.kilo2/commands -> .clinerules/workflows
+  docs/.agents/skills  -> .cline/skills (termasuk global/)
 Setiap run menjalankan sinkronisasi penuh: file yang hanya ada di
-tujuan ikut dihapus.
+tujuan ikut dihapus. Isi lain di dalam .cline tidak disentuh.
 
 Opsi:
   -n, --dry-run       Tampilkan rencana tanpa menyalin apa pun
@@ -64,11 +70,11 @@ Opsi:
                       target lama tidak disentuh)
   -h, --help          Tampilkan bantuan ini
 
-Perilaku bila .clinerules sudah ada:
+Perilaku bila folder tujuan sudah ada:
   - belum ada              dibuat sebagai folder nyata
-  - folder nyata            isi rules/ dan workflows/ diselaraskan persis
-                           dengan sumbernya; file yang hanya ada di
-                           tujuan ikut dihapus
+  - folder nyata            isi rules/, workflows/, dan skills/
+                           diselaraskan persis dengan sumbernya;
+                           file yang hanya ada di tujuan ikut dihapus
   - symlink                  berhenti, kecuali --ganti-symlink diberikan
   - file biasa               berhenti tanpa menghapusnya
 
@@ -90,8 +96,10 @@ for arg in "$@"; do
       echo "Opsi tidak dikenal: $arg" >&2
       echo "SUMBER_RULES_DIR=$SUMBER_RULES_DIR"
       echo "SUMBER_COMMANDS_DIR=$SUMBER_COMMANDS_DIR"
+      echo "SUMBER_SKILLS_DIR=$SUMBER_SKILLS_DIR"
       echo "TUJUAN_RULES_DIR=$TUJUAN_RULES_DIR"
       echo "TUJUAN_WORKFLOWS_DIR=$TUJUAN_WORKFLOWS_DIR"
+      echo "TUJUAN_SKILLS_DIR=$TUJUAN_SKILLS_DIR"
       exit 2
       ;;
   esac
@@ -116,21 +124,31 @@ if [ ! -d "$SUMBER_COMMANDS_DIR" ]; then
   exit 1
 fi
 
-# Symlink diperiksa lebih dahulu agar tidak pernah menulis menembus
-# symlink ke folder lain secara tidak sengaja.
-if [ -L "$TUJUAN_INDUK" ] && [ "$GANTI_SYMLINK" = false ]; then
-  target_symlink="$(readlink "$TUJUAN_INDUK")"
-  echo ".clinerules masih berupa symlink: TUJUAN_INDUK=$TUJUAN_INDUK target=$target_symlink" >&2
-  echo "Script berhenti agar tidak menulis menembus symlink." >&2
-  echo "Jalankan dengan --ganti-symlink bila symlink itu boleh diganti folder nyata." >&2
+if [ ! -d "$SUMBER_SKILLS_DIR" ]; then
+  echo "Folder sumber tidak ditemukan: SUMBER_SKILLS_DIR=$SUMBER_SKILLS_DIR" >&2
+  echo "Inisialisasi submodule terlebih dahulu, misalnya: git submodule update --init docs" >&2
   exit 1
 fi
 
-if [ -e "$TUJUAN_INDUK" ] && [ ! -d "$TUJUAN_INDUK" ] && [ ! -L "$TUJUAN_INDUK" ]; then
-  echo ".clinerules berupa file biasa, bukan folder: TUJUAN_INDUK=$TUJUAN_INDUK" >&2
-  echo "Script berhenti tanpa menghapusnya." >&2
-  exit 1
-fi
+# Symlink diperiksa lebih dahulu agar tidak pernah menulis menembus
+# symlink ke folder lain secara tidak sengaja. Pemeriksaan berlaku
+# untuk kedua folder induk tujuan (.clinerules dan .cline) beserta
+# folder tujuan skills di dalamnya.
+for folder_tujuan in "$TUJUAN_INDUK" "$TUJUAN_CLINE_INDUK" "$TUJUAN_SKILLS_DIR"; do
+  if [ -L "$folder_tujuan" ] && [ "$GANTI_SYMLINK" = false ]; then
+    target_symlink="$(readlink "$folder_tujuan")"
+    echo "Folder tujuan masih berupa symlink: folder_tujuan=$folder_tujuan target=$target_symlink" >&2
+    echo "Script berhenti agar tidak menulis menembus symlink." >&2
+    echo "Jalankan dengan --ganti-symlink bila symlink itu boleh diganti folder nyata." >&2
+    exit 1
+  fi
+
+  if [ -e "$folder_tujuan" ] && [ ! -d "$folder_tujuan" ] && [ ! -L "$folder_tujuan" ]; then
+    echo "Folder tujuan berupa file biasa, bukan folder: folder_tujuan=$folder_tujuan" >&2
+    echo "Script berhenti tanpa menghapusnya." >&2
+    exit 1
+  fi
+done
 
 cd "$PROJECT_DIR"
 
@@ -138,47 +156,62 @@ cd "$PROJECT_DIR"
 
 jumlah_sumber_rules="$(hitung_file "$SUMBER_RULES_DIR")"
 jumlah_sumber_commands="$(hitung_file "$SUMBER_COMMANDS_DIR")"
+jumlah_sumber_skills="$(hitung_file "$SUMBER_SKILLS_DIR")"
 
 echo "SUMBER_RULES_DIR=$SUMBER_RULES_DIR"
 echo "SUMBER_COMMANDS_DIR=$SUMBER_COMMANDS_DIR"
+echo "SUMBER_SKILLS_DIR=$SUMBER_SKILLS_DIR"
 echo "TUJUAN_RULES_DIR=$TUJUAN_RULES_DIR"
 echo "TUJUAN_WORKFLOWS_DIR=$TUJUAN_WORKFLOWS_DIR"
+echo "TUJUAN_SKILLS_DIR=$TUJUAN_SKILLS_DIR"
 echo "jumlah_sumber_rules=$jumlah_sumber_rules"
 echo "jumlah_sumber_commands=$jumlah_sumber_commands"
+echo "jumlah_sumber_skills=$jumlah_sumber_skills"
 
 if [ "$DRY_RUN" = true ]; then
-  if [ -L "$TUJUAN_INDUK" ]; then
-    echo "[dry-run] hapus symlink $TUJUAN_INDUK lalu buat folder nyata"
-  else
-    echo "[dry-run] mkdir -p $TUJUAN_RULES_DIR $TUJUAN_WORKFLOWS_DIR"
-  fi
+  for folder_tujuan in "$TUJUAN_INDUK" "$TUJUAN_CLINE_INDUK" "$TUJUAN_SKILLS_DIR"; do
+    if [ -L "$folder_tujuan" ]; then
+      echo "[dry-run] hapus symlink $folder_tujuan lalu buat folder nyata"
+    fi
+  done
+  echo "[dry-run] mkdir -p $TUJUAN_RULES_DIR $TUJUAN_WORKFLOWS_DIR $TUJUAN_SKILLS_DIR"
   echo "[dry-run] selaraskan $TUJUAN_RULES_DIR persis dengan $SUMBER_RULES_DIR"
   echo "[dry-run] selaraskan $TUJUAN_WORKFLOWS_DIR persis dengan $SUMBER_COMMANDS_DIR"
-  echo "[dry-run] file yang hanya ada di tujuan ikut dihapus; isi sumber disalin (jumlah_sumber_rules=$jumlah_sumber_rules, jumlah_sumber_commands=$jumlah_sumber_commands)"
+  echo "[dry-run] selaraskan $TUJUAN_SKILLS_DIR persis dengan $SUMBER_SKILLS_DIR"
+  echo "[dry-run] file yang hanya ada di tujuan ikut dihapus; isi sumber disalin (jumlah_sumber_rules=$jumlah_sumber_rules, jumlah_sumber_commands=$jumlah_sumber_commands, jumlah_sumber_skills=$jumlah_sumber_skills)"
+  echo "[dry-run] isi lain di dalam $TUJUAN_CLINE_INDUK tidak disentuh"
   echo "Mode preview: tidak ada yang diubah."
   exit 0
 fi
 
 # ---------- selaraskan (sinkronisasi penuh) ----------
 
-if [ -L "$TUJUAN_INDUK" ]; then
-  # Hanya tautannya yang dihapus; target lama tidak disentuh.
-  rm -- "$TUJUAN_INDUK"
-  echo "Symlink diganti folder nyata: TUJUAN_INDUK=$TUJUAN_INDUK"
-fi
+for folder_tujuan in "$TUJUAN_INDUK" "$TUJUAN_CLINE_INDUK" "$TUJUAN_SKILLS_DIR"; do
+  if [ -L "$folder_tujuan" ]; then
+    # Hanya tautannya yang dihapus; target lama tidak disentuh.
+    rm -- "$folder_tujuan"
+    echo "Symlink diganti folder nyata: folder_tujuan=$folder_tujuan"
+  fi
+done
 
 selaraskan_folder "$SUMBER_RULES_DIR" "$TUJUAN_RULES_DIR"
 selaraskan_folder "$SUMBER_COMMANDS_DIR" "$TUJUAN_WORKFLOWS_DIR"
+selaraskan_folder "$SUMBER_SKILLS_DIR" "$TUJUAN_SKILLS_DIR"
 
 jumlah_tujuan_rules="$(hitung_file "$TUJUAN_RULES_DIR")"
 jumlah_tujuan_workflows="$(hitung_file "$TUJUAN_WORKFLOWS_DIR")"
+jumlah_tujuan_skills="$(hitung_file "$TUJUAN_SKILLS_DIR")"
 
 echo "Selesai menyelaraskan."
 echo "SUMBER_RULES_DIR=$SUMBER_RULES_DIR"
 echo "SUMBER_COMMANDS_DIR=$SUMBER_COMMANDS_DIR"
+echo "SUMBER_SKILLS_DIR=$SUMBER_SKILLS_DIR"
 echo "TUJUAN_RULES_DIR=$TUJUAN_RULES_DIR"
 echo "TUJUAN_WORKFLOWS_DIR=$TUJUAN_WORKFLOWS_DIR"
+echo "TUJUAN_SKILLS_DIR=$TUJUAN_SKILLS_DIR"
 echo "jumlah_sumber_rules=$jumlah_sumber_rules"
 echo "jumlah_tujuan_rules=$jumlah_tujuan_rules"
 echo "jumlah_sumber_commands=$jumlah_sumber_commands"
 echo "jumlah_tujuan_workflows=$jumlah_tujuan_workflows"
+echo "jumlah_sumber_skills=$jumlah_sumber_skills"
+echo "jumlah_tujuan_skills=$jumlah_tujuan_skills"
