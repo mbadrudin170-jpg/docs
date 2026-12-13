@@ -103,6 +103,7 @@ export async function buatTabel(database: SQLiteDatabase): Promise<void> {
 - Ambil koneksi hanya lewat `ambilDatabase()`; jangan membuka database baru per fungsi.
 - Semua nilai dari pemanggil wajib dikirim sebagai parameter terikat (bind parameter), tidak pernah ditempel ke teks SQL. Nama tabel dan kolom hanya boleh berasal dari konstanta `schema.ts`.
 - Tipe baris hasil kueri dinyatakan eksplisit, lalu divalidasi sebelum diubah menjadi model aplikasi (lihat bagian penanganan baris di bawah).
+- Validasi bentuk baris dari SQLite wajib memakai Zod: satu `z.object` per bentuk baris, tipe baris diturunkan dengan `z.infer`, dan pemeriksaan memakai `safeParse`. Jangan menulis type guard manual kolom per kolom sebagai pengganti schema Zod, dan jangan memakai type assertion.
 
 Bentuk parameter yang didukung versi terpasang: array untuk parameter `?`, objek untuk parameter bernama `$nama`, atau argumen variadic. Contoh ketiganya tersedia pada dokumentasi tipe `node_modules/expo-sqlite/build/SQLiteDatabase.d.ts`.
 
@@ -155,7 +156,7 @@ Beberapa pernyataan tulis yang harus atomik (seluruhnya berhasil atau seluruhnya
 2. `getAllAsync` mengembalikan array kosong bila tidak ada baris. Bedakan array kosong yang sudah pasti (kueri selesai, hasil kosong) dari keadaan belum selesai dimuat; jangan memakai satu nilai `null` untuk keduanya.
 3. Baris yang ada tetapi kolom wajibnya kosong atau bertipe salah adalah data tidak valid: catat dengan log berisi identifier relevan, perlakukan sebagai tidak dapat dipakai untuk fitur itu, dan jangan langsung menghapus baris tersimpan hanya karena satu kali pembacaan gagal divalidasi tanpa memahami penyebabnya.
 4. Nilai yang sah seperti `0`, `false`, dan string kosong yang memang diizinkan skema tidak boleh tertukar dengan data hilang. Pemeriksaan wajib memakai cek eksplisit (`== null`, `typeof`, panjang string) sesuai arti kolomnya, bukan kebenaran umum (truthy) secara membabi buta.
-5. Jangan memakai type assertion (`as`) atau non-null assertion (`!`) untuk membuat baris hasil kueri terlihat selalu valid. Validasi bentuk baris dengan pemeriksaan tipe (type guard), misalnya memeriksa kepemilikan dan tipe tiap kolom lewat konstanta `schema.ts`, sebelum memetakannya ke model aplikasi.
+5. Jangan memakai type assertion (`as`) atau non-null assertion (`!`) untuk membuat baris hasil kueri terlihat selalu valid. Validasi bentuk baris wajib memakai Zod: definisikan satu `z.object` per bentuk baris di repository, turunkan tipe barisnya dengan `z.infer`, periksa hasil kueri dengan `safeParse`, dan hanya pakai `data` hasil parse yang sukses sebelum memetakannya ke model aplikasi. Pada cabang gagal, catat jumlah isu validasi lewat variabel yang sudah dijadikan variabel terlebih dahulu, misalnya `jumlahIsuValidasi` dari panjang array `issues`, lalu perlakukan baris sebagai tidak dapat dipakai. Jangan menulis type guard manual kolom per kolom sebagai pengganti schema Zod.
 6. Kegagalan membuka database, membuat tabel, atau menjalankan kueri dilempar dan dicatat penyebabnya; jangan diubah diam-diam menjadi `null` atau array kosong di repository.
 
 ## Keamanan kueri
@@ -203,7 +204,7 @@ Setelah skill ini dibuat atau diubah isinya, pastikan entri `sqlite-expo` terdaf
 4. Pembuatan dan perubahan skema hanya berada di `src/db/create-tabel.ts`.
 5. Koneksi hanya lewat `ambilDatabase()` di `src/db/sqlite.ts`.
 6. Semua nilai pemanggil dikirim sebagai bind parameter; nama tabel dan kolom hanya dari konstanta `schema.ts`.
-7. Baris hasil kueri divalidasi sebelum dipakai; `null` dari `getFirstAsync` berarti tidak ada baris, bukan error dan bukan objek kosong.
+7. Baris hasil kueri divalidasi sebelum dipakai dengan Zod memakai `safeParse` terhadap satu `z.object` per bentuk baris; `null` dari `getFirstAsync` berarti tidak ada baris, bukan error dan bukan objek kosong.
 8. Kegagalan database dicatat dengan variabel relevan lewat logger bersama dan diteruskan dengan jelas, tidak disamarkan sebagai data kosong.
 9. Berkas database tidak dibuat manual dan tidak masuk repository.
 10. Perubahan diverifikasi dengan pemeriksaan non-build; verifikasi runtime menunggu APK yang dijalankan manual oleh pengguna melalui GitHub Actions.
@@ -211,6 +212,7 @@ Setelah skill ini dibuat atau diubah isinya, pastikan entri `sqlite-expo` terdaf
 ## Referensi
 
 - Dokumentasi resmi expo-sqlite: https://docs.expo.dev/versions/latest/sdk/sqlite/
+- Dokumentasi resmi Zod untuk validasi bentuk baris: https://zod.dev/
 - Tipe terpasang pada proyek: `node_modules/expo-sqlite/build/SQLiteDatabase.d.ts` — periksa tanda tangan `execAsync`, `runAsync`, `getFirstAsync`, `getAllAsync`, dan `withTransactionAsync` pada versi yang benar-benar dipakai sebelum menulis kode.
 - Koneksi proyek acuan: `src/db/sqlite.ts`.
 - Skill terkait: `penanganan-data-null-expo` untuk data kosong dan tidak valid, `panduan-log` untuk pencatatan, dan `panduan-pembuatan-skill` bersama `skill-index` untuk pendaftaran skill ini.
