@@ -49,7 +49,7 @@ const ATURAN_TAMBAHAN = [
   '-keep class com.example.modullokal.ModulLokal { *; }',
   PENANDA_AKHIR,
   '',
-].join('\n');
+].join(String.fromCharCode(10));
 
 function tetapkanPropertiGradle(daftarProperti, kunci, nilai) {
   const propertiLama = daftarProperti.find(
@@ -83,7 +83,8 @@ function withProguardR8(config) {
         ? await fs.promises.readFile(berkasAturan, 'utf8')
         : '';
       if (!isiLama.includes(PENANDA_AWAL)) {
-        const pemisah = isiLama.endsWith('\n') || isiLama === '' ? '' : '\n';
+        const akhirBaris = String.fromCharCode(10);
+        const pemisah = isiLama.endsWith(akhirBaris) || isiLama === '' ? '' : akhirBaris;
         await fs.promises.writeFile(berkasAturan, isiLama + pemisah + ATURAN_TAMBAHAN, 'utf8');
       }
       return configMod;
@@ -108,6 +109,7 @@ Bentuk item properti Gradle pada `modResults` mengikuti tipe `@expo/config-plugi
    - Modul native lokal Expo: keep eksplisit kelas modulnya (tanpa `allowobfuscation`). Aturan consumer `expo-modules-core` memang men-keep anggota kelas `Module`, tetapi mengizinkan nama kelasnya ter-obfuscation; modul lokal yang dimuat melalui registrasi nama (`META-INF/services`, daftar paket hasil autolinking) dipertahankan namanya secara eksplisit. Contoh terpasang: `-keep class expo.modules.albumart.AlbumArtModule` dan `-keep class expo.modules.newpipeyt.NewPipeYtModule` di `plugins/withProguardR8.js:34` dan `plugins/withProguardR8.js:36`.
    - Library yang menjalankan JavaScript/script terbenam dan mendaftarkan service secara tidak langsung (mis. NewPipeExtractor menjalankan Rhino untuk halaman pemain): pertahankan nama kelasnya dengan alasan tertulis di atas aturannya (`-keep class org.schabi.newpipe.extractor.**` dan `-keep class org.mozilla.javascript.**` di `plugins/withProguardR8.js:40`). Keep selebar paket library hanya justified bila pendaftaran/refleksi memang bergantung nama kelas dan dibuktikan dari kode library atau kegagalan runtime — bukan tebakan.
    - Kelas yang benar-benar diakses via refleksi/JNI oleh library tertentu: hanya bila ada bukti dari dokumentasi library, kode library terpasang, atau kegagalan runtime yang dapat direproduksi — bukan tebakan.
+   - Library Java desktop yang dipakai sebagai dependensi (mis. mesin JavaScript Rhino bawaan NewPipeExtractor): kelasnya merujuk API JDK yang memang tidak ada di Android, misalnya `java.beans`, `javax.script`, dan `jdk.dynalink`. Aturan keep saja tidak cukup: keep mempertahankan referensi, lalu R8 menggagalkan build release dengan `Missing classes detected while running R8` dan menunjuk berkas missing_rules hasil generate. Perbaikannya menambahkan aturan dontwarn per paket JDK yang hilang persis dari daftar missing_rules tersebut, dengan komentar alasan di atasnya. Risikonya: bila jalur kode yang menyentuh kelas JDK itu benar-benar dijalankan di perangkat, risikonya `NoClassDefFoundError`; nilai risikonya dari jalur yang benar-benar dipakai aplikasi (mis. ekstraksi stream, bukan script engine), bukan dari daftar kelasnya saja.
    - Sertakan komentar alasan teknis langsung di atas setiap aturan keep.
 6. **Perbarui cache key workflow release** bila workflow memakai `actions/cache` untuk Gradle: masukkan file sumber konfigurasi R8 (`app.json`, semua file plugin build yang memengaruhi `build.gradle`/`gradle.properties` hasil prebuild — termasuk plugin desugaring pendamping bila ada) dan file hasil prebuild yang memengaruhinya (`android/gradle.properties`, `android/app/proguard-rules.pro`) ke dalam `hashFiles`, di samping lockfile dan file Gradle existing. Cache key yang tidak memuat file-file ini dapat memulihkan cache lama yang tidak selaras dengan aturan baru. Catatan status repo ini: cache key Gradle release di `.github/workflows/release.yml:81` dan debug di `.github/workflows/android-debug.yml:90` sudah memuat `plugins/withProguardR8.js` tetapi belum memuat `plugins/withDesugaring.js` — perubahan plugin desugaring tidak menginvalidasi cache tersebut sampai hashFiles-nya dilengkapi atas instruksi pengguna.
 7. **Verifikasi tanpa build APK** (detail di bagian Verifikasi).
@@ -185,6 +187,7 @@ Hasil yang belum dapat dibuktikan tanpa workflow berjalan dan pengujian perangka
 - **`NoSuchMethodError` hanya pada perangkat API < 33.** Penyebab: library memanggil API Java baru (mis. `URLEncoder.encode(String, Charset)`) yang tidak ada di runtime lama; keep rules tidak memperbaikinya. Perbaikan: core library desugaring melalui plugin pendamping (bagian Desugaring), ikuti tangga variannya, dan verifikasi di perangkat setelah APK baru terpasang.
 - **Gradle gagal parse `build.gradle` setelah plugin menyisipkan penanda.** Penyebab: penanda komentar memakai `#` (gaya file properties) di file Groovy. Perbaikan: penanda pada file `.gradle` wajib diawali `//`.
 - **Cache CI lama menutupi aturan baru.** Penyebab: cache key Gradle tidak memuat file plugin/`gradle.properties`/`proguard-rules.pro`. Perbaikan: lengkapi `hashFiles` pada cache key workflow release.
+- **Release gagal pada `minifyReleaseWithR8` dengan ratusan kelas hilang dari paket JDK desktop.** Penyebab: dependensi Java desktop (mis. Rhino) mempertahankan referensi ke `java.beans`, `javax.script`, atau `jdk.dynalink` yang memang tidak ada di Android; aturan keep untuk kelas dependensinya sendiri tidak menyelesaikan referensi yang hilang itu. Perbaikan: tambahkan aturan dontwarn untuk tiap paket dari daftar missing_rules hasil generate, dengan komentar alasan dan penilaian risiko jalur yang benar-benar dijalankan; jangan menjawabnya dengan keep menyeluruh paket JDK.
 
 ## Checklist
 
