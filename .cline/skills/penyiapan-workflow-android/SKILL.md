@@ -1,6 +1,6 @@
 ---
 name: penyiapan-workflow-android
-description: Gunakan saat pengguna meminta membuat, memperbaiki, membandingkan, atau menganalisis GitHub Actions untuk build APK Android, memisahkan identitas APK development dan production (Application ID/App Variants), atau lint dan analisis statis Android/Expo, termasuk Flutter, Expo, Kotlin, Java, Detekt, ktlint, ESLint, TypeScript, EAS, ABI, SDK, cache, dan validasi artefak.
+description: Gunakan saat pengguna meminta membuat, memperbaiki, membandingkan, atau menganalisis GitHub Actions untuk build APK Android, memisahkan identitas APK development dan production (Application ID/App Variants), mendiagnosis APK development/debug yang berhenti di splash sebelum terhubung ke Metro, atau lint dan analisis statis Android/Expo, termasuk Flutter, Expo, Kotlin, Java, Detekt, ktlint, ESLint, TypeScript, EAS, ABI, SDK, cache, dan validasi artefak.
 ---
 
 # Penyiapan Workflow Android
@@ -27,6 +27,7 @@ Gunakan saat pengguna meminta:
 - Membuat, memperbaiki, atau memeriksa workflow APK Android.
 - Menyiapkan APK development, debug, preview/internal, atau production.
 - Membuat Expo Development Build, bukan sekadar menjalankan Expo Go.
+- Mendiagnosis APK development/debug Expo yang berhenti di splash screen setelah dipasang, terutama sebelum terhubung ke Metro atau sebelum scan QR.
 - Membatasi arsitektur APK, terutama `arm64-v8a`.
 - Menyamakan workflow dengan repositori referensi.
 - Memperbaiki kegagalan SDK, Java, Gradle, Flutter, Expo Prebuild, cache, upload artefak, atau APK yang gagal dipasang.
@@ -341,6 +342,18 @@ Untuk Expo Development Build:
 5. Jika `expo-dev-client` belum ada di manifest/lockfile, tandai sebagai prasyarat yang belum terpenuhi; jangan menyiasatinya dengan install sementara pada runner.
 6. Jalankan pemeriksaan kompatibilitas yang didukung Expo CLI versi proyek, seperti `npx expo install --check`, dan/atau `npx expo-doctor` bila tersedia dan sesuai.
 
+### JavaScript pada APK, koneksi Metro, dan splash menggantung
+
+Perilaku sumber JavaScript berbeda per jenis build dan wajib dibedakan saat melaporkan APK:
+
+- **Release build memuat bundle JavaScript yang tertanam saat build.** APK release berdiri sendiri dan dapat dibuka tanpa Metro; perubahan JavaScript sesudah build tidak masuk sampai APK dibangun ulang.
+- **Development build dan APK debug memuat JavaScript dari Metro saat runtime.** APK debug hasil `assembleDebug` tidak membuktikan aplikasi dapat dibuka mandiri: tanpa Metro yang berjalan dan dapat dijangkau perangkat, JavaScript tidak pernah sampai ke aplikasi.
+- **Launcher dan pemindai QR adalah fitur `expo-dev-client`.** Development build yang memuat paket itu menampilkan launcher screen saat dibuka, lalu terhubung langsung bila bundler terdeteksi atau akun Expo yang sama dipakai di Expo CLI dan aplikasi, selain itu terhubung dengan memindai QR yang ditampilkan Expo CLI. Tanpa `expo-dev-client`, APK debug polos tidak mempunyai launcher atau pemindai QR bawaan dan hanya mencoba alamat dev server bawaannya. Pasang paketnya lewat `npx expo install expo-dev-client`, commit manifest dan lockfile, lalu bangun ulang binary native lewat CI manual pengguna; memasang paket pada working tree tidak mengubah APK yang sudah terpasang.
+- **Splash yang ditahan hanya hilang lewat JavaScript.** `SplashScreen.preventAutoHideAsync()` yang dipanggil di global scope membuat splash native tetap tampil sampai `SplashScreen.hideAsync()` dipanggil. Bila JavaScript belum termuat dari Metro, gagal dibuat bundler karena error resolve modul, atau berhenti sebelum titik `hideAsync`, splash menggantung tanpa batas. Struktur kode wajib menjamin `hideAsync` selalu tercapai pada jalur sukses maupun gagal yang relevan, misalnya lewat blok `finally` pada pemuatan awal, dan diagnosisnya dibaca dari log terminal Metro bukan dari layar perangkat. Splash juga mempunyai lapisan overlay JavaScript pada banyak template, sehingga warna splash native dan overlay JS dapat tampak sama; bedakan keduanya dari log Metro sebelum menyimpulkan titik gagalnya.
+- **Mulai SDK 52 splash pada development build tidak selalu mereplikasi splash aplikasi standalone.** Expo Go menampilkan ikon aplikasi sebagai pengganti splash dan properti config plugin splash pada development build dapat tidak tercermin penuh, jadi tampilan splash akhir wajib diuji pada release build.
+- **Kelengkapan manifest host adalah prasyarat runtime, bukan hanya prasyarat kompilasi native.** Sebelum CI, pastikan `expo-dev-client` untuk Development Build dan seluruh peer dependency submodule yang terjangkau dari entry aplikasi sudah tercantum pada `package.json` host dan lockfile. Metro menyelesaikan graf impor termasuk barrel file submodule yang mengekspor ulang komponen lain, sehingga peer dependency yang belum dipasang pada host menggagalkan pembuatan bundle sesudah aplikasi terhubung ke Metro, sekalipun kompilasi Kotlin/Gradle pada CI lolos. Ikuti skill pengelolaan-dependensi untuk pemasangannya lewat terminal, lalu verifikasi dengan `npx expo install --check` dan pemeriksaan tipe yang menandai modul tidak ditemukan. Memperbaiki impor menjadi impor langsung dari file sumber komponen dapat menghindari penarikan barrel penuh bila komponen peer memang tidak dipakai entry tersebut.
+- **Diagnosis APK berhenti di splash:** (1) tentukan apakah APK yang dipasang adalah debug/development atau release; (2) pastikan Metro berjalan dan perangkat dapat menjangkaunya, pada proyek cloud shell tanpa emulator gunakan tunnel sesuai aturan repo; (3) pastikan `expo-dev-client` benar-benar ada pada binary yang terpasang, bukan hanya pada working tree sesudah instalasi paket; (4) baca error bundle pada terminal Metro, terutama resolve modul yang tidak ditemukan; (5) pastikan `hideAsync` selalu tercapai sesudah JavaScript termuat. Jangan menyimpulkan APK rusak hanya dari splash yang diam sebelum koneksi Metro terbentuk.
+
 ## 5. Konfigurasi GitHub Actions yang berlaku umum
 
 1. Gunakan trigger sesuai permintaan. Untuk build manual gunakan `workflow_dispatch`; jangan menambah trigger otomatis tanpa kebutuhan.
@@ -576,6 +589,10 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 - Expo EAS configuration: https://docs.expo.dev/eas/json/
 - Expo Continuous Native Generation: https://docs.expo.dev/workflow/continuous-native-generation/
 - React Native Android build architecture: https://reactnative.dev/docs/build-speed
+- Perbedaan sumber JavaScript release build, development build, dan Expo Go: https://docs.expo.dev/eas/simulators/how-it-works/builds-and-bundles.md
+- Koneksi development build ke Metro lewat launcher screen dan QR: https://docs.expo.dev/develop/development-builds/use-development-builds.md
+- Perilaku `preventAutoHideAsync` dan `hideAsync` Expo SplashScreen SDK 58: https://docs.expo.dev/versions/v58.0.0/sdk/splash-screen.md
+- Panduan resmi Expo FYI untuk splash menggantung karena `hideAsync` tidak tercapai: https://github.com/expo/fyi/blob/main/splash-screen-hanging.md
 - Gradle on GitHub Actions (`setup-gradle` v6, provider enhanced/basic): https://docs.gradle.org/current/userguide/github-actions.html
 - gradle/actions `setup-gradle` (cache providers, cleanup, strategi key): https://github.com/gradle/actions/blob/main/docs/setup-gradle.md
 - GitHub dependency caching (batas 10 GB, eviksi 7 hari, scope branch): https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
@@ -596,6 +613,9 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 - [ ] Flavor, signing, environment, dan entry point Flutter diperiksa jika relevan.
 - [ ] Expo Development Build memakai `expo-dev-client` dan bukan disamakan dengan Expo Go.
 - [ ] `expo-dev-client` serta native dependencies sudah tercatat dalam manifest dan lockfile; CI hanya menggunakan instalasi terkunci.
+- [ ] Jenis APK tidak disalahartikan sebagai aplikasi mandiri: APK debug/development memuat JavaScript dari Metro dan butuh `expo-dev-client` untuk launcher/QR, sedangkan APK release memuat bundle tertanam.
+- [ ] Peer dependency submodule yang terjangkau dari entry aplikasi sudah ada pada manifest host dan lockfile, `npx expo install --check` lolos, dan tidak ada error modul tidak ditemukan pada pemeriksaan tipe.
+- [ ] Splash menggantung didiagnosis berurutan dari jenis APK, koneksi Metro, keberadaan `expo-dev-client` pada binary terpasang, log bundle Metro, dan jaminan `hideAsync` selalu tercapai di JavaScript.
 - [ ] Expo local module memakai `expo-module.config.json` sesuai skema; Android memakai array `modules` berisi nama kelas lengkap.
 - [ ] Expo Autolinking berhasil menemukan dan me-resolve modul untuk Android sebelum Gradle build.
 - [ ] `abortOnError` lint proyek app dan modul lokal sudah diperiksa sebelum job Android Lint dijadikan gerbang kegagalan.
