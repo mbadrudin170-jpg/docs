@@ -1,6 +1,6 @@
 # Memori Pengguna dan Proyek
 
-> Diperbarui: 2026-12-15 01:53:33 WIB (Asia/Jakarta)
+> Diperbarui: 2026-12-15 03:25:39 WIB (Asia/Jakarta)
 >
 > Memori ini menggabungkan konteks pengguna, preferensi kerja, dan riwayat teknis proyek. Isi setiap section tidak mencantumkan tanggal pada catatan; waktu pembaruan dokumen dicatat hanya pada bagian atas menggunakan zona waktu Asia/Jakarta (WIB). Setiap kali Kilo mengubah memori, Kilo wajib memperbarui tanggal dan waktu pada bagian atas. Status yang belum diverifikasi tetap ditandai.
 
@@ -221,6 +221,12 @@ Posisi gulir kedua daftar tab atas Explore kini dipertahankan saat berpindah tab
 
 
 
+
+### Proyek `toko-apk`
+
+#### Konfigurasi
+
+ProGuard/R8 build release Android pada repo toko-apk diaktifkan persisten lewat config plugin Expo `plugins/withProguardR8.js:36` yang terdaftar di `app.json:36` — plugin menetapkan `android.enableMinifyInReleaseBuilds=true`, `android.enableShrinkResourcesInReleaseBuilds=true`, dan `org.gradle.caching=true` pada `android/gradle.properties` hasil prebuild dengan mengganti nilai properti lama agar tidak dobel, serta menyisipkan blok penanda idempoten ke `android/app/proguard-rules.pro` yang saat ini hanya berisi penjelasan karena repo belum memiliki modul native lokal maupun library yang diakses via refleksi di luar keluarga Expo/React Native yang aturan consumer-nya sudah menyertai library masing-masing (mis. `node_modules/expo-modules-core/android/build.gradle:176`); template Expo SDK 58 terpasang hasil inspeksi sebenarnya sudah menetapkan minify=true dengan shrink default false pada blok release sehingga nilai plugin terutama membuat shrinkResources dan Gradle caching eksplisit aktif, cache key Gradle workflow release dan debug masing-masing memuat `plugins/withProguardR8.js` dan `android/app/proguard-rules.pro` sebagai tambahan atas `app.json` dan `android/gradle.properties` yang sudah tercantum di kedua workflow baru `.github/workflows/release.yml:69` dan `.github/workflows/android-debug.yml:72`, dan verifikasi non-build meliputi `node --check` lolos, Prettier `--write` lalu `--check` pada berkas yang diubah bersih, inspeksi prebuild dua kali termasuk satu run `--no-clean` pada folder yang sudah ada yang menghasilkan ketiga properti dan blok penanda tepat satu kali, serta parse YAML kedua workflow valid, sedangkan kompilasi R8, ada tidaknya modul yang hilang akibat obfuscation/shrink, ukuran APK, dan perilaku runtime release di perangkat masih belum terverifikasi sampai pengguna menjalankan workflow release manual dari GitHub Actions dan memasang APK-nya.
 
 ### Desain Dan Pemilihan Pustaka
 

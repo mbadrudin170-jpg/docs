@@ -36,11 +36,11 @@
   "commit_message": {
     "prompt": "saya tidak bisa bahasa inggris jadi gunakan bahasa indonesia untuk pesan commitnya"
   },
-  "terminal_command_display": "collapsed",
-  "reasoning_display": "preview",
-  "code_edit_display": "collapsed",
+  "terminal_command_display": "expanded",
+  "reasoning_display": "expanded",
+  "code_edit_display": "expanded",
   "mcp_tool_display": "collapsed",
-  "code_mode_display": "collapsed",
+  "code_mode_display": "expanded",
 
   "indexing": {
     "enabled": true,
@@ -48,7 +48,6 @@
     "model": null,
     "dimension": null
   },
-  "default_agent": "ask",
   "skills": [
     ".agents/skills/global",
     ".agents/skills/react_expo",
