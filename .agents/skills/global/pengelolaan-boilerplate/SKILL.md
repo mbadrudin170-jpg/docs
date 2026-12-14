@@ -1,13 +1,13 @@
 ---
 name: pengelolaan-boilerplate
-description: Gunakan saat perlu membuat, meninjau, atau mengurangi boilerplate (kode kerangka/template berulang) pada proyek Flutter, Expo, maupun repo lain, termasuk memilih antara snippet, template file, helper bersama, komponen bersama (termasuk modal konfirmasi bersama gaya Alert di shared_react_native), generator resmi, perubahan persisten pada file hasil generate, merapikan urutan deklarasi kerangka komponen (pengelompokan useState, useRef, dan selektor store), dan merapikan bagian dalam satu file yang sudah ada tanpa mengubah perilaku (sumber tunggal nilai animasi dari larik konfigurasi, helper konfigurasi lokal, satu jalur mulai dan berhenti animasi, pemakaian ulang variabel turunan, serta gaya redundan yang nilainya sama dengan gaya dasar tanpa mengubah kontrak props antarfile).
+description: Gunakan saat perlu membuat, meninjau, atau mengurangi boilerplate (kode kerangka/template berulang) pada proyek Flutter, Expo, maupun repo lain, termasuk memilih antara snippet, template file, helper bersama, komponen bersama (termasuk modal konfirmasi bersama gaya Alert di shared_react_native), generator resmi, perubahan persisten pada file hasil generate, dan merapikan urutan deklarasi kerangka komponen (pengelompokan useState, useRef, dan selektor store), hanya untuk menata cara penulisan kode agar rapi dan tidak boilerplate tanpa mengganti tujuan atau perilaku fungsi.
 ---
 
 # Pengelolaan Boilerplate
 
 ## Tujuan
 
-Menstandarkan cara mengenali, membuat, memakai, dan mengurangi boilerplate agar kerangka kode konsisten dan mudah dirawat, tanpa menambah abstraksi berlebih, duplikasi template, atau menyembunyikan perilaku penting. Skill ini bersifat global dan berlaku untuk semua tipe repo.
+Menstandarkan cara mengenali, membuat, memakai, dan mengurangi boilerplate agar kerangka kode konsisten dan mudah dirawat, tanpa menambah abstraksi berlebih, duplikasi template, atau menyembunyikan perilaku penting. Skill ini hanya menata cara penulisan kode agar rapi dan tidak boilerplate; skill ini tidak boleh mengganti tujuan, maksud, atau perilaku fungsi apa pun. Skill ini bersifat global dan berlaku untuk semua tipe repo.
 
 ## Pengertian
 
@@ -99,7 +99,7 @@ Saat merapikan file yang sudah ada, hanya susunan kelompoknya yang diubah:
 
 ## Pola perapian dalam satu file tanpa mengubah perilaku
 
-Pola ini dipakai saat satu komponen atau file yang sudah ada meminta dirapikan dari perulangan bentuk di dalamnya, bukan dari perulangan antarfile. Perapian hanya menyatukan sumber nilai dan bentuk yang perilakunya sudah sama persis; nilai konfigurasi, urutan, dan cleanup tidak boleh berubah.
+Pola ini dipakai saat satu komponen atau file yang sudah ada meminta dirapikan dari perulangan bentuk di dalamnya, bukan dari perulangan antarfile. Perapian hanya menata cara penulisan kode agar rapi dan tidak boilerplate; tujuan fungsi tidak boleh diganti menjadi tujuan lain dan perilaku fungsi tidak boleh berubah. Perapian hanya menyatukan sumber nilai dan bentuk yang perilakunya sudah sama persis; nilai konfigurasi, urutan, dan cleanup tidak boleh berubah.
 
 - Nilai unit yang ditulis manual berulang (mis. tiga nilai animasi awal yang sama) diganti dibuat dari larik konfigurasi yang sudah menjadi sumbernya dengan `map`, sehingga jumlah unit dan nilai awal tidak pernah berbeda sumber. Nilai berulang yang bermakna diberi konstanta bernama bahasa Indonesia di awal file, bukan literal yang tersebar.
 - Blok konfigurasi API yang bentuknya identik dan hanya berbeda argumen (mis. dua `timing` animasi ke nilai dan durasi berbeda) diganti satu helper lokal kecil; nama API resmi dan opsi penting seperti `useNativeDriver` dipertahankan persis, hanya argumen yang berubah menjadi parameter.
@@ -140,7 +140,7 @@ Saat beberapa layar perlu dialog konfirmasi yang perilakunya sama persis (judul,
 - Perlu meninjau apakah pola berulang sebaiknya menjadi snippet, template file, helper bersama, komponen bersama, atau dibiarkan ditulis langsung.
 - Perlu menangani perubahan yang harus persisten pada file hasil generate.
 - Pengguna meminta merapikan urutan deklarasi di awal komponen (mis. mengelompokkan `useState`, `useRef`, dan selektor store) tanpa mengubah perilaku.
-- Pengguna meminta merapikan satu file atau komponen yang sudah ada agar tidak boilerplate dari perulangan internal seperti nilai unit manual berulang, blok konfigurasi identik, jalur mulai dan berhenti ganda, kondisi turunan yang diturunkan ulang, atau entri gaya yang nilainya sama dengan gaya dasar, tanpa mengubah perilaku atau kontrak pemanggil.
+- Pengguna meminta merapikan cara penulisan kode satu file atau komponen yang sudah ada agar rapi dan tidak boilerplate dari perulangan internal seperti nilai unit manual berulang, blok konfigurasi identik, jalur mulai dan berhenti ganda, kondisi turunan yang diturunkan ulang, atau entri gaya yang nilainya sama dengan gaya dasar, tanpa mengganti tujuan fungsi, tanpa mengubah perilaku fungsi, dan tanpa mengubah kontrak pemanggil.
 - Pengguna meminta membuat, memakai, atau memperluas modal atau dialog konfirmasi bersama, khususnya yang meniru perilaku `Alert` (tombol batal, netral, dan baik) di aplikasi React Native Expo memakai komponen submodule bersama.
 
 ## Yang tidak dilakukan
@@ -153,6 +153,7 @@ Saat beberapa layar perlu dialog konfirmasi yang perilakunya sama persis (judul,
 - Jangan menyalin secret, token, atau kredensial nyata ke dalam template; gunakan placeholder.
 - Jangan menyembunyikan validasi, penanganan error, atau pemeriksaan tipe demi template yang lebih singkat. Jangan memakai `any`, cast paksa, atau suppression linter untuk menyederhanakan template.
 - Jangan mengklaim boilerplate sudah konsisten atau aman tanpa menjalankan pemeriksaan yang relevan pada repo.
+- Jangan mengganti tujuan atau maksud suatu fungsi menjadi tujuan lain, menambah fitur baru, atau mengubah perilaku fungsi hanya demi merapikan kode; perapian hanya boleh menata cara penulisan kode.
 
 ## Aturan wajib
 
@@ -169,4 +170,4 @@ Saat beberapa layar perlu dialog konfirmasi yang perilakunya sama persis (judul,
 11. Saat merapikan urutan deklarasi kerangka komponen, pertahankan urutan relatif di dalam tiap kelompok, hormati ketergantungan inisialisasi antar deklarasi, dan verifikasi himpunan deklarasi tidak berubah sebelum pemeriksaan statis (lihat bagian Pola urutan deklarasi kerangka komponen).
 12. Modal konfirmasi yang dipakai berulang wajib menjadi satu komponen bersama bermodel props `Alert` di lokasi konvensional repo (mis. submodule komponen bersama), dengan pemanggil yang menahan `terlihat` sendiri, kartu dalam `Pressable` tanpa aksi agar ketukan kartu tidak menutup dialog, warna dari token tema yang benar-benar ada, dan log wajib pada cabang pilih tombol serta tutup latar (lihat bagian Pola modal konfirmasi bersama gaya Alert). Jangan mengganti token tema yang tidak ada dengan tebakan; tetapkan konstanta lokal bila warna khusus diperlukan.
 13. Uji komponen bersama ditempatkan di folder pengujian milik submodule atau modul pemilik komponen, dengan jalur impor relatif yang disesuaikan; jangan membiarkan tes komponen submodule hanya tinggal di folder pengujian aplikasi pemakai. Saat mencari tombol di pohon render pengujian, cocokkan label aksesibilitas secara persis agar judul atau pesan dialog tidak tertukar dengan tombol.
-14. Perapian dalam satu file wajib mempertahankan nilai konfigurasi, urutan, opsi API, dan cleanup secara persis; satukan hanya bentuk yang perilakunya sama persis (sumber tunggal dari larik konfigurasi, helper konfigurasi lokal, satu jalur mulai dan berhenti, dan pemakaian ulang variabel turunan). Entri gaya yang nilainya sama dengan gaya dasar boleh dihapus, tetapi prop pada tipe komponen yang masih diteruskan pemanggil tidak dihapus hanya karena tidak lagi dibaca; pertahankan kontrak antarfile kecuali pengguna secara eksplisit meminta pemanggil ikut dibersihkan (lihat bagian Pola perapian dalam satu file tanpa mengubah perilaku).
+14. Perapian hanya menata cara penulisan kode agar rapi dan tidak boilerplate; perapian tidak boleh mengganti tujuan atau maksud fungsi, menambah fitur baru, atau mengubah perilaku fungsi. Perapian dalam satu file wajib mempertahankan nilai konfigurasi, urutan, opsi API, dan cleanup secara persis; satukan hanya bentuk yang perilakunya sama persis (sumber tunggal dari larik konfigurasi, helper konfigurasi lokal, satu jalur mulai dan berhenti, dan pemakaian ulang variabel turunan). Entri gaya yang nilainya sama dengan gaya dasar boleh dihapus, tetapi prop pada tipe komponen yang masih diteruskan pemanggil tidak dihapus hanya karena tidak lagi dibaca; pertahankan kontrak antarfile kecuali pengguna secara eksplisit meminta pemanggil ikut dibersihkan (lihat bagian Pola perapian dalam satu file tanpa mengubah perilaku).
