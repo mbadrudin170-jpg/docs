@@ -494,6 +494,18 @@ Saat terjadi kegagalan SDK:
 5. Jika versi yang diperlukan tidak tersedia, cari versi kompatibel berdasarkan dokumentasi resmi framework dan toolchain.
 6. Jangan menurunkan atau menaikkan versi utama secara sepihak. Jelaskan bukti, dampak, dan pilihan perbaikannya.
 
+### Penamaan paket platform mulai Android API 37
+
+Mulai API level 37, paket platform di indeks repositori Android memakai akhiran versi minor pada nama paketnya. Untuk compileSdk 37 (misalnya Expo SDK 58), nama yang dapat dipasang `sdkmanager` adalah `platforms;android-37.0` (juga tersedia `37.1` dan `37.2` pada channel yang sama), sedangkan `platforms;android-37` polos **tidak ada** sebagai paket yang dapat dipasang. Gejalanya step penyiapan SDK gagal dengan peringatan Failed to find package 'platforms;android-37' dan proses `sdkmanager` berakhir dengan exit code 1 sebelum paket sesudahnya dipasang. Level API dan versi paket adalah dua hal berbeda: dokumentasi Expo SDK 58 menetapkan compileSdkVersion 37, tetapi nama paket platformnya tetap berformat minor.
+
+Aturan terpakainya:
+
+- Saat menulis input `packages` pada step setup Android SDK untuk proyek dengan compileSdk 37, pakai `platforms;android-37.0` yang berpasangan dengan `build-tools;37.0.0` (nama build-tools tetap polos dan tersedia), dan terapkan nama yang sama pada semua workflow yang memasang SDK, bukan hanya workflow debug.
+- Jangan menyalin pola API 36 ke bawah yang memakai nama polos seperti `platforms;android-36` tanpa memeriksa indeks terkini. Verifikasi keberadaan paket dari elemen remotePackage pada indeks `repository2-3.xml` resmi Google (atribut path paket), bukan dari kemunculan string nama paket di berkas indeks karena nama paket yang sama dapat muncul pada elemen lain tanpa menjadi paket yang dapat dipasang.
+- Nama paket minor dapat berubah seiring rilis Android berikutnya, jadi periksa ulang indeks resmi saat mengganti level API dan jangan menganggap `37.0` permanen untuk semua proyek masa depan.
+
+Kasus ini terverifikasi pada diagnosis run debug repo toko-apk: step Setup Android SDK gagal pada paket polos tersebut, sedangkan pemeriksaan indeks resmi menunjukkan hanya bentuk minor yang terdaftar pada channel stabil. Keberhasilan build sesudah perbaikan tetap harus dibuktikan oleh run manual pengguna karena kegagalan berikutnya dapat muncul pada step Prebuild atau Gradle.
+
 ## 8. Perbandingan repositori referensi
 
 Ketika pengguna menyebut repo referensi:
