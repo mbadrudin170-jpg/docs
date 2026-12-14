@@ -3,10 +3,9 @@
 # SCRIPT: buat_symlink.sh
 # TANGGUNG JAWAB: Membuat symlink standar (root -> docs) dan/atau
 #                 symlink kustom yang diberikan sebagai argumen.
-#                 Pengecualian: .clinerules BUKAN symlink; folder
-#                 itu dibuat nyata dan diisi salinan rules oleh
-#                 script/buat_clinerules.sh, sehingga pasangan
-#                 symlink .clinerules sengaja tidak dibuat di sini.
+#                 Catatan: .clinerules dan .cline di root adalah
+#                 symlink ke folder nyata di dalam docs yang diisi
+#                 salinan oleh script/buat_clinerules.sh.
 # ============================================================
 
 set -euo pipefail
@@ -49,15 +48,15 @@ done
 cd "$PROJECT_DIR"
 
 # Symlink standar bila tidak ada argumen kustom
-# Catatan: pasangan "docs/.clinerules" ".clinerules" sengaja TIDAK dibuat
-# di sini. .clinerules di root harus folder nyata berisi salinan
-# docs/.agents/rules ke .clinerules/rules, yang dibuat oleh
-# script/buat_clinerules.sh (symlink akan tabrakan dengan folder itu).
+# Catatan: pasangan "docs/.clinerules" ".clinerules" dan
+# "docs/.cline" ".cline" dibuat di sini sebagai symlink ke folder
+# nyata di dalam docs yang diisi oleh script/buat_clinerules.sh.
 if [ "${#POSITIONAL[@]}" -eq 0 ]; then
   POSITIONAL=(
     "docs/script/.bash_aliases" ".bash_aliases"
     "docs/.agents" ".agents"
-    "docs/.kilo" ".kilo"
+    "docs/.cline" ".cline"
+    "docs/.clinerules" ".clinerules"
     "docs/.kilo2" ".kilo2"
     "docs/.prettierrc" ".prettierrc"
     "docs/.vscode" ".vscode"

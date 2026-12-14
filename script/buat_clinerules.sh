@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
 # ============================================================
 # SCRIPT: buat_clinerules.sh
-# TANGGUNG JAWAB: Membuat folder .clinerules dan .cline nyata
-#                 di root proyek, lalu menyelaraskan tiga
-#                 subfolder persis dengan sumbernya
+# TANGGUNG JAWAB: Membuat folder .clinerules nyata di dalam docs
+#                 dan folder .cline nyata di dalam docs, lalu
+#                 menyelaraskan tiga subfolder persis dengan sumbernya
 #                 (sinkronisasi penuh: file yang hanya ada di
-#                 tujuan ikut dihapus):
-#                   docs/.agents/rules   -> .clinerules/rules
-#                   docs/.kilo2/commands -> .clinerules/workflows
-#                   docs/.agents/skills  -> .cline/skills
+#                 tujuan ikut dihapus). Root .cline dan .clinerules
+#                 adalah symlink ke docs/.cline dan docs/.clinerules
+#                 yang dibuat oleh buat_symlink.sh:
+#                   docs/.agents/rules   -> docs/.clinerules/rules
+#                   docs/.kilo2/commands -> docs/.clinerules/workflows
+#                   docs/.agents/skills  -> docs/.cline/skills
 #                     (folder skill setiap kategori sumber
 #                     diratakan langsung: contoh hasil akhir
-#                     .cline/skills/data-dummy/SKILL.md; symlink
+#                     docs/.cline/skills/data-dummy/SKILL.md; symlink
 #                     kategori sumber diikuti isinya)
 #                 Script tidak menjalankan git add/commit/push
 #                 dan tidak memperbarui submodule otomatis.
@@ -24,10 +26,10 @@ PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 SUMBER_RULES_DIR="$PROJECT_DIR/docs/.agents/rules"
 SUMBER_COMMANDS_DIR="$PROJECT_DIR/docs/.kilo2/commands"
 SUMBER_SKILLS_DIR="$PROJECT_DIR/docs/.agents/skills"
-TUJUAN_INDUK="$PROJECT_DIR/.clinerules"
+TUJUAN_INDUK="$PROJECT_DIR/docs/.clinerules"
 TUJUAN_RULES_DIR="$TUJUAN_INDUK/rules"
 TUJUAN_WORKFLOWS_DIR="$TUJUAN_INDUK/workflows"
-TUJUAN_CLINE_INDUK="$PROJECT_DIR/.cline"
+TUJUAN_CLINE_INDUK="$PROJECT_DIR/docs/.cline"
 TUJUAN_SKILLS_DIR="$TUJUAN_CLINE_INDUK/skills"
 
 # Hitung jumlah file (termasuk di subfolder) pada folder $1.
@@ -72,7 +74,7 @@ selaraskan_folder() {
 # Khusus pasangan skills: setiap folder skill dari kategori sumber
 # (mis. global/, flutter/, react_expo/) disalin langsung ke tujuan
 # TANPA tingkat kategori, sehingga bentuknya menjadi
-# $2/<nama-skill>/... (mis. .cline/skills/data-dummy/SKILL.md).
+# $2/<nama-skill>/... (mis. docs/.cline/skills/data-dummy/SKILL.md).
 # Isi lama tujuan dihapus lebih dahulu (sinkronisasi penuh). Nama
 # folder skill yang bentrok antar-kategori membuat script berhenti
 # dengan pesan berisi kategori dan nama yang bentrok. Symlink
@@ -126,20 +128,22 @@ tampilkan_bantuan() {
   cat <<USAGE
 Penggunaan: $0 [opsi]
 
-Membuat folder .clinerules dan .cline nyata di root proyek, lalu
-menyelaraskan tiga subfolder persis dengan sumbernya:
-  docs/.agents/rules   -> .clinerules/rules (termasuk skill_index/)
-  docs/.kilo2/commands -> .clinerules/workflows
-  docs/.agents/skills  -> .cline/skills (folder skill setiap kategori
+Membuat folder .clinerules dan .cline nyata di dalam docs, lalu
+menyelaraskan tiga subfolder persis dengan sumbernya. Root .cline
+dan .clinerules adalah symlink ke docs/.cline dan docs/.clinerules
+yang dibuat oleh buat_symlink.sh:
+  docs/.agents/rules   -> docs/.clinerules/rules (termasuk skill_index/)
+  docs/.kilo2/commands -> docs/.clinerules/workflows
+  docs/.agents/skills  -> docs/.cline/skills (folder skill setiap kategori
                           sumber diratakan langsung, contoh hasil
-                          .cline/skills/data-dummy/SKILL.md; symlink
+                          docs/.cline/skills/data-dummy/SKILL.md; symlink
                           kategori sumber diikuti isinya)
 Setiap run menjalankan sinkronisasi penuh: file yang hanya ada di
-tujuan ikut dihapus. Isi lain di dalam .cline tidak disentuh.
+tujuan ikut dihapus. Isi lain di dalam docs/.cline tidak disentuh.
 
 Opsi:
   -n, --dry-run       Tampilkan rencana tanpa menyalin apa pun
-      --ganti-symlink Ganti symlink .clinerules yang sudah ada menjadi
+      --ganti-symlink Ganti symlink tujuan yang sudah ada menjadi
                       folder nyata (hanya tautannya yang dihapus;
                       target lama tidak disentuh)
   -h, --help          Tampilkan bantuan ini
@@ -206,8 +210,9 @@ fi
 
 # Symlink diperiksa lebih dahulu agar tidak pernah menulis menembus
 # symlink ke folder lain secara tidak sengaja. Pemeriksaan berlaku
-# untuk kedua folder induk tujuan (.clinerules dan .cline) beserta
-# folder tujuan skills di dalamnya.
+# untuk folder induk tujuan rules nyata di dalam docs
+# (docs/.clinerules) dan folder skills nyata di dalam docs
+# (docs/.cline/skills) beserta induknya.
 for folder_tujuan in "$TUJUAN_INDUK" "$TUJUAN_CLINE_INDUK" "$TUJUAN_SKILLS_DIR"; do
   if [ -L "$folder_tujuan" ] && [ "$GANTI_SYMLINK" = false ]; then
     target_symlink="$(readlink "$folder_tujuan")"
@@ -273,7 +278,7 @@ done
 selaraskan_folder "$SUMBER_RULES_DIR" "$TUJUAN_RULES_DIR"
 selaraskan_folder "$SUMBER_COMMANDS_DIR" "$TUJUAN_WORKFLOWS_DIR"
 # Pasangan skills diratakan: folder skill dari global/, flutter/,
-# dan react_expo/ langsung menjadi folder di .cline/skills.
+# dan react_expo/ langsung menjadi folder di docs/.cline/skills.
 selaraskan_skills_datar "$SUMBER_SKILLS_DIR" "$TUJUAN_SKILLS_DIR"
 
 jumlah_tujuan_rules="$(hitung_file "$TUJUAN_RULES_DIR")"
