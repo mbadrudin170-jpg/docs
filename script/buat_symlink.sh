@@ -3,6 +3,9 @@
 # SCRIPT: buat_symlink.sh
 # TANGGUNG JAWAB: Membuat symlink standar (root -> docs) dan/atau
 #                 symlink kustom yang diberikan sebagai argumen.
+#                 File/folder yang sudah ada pada path symlink selalu
+#                 diganti symlink (tidak pernah dilewati), kecuali
+#                 --backup memindahkannya ke .bak terlebih dahulu.
 #                 Catatan: .clinerules dan .cline di root adalah
 #                 symlink ke folder nyata di dalam docs yang diisi
 #                 salinan oleh script/buat_clinerules.sh.
@@ -29,12 +32,14 @@ for arg in "$@"; do
     --help|-h)
       cat <<USAGE
 Penggunaan: $0 [opsi] [target linkname ...]
-  -f, --force     Timpa symlink/file yang sudah ada
+  -f, --force     Tetap diterima untuk kompatibilitas (file yang sudah ada kini ditimpa secara default)
   -b, --backup    Pindahkan file/folder yang ada ke .bak lalu buat symlink
   -n, --dry-run   Tampilkan tanpa membuat
   -F, --flutter   Hanya sertakan skill Flutter
   -E, --expo      Hanya sertakan skill Expo (React Native)
   -h, --help      Bantuan
+
+File/folder yang sudah ada pada path symlink selalu diganti symlink (atau dipindah ke .bak dengan --backup), tidak pernah dilewati.
 
 Tanpa argumen: buat symlink standar root -> docs (semua skill).
 Dengan argumen: pasangan "target linkname" (path relatif/absolut).
@@ -110,8 +115,10 @@ while [ $i -lt "${#POSITIONAL[@]}" ]; do
   fi
 
   if [ "$DRY_RUN" = true ]; then
-    if [ "$linkname" = ".bash_aliases" ] && { [ -e "$linkpath" ] || [ -L "$linkpath" ]; }; then
-      echo "[dry-run] rm -f $linkpath"
+    if [ "$BACKUP" = true ] && [ -e "$linkpath" ] && [ ! -L "$linkpath" ]; then
+      echo "[dry-run] mv $linkpath $linkpath.bak"
+    elif [ -e "$linkpath" ] || [ -L "$linkpath" ]; then
+      echo "[dry-run] rm -rf $linkpath"
     fi
     echo "[dry-run] ln -s $target $linkpath"
     continue
@@ -123,19 +130,17 @@ while [ $i -lt "${#POSITIONAL[@]}" ]; do
     echo "Dihapus: $linkpath"
   fi
 
-  if [ -e "$linkpath" ] || [ -L "$linkpath" ]; then
-    if [ -L "$linkpath" ]; then
-      # Symlink yang sudah ada dibuat ulang agar selalu mengarah ke target terbaru.
-      rm -f -- "$linkpath" || { echo "Gagal hapus: $linkpath" >&2; continue; }
+  if [ -L "$linkpath" ]; then
+    # Symlink yang sudah ada dibuat ulang agar selalu mengarah ke target terbaru.
+    rm -f -- "$linkpath" || { echo "Gagal hapus: $linkpath" >&2; continue; }
+  elif [ -e "$linkpath" ]; then
+    # File/folder asli yang sudah ada tidak dilewati: dipindah ke .bak bila
+    # --backup dipilih, selain itu dihapus lalu diganti symlink.
+    if [ "$BACKUP" = true ]; then
+      mv -- "$linkpath" "$linkpath.bak" && echo "Backup: $linkpath -> $linkpath.bak" || { echo "Gagal backup: $linkpath" >&2; continue; }
     else
-      if [ "$BACKUP" = true ]; then
-        mv -- "$linkpath" "$linkpath.bak" && echo "Backup: $linkpath -> $linkpath.bak" || { echo "Gagal backup: $linkpath" >&2; continue; }
-      elif [ "$FORCE" = true ]; then
-        rm -rf -- "$linkpath" || { echo "Gagal hapus: $linkpath" >&2; continue; }
-      else
-        echo "Lewati (file/folder asli ada, gunakan --force atau --backup): $linkpath" >&2
-        continue
-      fi
+      rm -rf -- "$linkpath" || { echo "Gagal hapus: $linkpath" >&2; continue; }
+      echo "Dihapus: $linkpath"
     fi
   fi
 
