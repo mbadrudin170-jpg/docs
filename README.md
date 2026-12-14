@@ -21,8 +21,8 @@ Saat mulai bekerja pada repository yang menggunakan konfigurasi ini:
 3. Baca `README.md`, `AGENTS.md`, dan `MEMORI.md` pada repository aktif jika tersedia.
 4. Baca seluruh aturan yang berlaku di `.agents/rules/`.
 5. Baca seluruh entri pada indeks global dan indeks teknologi yang berlaku; evaluasi setiap skill termasuk yang mendukung secara tidak langsung, lalu baca penuh semua file `SKILL.md` yang terbukti relevan.
-6. Baca file command di `.kilo/commands/` sebelum menjalankan command terkait.
-7. Periksa `.kilo/kilo.jsonc` untuk memahami konfigurasi Kilo Code.
+6. Baca file command di `.kilo2/commands/` sebelum menjalankan command terkait.
+7. Periksa `.kilo/kilo.jsonc` dan `.kilo2/kilo2.json` untuk memahami konfigurasi Kilo Code.
 
 Jangan memuat seluruh isi skill secara membabi buta. Namun, **seluruh entri dalam indeks yang berlaku wajib dievaluasi satu per satu** sebelum memilih. Jangan berhenti setelah menemukan satu skill atau hanya mencocokkan kata kunci secara persis. Muat semua skill yang menangani unit pekerjaan utama maupun aspek pendukung yang benar-benar terlibat; jika relevansinya masih masuk akal tetapi belum pasti, periksa isi `SKILL.md` sebelum mengeluarkannya dari kandidat.
 
@@ -34,8 +34,11 @@ Jangan memuat seluruh isi skill secara membabi buta. Namun, **seluruh entri dala
 | `MEMORI.md`                  | Memori dan keputusan yang berkaitan dengan konteks repository ini. Jangan menganggap isinya otomatis berlaku untuk semua proyek. |
 | `.agents/rules/`             | Aturan kerja global dan aturan pendukung.                                                                                        |
 | `.agents/rules/skill_index/` | Indeks skill global, Flutter, dan React Native Expo.                                                                             |
-| `.agents/skills/`            | Skill global di `.agents/skills/global/`; skill React Native Expo terhubung dari `skills/react_expo/`.                          |
-| `.kilo/commands/`            | Command Kilo Code untuk pekerjaan berulang.                                                                                      |
+| `.agents/skills/`            | Skill global di `.agents/skills/global/`; skill Flutter dan React Native Expo terhubung dari `skills/flutter/` dan `skills/react_expo/`. |
+| `.clinerules/`               | Salinan sinkronisasi rules dan workflows untuk Cline, dihasilkan oleh `script/buat_clinerules.sh` dari sumber kanonik; jangan mengedit salinan ini sebagai sumber utama. |
+| `.cline/`                    | Salinan sinkronisasi skills untuk Cline, dihasilkan oleh `script/buat_clinerules.sh` dari sumber kanonik; jangan mengedit salinan ini sebagai sumber utama. |
+| `.kilo2/commands/`           | Command Kilo Code untuk pekerjaan berulang.                                                                                      |
+| `.kilo2/kilo2.json`          | Konfigurasi Kilo Code.                                                                                                           |
 | `.kilo/prompts/`             | Prompt yang dapat digunakan dalam alur kerja Kilo Code.                                                                          |
 | `.kilo/kilo.jsonc`           | Konfigurasi Kilo Code.                                                                                                           |
 | `skills/`                    | Materi skill berdasarkan teknologi: Flutter di `skills/flutter/` dan React Native Expo di `skills/react_expo/`.                  |
@@ -69,7 +72,7 @@ Indeks menjelaskan kapan skill digunakan dan lokasi file `SKILL.md`. Setiap entr
 
 ## Command dan skrip
 
-- `.kilo/commands/` berisi command Kilo Code. Baca file command terkait sebelum menggunakannya.
+- `.kilo2/commands/` berisi command Kilo Code. Baca file command terkait sebelum menggunakannya.
 - `script/` berisi skrip pembantu, antara lain pembuatan symlink, pembersihan konfigurasi Flutter/Expo, pencarian paket/dokumentasi, dan pengelolaan repository.
 - `script/build_apk` merupakan helper terkait workflow APK pada proyek yang mengintegrasikannya. Patuhi aturan build proyek aktif; README ini tidak memberi izin untuk memicu workflow atau melakukan build lokal.
 
