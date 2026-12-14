@@ -127,6 +127,28 @@ Jika proyek memakai flavor, gunakan sintaks flavor yang sesuai konfigurasi proye
 6. Jalankan Gradle Wrapper dengan task build yang sesuai jenis APK.
 7. Validasi APK dan upload artefak.
 
+#### Checkout submodule privat: satu pola token untuk semua workflow
+
+Gejala khasnya run gagal dalam hitungan detik pada step `actions/checkout` yang memakai `submodules: recursive`: anotasi melaporkan clone submodule gagal dengan pesan repository not found pada URL submodule, lalu seluruh step sesudahnya (instalasi dependency, Prebuild, Gradle) tidak pernah berjalan. Penyebabnya bukan SHA gitlink yang hilang dan bukan kode aplikasi: submodule yang ditunjuk URL pada `.gitmodules` berstatus privat, sedangkan step checkout tanpa input `token` hanya memakai token bawaan `GITHUB_TOKEN` yang hanya berhak atas repositori tempat workflow berjalan. GitHub menyembunyikan repositori privat tanpa akses sebagai tidak ditemukan, sehingga pesan itu harus dibaca sebagai masalah akses, bukan bukti commit submodule belum di-push. Periksa visibilitas repositori submodule dan isi step checkout sebelum menyimpulkan gitlink rusak; submodule publik pada checkout yang sama tetap ter-clone normal pada kondisi ini.
+
+Perbaikan mengikuti keputusan pemilik repositori, dengan dua pilihan yang sah:
+
+- Tetap privat (pola baku proyek ini): pemilik repositori membuat token akses pribadi fine-grained dengan izin Contents Read-only (dan Metadata bila diminta saat pembuatan) yang hanya mencakup repositori submodule, menyimpan nilainya sebagai secret repositori misalnya `SUBMODULE_TOKEN`, lalu menambahkan satu baris `token` pada **setiap** step checkout yang memakai `submodules: recursive` di semua workflow yang relevan (debug, release, dan CI) karena pola ini berlaku lintas workflow, bukan hanya workflow debug:
+
+```yaml
+- name: Checkout dengan submodule
+  uses: actions/checkout@v7
+  with:
+    submodules: recursive
+    token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
+```
+
+Fallback ke `github.token` mempertahankan perilaku lama bila secret belum dibuat. Pembuatan token dan secret adalah tindakan pemilik repositori: agent tidak membuat, menebak, mencetak, atau menulis nilai token ke berkas maupun log, dan hanya memverifikasi nama secret terdaftar (misalnya lewat daftar secret) tanpa membaca nilainya.
+
+- Jadikan repositori submodule publik: tanpa perubahan workflow, dengan konsekuensi seluruh isi repositori submodule terlihat publik. Pilihan ini juga keputusan pemilik repositori dan tidak boleh dipilihkan agent secara diam-diam.
+
+YAML yang benar bukan bukti perbaikan berhasil. Keberhasilan dibuktikan hanya oleh run manual pengguna sesudahnya: bila gejala yang sama persis berulang, periksa ulang cakupan repositori pada token (token yang sah untuk repositori utama belum tentu mencakup repositori submodule) sebelum menyentuh step lain. Pola ini terverifikasi pada checkout submodule privat repo music-r milik pengguna dan pada diagnosis run debug repo toko-apk (checkout gagal pada detik awal dengan submodule privat dan tanpa secret, sedangkan submodule publik lolos pada run yang sama).
+
 Hindari `expo prebuild --clean` jika direktori native memiliki perubahan manual yang harus dipertahankan. Jika proyek mengelola `android/` secara langsung (bare workflow), jangan menjalankan Prebuild tanpa alasan yang terbukti.
 
 Untuk workflow Expo + npm:
@@ -555,6 +577,7 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 - [ ] Versi toolchain mengikuti proyek dan dokumentasi resmi.
 - [ ] Versi GitHub Actions masih didukung dan tidak deprecated.
 - [ ] Branch, submodule, dan lockfile ditangani dengan benar.
+- [ ] Submodule privat di-checkout dengan token dari secret pemilik repositori pada setiap step checkout rekursif di semua workflow.
 - [ ] Cache sesuai framework dan memiliki invalidasi yang tepat.
 - [ ] Tidak ada build lokal, SDK, atau symlink yang dipaksakan.
 - [ ] Prebuild Expo tidak menghapus perubahan native.
@@ -625,6 +648,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: recursive
+          token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -676,7 +700,7 @@ File pendukung: `.nvmrc` berisi versi Node.js (mis. `22`, karena Expo SDK 58 mem
 Catatan penting:
 
 - `eas.json` **tidak diperlukan** jika build dilakukan via GitHub Actions + Gradle langsung. EAS hanya diperlukan jika menggunakan EAS Build cloud.
-- `submodules: recursive` diperlukan karena proyek ini menggunakan submodule `docs`.
+- `submodules: recursive` diperlukan karena proyek ini menggunakan submodule `docs`. Bila submodule lain berstatus privat, tambahkan baris `token` dari secret pemilik repositori pada step checkout ini seperti subbagian checkout submodule privat di bagian 4.
 - `expo-dev-client` sudah ada di `package.json` dan terpasang via `npm ci`; tidak perlu step instalasi terpisah.
 - `npx expo prebuild --platform android` menghasilkan direktori native karena proyek menggunakan CNG. Jangan tambah `--clean` tanpa memeriksa dampak perubahan native manual.
 - Step Cache Gradle diletakkan **setelah** Prebuild dan key-nya memuat `package-lock.json` serta pola Gradle di dalam `android/`, karena proyek ini CNG sehingga file Gradle tersebut belum ada sebelum prebuild. Lihat subbagian "Cache Gradle: manual `actions/cache` vs `setup-gradle`" di bagian 5.
@@ -714,6 +738,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: recursive
+          token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7

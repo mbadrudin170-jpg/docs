@@ -1,13 +1,13 @@
 ---
 name: setup-tabs-expo-router
-description: Gunakan saat perlu menyiapkan/mengkonfigurasi bottom tab navigation dengan Expo Router (React Native Expo), termasuk pilihan komponen, ikon tab, opsi valid/invalid, custom tab bar button, pengaturan efek sentuh/ripple tab Android (tanpa efek, ripple terbatas pada tab, atau ripple bulat borderless), serta menyeragamkan semua ikon komponen proyek ke Ionicons dari @expo/vector-icons.
+description: Gunakan saat perlu menyiapkan/mengkonfigurasi bottom tab navigation dengan Expo Router (React Native Expo), termasuk pilihan Tabs atau NativeTabs dari file aktual proyek, ikon tab (Ionicons untuk Tabs, ikon sistem sf/md/src untuk NativeTabs.Trigger.Icon), opsi valid/invalid, custom tab bar button, pengaturan efek sentuh/ripple tab Android (tanpa efek, ripple terbatas pada tab, atau ripple bulat borderless), serta menyeragamkan ikon komponen proyek ke Ionicons dari @expo/vector-icons pada layout Tabs.
 ---
 
 # Skill Setup Tabs Expo Router
 
 ## Tujuan
 
-Menstandarkan penyiapan bottom tab navigation di aplikasi React Native Expo menggunakan `Tabs` dari `expo-router`, dengan kompatibilitas TypeScript, tema, dan custom tab bar button.
+Menstandarkan penyiapan bottom tab navigation di aplikasi React Native Expo berdasarkan navigator yang benar-benar dipakai file aktual proyek: `Tabs` dari `expo-router` untuk layout Tabs berbasis JavaScript, atau `NativeTabs` dari `expo-router/native-tabs` untuk layout tab native, dengan kompatibilitas TypeScript, tema, custom tab bar button, dan ikon tab yang sesuai platform.
 
 ## Pemicu penggunaan
 
@@ -17,6 +17,7 @@ Menstandarkan penyiapan bottom tab navigation di aplikasi React Native Expo meng
 - Mengintegrasikan tema (light/dark/auto) ke warna tab bar
 - Debugging error TS2322 pada `ref` prop saat menggunakan `TabTrigger` dengan `asChild` di web dan spread slot props ke `Pressable` atau komponen native lainnya
 - Menyeragamkan kelompok ikon di semua komponen proyek ke Ionicons atau memeriksa sisa ikon `MaterialIcons`/`MaterialCommunityIcons`
+- Memilih atau mengganti ikon pada `NativeTabs.Trigger.Icon`, termasuk mengganti ikon PNG template (`src`) menjadi ikon sistem `sf` untuk iOS dan `md` untuk Android
 
 ## File yang relevan
 
@@ -24,15 +25,18 @@ Menstandarkan penyiapan bottom tab navigation di aplikasi React Native Expo meng
 - `shared_react_native/src/tema/use-theme.ts` — hook `useTheme` untuk token warna tab bar
 - `docs/MEMORI.md` — konvensi setup tabs (disimpan di bagian Konvensi)
 
-Catatan: `src/components/app-tabs.tsx` yang memakai `NativeTabs` adalah komponen legacy yang tidak diimpor layout aktif mana pun. Jangan menjadikannya acuan layout tab aktif dan jangan hidupkan kembali tanpa keputusan; layout aktif adalah `src/app/(tabs)/_layout.tsx`.
+Catatan: jangan berasumsi navigator dari catatan lama; periksa file aktual. Pada layout lama berbasis `src/app/(tabs)/_layout.tsx`, `src/components/app-tabs.tsx` yang memakai `NativeTabs` pernah menjadi komponen legacy yang tidak diimpor layout aktif. Pada checkout template Expo SDK 58 lain, file yang sama justru aktif dipakai `src/app/_layout.tsx` dan folder `(tabs)` tidak ada. Jadikan pemakai aktual pada file layout sebagai acuan, dan jangan menghidupkan, mematikan, atau mengganti navigator hanya berdasarkan catatan ini tanpa keputusan pengguna.
+
+- `src/components/app-tabs.tsx` — layout `NativeTabs` template bila benar-benar diimpor layout aktif
+- `node_modules/expo-router/build/native-tabs/common/elements.d.ts` — tipe `NativeTabsTriggerIconProps` dan kombinasi ikon yang valid pada versi terpasang
 
 ## Aturan wajib
 
-1. **Gunakan `Tabs` dari `expo-router`**, bukan `NativeTabs` dari `react-navigation` atau `expo-router/native-tabs`.
-2. **`NativeTabs` dan `NativeTabs.Trigger` tidak valid** — ganti dengan `Tabs` dan `Tabs.Screen`.
-3. **Ikon tab dari `@expo/vector-icons` langsung**, bukan dari expo-router (karena `VectorIcon` expo-router tidak merender ikon di komponen biasa).
+1. **Navigator mengikuti file aktual proyek.** Bila layout aktif memakai `Tabs` dari `expo-router`, gunakan `Tabs` dan `Tabs.Screen`. Bila layout aktif memang memakai `NativeTabs` dari `expo-router/native-tabs` (submodule resmi Expo Router pada SDK 58), jangan memigrasi hanya untuk mengganti ikon; ikuti aturan 23 sampai 26 untuk `NativeTabs.Trigger.Icon`. Jangan memakai `NativeTabs` dari paket `react-navigation` yang terpisah.
+2. **Pada layout `Tabs`, `NativeTabs.Trigger` tidak dipakai** — deklarasikan tab dengan `Tabs.Screen`. Sebaliknya, pada layout `NativeTabs` deklarasikan tab dengan `NativeTabs.Trigger` sesuai file aktual.
+3. **Ikon tab pada layout `Tabs` berasal dari `@expo/vector-icons` langsung**, bukan dari expo-router (karena `VectorIcon` expo-router tidak merender ikon di komponen biasa). Pada layout `NativeTabs`, ikon tab berasal dari props `NativeTabs.Trigger.Icon` (aturan 23), bukan komponen ikon biasa.
 4. Styling tab bar dipindahkan ke `screenOptions` (`tabBarStyle`, `tabBarLabelStyle`, `tabBarActiveTintColor`, `tabBarInactiveTintColor`), bukan sebagai props langsung pada komponen `Tabs`.
-5. Ikon tab dideklarasi via `tabBarIcon` di `options` masing-masing `Tabs.Screen`.
+5. Pada layout `Tabs`, ikon tab dideklarasi via `tabBarIcon` di `options` masing-masing `Tabs.Screen`. Pada layout `NativeTabs`, ikon tab dideklarasi sebagai anak `NativeTabs.Trigger.Icon` pada trigger yang bersangkutan.
 6. Opsi berikut **TIDAK VALID** di `BottomTabNavigationOptions` expo-router — jangan pakai:
    - `tabBarPressOpacity`
    - `tabBarPressColor`
@@ -66,6 +70,11 @@ Ini berlaku bila proyek benar-benar memakai `Tabs`/`TabTrigger` dari `expo-route
 20. **Buram Android pada `expo-blur` wajib memakai `blurTarget`** — metode `dimezisBlurView` dan `dimezisBlurViewSdk31Plus` hanya benar-benar mengaburkan konten bila prop `blurTarget` berisi ref ke vektor buram `BlurTargetView` yang membungkus konten aplikasi; tanpa itu library sendiri memperingatkan di konsol dan jatuh ke metode semi-transparan biasa, sehingga bubble hanya terlihat sebagai kotak berwarna, bukan kaca buram. Pola terpasang yang terverifikasi: vektor buram membungkus konten navigator di root layout, objek ref-nya disimpan di store overlay, dan `BlurView` menerimanya lewat prop `blurTarget` dengan bentuk `RefObject` atas instance `View` sesuai deklarasi paket versi terpasang — bukan instance komponen langsung. Karena prop tersebut bertipe opsional tanpa `null`, nilai dari store yang bisa kosong wajib diturunkan lewat *ternary* terhadap boolean yang sudah ada (`punyaTarget ? target : undefined`), bukan diteruskan apa adanya. Tint warnanya adalah lapisan terpisah di atas buram: menaikkan alpha `backgroundColor` saja membuat panel lebih pekat tanpa pernah memberi kesan kaca, jadi urutannya adalah pasang target buram dulu, baru sesuaikan tint.
 21. **Impor dari `expo-router` hanya lewat subpath resminya** — ekspor resmi paket tersedia lewat entri utama `expo-router` dan subpath yang terdaftar di `exports` paketnya (mis. `expo-router/tabs` untuk `Tabs`, tipe `BottomTabBarButtonProps`, `useBottomTabBarHeight`, dan `BottomTabBarHeightContext`). Jangan mengimpor dari jalur build internal paket (mis. melalui folder `build` di dalam paket): lint bertipe proyek menolaknya sebagai nilai error-typed (`no-unsafe-assignment`/`no-unsafe-call`), dan jalur internal dapat berubah antar versi tanpa jaminan kompatibilitas. Bila sebuah nama tidak ditemukan pada subpath resmi, periksa berkas deklarasi subpath terpasang (`build/layouts/Tabs.d.ts` beserta re-ekspornya) sebelum menyimpulkan nama itu tidak tersedia.
 22. **Komponen di luar navigator tab membaca tinggi tab bar lewat konteks, bukan hook-nya** — hook resmi `useBottomTabBarHeight` melempar error bila dipanggil di luar konteks tab, jadi komponen yang dipasang di root layout (di luar navigator) tidak boleh memanggilnya. Pola yang benar ada dua tahap: (1) dari dalam `TabLayout`, panggil hook resmi itu dan teruskan hasilnya ke store lewat efek — nilai dihitung navigator dari `tabBarStyle` aktual plus inset, jadi tidak perlu ada angka tinggi eksplisit di konfigurasi; (2) komponen luar membaca `BottomTabBarHeightContext` langsung lewat `useContext`, yang dibuat dengan nilai awal `undefined` sehingga aman di luar tab dan menghasilkan `undefined` pada layar tanpa tab. Dasar jarak bawah komponen luar kemudian berurutan: nilai konteks saat ini, lalu tinggi tersimpan di store, lalu inset bawah — hasilnya komponen menempel tepat di atas tab bar pada layar bertab dan kembali menempel pada inset bawah pada layar tanpa tab seperti pemutar. Panggilan hook apa pun (termasuk inset) wajib berada di luar cabang kondisional; simpan hasilnya sebagai variabel bernama sebelum perhitungan dan sebelum log.
+
+23. **Ikon sistem pada `NativeTabs.Trigger.Icon` memakai `sf` untuk iOS dan `md` untuk Android.** Kombinasi yang diterima tipe terpasang antara lain `sf` dengan `md`, `sf` dengan `src`, `xcasset` dengan `md` atau `drawable`, `drawable` dengan `src`, dan `src` saja. Prioritasnya: iOS memakai `sf`, lalu `xcasset`, lalu `src`; Android memakai `drawable`, lalu `md`, lalu `src`. Contoh yang terverifikasi pada SDK 58: Home memakai `sf` object `{ default: 'house', selected: 'house.fill' }` dan `md` object `{ default: 'home', selected: 'home_filled' }`; Explore memakai `sf` object `{ default: 'safari', selected: 'safari.fill' }` dan `md` string `'explore'`. Pertahankan `renderingMode` bernilai `'template'` bila ikon lama digambar memakai warna ikon tab, karena mode template menggambar ikon dengan warna ikon tab sedangkan mode `'original'` mempertahankan warna asli ikon.
+24. **Verifikasi nama simbol `sf` dan `md` pada tipe versi terpasang, jangan menebak.** Nama `sf` bertipe `SFSymbol` dari paket `sf-symbols-typescript` dan nama `md` bertipe `AndroidSymbol` dari `expo-symbols`, yang nilainya adalah kunci dari `symbols.json` paket tersebut pada folder build Android. Bentuk object `{ default, selected }` memakai ikon berbeda untuk keadaan tidak terpilih dan terpilih, dengan `selected` wajib; bentuk string tunggal boleh dipakai bila tidak ada varian terpilih, misalnya `md` bernilai `'explore'`. Jalankan pemeriksaan tipe untuk memastikan nama yang dipilih benar-benar ada, karena nama yang tidak ada ditolak compiler.
+25. **Mengganti ikon PNG `src` menjadi ikon sistem.** Sebelum dan sesudah perubahan, cari seluruh referensi berkas PNG lama di folder `src` dan `assets` yang relevan. Berkas PNG yang sudah tidak direferensikan boleh dibiarkan sebagai aset tidak terpakai atau dihapus sebagai pekerjaan terpisah dengan izin pengguna; jangan menghapusnya dalam perubahan ikon tanpa memeriksa pemakai lain, termasuk file web dan konfigurasi splash atau ikon aplikasi.
+26. **`NativeTabs.Trigger.VectorIcon` hanya sebagai jalan keluar.** Dokumentasi resmi menyarankan prop `sf` dan `md` pada `Icon` terlebih dahulu daripada komponen `VectorIcon`, dan hanya memakai `VectorIcon` bila perlu memuat ikon dari family vector tertentu. Sebelum mengimpor family dari `@expo/vector-icons`, pastikan paket itu benar-benar terpasang pada `package.json` dan folder `node_modules` proyek; bila tidak terpasang, jangan menambahkan impor yang akan gagal dibundel, laporkan kebutuhan dependensinya dan ikuti skill pengelolaan-dependensi.
 
 ## Contoh implementasi (`src/app/(tabs)/_layout.tsx`)
 
@@ -135,6 +144,38 @@ const styles = StyleSheet.create({
 
 `TabButton` aktif di atas sengaja sederhana tanpa `android_ripple` dan tanpa cabang `focused` (runtime pemanggil tidak mengirim kedua prop itu), sehingga tidak memberi feedback ripple kustom. Pola `android_ripple` pada aturan 10–11 tetap tersedia bila feedback visual diinginkan, tetapi terapkan sebagai tambahan sadar — bukan bagian dari contoh dasar ini.
 
+Contoh ikon sistem pada layout `NativeTabs` yang aktual memakai `sf` dan `md`, tanpa berkas PNG dan tanpa dependensi `@expo/vector-icons`:
+
+```tsx
+import { NativeTabs } from 'expo-router/native-tabs';
+
+export default function AppTabs() {
+  return (
+    <NativeTabs>
+      <NativeTabs.Trigger name="index">
+        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'house', selected: 'house.fill' }}
+          md={{ default: 'home', selected: 'home_filled' }}
+          renderingMode="template"
+        />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="explore">
+        <NativeTabs.Trigger.Label>Explore</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'safari', selected: 'safari.fill' }}
+          md="explore"
+          renderingMode="template"
+        />
+      </NativeTabs.Trigger>
+    </NativeTabs>
+  );
+}
+```
+
+Contoh di atas hanya berlaku bila layout aktif proyek memang memakai `NativeTabs`. Bila layout aktif memakai `Tabs`, pakai contoh `Tabs` sebelumnya dan jangan mencampur kedua pola ikon dalam satu layout.
+
 ## Verifikasi
 
 - Jalankan `npx tsc --noEmit` — pastikan tidak ada error TS2307/TS2322 pada `_layout.tsx`.
@@ -143,6 +184,7 @@ const styles = StyleSheet.create({
 - Bila proyek benar-benar memakai tab web `expo-router/ui` dengan `asChild`, jalankan `npx tsc --noEmit` dan ESLint pada file komponen web tersebut — pastikan tidak ada error TS2322 terkait `ref` prop (aturan 14). Jangan menjalankan pemeriksaan pada file yang tidak ada di proyek.
 - Periksa efek sentuh secara visual di Android: tanpa `android_ripple` tab tidak memberi feedback visual, dengan `android_ripple` biasa ripple terpotong pada batas tab, dan dengan `borderless: true` beserta `radius` ripple tampil sebagai lingkaran di sekitar titik sentuh.
 - Bila menyeragamkan ikon (aturan 17–19), pencarian `MaterialIcons|MaterialCommunityIcons` di `src/` dan `test/` harus nol hasil, nama setiap ikon pengganti harus ada pada glyphmap Ionicons terpasang, dan tes komponen yang ikonnya diganti harus lulus.
+- Bila memakai `NativeTabs.Trigger.Icon` dengan `sf` dan `md`, pastikan `npx tsc --noEmit` tidak melaporkan error tipe pada file trigger; nama `sf` dan `md` yang tidak ada pada tipe `SFSymbol` dan `AndroidSymbol` versi terpasang akan ditolak compiler. Bila `src` PNG diganti penuh menjadi ikon sistem, pencarian referensi nama berkas PNG lama di `src/` harus nol hasil.
 
 ## Referensi
 
@@ -150,3 +192,5 @@ const styles = StyleSheet.create({
 - `@react-navigation/bottom-tabs` `BottomTabNavigationOptions` type — `node_modules/expo-router/build/react-navigation/bottom-tabs/types.d.ts`
 - Tipe konfigurasi ripple `Pressable` pada React Native terpasang — `PressableAndroidRippleConfig` (`color`, `borderless`, `radius`, `foreground`, `alpha`) di `node_modules/react-native/Libraries/Components/Pressable/useAndroidRippleForView.js` dan komentar `@platform android` pada `android_ripple` di `node_modules/react-native/Libraries/Components/Pressable/Pressable.js`
 - Glyphmap Ionicons versi terpasang untuk memeriksa nama ikon yang valid — `node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/Ionicons.json`
+- Dokumentasi resmi Native tabs Expo Router SDK 58 — https://docs.expo.dev/versions/v58.0.0/sdk/router/native-tabs.md
+- Tipe ikon `NativeTabs.Trigger.Icon` versi terpasang — `node_modules/expo-router/build/native-tabs/common/elements.d.ts`, dengan prioritas iOS `sf` di atas `xcasset` dan `src`, serta Android `drawable` di atas `md` dan `src`
