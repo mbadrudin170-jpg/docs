@@ -3,7 +3,7 @@
     "code": {
       "model": {
         "providerID": "kilo",
-        "model": "meta/muse-ember-1.1:free"
+        "model": "kilo-auto/free"
       }
     },
     "ask": {

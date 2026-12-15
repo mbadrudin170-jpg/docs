@@ -1,6 +1,6 @@
 # Memori Pengguna dan Proyek
 
-> Diperbarui: 2026-12-15 15:45:36 WIB (Asia/Jakarta)
+> Diperbarui: 2026-12-15 15:50:45 WIB (Asia/Jakarta)
 >
 > Memori ini menggabungkan konteks pengguna, preferensi kerja, dan riwayat teknis proyek. Isi setiap section tidak mencantumkan tanggal pada catatan; waktu pembaruan dokumen dicatat hanya pada bagian atas menggunakan zona waktu Asia/Jakarta (WIB). Setiap kali Kilo mengubah memori, Kilo wajib memperbarui tanggal dan waktu pada bagian atas. Status yang belum diverifikasi tetap ditandai.
 
@@ -267,6 +267,10 @@ Layar formulir APK kini berpindah persisten memakai `git mv` dari `src/app/tamba
 #### Tombol Kosongkan Input Explore
 
 Input Cari pada `src/app/explore.tsx:19` kini memakai komponen bersama `InputTeks` yang mendukung ikon kanan lewat `ikonKanan` dan `padaTekanIkonKanan` di `shared_react_native/src/componen/input-text/input-teks.tsx:23`, dengan teks dikendalikan state lokal `kataCari` pada `src/app/explore.tsx:7` sehingga tombol ikon `close-circle` hanya tampil selama teks tidak kosong dan ketukannya mengosongkan teks lewat handler `kosongkanKataCari` pada `src/app/explore.tsx:10` yang mencatat `panjangKataCari` sebagai variabel sebelum pengosongan lewat logger bersama; dukungan ikon kanan tersebut masih berupa perubahan staged di submodule `shared_react_native` sehingga belum boleh dianggap ter-commit hanya dari tampilan status Git.
+
+#### Daftar Hasil Pencarian Tab Cari
+
+Tab pencarian yang semula bernama explore kini bernama cari mengikuti rename berkas `src/app/(tabs)/explore.tsx` menjadi `src/app/(tabs)/cari.tsx` dan trigger `cari` pada `src/components/app-tabs.tsx:29` yang teramati sebagai pekerjaan sesi paralel saat daftar ini dibuat, dan `LegendList` pada `src/app/(tabs)/cari.tsx:68` kini menampilkan APK hasil cari dari `daftarApk` store yang disaring berdasarkan `nama` dan `subnama` tanpa memandang huruf besar/kecil sesudah trim pada kata cari di `src/app/(tabs)/cari.tsx:27`, dengan kata kosong menampilkan daftar penuh dan hasil kosong menampilkan keadaan `Tidak ada APK yang cocok` beserta petunjuk `Coba kata kunci lain.` lewat `ListEmptyComponent` sedangkan daftar yang memang kosong tanpa kata menampilkan `Belum ada APK`; baris hasilnya memakai komponen bersama `BarisApk` dan helper `buatPetaRataRataBintang` di `src/components/baris-apk.tsx:18` yang dipindahkan dari definisi lokal Beranda sehingga Beranda di `src/app/(tabs)/index.tsx:12` dan tab Cari menjadi dua pemakai dengan perilaku yang sama persis yaitu ketuk membuka `/detail-apk` menampilkan logo, nama, subnama, label bintang, dan ukuran, ditambah `accessibilityRole` tombol dan `accessibilityLabel` lihat detail pada baris bersama tersebut, serta satu titik log baru `log.info({ kataCari, jumlahHasilCari })` di `src/app/(tabs)/cari.tsx:46` mengikuti skill `panduan-log` tanpa mengubah log lama mana pun; verifikasi non-build meliputi Prettier `--write` lalu `--check` bersih pada ketiga berkas yang diubah, ESLint penuh dan `tsc --noEmit` bersih, dan audit grep bentuk log serta rujukan `BarisApk` yang menunjukkan satu definisi bersama, sedangkan perilaku daftar dan pencarian di perangkat masih belum terverifikasi sampai pengguna menjalankannya sendiri sesudah build manual dari GitHub Actions.
 
 #### Jest Expo
 
