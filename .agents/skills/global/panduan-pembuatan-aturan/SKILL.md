@@ -1,6 +1,6 @@
 ---
 name: panduan-pembuatan-aturan
-description: Gunakan saat membuat, memperbarui, meninjau, atau menata aturan AI agent di file rules atau AGENTS.md agar aturan jelas, dapat diuji, konsisten, aman, dan sesuai cakupan global atau proyek.
+description: Gunakan saat membuat, memperbarui, meninjau, atau menata aturan AI agent di file rules atau AGENTS.md, termasuk memutuskan apakah suatu perintah layak menjadi aturan atau cukup masuk ke skill, agar aturan jelas, dapat diuji, konsisten, aman, dan sesuai cakupan global atau proyek.
 ---
 
 # Panduan Pembuatan Aturan
@@ -20,7 +20,7 @@ Aturan berfungsi mengarahkan perilaku agent secara konsisten. Suatu perintah han
 5. Hindari aturan yang berulang, multitafsir, tidak mungkin dilakukan, atau tidak memiliki manfaat nyata.
 6. Jangan mengarang kondisi, struktur file, kemampuan tool, atau workflow yang belum diverifikasi.
 7. Utamakan instruksi singkat dan tegas. Letakkan penjelasan panjang, contoh, dan prosedur terperinci dalam skill atau dokumentasi yang dirujuk.
-8. File aturan dan folder aturan hanya boleh berisi perintah yang wajib dibaca setiap saat dalam cakupannya. Terapkan uji ini sebelum menulis aturan apa pun: apakah agent wajib mengetahui perintah ini pada setiap pekerjaan dalam cakupan itu, bahkan sebelum topik terkait muncul? Bila jawabannya tidak, perintah itu bukan aturan; tempatkan sebagai prosedur di skill yang dimuat saat topiknya muncul, sebagai referensi di dokumentasi, atau sebagai konteks dan keputusan proyek di `MEMORI.md`. Kewajiban yang ditulis sebagai aturan tetap boleh mempunyai pemicu, sehingga kewajiban itu baru dijalankan saat pemicunya muncul, tetapi teks aturannya sendiri wajib dibaca sebelum pemicu itu dapat dikenali.
+8. File aturan dan folder aturan hanya boleh berisi perintah yang wajib dibaca setiap saat dalam cakupannya. Terapkan uji ini sebelum menulis aturan apa pun: apakah agent wajib mengetahui perintah ini pada setiap pekerjaan dalam cakupan itu, bahkan sebelum topik terkait muncul? Bila jawabannya tidak, perintah itu bukan aturan; tempatkan sebagai prosedur di skill yang dimuat saat topiknya muncul, sebagai referensi di dokumentasi, atau sebagai konteks dan keputusan proyek di `MEMORI.md`. Kewajiban yang ditulis sebagai aturan tetap boleh mempunyai pemicu, sehingga kewajiban itu baru dijalankan saat pemicunya muncul, tetapi teks aturannya sendiri wajib dibaca sebelum pemicu itu dapat dikenali. Contoh penerapannya: telaah yang hanya wajib dilakukan saat pengguna meminta peninjauan ditempatkan di skill yang relevan, sedangkan telaah yang wajib dilakukan sebelum setiap pekerjaan dinyatakan selesai ditempatkan sebagai aturan.
 
 ## Klasifikasi Aturan
 
@@ -70,7 +70,7 @@ Gunakan struktur ringkas sesuai kebutuhan. Untuk aturan yang memiliki banyak top
 
 Struktur yang dianjurkan:
 
-\`\`\`markdown
+```markdown
 # Judul Aturan
 
 ## Tujuan
@@ -87,7 +87,7 @@ Kondisi yang membolehkan prosedur berbeda, jika ada.
 
 ## Verifikasi
 Cara memastikan aturan sudah dipatuhi.
-\`\`\`
+```
 
 Tidak semua aturan harus memakai seluruh bagian tersebut. Jangan menambahkan heading hanya untuk memenuhi template jika tidak dibutuhkan.
 
@@ -243,7 +243,8 @@ Gunakan:
 
 Gunakan skill ini saat pengguna atau agent perlu:
 - Membuat file aturan baru.
-- Menulis atau memperbaiki aturan pada \`AGENTS.md\`, \`.agents/rules/\`, atau lokasi rules lain yang digunakan proyek.
+- Menulis atau memperbaiki aturan pada `AGENTS.md`, `.agents/rules/`, atau lokasi rules lain yang digunakan proyek.
+- Memutuskan apakah suatu perintah layak menjadi aturan atau cukup masuk ke skill yang sudah ada.
 - Menentukan aturan harus bersifat global, teknologi, atau khusus proyek.
 - Meninjau aturan yang saling bertentangan, duplikat, terlalu umum, atau tidak dapat diterapkan.
 - Memindahkan materi antara rules, skills, dokumentasi, dan memori.
@@ -253,7 +254,7 @@ Gunakan skill ini saat pengguna atau agent perlu:
 
 - Jangan mengubah rules tanpa memahami konteks dan lokasi pemuatannya.
 - Jangan menganggap semua proyek menggunakan struktur direktori yang sama.
-- Jangan menganggap folder \`.agents/\` dan file \`.agents.md\` sebagai hal yang sama.
+- Jangan menganggap folder `.agents/` dan file `.agents.md` sebagai hal yang sama.
 - Jangan mengubah aturan global hanya untuk menyelesaikan kebutuhan satu proyek.
 - Jangan menambahkan aturan yang belum didukung kebutuhan atau bukti.
 - Jangan menulis tutorial panjang di rules jika lebih tepat menjadi skill atau dokumentasi.
