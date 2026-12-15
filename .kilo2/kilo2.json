@@ -11,7 +11,17 @@
         "providerID": "kilo",
         "model": "meta/muse-ember-1.1:free",
         "variant": "max"
-      }
+      },
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        {
+          "action": "shell",
+          "resource": "npx tsc --noEmit",
+          "effect": "allow"
+        },
+        { "action": "shell", "resource": "npx eslint *", "effect": "allow" }
+      ]
     },
     "debug": {
       "disabled": true,

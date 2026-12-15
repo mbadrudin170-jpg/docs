@@ -9,7 +9,7 @@ description: Gunakan saat membuat, memperbarui, meninjau, atau menata aturan AI 
 
 Menjadi pedoman untuk merancang dan memelihara aturan AI agent yang jelas, dapat dijalankan, tidak saling bertentangan, serta ditempatkan pada cakupan yang tepat.
 
-Aturan berfungsi mengarahkan perilaku agent secara konsisten. Aturan bukan tempat menyimpan seluruh dokumentasi, tutorial, riwayat pekerjaan, atau pengetahuan teknis yang lebih tepat ditempatkan dalam skill dan dokumentasi.
+Aturan berfungsi mengarahkan perilaku agent secara konsisten. Suatu perintah hanya boleh dimasukkan ke file aturan atau folder aturan bila perintah itu wajib dibaca pada setiap pekerjaan dalam cakupannya, sekalipun kewajiban di dalamnya baru berlaku saat pemicunya muncul. Perintah yang hanya perlu diketahui saat topik tertentu muncul ditempatkan di skill, sedangkan penjelasan referensi ditempatkan di dokumentasi; aturan bukan tempat menyimpan seluruh dokumentasi, tutorial, riwayat pekerjaan, atau pengetahuan teknis.
 
 ## Prinsip Dasar
 
@@ -20,6 +20,7 @@ Aturan berfungsi mengarahkan perilaku agent secara konsisten. Aturan bukan tempa
 5. Hindari aturan yang berulang, multitafsir, tidak mungkin dilakukan, atau tidak memiliki manfaat nyata.
 6. Jangan mengarang kondisi, struktur file, kemampuan tool, atau workflow yang belum diverifikasi.
 7. Utamakan instruksi singkat dan tegas. Letakkan penjelasan panjang, contoh, dan prosedur terperinci dalam skill atau dokumentasi yang dirujuk.
+8. File aturan dan folder aturan hanya boleh berisi perintah yang wajib dibaca setiap saat dalam cakupannya. Terapkan uji ini sebelum menulis aturan apa pun: apakah agent wajib mengetahui perintah ini pada setiap pekerjaan dalam cakupan itu, bahkan sebelum topik terkait muncul? Bila jawabannya tidak, perintah itu bukan aturan; tempatkan sebagai prosedur di skill yang dimuat saat topiknya muncul, sebagai referensi di dokumentasi, atau sebagai konteks dan keputusan proyek di `MEMORI.md`. Kewajiban yang ditulis sebagai aturan tetap boleh mempunyai pemicu, sehingga kewajiban itu baru dijalankan saat pemicunya muncul, tetapi teks aturannya sendiri wajib dibaca sebelum pemicu itu dapat dikenali.
 
 ## Klasifikasi Aturan
 
@@ -176,15 +177,16 @@ Jangan mewajibkan test, build, atau command yang tidak tersedia atau dilarang ol
 1. **Pahami kebutuhan.** Tentukan perilaku atau masalah yang ingin dicegah/dijaga.
 2. **Baca konteks.** Periksa README, instruksi agent, rules, konfigurasi, dan struktur repository yang terkait.
 3. **Cari aturan yang ada.** Gunakan pencarian teks untuk menemukan aturan serupa, konflik, dan referensi silang.
-4. **Tentukan cakupan.** Pilih global, teknologi, atau proyek.
-5. **Tentukan lokasi.** Gunakan file aturan yang memang dibaca oleh agent. Jangan membuat lokasi baru tanpa memeriksa konvensi repository.
-6. **Rancang butir aturan.** Tuliskan tindakan, pemicu, batasan, dan hasil yang diharapkan.
-7. **Periksa konflik dan tetapkan pemilik topik.** Bandingkan dengan aturan induk, aturan lain, instruksi agent, serta workflow yang berlaku. Untuk setiap topik, tetapkan tepat satu pemilik normatif (teks kewajiban) dan tempatkan detail prosedural hanya di pemilik itu; berkas lain cukup merujuk ke pemilik tersebut tanpa menyalin perintah yang sama. Contoh yang bertentangan dengan teks kewajiban wajib diperbaiki mengikuti praktik nyata proyek, bukan diikuti; bagian contoh negatif yang sengaja memuat pola terlarang diberi label jelas dan dikecualikan secara eksplisit dari pemeriksaan grep.
-8. **Perbarui secara minimal.** Tambahkan atau ubah bagian yang diperlukan tanpa menulis ulang konten yang tidak terkait.
-9. **Perbarui referensi dan registrasi Kilo.** Sinkronkan tautan serta indeks yang merujuk pada aturan. Jika membuat file aturan baru, daftarkan path file tersebut pada `.kilo/kilo.jsonc` bagian `instructions` sesuai prosedur registrasi wajib di bawah.
-10. **Sinkronkan salinan .clinerules.** Setiap kali rules/aturan diubah, wajib menjalankan `docs/script/buat_clinerules.sh` sebelum pekerjaan dinyatakan selesai agar `.clinerules/rules` selaras penuh dengan `docs/.agents/rules` (termasuk `skill_index/`), lalu verifikasi hasilnya dengan `diff -rq` yang kosong dan `git status` yang hanya menunjukkan perubahan yang diharapkan. Jangan mengedit salinan di `.clinerules/` sebagai sumber utama. Kewajiban ini juga berlaku saat aturan baru mewajibkan perubahan skill/command: jalankan script yang sama setelah seluruh sumber kanoniknya selesai diubah.
-11. **Verifikasi.** Baca ulang hasil, periksa format, konflik, duplikasi, cakupan, dan bukti penerapan.
-12. **Laporkan.** Jelaskan aturan yang berubah, lokasi, cakupan, alasan, dan keterbatasan verifikasi.
+4. **Terapkan uji wajib dibaca setiap saat.** Pastikan perintah memang wajib dibaca pada setiap pekerjaan dalam cakupannya. Bila perintah hanya dibutuhkan saat topiknya muncul, jangan menjadikannya aturan; tulis sebagai skill, dokumentasi, atau konteks proyek di `MEMORI.md` sesuai jenis isinya.
+5. **Tentukan cakupan.** Pilih global, teknologi, atau proyek.
+6. **Tentukan lokasi.** Gunakan file aturan yang memang dibaca oleh agent. Jangan membuat lokasi baru tanpa memeriksa konvensi repository.
+7. **Rancang butir aturan.** Tuliskan tindakan, pemicu, batasan, dan hasil yang diharapkan.
+8. **Periksa konflik dan tetapkan pemilik topik.** Bandingkan dengan aturan induk, aturan lain, instruksi agent, serta workflow yang berlaku. Untuk setiap topik, tetapkan tepat satu pemilik normatif (teks kewajiban) dan tempatkan detail prosedural hanya di pemilik itu; berkas lain cukup merujuk ke pemilik tersebut tanpa menyalin perintah yang sama. Contoh yang bertentangan dengan teks kewajiban wajib diperbaiki mengikuti praktik nyata proyek, bukan diikuti; bagian contoh negatif yang sengaja memuat pola terlarang diberi label jelas dan dikecualikan secara eksplisit dari pemeriksaan grep.
+9. **Perbarui secara minimal.** Tambahkan atau ubah bagian yang diperlukan tanpa menulis ulang konten yang tidak terkait.
+10. **Perbarui referensi dan registrasi Kilo.** Sinkronkan tautan serta indeks yang merujuk pada aturan. Jika membuat file aturan baru, daftarkan path file tersebut pada `.kilo/kilo.jsonc` bagian `instructions` sesuai prosedur registrasi wajib di bawah.
+11. **Sinkronkan salinan .clinerules.** Setiap kali rules/aturan diubah, wajib menjalankan `docs/script/buat_clinerules.sh` sebelum pekerjaan dinyatakan selesai agar `.clinerules/rules` selaras penuh dengan `docs/.agents/rules` (termasuk `skill_index/`), lalu verifikasi hasilnya dengan `diff -rq` yang kosong dan `git status` yang hanya menunjukkan perubahan yang diharapkan. Jangan mengedit salinan di `.clinerules/` sebagai sumber utama. Kewajiban ini juga berlaku saat aturan baru mewajibkan perubahan skill/command: jalankan script yang sama setelah seluruh sumber kanoniknya selesai diubah.
+12. **Verifikasi.** Baca ulang hasil, periksa format, konflik, duplikasi, cakupan, dan bukti penerapan. Pastikan tidak ada perintah baru di file aturan atau folder aturan yang gagal uji wajib dibaca setiap saat pada langkah 4.
+13. **Laporkan.** Jelaskan aturan yang berubah, lokasi, cakupan, alasan, dan keterbatasan verifikasi.
 
 
 ## Registrasi Wajib File Aturan Baru pada Kilo
@@ -232,7 +234,7 @@ Pindahkan materi ke lokasi lain jika:
 - Lebih cocok menjadi skill yang dimuat sesuai pemicu.
 
 Gunakan:
-- **Rules** untuk kewajiban dan batasan yang harus selalu dipatuhi dalam cakupannya.
+- **Rules** untuk kewajiban dan batasan yang wajib dibaca pada setiap pekerjaan dalam cakupannya. Perintah yang hanya wajib diketahui saat topik tertentu muncul bukan aturan, melainkan isi skill, dokumentasi, atau `MEMORI.md` sesuai jenisnya. Prinsip penempatan ini berlaku untuk materi baru dan penataan ulang; isi lama yang sudah berada di aturan tidak dipindahkan diam-diam tanpa memeriksa cakupan, dampak, dan referensinya.
 - **Skills** untuk panduan prosedural yang dimuat saat topik terkait muncul.
 - **README/dokumentasi** untuk penjelasan sistem, arsitektur, dan informasi referensi.
 - **MEMORI.md** untuk keputusan dan konteks proyek yang berguna antar sesi, sesuai aturan memori.
@@ -255,6 +257,7 @@ Gunakan skill ini saat pengguna atau agent perlu:
 - Jangan mengubah aturan global hanya untuk menyelesaikan kebutuhan satu proyek.
 - Jangan menambahkan aturan yang belum didukung kebutuhan atau bukti.
 - Jangan menulis tutorial panjang di rules jika lebih tepat menjadi skill atau dokumentasi.
+- Jangan memasukkan perintah ke file aturan atau folder aturan hanya karena ingin perintah itu selalu terlihat, bila perintah itu hanya wajib diketahui saat topik terkait muncul; tempatkan perintah itu di skill.
 - Jangan menghapus atau mengganti aturan yang bertentangan tanpa memeriksa cakupan dan dampaknya.
 - Jangan mengubah source code, konfigurasi, atau file lain di luar ruang lingkup pembuatan aturan.
 - Jangan melakukan commit atau push kecuali diminta pengguna.
@@ -274,3 +277,4 @@ Gunakan skill ini saat pengguna atau agent perlu:
 11. Setiap kali mengubah rules/aturan (termasuk file di `.agents/rules/skill_index/`), wajib menjalankan `docs/script/buat_clinerules.sh` sebelum menyatakan pekerjaan selesai, lalu verifikasi salinan di `.clinerules/rules` selaras penuh dengan sumbernya.
 12. Tetapkan tepat satu pemilik topik untuk setiap kewajiban; berkas lain cukup merujuk ke pemilik tersebut dan dilarang menyalin perintah yang sama dengan rumusan berbeda. Contoh positif yang bertentangan dengan teks kewajiban wajib diperbaiki; contoh negatif wajib diberi label jelas.
 13. Verifikasi hasil dan laporkan keterbatasan secara jujur.
+14. Hanya masukkan perintah ke file aturan atau folder aturan bila perintah itu wajib dibaca setiap saat dalam cakupannya. Perintah yang hanya berlaku saat topik tertentu muncul ditempatkan di skill, referensi ditempatkan di dokumentasi, dan konteks serta keputusan proyek ditempatkan di `MEMORI.md`.

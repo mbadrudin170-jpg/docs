@@ -7,7 +7,7 @@ description: Gunakan saat merancang, membuat, meninjau, atau memperbaiki pengala
 
 ## Tujuan
 
-Menstandarkan keputusan pengalaman pengguna yang berlaku untuk semua framework dan platform, agar setiap layar mudah dipahami, nyaman dioperasikan, dan memberi umpan balik yang jelas. Skill ini hanya memiliki prinsip dan kriteria penerimaan; cara menerapkan prinsip pada teknologi tertentu dimiliki skill teknologi pendampingnya (mis. `ux-engineering-expo` untuk React Native Expo). Skill ini tidak menggantikan skill tema, navigasi/tab, daftar/gulir, keadaan data, atau konstruksi komponen yang sudah ada.
+Menstandarkan keputusan pengalaman pengguna yang berlaku untuk semua framework dan platform, agar setiap layar mudah dipahami, nyaman dioperasikan, dan memberi umpan balik yang jelas. Skill ini berlaku untuk semua repository tanpa memandang framework, platform, domain, atau nama komponennya; contoh tampilan dari satu repository tidak membatasi penerapan prinsip yang sama pada repository lain yang tujuannya sama (mis. menampilkan daftar musik, produk, atau artikel). Skill ini hanya memiliki prinsip dan kriteria penerimaan; cara menerapkan prinsip pada teknologi tertentu dimiliki skill teknologi pendampingnya (mis. `ux-engineering-expo` untuk React Native Expo). Skill ini tidak menggantikan skill tema, navigasi/tab, daftar/gulir, keadaan data, atau konstruksi komponen yang sudah ada.
 
 ## Prinsip
 
@@ -43,6 +43,7 @@ Menstandarkan keputusan pengalaman pengguna yang berlaku untuk semua framework d
 - Jangan melonggarkan prinsip di sini demi mengikuti pola teknologi tertentu; bila pola pendamping bertentangan dengan prinsip ini, laporkan konfliknya kepada pengguna.
 - Jangan mengganti tanggung jawab skill tema, navigasi/tab, daftar/gulir, keadaan data, atau konstruksi komponen.
 - Jangan mengklaim pengalaman di perangkat sudah nyaman hanya dari pemeriksaan kode atau pemeriksaan statis bila perangkat belum membuktikannya.
+- Jangan mengunci prinsip pada satu repository, satu domain, atau satu nama komponen; pola dari satu repo hanya contoh penerapan untuk repo lain dengan tujuan pengguna yang sama.
 
 ## Aturan wajib
 
@@ -55,3 +56,4 @@ Menstandarkan keputusan pengalaman pengguna yang berlaku untuk semua framework d
 7. Aksi yang merusak data atau sulit dibatalkan wajib melewati konfirmasi atau pembatalan, dan dapat dibedakan tanpa warna semata.
 8. Bila pekerjaan menyentuh teknologi tertentu, muat skill teknologi pendampingnya di folder teknologinya (untuk Expo: `ux-engineering-expo` di folder `react_expo`) dan terapkan kedua skill bersamaan.
 9. Jalankan pemeriksaan yang diwajibkan skill pendamping dan aturan repository; laporkan hal yang belum terverifikasi secara jujur.
+10. Cakupan skill ini adalah semua repository lintas framework; contoh dari satu repository tidak membatasi kewajiban prinsip pada repository lain yang mempunyai tujuan pengguna yang sama.
