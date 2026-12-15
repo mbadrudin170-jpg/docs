@@ -13,14 +13,15 @@
         "variant": "max"
       },
       "permissions": [
-        { "action": "edit", "resource": "*", "effect": "deny" },
-        { "action": "shell", "resource": "*", "effect": "deny" },
         {
           "action": "shell",
           "resource": "npx tsc --noEmit",
           "effect": "allow"
         },
-        { "action": "shell", "resource": "npx eslint *", "effect": "allow" }
+        { "action": "shell", "resource": "npx eslint *", "effect": "allow" },
+        { "action": "shell", "resource": "rg *", "effect": "allow" },
+        { "action": "shell", "resource": "grep *", "effect": "allow" },
+        { "action": "shell", "resource": "gh *", "effect": "allow" }
       ]
     },
     "debug": {
