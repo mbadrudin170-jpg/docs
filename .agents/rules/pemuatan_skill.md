@@ -19,6 +19,7 @@ Berlaku global untuk semua skill, repository, framework, bahasa, dan kategori pr
 7. Jika pembacaan langsung berhasil, anggap skill berhasil dimuat dan patuhi seluruh instruksinya, termasuk referensi atau file pendukung yang diwajibkan. Catat metode pemuatan sebagai **Fallback Read**, bukan **Gagal**.
 8. Nyatakan skill tidak dapat dimuat hanya jika file tidak ditemukan atau seluruh metode pembacaan langsung yang tersedia gagal. Sertakan path dan error nyata dari metode yang sudah dicoba.
 9. Kegagalan memuat satu skill tidak boleh menghentikan pemuatan skill relevan lainnya. Lanjutkan proses untuk skill lain yang sudah dipilih.
+10. **Pembacaan langsung adalah satu kali pemuatan.** Pembacaan langsung yang berhasil menurut butir 3–4 dihitung sebagai pemuatan penuh skill tersebut dalam sesi berjalan, dan wajib membaca seluruh berkas dari awal hingga akhir tanpa berhenti di tengah; jangan memanggil tool `skill` atau membaca ulang berkas yang sama dalam sesi yang sama, kecuali pekerjaan saat ini akan mengubah berkas `SKILL.md` itu sendiri. Batas satu kali pemuatan ini mengikuti bagian **Wajib Skills-First** pada `AGENTS.md` dan tidak berlaku bagi skill relevan yang belum pernah dimuat atau dibaca, karena skill seperti itu tetap wajib dimuat penuh sebelum dipakai dan tidak boleh dilewatkan dengan alasan batas satu kali.
 
 ## Verifikasi
 
