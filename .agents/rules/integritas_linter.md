@@ -17,17 +17,11 @@ Aturan ini wajib berlaku untuk seluruh repository, bahasa, framework, platform, 
 5. Jangan menganggap permintaan "perbaiki lint", "buat linter lolos", atau izin mengedit kode sebagai persetujuan untuk memakai suppression atau mengubah standar pemeriksaan.
 6. Alasan teknis yang dibuat agent sendiri **bukan persetujuan pengguna**. False positive, keterbatasan API, kode generated, dan alasan kompatibilitas tetap harus dibuktikan dan diajukan kepada pengguna sebelum suppression diterapkan.
 
-## Prosedur Wajib Saat Menemukan Diagnostic
+## Prosedur Saat Menemukan Diagnostic
 
-1. Baca pesan diagnostic lengkap, nama tool, rule ID, file, nomor baris, severity, serta konteks kode terkait.
-2. Periksa konfigurasi tool, versi linter/analyzer, versi dependency, dan cakupan rule yang menghasilkan diagnostic.
-3. Telusuri implementasi di sekitar lokasi masalah, termasuk tipe data, pemanggil, alur kontrol, state, lifecycle, serta kontrak API bila relevan.
-4. Periksa dokumentasi resmi rule/tool jika penyebab atau perbaikannya bergantung pada perilaku teknis tertentu.
-5. Identifikasi akar masalah. Bedakan bug implementasi, tipe yang tidak akurat, validasi yang kurang, konfigurasi yang keliru, keterbatasan tool, dan kemungkinan false positive.
-6. Perbaiki kode pada sumber masalah dengan perubahan paling kecil yang tetap benar, aman, dan sesuai arsitektur.
-7. Pertahankan perilaku aplikasi, kontrak API, keselamatan tipe, dan validasi runtime. Jangan mengubah standar linter untuk menyesuaikan kode yang salah.
-8. Jalankan kembali pemeriksaan yang relevan jika diizinkan dan aman. Bandingkan diagnostic awal dengan hasil terbaru.
-9. Jika penyebab belum ditemukan atau pemeriksaan tidak dapat dijalankan, jangan menyembunyikan diagnostic. Laporkan kondisi sebenarnya dan pekerjaan yang masih diperlukan.
+Setiap kali linter, analyzer, formatter, compiler, atau type checker melaporkan diagnostic, muat skill `.agents/skills/global/penanganan-linter/SKILL.md` dan ikuti prosedur diagnosis akar masalah, perbaikan pada sumber masalah, pemeriksaan ulang, audit diff, penanganan suppression lama, dan format laporannya. Aturan ini tetap menjadi pemilik larangan membungkam diagnostic, syarat persetujuan eksplisit, dan kewajiban audit; skill tersebut tidak boleh melonggarkannya.
+
+Sebelum mengubah implementasi, identifikasi nama tool, rule ID, pesan diagnostic, file, nomor baris, severity, konfigurasi, dan konteks kode terkait. Perbaiki penyebab pada kode sambil mempertahankan perilaku aplikasi, kontrak API, keselamatan tipe, dan validasi runtime. Jika penyebab belum ditemukan atau pemeriksaan yang relevan tidak dapat dijalankan, laporkan kondisi sebenarnya dan pekerjaan yang masih diperlukan; jangan menyembunyikan diagnostic.
 
 ## Pengecualian Hanya dengan Persetujuan Eksplisit
 
@@ -50,34 +44,11 @@ Jika persetujuan belum diberikan, **jangan menambahkan suppression**. Biarkan di
 
 ## Audit Wajib Setelah Mengedit
 
-Sebelum menyatakan pekerjaan kode selesai:
+Sebelum menyatakan pekerjaan kode selesai, agent wajib mengaudit seluruh diff suppression baru atau yang diperluas serta perubahan konfigurasi yang melemahkan pemeriksaan, lalu menjalankan pemeriksaan ulang sesuai prosedur pada skill `.agents/skills/global/penanganan-linter/SKILL.md`. Tanpa persetujuan eksplisit pengguna yang mendahului perubahan, directive aktif baru harus dibatalkan dan kode diperbaiki pada sumber masalah. Jalankan linter, analyzer, dan type checker yang relevan sesuai aturan repository tanpa menjalankan build yang dilarang; bila tool tidak tersedia atau pemeriksaan gagal karena lingkungan, laporkan hambatan dan jangan mengklaim pemeriksaan lolos. Detail langkah audit diff, penanganan suppression lama, dan format laporan berada pada skill tersebut.
 
-1. Periksa seluruh diff, bukan hanya file yang menghasilkan diagnostic awal.
-2. Identifikasi setiap baris suppression/disable/ignore baru atau yang diperluas. Periksa konteksnya agar string literal, dokumentasi, dan test fixture tidak keliru dianggap sebagai directive aktif.
-3. Jika ditemukan directive aktif baru, pastikan ada persetujuan eksplisit pengguna yang mendahului perubahan dan mencakup rule serta lokasi tersebut. Tanpa bukti persetujuan, batalkan perubahan suppression dan perbaiki kode pada sumber masalah.
-4. Periksa diff konfigurasi untuk memastikan tidak ada rule, severity, plugin, file coverage, ignore/exclude, atau perintah pemeriksaan yang dilemahkan.
-5. Pastikan tidak ada penggunaan tipe tidak aman, cast paksa, atau penghapusan validasi yang hanya bertujuan menghilangkan diagnostic.
-6. Jalankan linter, analyzer, dan type checker yang relevan sesuai aturan repository. Jangan menjalankan build jika dilarang oleh aturan proyek.
-7. Jika tool tidak tersedia, permission ditolak, atau pemeriksaan gagal karena lingkungan, laporkan hambatan. Jangan mengklaim pemeriksaan lolos.
+## Penanganan Suppression yang Sudah Ada dan Format Laporan
 
-## Penanganan Suppression yang Sudah Ada
-
-- Jangan menambah, memperluas, atau menyalin suppression yang sudah ada hanya karena ditemukan pada kode lama.
-- Saat menyentuh kode yang memiliki suppression, baca alasan, rule ID, cakupan, dan bukti persetujuan yang tersedia.
-- Jangan menghapus suppression lama secara membabi buta jika perubahan itu dapat mengubah perilaku pemeriksaan atau menimbulkan dampak luas. Laporkan suppression yang tidak memiliki alasan/persetujuan yang dapat diverifikasi dan usulkan penghapusannya melalui perbaikan kode.
-- Jika pengguna meminta pembersihan suppression, telusuri akar masalah dan hapus setelah kode diperbaiki serta hasil pemeriksaan diverifikasi.
-
-## Format Laporan
-
-Untuk setiap diagnostic, laporkan:
-
-- Tool dan rule ID.
-- Pesan diagnostic dan lokasi file/baris.
-- Akar masalah yang ditemukan.
-- Perbaikan pada kode.
-- Hasil pemeriksaan ulang.
-- Hasil audit diff: suppression baru, perubahan konfigurasi, atau pelemahan cakupan pemeriksaan.
-- Diagnostic yang masih tersisa beserta alasannya.
+Penanganan suppression lama dan format laporan untuk setiap diagnostic mengikuti skill `.agents/skills/global/penanganan-linter/SKILL.md`. Kewajiban yang tetap berada pada aturan ini adalah tidak menambah, memperluas, atau menyalin suppression lama hanya karena ditemukan pada kode lama; membaca alasan, rule ID, cakupan, dan bukti persetujuan suppression sebelum menyentuhnya; tidak menghapus suppression lama secara membabi buta; melaporkan suppression yang tidak memiliki alasan atau persetujuan yang dapat diverifikasi; dan melaporkan tool, rule ID, pesan diagnostic, lokasi file/baris, akar masalah, perbaikan pada kode, hasil pemeriksaan ulang, hasil audit diff, serta diagnostic yang masih tersisa beserta alasannya.
 
 ## Prinsip Utama
 

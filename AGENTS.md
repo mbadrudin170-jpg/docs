@@ -139,6 +139,8 @@ Laporan akhir pekerjaan yang berhubungan dengan repository wajib menyebutkan ski
 
 ## Integritas Linter dan Static Analysis
 
+Ketentuan normatif integritas linter berada pada `.agents/rules/integritas_linter.md` dan prosedur diagnosis, audit diff, penanganan suppression lama, serta format laporannya berada pada skill `.agents/skills/global/penanganan-linter/SKILL.md`. Bagian ini hanya merujuk pemilik tersebut dan tidak menyalin isinya.
+
 Linter, analyzer, formatter, dan type checker merupakan alat untuk menjaga kualitas, konsistensi, serta keselamatan kode. Tujuan pekerjaan adalah memperbaiki kode agar memenuhi aturan yang berlaku, bukan mengubah atau menonaktifkan aturan agar pemeriksaan terlihat berhasil.
 
 ### 1. Prinsip Wajib
@@ -148,93 +150,27 @@ Linter, analyzer, formatter, dan type checker merupakan alat untuk menjaga kuali
 3. Perbaiki sumber masalah pada kode dengan pendekatan yang sesuai bahasa, framework, API, dan arsitektur proyek.
 4. Pertahankan perilaku aplikasi, kontrak API, keamanan tipe, dan maksud implementasi saat memperbaiki pelanggaran.
 5. Jangan menganggap pemeriksaan berhasil hanya karena jumlah diagnostic berkurang. Pastikan masalah benar-benar diselesaikan, bukan disembunyikan.
-6. Terapkan prinsip ini pada semua teknologi, termasuk tetapi tidak terbatas pada ESLint, TypeScript, Dart/Flutter Analyzer, Kotlin lint, detekt, SwiftLint, dan pemeriksa statis lainnya.
+6. Terapkan prinsip ini pada semua teknologi, termasuk tetapi tidak terbatas pada ESLint, TypeScript, Dart/Flutter Analyzer, Kotlin lint, detekt, SwiftLint, dan pemeriksa statis lainnya. Rincian normatifnya mengikuti `.agents/rules/integritas_linter.md`.
 
-### 2. Urutan Penanganan Pelanggaran
+### 2. Urutan Penanganan Pelanggaran dan Larangan Mengakali Linter
 
-Untuk setiap pelanggaran:
-
-1. Baca pesan diagnostic lengkap, rule ID, file, dan nomor baris.
-2. Periksa konfigurasi yang mengaktifkan aturan tersebut serta versi tool dan dependency yang digunakan proyek.
-3. Baca implementasi di sekitar lokasi pelanggaran dan telusuri pemanggil atau kode terkait jika dibutuhkan.
-4. Periksa dokumentasi resmi aturan atau tool apabila penyebab maupun solusi bergantung pada perilaku teknis tertentu.
-5. Tentukan akar masalah dan pilih perbaikan pada kode yang paling kecil, aman, dan sesuai standar proyek.
-6. Terapkan perbaikan tanpa mengubah aturan pemeriksaan.
-7. Jalankan kembali pemeriksaan yang relevan dan bandingkan hasilnya dengan diagnostic awal.
-8. Pastikan perbaikan tidak menimbulkan error, warning, atau regresi baru.
-9. Laporkan diagnostic yang berhasil diperbaiki dan yang masih tersisa beserta alasannya.
-
-Jangan melakukan perubahan konfigurasi sebelum akar masalah pada kode diperiksa. Jangan menebak penyebab hanya dari nama rule atau satu baris pesan error.
+Untuk setiap pelanggaran, prosedur diagnosis sampai pelaporannya mengikuti skill `.agents/skills/global/penanganan-linter/SKILL.md`, sedangkan larangan mutlaknya mengikuti `.agents/rules/integritas_linter.md`. Jangan melakukan perubahan konfigurasi sebelum akar masalah pada kode diperiksa. Jangan menebak penyebab hanya dari nama rule atau satu baris pesan error.
 
 ### 3. Larangan Mengakali Linter
 
-Dilarang melakukan tindakan berikut hanya untuk menyembunyikan pelanggaran atau membuat pemeriksaan tampak lolos:
-
-- Menghapus rule dari konfigurasi linter/analyzer.
-- Mengubah severity dari `error` menjadi `warning`, `off`, atau tingkat yang lebih lemah.
-- Menambahkan atau memperluas ignore/exclude untuk melewati file, folder, pola, atau jenis diagnostic yang seharusnya diperiksa.
-- Menambahkan atau memperluas komentar penonaktifan seperti `eslint-disable`, `@ts-ignore`, `ignore_for_file`, suppression, atau anotasi sejenis tanpa persetujuan eksplisit pengguna untuk rule dan lokasi yang spesifik. Alasan teknis yang disimpulkan agent sendiri bukan persetujuan pengguna.
-- Menghapus pemeriksaan dari skrip, pipeline, pre-commit, atau CI.
-- Mengubah konfigurasi formatter, analyzer, compiler, atau type checker untuk menyamarkan masalah kode.
-- Mengubah tipe menjadi `any`, memakai cast paksa, menghapus validasi, atau memakai fallback yang tidak aman hanya agar diagnostic hilang.
-
-Larangan ini berlaku baik untuk perubahan global maupun lokal. Jangan mengganti satu bentuk pengabaian dengan bentuk lain yang memiliki tujuan sama.
+Dilarang melakukan tindakan yang hanya menyembunyikan pelanggaran atau membuat pemeriksaan tampak lolos, termasuk menghapus rule, melemahkan severity, memperluas ignore/exclude, menambahkan suppression tanpa persetujuan eksplisit pengguna, menghapus pemeriksaan dari pipeline, mengubah konfigurasi untuk menyamarkan masalah kode, atau memakai `any`, cast paksa, penghapusan validasi, dan fallback tidak aman hanya agar diagnostic hilang. Larangan ini berlaku baik untuk perubahan global maupun lokal. Jangan mengganti satu bentuk pengabaian dengan bentuk lain yang memiliki tujuan sama. Rumusan mutlaknya mengikuti `.agents/rules/integritas_linter.md`.
 
 ### 4. Pengecualian yang Benar-Benar Diperlukan
 
-Pengecualian bukan solusi pertama. Pertimbangkan hanya jika ada bukti bahwa:
-
-- Diagnostic merupakan false positive yang dapat direproduksi.
-- Aturan tidak dapat diterapkan pada bagian tertentu karena batasan API, platform, kode hasil generator, atau kompatibilitas yang dapat dibuktikan.
-- Tool memiliki bug atau keterbatasan yang telah dikonfirmasi melalui dokumentasi resmi, issue maintainer, atau eksperimen yang dapat diulang.
-
-Sebelum menerapkan pengecualian:
-
-1. Jelaskan diagnostic, penyebab, bukti, dan alternatif perbaikan yang telah dievaluasi.
-2. Sampaikan alasan mengapa perbaikan pada kode tidak layak atau tidak mungkin dilakukan.
-3. Minta persetujuan eksplisit pengguna sebelum mengubah konfigurasi, menambahkan suppression, atau membuat pengecualian. Persetujuan untuk memperbaiki kode atau membuat linter lolos tidak dianggap sebagai persetujuan suppression.
-4. Setelah disetujui, batasi pengecualian pada baris, simbol, file, atau pola paling sempit yang benar-benar diperlukan.
-5. Sertakan komentar alasan teknis dan rule ID jika mekanisme tool mendukungnya.
-6. Jangan menonaktifkan aturan secara global jika pengecualian lokal sudah cukup.
-7. Catat dampak dan cara menghapus pengecualian ketika penyebabnya sudah tidak berlaku.
+Pengecualian bukan solusi pertama dan hanya boleh dipertimbangkan mengikuti syarat bukti serta persetujuan eksplisit pengguna pada `.agents/rules/integritas_linter.md`. Persetujuan untuk memperbaiki kode atau membuat linter lolos tidak dianggap sebagai persetujuan suppression. Setelah disetujui, batasi pengecualian pada cakupan paling sempit, sertakan rule ID dan alasan teknis bila didukung tool, dan catat cara menghapusnya.
 
 Jika pengguna belum menyetujui pengecualian, jangan menerapkannya. Laporkan diagnostic yang belum terselesaikan dan tunggu arahan pengguna.
 
-### 5. Perubahan Konfigurasi Linter
+### 5. Perubahan Konfigurasi Linter, Verifikasi, dan Pelaporan
 
-Perubahan konfigurasi linter hanya boleh dilakukan jika pengguna secara eksplisit memintanya atau menyetujui usulan yang disertai bukti teknis.
+Perubahan konfigurasi linter hanya boleh dilakukan jika pengguna secara eksplisit memintanya atau menyetujui usulan yang disertai bukti teknis, mengikuti syarat pada `.agents/rules/integritas_linter.md`. Izin untuk memperbaiki kode tidak otomatis berarti izin untuk mengubah standar linter.
 
-Sebelum mengubah konfigurasi:
-
-- Identifikasi rule dan file konfigurasi yang tepat.
-- Jelaskan alasan teknis serta dampak terhadap seluruh kode yang diperiksa.
-- Periksa apakah perubahan memengaruhi proyek lain, direktori lain, atau pipeline CI.
-- Utamakan koreksi konfigurasi yang mengembalikan perilaku yang memang dimaksudkan, bukan melonggarkan standar.
-- Pertahankan rule lain, severity, cakupan pemeriksaan, dan integrasi yang tidak terkait.
-- Jangan menghapus rule yang belum dipahami atau belum terbukti tidak diperlukan.
-
-Perubahan konfigurasi yang diminta secara eksplisit tetap harus dijelaskan dan diverifikasi. Izin untuk memperbaiki kode tidak otomatis berarti izin untuk mengubah standar linter.
-
-### 6. Verifikasi dan Pelaporan
-
-Setelah perbaikan:
-
-1. Jalankan linter, analyzer, atau type checker yang relevan sesuai aturan repository.
-2. Pastikan diagnostic awal sudah ditangani pada sumbernya.
-3. Pastikan rule, severity, ignore/exclude, dan perintah pemeriksaan tidak dilemahkan untuk menyembunyikan masalah.
-   Audit seluruh diff untuk menemukan directive suppression baru atau yang diperluas, serta perubahan konfigurasi yang mengurangi cakupan pemeriksaan. Pastikan setiap pengecualian memiliki persetujuan eksplisit yang mendahului perubahan.
-4. Periksa hasil pemeriksaan baru dan pastikan tidak ada regresi yang diperkenalkan.
-5. Jika pemeriksaan tidak dapat dijalankan, laporkan hambatan dan jangan mengklaim pemeriksaan berhasil.
-6. Sertakan referensi path file dan nomor baris sebagai teks biasa (bukan tautan Markdown) sesuai bagian **Standar Referensi File dan Nomor Baris** di bawah.
-
-Laporan minimal harus menjelaskan:
-
-- Rule ID dan pesan diagnostic yang ditangani.
-- Akar masalah.
-- Perbaikan pada kode.
-- File konfigurasi linter yang diperiksa dan apakah ada perubahan.
-- Hasil pemeriksaan ulang.
-- Diagnostic yang belum terselesaikan beserta alasan.
+Setelah perbaikan, jalankan pemeriksaan yang relevan, pastikan diagnostic awal ditangani pada sumbernya tanpa pelemahan rule, severity, ignore/exclude, atau perintah pemeriksaan, dan audit seluruh diff mengikuti skill `.agents/skills/global/penanganan-linter/SKILL.md`. Sertakan referensi path file dan nomor baris sebagai teks biasa (bukan tautan Markdown) sesuai bagian **Standar Referensi File dan Nomor Baris** di bawah. Laporan minimal mengikuti format pada skill tersebut, termasuk diagnostic yang belum terselesaikan beserta alasannya.
 
 ## Standar Referensi File dan Nomor Baris
 
