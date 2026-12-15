@@ -127,12 +127,6 @@
   "mcp_tool_display": "collapsed",
   "code_mode_display": "expanded",
 
-  "indexing": {
-    "enabled": true,
-    "provider": "kilo",
-    "model": null,
-    "dimension": null
-  },
   "skills": [
     ".agents/skills/global",
     ".agents/skills/react_expo",
@@ -149,5 +143,14 @@
       "coverage/**",
       "*.log"
     ]
+  },
+  "indexing": {
+    "enabled": true,
+    "provider": "kilo",
+    "model": null,
+    "dimension": null
+  },
+  "compaction": {
+    "buffer": "20%"
   }
 }
