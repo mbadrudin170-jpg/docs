@@ -17,11 +17,20 @@ Mode ini hanya untuk diskusi. Jangan melaksanakan perubahan apa pun di dalamnya.
 2. Jangan mengambil tugas baru atau keputusan implementasi dari sesi lain, `MEMORI.md`, catatan sesi, atau dokumentasi. Berkas-berkas tersebut hanya boleh dibaca sebagai konteks teknis.
 3. Bila `$ARGUMENTS` berisi teks, perlakukan sebagai penegasan topik atau batasan yang sedang dibahas dalam sesi ini.
 
-## Prasyarat
+## Gerbang Wajib: Baca Aturan Dan Muat Skill
+
+**Wajib dan sangat wajib:** sebelum analisis mendalam, pencarian yang dipakai untuk menyimpulkan, pertanyaan klarifikasi yang bergantung pada repository, maupun penyusunan kontrak keputusan, agent wajib menyelesaikan gerbang ini secara penuh. Dilarang melewatkan gerbang ini dengan alasan tugas terlihat kecil, terburu-buru, atau sudah pernah dikerjakan sebelumnya, dan dilarang mengandalkan ingatan sesi sebelumnya sebagai pengganti pemeriksaan pada sesi berjalan.
 
 1. Identifikasi root workspace, repository aktif, dan topik yang sedang dibahas pengguna.
-2. Baca `AGENTS.md`, `README.md`, dan aturan pada `.agents/rules/` yang berlaku, periksa indeks skill di `.agents/rules/skill_index/`, lalu muat seluruh skill yang relevan sebelum analisis, sesuai aturan Skills-First.
-3. Periksa status Git dan perubahan yang sudah ada secara hanya-baca; jangan menganggap perubahan pengguna sebagai hasil pembahasan.
+2. Baca `AGENTS.md` pada root repository aktif dan root workspace induk bila ada, `README.md`, `MEMORI.md` sebagai konteks teknis saja, dan **seluruh** file aturan pada `.agents/rules/` termasuk seluruh isi subfolder `skill_index/` dari awal sampai akhir. Ikuti rujukan antaraturan, dan catat aturan atau dokumen yang tidak tersedia atau gagal dibaca beserta path-nya.
+3. Tentukan seluruh indeks skill yang berlaku melalui `.agents/rules/skill_index/`, baca setiap indeks dari awal sampai akhir, dan pindai **setiap** entri skill sampai selesai untuk menetapkan status kandidat langsung, kandidat pendukung, atau tidak relevan. Jangan berhenti pada kecocokan pertama atau hasil pencarian kata kunci saja.
+4. Periksa isi lengkap setiap kandidat pada berkas `SKILL.md` yang ditunjuk indeks, lalu muat **seluruh** skill yang terbukti relevan, termasuk skill pendukung dari lapisan berdekatan, dengan tool `skill`. Bila pemuatan lewat tool `skill` gagal, baca berkas `SKILL.md` secara langsung sampai lengkap mengikuti aturan pada `.agents/rules/pemuatan_skill.md`.
+5. Audit gerbang sebelum mulai membahas: pastikan setiap entri dari seluruh indeks yang berlaku sudah berstatus, tidak ada kandidat pendukung yang terlewat, dan tidak ada lapisan atau submasalah baru yang belum dipetakan ke skill.
+6. Bila aturan atau skill wajib tidak dapat diakses atau dimuat, laporkan path dan hambatan persisnya, jangan mengarang isinya, dan berhenti pada bagian pembahasan yang bergantung padanya sampai hambatan itu terselesaikan atau pengguna memutuskan lain.
+7. Catat daftar aturan yang dibaca dan skill yang dimuat beserta nama, path, dan status pemuatannya untuk disebutkan dalam penutup mode ini. Dilarang mengklaim aturan atau skill sudah dibaca atau dimuat bila isi lengkapnya belum terbaca.
+8. Periksa ulang gerbang ini bila pembahasan berkembang ke lapisan, teknologi, atau submasalah baru, dan muat skill tambahan sebelum membahas bagian baru tersebut.
+9. Periksa status Git dan perubahan yang sudah ada secara hanya-baca; jangan menganggap perubahan pengguna atau sesi paralel lain sebagai hasil pembahasan.
+10. Pada **setiap** pertanyaan atau pesan lanjutan pengguna dalam sesi diskusi, baca ulang berkas yang relevan dengan pertanyaan itu dan berkas yang sebelumnya dibahas sebelum menjawab, meskipun berkas tersebut sudah dibaca pada awal sesi. Pembacaan ulang ini wajib dilakukan karena berkas dapat sudah diubah oleh mode eksekusi, sesi paralel lain, atau pengguna sejak pembacaan terakhir; dilarang menjawab, menyimpulkan, atau menyusun kontrak keputusan berdasarkan isi lama dari ingatan percakapan. Bila isi berkas berubah sejak pembahasan sebelumnya, sebutkan perubahan itu secara eksplisit, gunakan isi dan nomor baris terbaru sebagai dasar pembahasan, dan tandai keputusan lama yang tidak lagi sesuai sebagai digantikan. Lakukan pembacaan ulang yang sama atas seluruh berkas sasaran sebelum kontrak keputusan akhir diserahkan.
 
 ## Batas tindakan
 
@@ -75,4 +84,4 @@ Akhiri mode diskusi dengan kontrak keputusan yang siap dilaksanakan, berisi:
 
 ## Penutup
 
-Sebelum menutup, periksa kembali status Git secara hanya-baca untuk memastikan tidak ada perubahan yang disebabkan oleh mode ini, lalu nyatakan bahwa mode diskusi selesai tanpa perubahan berkas oleh mode ini. Pengguna akan melampirkan transkrip sesi diskusi ini ke sesi eksekusi; jangan memulai pelaksanaan secara otomatis dan jangan mengklaim pekerjaan sudah dilaksanakan.
+Sebelum menutup, periksa kembali status Git secara hanya-baca untuk memastikan tidak ada perubahan yang disebabkan oleh mode ini, lalu nyatakan bahwa mode diskusi selesai tanpa perubahan berkas oleh mode ini. Sebutkan judul sesi diskusi ini dan, bila dapat dipastikan secara hanya-baca misalnya dengan mencetak nilai `OPENCODE_SESSION_ID` lewat perintah terminal yang hanya membaca, nomor sesi ini yang diawali `ses_`, agar pengguna cukup memberikan rujukan itu **satu kali** kepada sesi eksekusi. Setelah itu sesi eksekusi membaca nomor sesi yang sama lewat recall dan catatan handoff di `MEMORI.md` tanpa pengguna menempel ulang transkrip; jangan memulai pelaksanaan secara otomatis dan jangan mengklaim pekerjaan sudah dilaksanakan.
