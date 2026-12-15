@@ -1,6 +1,6 @@
 # Memori Pengguna dan Proyek
 
-> Diperbarui: 2026-12-15 17:30:46 WIB (Asia/Jakarta)
+> Diperbarui: 2026-12-15 17:34:33 WIB (Asia/Jakarta)
 >
 > Memori ini menggabungkan konteks pengguna, preferensi kerja, dan riwayat teknis proyek. Isi setiap section tidak mencantumkan tanggal pada catatan; waktu pembaruan dokumen dicatat hanya pada bagian atas menggunakan zona waktu Asia/Jakarta (WIB). Setiap kali Kilo mengubah memori, Kilo wajib memperbarui tanggal dan waktu pada bagian atas. Status yang belum diverifikasi tetap ditandai.
 
@@ -299,6 +299,10 @@ Izin shell agent `ask` pada `.kilo2/kilo2.json:26` kini mencakup perintah Git ha
 #### Perbaikan Audit Kelima Poin
 
 Tombol simpan form APK kini bertuliskan "Simpan" lewat variabel teksSimpan di `src/app/form-apk.tsx:76` dan dipakai pada teks tombol di `src/app/form-apk.tsx:353`, sedangkan label aksesibilitasnya tetap labelSimpan. Kolom statistik unduhan ganda di detail APK dihapus sehingga tersisa satu kolom angka unduhan dengan ikon unduh, dan teks "Download" yang sebelumnya hanya muncul di kolom terhapus itu juga ikut hilang sesuai pemeriksaan kode aktual. Daftar beranda kini mempunyai ListEmptyComponent dengan teks "Belum ada APK" dan petunjuk "APK yang ditambahkan akan muncul di sini" di `src/app/(tabs)/index.tsx:43` dengan gaya kontainerKosong menyamai pola layar cari. README diperbarui dari klaim kerangka dan teks contoh menjadi status tiga tab dengan daftar, pencarian, login, detail, form, ubah profil, dan pengaturan yang bekerja dari state lokal, sekaligus tabel struktur now-mencantumkan seluruh layar, komponen, store, dan folder test, serta perintah npx jest pada bagian pemeriksaan kualitas. Cakupan tes kini mencakup test/index.test.tsx, test/detail-apk.test.tsx, test/form-apk.test.tsx, test/profil.test.tsx, test/detail-profil.test.tsx, dan test/pengaturan.test.tsx mengikuti pola pohon-elemen tes lama, termasuk walker terbatas khusus subkomponen internal detail APK yang hanya mengembangkan BagianDetailApk, BagianMengunduh, dan BarisKoleksi agar tidak memanggil komponen bersama mock atau hook tanpa renderer. Verifikasi yang dijalankan adalah Jest sepuluh berkas dengan empat puluh satu tes lulus, dan perubahan teks tombol serta penghapusan kolom statistik tidak mengubah log lama mana pun karena tidak ada titik log baru yang ditambahkan. Perilaku di perangkat tetap belum terverifikasi sampai pengguna menjalankan build manual melalui GitHub Actions.
+
+#### Perbaikan Kondisi Tak Tercapai tambahApk
+
+Diagnostic ESLint no-unnecessary-condition pada status berhasilDitambah di src/app/form-apk.tsx berakar pada pemeriksaan izin ganda: form sudah menyaring bolehTambahApk sebelum memanggil, sedangkan store memeriksa ulang izin yang sama lewat ambilPenggunaBerdasarkanId sehingga nilai false tidak pernah tercapai dari satu-satunya pemanggil tambahApk pada alur saat ini. Perbaikannya menjadikan satu-satunya pemeriksaan izin milik pemanggil dengan mengubah tipe tambahApk menjadi void di src/store/apk-store.ts:10, menghapus impor pengguna dan cabang gagal di store, menghapus variabel berhasilDitambah beserta cabang tidak tercapai di src/app/form-apk.tsx:179, dan menyelaraskan mock tambahApk pada test/form-apk.test.tsx:13 menjadi void. Log error cabang izin ikut terhapus bersama variabel bolehMenambah yang hanya dipakai cabang itu, sedangkan log sukses dipertahankan tanpa variabel tersebut di src/store/apk-store.ts:22. ESLint CLI lokal tidak mereproduksi diagnostic awal pada konfigurasi saat ini, tetapi alur kontrol membuktikan cabang itu tak tercapai, dan sesudah perbaikan Prettier check, ESLint tanpa temuan, tsc bersih, serta Jest empat puluh satu tes lulus.
 
 #### Command Audit Kode
 
