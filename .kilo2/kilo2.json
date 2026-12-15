@@ -9,7 +9,8 @@
     "ask": {
       "model": {
         "providerID": "kilo",
-        "model": "meta/muse-ember-1.1:free"
+        "model": "meta/muse-ember-1.1:free",
+        "variant": "max"
       }
     },
     "debug": {
@@ -17,8 +18,8 @@
       "hidden": true
     },
     "plan": {
-      "disabled": false,
-      "hidden": false
+      "disabled": true,
+      "hidden": true
     }
   },
   "instructions": [
