@@ -1,6 +1,6 @@
 ---
 name: setup-tabs-expo-router
-description: Gunakan saat perlu menyiapkan/mengkonfigurasi bottom tab navigation dengan Expo Router (React Native Expo), termasuk pilihan Tabs atau NativeTabs dari file aktual proyek, ikon tab (Ionicons untuk Tabs, ikon sistem sf/md/src untuk NativeTabs.Trigger.Icon), opsi valid/invalid, custom tab bar button, pengaturan efek sentuh/ripple tab Android (tanpa efek, ripple terbatas pada tab, atau ripple bulat borderless), serta menyeragamkan ikon komponen proyek ke Ionicons dari @expo/vector-icons pada layout Tabs.
+description: Gunakan saat perlu menyiapkan/mengkonfigurasi bottom tab navigation dengan Expo Router (React Native Expo), termasuk pilihan Tabs atau NativeTabs dari file aktual proyek, pendaftaran layar otomatis Expo Router pada layout induk dan batas kapan deklarasi layar boleh dihilangkan, ikon tab (Ionicons untuk Tabs, ikon sistem sf/md/src untuk NativeTabs.Trigger.Icon), opsi valid/invalid, custom tab bar button, pengaturan efek sentuh/ripple tab Android (tanpa efek, ripple terbatas pada tab, atau ripple bulat borderless), serta menyeragamkan ikon komponen proyek ke Ionicons dari @expo/vector-icons pada layout Tabs.
 ---
 
 # Skill Setup Tabs Expo Router
@@ -18,10 +18,12 @@ Menstandarkan penyiapan bottom tab navigation di aplikasi React Native Expo berd
 - Debugging error TS2322 pada `ref` prop saat menggunakan `TabTrigger` dengan `asChild` di web dan spread slot props ke `Pressable` atau komponen native lainnya
 - Menyeragamkan kelompok ikon di semua komponen proyek ke Ionicons atau memeriksa sisa ikon `MaterialIcons`/`MaterialCommunityIcons`
 - Memilih atau mengganti ikon pada `NativeTabs.Trigger.Icon`, termasuk mengganti ikon PNG template (`src`) menjadi ikon sistem `sf` untuk iOS dan `md` untuk Android
+- Memutuskan apakah deklarasi layar pada layout induk Expo Router perlu ditulis satu per satu atau cukup `screenOptions` karena layar terdaftar otomatis dari berkas route
 
 ## File yang relevan
 
 - `src/app/(tabs)/_layout.tsx` — layout tab utama (`Tabs` dari `expo-router`)
+- `src/app/_layout.tsx` — layout induk bila memakai `Stack`; deklarasi layarnya hanya untuk kustomisasi per layar menurut aturan 27
 - `shared_react_native/src/tema/use-theme.ts` — hook `useTheme` untuk token warna tab bar
 - `docs/MEMORI.md` — konvensi setup tabs (disimpan di bagian Konvensi)
 
@@ -75,6 +77,7 @@ Ini berlaku bila proyek benar-benar memakai `Tabs`/`TabTrigger` dari `expo-route
 24. **Verifikasi nama simbol `sf` dan `md` pada tipe versi terpasang, jangan menebak.** Nama `sf` bertipe `SFSymbol` dari paket `sf-symbols-typescript` dan nama `md` bertipe `AndroidSymbol` dari `expo-symbols`, yang nilainya adalah kunci dari `symbols.json` paket tersebut pada folder build Android. Bentuk object `{ default, selected }` memakai ikon berbeda untuk keadaan tidak terpilih dan terpilih, dengan `selected` wajib; bentuk string tunggal boleh dipakai bila tidak ada varian terpilih, misalnya `md` bernilai `'explore'`. Jalankan pemeriksaan tipe untuk memastikan nama yang dipilih benar-benar ada, karena nama yang tidak ada ditolak compiler.
 25. **Mengganti ikon PNG `src` menjadi ikon sistem.** Sebelum dan sesudah perubahan, cari seluruh referensi berkas PNG lama di folder `src` dan `assets` yang relevan. Berkas PNG yang sudah tidak direferensikan boleh dibiarkan sebagai aset tidak terpakai atau dihapus sebagai pekerjaan terpisah dengan izin pengguna; jangan menghapusnya dalam perubahan ikon tanpa memeriksa pemakai lain, termasuk file web dan konfigurasi splash atau ikon aplikasi.
 26. **`NativeTabs.Trigger.VectorIcon` hanya sebagai jalan keluar.** Dokumentasi resmi menyarankan prop `sf` dan `md` pada `Icon` terlebih dahulu daripada komponen `VectorIcon`, dan hanya memakai `VectorIcon` bila perlu memuat ikon dari family vector tertentu. Sebelum mengimpor family dari `@expo/vector-icons`, pastikan paket itu benar-benar terpasang pada `package.json` dan folder `node_modules` proyek; bila tidak terpasang, jangan menambahkan impor yang akan gagal dibundel, laporkan kebutuhan dependensinya dan ikuti skill pengelolaan-dependensi.
+27. **Layar layout induk terdaftar otomatis dari berkas route; deklarasi layar hanya untuk kustomisasi.** Pada Expo Router versi terpasang, anak navigator layout yang bukan komponen `Screen` diabaikan runtime, dengan peringatan dev berbunyi "Layout children must be of type Screen, all other children are ignored". Karena itu jangan me-render komponen layout anak secara manual di dalam navigator induk sebagai cara mendaftarkan layarnya — misalnya mengimpor lalu merender komponen default dari `(tabs)/_layout` sebagai anak `<Stack>` pada root layout tidak mendaftarkan grup `(tabs)`. Grup route dan layout anaknya dipasang otomatis oleh Expo Router untuk segmennya. Deklarasikan `Stack.Screen` atau `Tabs.Screen` hanya bila layar itu perlu opsi khusus, urutan tertentu, listener, atau id khusus; deklarasi yang hanya berisi `name` tanpa opsi dan tanpa maksud mengurutkan bersifat redundan dan boleh dihilangkan. Untuk opsi global cukup satu `screenOptions` pada navigator, misalnya `<Stack screenOptions={{ headerShown: false }} />` tanpa anak, dan layar yang tidak dideklarasikan tetap ditambahkan dari filesystem route node. Contoh terpasang sebagai kasus yang harus diperbaiki bila ditemui, bukan pola yang ditiru: impor dan render manual `TabLayout` pada `src/app/_layout.tsx:16` dan `src/app/_layout.tsx:56` di dalam `<Stack>` pada `src/app/_layout.tsx:55`; dalam pola itu impor dan render manualnya dihapus dan navigatornya disisakan dengan `screenOptions` yang sama.
 
 ## Contoh implementasi (`src/app/(tabs)/_layout.tsx`)
 
@@ -181,6 +184,7 @@ Contoh di atas hanya berlaku bila layout aktif proyek memang memakai `NativeTabs
 - Jalankan `npx tsc --noEmit` — pastikan tidak ada error TS2307/TS2322 pada `_layout.tsx`.
 - Jalankan `npx eslint "src/app/(tabs)/_layout.tsx"` — pastikan lolos tanpa error.
 - Opsi invalid akan ditangkap oleh TypeScript karena tidak ada dalam tipe `BottomTabNavigationOptions`.
+- Pastikan navigator layout tidak memuat anak bukan `Screen` (aturan 27); render manual komponen layout anak di dalam navigator induk diabaikan runtime dan memicu peringatan dev.
 - Bila proyek benar-benar memakai tab web `expo-router/ui` dengan `asChild`, jalankan `npx tsc --noEmit` dan ESLint pada file komponen web tersebut — pastikan tidak ada error TS2322 terkait `ref` prop (aturan 14). Jangan menjalankan pemeriksaan pada file yang tidak ada di proyek.
 - Periksa efek sentuh secara visual di Android: tanpa `android_ripple` tab tidak memberi feedback visual, dengan `android_ripple` biasa ripple terpotong pada batas tab, dan dengan `borderless: true` beserta `radius` ripple tampil sebagai lingkaran di sekitar titik sentuh.
 - Bila menyeragamkan ikon (aturan 17–19), pencarian `MaterialIcons|MaterialCommunityIcons` di `src/` dan `test/` harus nol hasil, nama setiap ikon pengganti harus ada pada glyphmap Ionicons terpasang, dan tes komponen yang ikonnya diganti harus lulus.
