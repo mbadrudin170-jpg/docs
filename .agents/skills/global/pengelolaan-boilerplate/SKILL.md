@@ -91,7 +91,7 @@ export default function Explore() {
   const antreanAktif = useMusikState((s) => s.antreanAktif);
   const currentIndex = useMusikState((s) => s.currentIndex);
   const loadAndPlay = useMusikState((s) => s.loadAndPlay);
-  // selektor store lainnya: nilai dulu, lalu aksi
+  // selektor store lainnya: nilai dulu, lalu aksi; huruf s saja untuk parameter selector mengikuti pengecualian penamaan pada prinsip 2 skill kerapian-kode
 
   const laguAktif = useMemo(() => hasil[currentIndex], [currentIndex, hasil]);
   const judulLaguAktif = laguAktif?.judul ?? 'Belum ada lagu';

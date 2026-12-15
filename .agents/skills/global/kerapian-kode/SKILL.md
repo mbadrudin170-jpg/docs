@@ -41,6 +41,7 @@ Skill ini tidak menggantikan linter, formatter, testing, code review, atau skill
 
 - Pilih nama yang menyampaikan peran, makna, atau hasil, bukan sekadar bentuk teknis.
 - Hindari nama terlalu umum atau ambigu seperti `data`, `value`, `item`, `temp`, atau singkatan yang tidak dikenal, kecuali konteksnya benar-benar jelas dan lokal.
+- Pengecualian sempit untuk singkatan satu huruf: parameter selector store, yang konteksnya jelas dan lokal, boleh memakai huruf `s` saja, misalnya `(s) => s.namaBidang`, karena makna parameternya langsung terbaca dari bentuk pemanggil store dan hasil aksinya. Batasnya hanya parameter selector store pada titik kode yang bersangkutan; nama satu huruf tidak menjadi izin umum untuk variabel lain, dan keputusan ini bukan kewajiban mengganti penamaan selector di seluruh repository tanpa permintaan. Penerapan urutan deklarasinya mengikuti pola selector store pada skill `pengelolaan-boilerplate`.
 - Gunakan nama boolean yang mudah dibaca sebagai kondisi.
 - Gunakan nama fungsi berupa tindakan yang menjelaskan apa yang dikerjakan atau dikembalikan.
 - Hindari nama yang menyesatkan, termasuk nama fungsi yang menyiratkan operasi asynchronous, mutasi, atau validasi yang sebenarnya tidak dilakukan.
@@ -74,7 +75,15 @@ Skill ini tidak menggantikan linter, formatter, testing, code review, atau skill
 - Jangan mengubah logika yang kebetulan mirip menjadi satu implementasi jika perbedaan kasusnya akan membuat abstraksi penuh kondisi khusus.
 - Untuk boilerplate, template, snippet, generator, atau komponen bersama, gunakan skill `pengelolaan-boilerplate`.
 
-### 6. Tulis komentar yang menambah informasi
+### 6. Tulis nilai statis sekali pakai langsung di tempat pakai
+
+- Literal statis berupa teks label, teks kosong, atau nilai tetap lain yang hanya dipakai tepat satu kali dalam satu unit kode ditulis langsung di tempat pakai; jangan dibuatkan konstanta pembungkus hanya untuk menamai satu kemunculan tersebut.
+- Konstanta bernama tetap layak dibuat bila nilainya dipakai dua kali atau lebih, perlu dijaga konsisten antar-tempat, dihitung, bergantung pada nilai runtime, atau memikul makna domain khusus yang tidak terbaca dari tempat pakainya.
+- Pola lama yang harus dihindari: konstanta label teks statis sekali pakai yang hanya memindahkan literal dari tempat pakai ke deklarasi bernama tanpa pemakaian ulang, perhitungan, atau makna tambahan; pembaca harus melompat ke deklarasi untuk mengetahui isi teksnya. Penggantinya yang diinginkan adalah teks itu sendiri ditulis langsung di tempat pakai.
+- Batas penerapan: pola lama dan penggantinya dicatat sebagai keputusan pada titik kode yang bersangkutan; ambang pastinya adalah tepat satu kali pemakaian. Nilai yang dipakai ulang walau hanya dua kali, nilai yang dihitung, dan nilai runtime tetap mengikuti aturan butir sebelumnya, bukan keputusan ini.
+- Contoh terpasang (ilustrasi, bukan norma khusus satu repository): pada layar profil pengguna, tiga label teks statis dipakai masing-masing satu kali dan kemudian ditulis langsung pada JSX di tempat tampilnya, yaitu teks keadaan kosong daftar aplikasi, judul bagian kelola aplikasi, dan label tombol form. Sebelumnya ketiganya berada pada konstanta bernama terpisah di dekat deklarasi komponen, dan konstanta itu dihapus oleh pengguna; pola penggantinya adalah literal teks pada JSX di `src/app/detail-profil.tsx:131`, `src/app/detail-profil.tsx:141`, dan `src/app/detail-profil.tsx:153` pada repository asal contoh ini.
+
+### 7. Tulis komentar yang menambah informasi
 
 - Utamakan kode yang menjelaskan dirinya melalui nama dan struktur.
 - Tulis komentar untuk menjelaskan alasan, batasan, keputusan non-obvious, workaround, atau perilaku eksternal yang tidak tampak dari kode.
@@ -82,7 +91,7 @@ Skill ini tidak menggantikan linter, formatter, testing, code review, atau skill
 - Perbarui atau hapus komentar yang sudah tidak sesuai dengan implementasi, tetapi jangan menghapus komentar lama tanpa memastikan bahwa informasinya memang usang.
 - Jangan menggunakan komentar untuk menyembunyikan diagnostic linter, masalah tipe, atau kode yang belum dipahami.
 
-### 7. Pertahankan keamanan dan perilaku
+### 8. Pertahankan keamanan dan perilaku
 
 - Jangan mengorbankan type safety, null safety, validasi input, penanganan error, atau cleanup resource demi kode yang lebih singkat.
 - Jangan menambahkan `any`, cast paksa, suppression linter, ignore warning, atau nilai default palsu sebagai jalan pintas.
@@ -91,7 +100,7 @@ Skill ini tidak menggantikan linter, formatter, testing, code review, atau skill
 - Periksa lifecycle resource seperti timer, listener, subscription, koneksi, dan request saat memindahkan atau menyederhanakan kode.
 - Jangan menambahkan optimasi seperti memoization atau cache tanpa kebutuhan yang jelas; jangan menganggap kode lebih rapi otomatis lebih cepat.
 
-### 8. Bedakan export screen dan non-screen
+### 9. Bedakan export screen dan non-screen
 
 - Pada modul TypeScript/JavaScript, file yang bukan screen atau route memakai named export berupa deklarasi fungsi (`export function Nama() {}`), bukan `export default`.
 - Hasil pembungkus komponen (misalnya `memo(...)`) diekspor sebagai named export const, bukan default export.
