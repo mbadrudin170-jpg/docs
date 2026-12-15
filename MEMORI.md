@@ -1,6 +1,6 @@
 # Memori Pengguna dan Proyek
 
-> Diperbarui: 2026-12-15 19:20:08 WIB (Asia/Jakarta)
+> Diperbarui: 2026-12-15 19:47:03 WIB (Asia/Jakarta)
 >
 > Memori ini menggabungkan konteks pengguna, preferensi kerja, dan riwayat teknis proyek. Isi setiap section tidak mencantumkan tanggal pada catatan; waktu pembaruan dokumen dicatat hanya pada bagian atas menggunakan zona waktu Asia/Jakarta (WIB). Setiap kali Kilo mengubah memori, Kilo wajib memperbarui tanggal dan waktu pada bagian atas. Status yang belum diverifikasi tetap ditandai.
 
@@ -315,6 +315,10 @@ Tombol simpan form APK kini bertuliskan "Simpan" lewat variabel teksSimpan di `s
 #### Perbaikan Kondisi Tak Tercapai tambahApk
 
 Diagnostic ESLint no-unnecessary-condition pada status berhasilDitambah di src/app/form-apk.tsx berakar pada pemeriksaan izin ganda: form sudah menyaring bolehTambahApk sebelum memanggil, sedangkan store memeriksa ulang izin yang sama lewat ambilPenggunaBerdasarkanId sehingga nilai false tidak pernah tercapai dari satu-satunya pemanggil tambahApk pada alur saat ini. Perbaikannya menjadikan satu-satunya pemeriksaan izin milik pemanggil dengan mengubah tipe tambahApk menjadi void di src/store/apk-store.ts:10, menghapus impor pengguna dan cabang gagal di store, menghapus variabel berhasilDitambah beserta cabang tidak tercapai di src/app/form-apk.tsx:179, dan menyelaraskan mock tambahApk pada test/form-apk.test.tsx:13 menjadi void. Log error cabang izin ikut terhapus bersama variabel bolehMenambah yang hanya dipakai cabang itu, sedangkan log sukses dipertahankan tanpa variabel tersebut di src/store/apk-store.ts:22. ESLint CLI lokal tidak mereproduksi diagnostic awal pada konfigurasi saat ini, tetapi alur kontrol membuktikan cabang itu tak tercapai, dan sesudah perbaikan Prettier check, ESLint tanpa temuan, tsc bersih, serta Jest empat puluh satu tes lulus.
+
+#### Login Google Native
+
+Login Google kini memakai modul native `@react-native-google-signin/google-signin` di `src/app/login.tsx` menggantikan alur peramban expo-auth-session yang membalas error 400 karena Web Client ID dipasangkan dengan alamat balik `com.toko.apk:/oauthredirect`, tanpa Firebase karena token ID Google diteruskan langsung ke `signInWithIdToken` Supabase dan sesi Supabase tetap disimpan di penyimpanan aman lewat `src/lib/supabase.ts:17`; sesudah berhasil aplikasi membuat profil lokal dari nama, foto, dan email akun Google lewat `tambahPengguna` dengan `bolehTambahApk: true` mengikuti keputusan pengguna, alur email Supabase memakai pembuatan profil lokal yang sama sehingga tab Profil tidak lagi menampilkan data profil tidak ditemukan untuk id Supabase, tombol Keluar kini juga memanggil `GoogleSignin.signOut` dan `auth.signOut` Supabase sebelum membersihkan sesi lokal, plugin Expo paket sengaja tidak didaftarkan di `app.json` karena plugin bawaan versi terpasang menuntut berkas `google-services.json` sedangkan sisi Android terhubung lewat autolinking, dan verifikasi meliputi Prettier check bersih pada berkas yang diubah, ESLint dan `tsc --noEmit` bersih, serta Jest 57 tes dalam 11 berkas lulus, sedangkan login Google nyata di perangkat masih belum terverifikasi sampai OAuth client Android dengan SHA-1 kunci debug dan release didaftarkan pengguna di Google Cloud Console lalu APK dibangun ulang manual lewat GitHub Actions.
 
 #### Command Audit Kode
 
