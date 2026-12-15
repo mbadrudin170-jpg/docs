@@ -151,6 +151,6 @@
     "dimension": null
   },
   "compaction": {
-    "buffer": "20%"
+    "buffer": "80%"
   }
 }
