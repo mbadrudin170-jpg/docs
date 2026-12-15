@@ -95,7 +95,8 @@ Skill ini tidak menggantikan linter, formatter, testing, code review, atau skill
 
 - Pada modul TypeScript/JavaScript, file yang bukan screen atau route memakai named export berupa deklarasi fungsi (`export function Nama() {}`), bukan `export default`.
 - Hasil pembungkus komponen (misalnya `memo(...)`) diekspor sebagai named export const, bukan default export.
-- File screen atau route yang kontrak frameworknya mewajibkan default export tetap memakai default export mengikuti kontrak tersebut.
+- Hanya file screen atau route yang boleh memakai `export default`; sebagai contoh terpasang pada proyek Expo Router, file tersebut adalah file di dalam folder `src/app`.
+- Deklarasi modul, plugin, dan file konfigurasi yang kontrak alatnya mewajibkan bentuk export lain tetap mengikuti kontrak tersebut.
 - Aturan ini berlaku untuk kode baru dan kode yang sedang diubah; jangan mengubah bentuk export file lama di luar ruang lingkup tugas hanya demi aturan ini.
 
 ## Langkah
