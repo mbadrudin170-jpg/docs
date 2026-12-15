@@ -47,18 +47,26 @@ Jangan mengubah file sebelum memahami struktur dan aturan proyek.
 
 ## 2. Identifikasi pengetahuan baru
 
-Ambil pengetahuan dari konteks pekerjaan, hasil analisis, dokumentasi resmi, eksperimen, atau temuan yang diberikan pengguna, termasuk temuan dari error, crash, dan bug yang akar penyebabnya sudah terverifikasi dan dapat digunakan kembali pada pekerjaan berikutnya.
+Ambil pengetahuan dari konteks pekerjaan, hasil analisis, dokumentasi resmi, eksperimen, atau temuan yang diberikan pengguna. Sumber pengetahuan tidak hanya berasal dari error, crash, atau bug, melainkan juga dari keputusan tentang kode itu sendiri. Kelompokkan asal pengetahuan ke salah satu kelompok berikut dan sebutkan kelompoknya saat melaporkan:
+
+- **Kode yang tidak diinginkan:** kode yang ditolak, dihapus, diganti, tidak dipakai lagi, atau dinilai tidak boleh dipakai ulang. Pengetahuan dari kelompok ini berupa pola yang harus dihindari, alasan penolakannya, kondisi yang memicunya, dan pengganti yang dipilih bila ada. Contohnya konstanta beserta lognya yang dihapus karena tidak memberi informasi baru, konfigurasi yang dibatalkan, atau pendekatan yang diganti karena bertentangan dengan keputusan pengguna.
+- **Kode yang diinginkan:** kode yang disetujui, dipertahankan, dibuat, diperbaiki, atau dijadikan contoh penerapan. Pengetahuan dari kelompok ini berupa pola yang harus dipakai ulang, alasan pemilihannya, kondisi penerapannya, dan contoh terpasangnya di kode, konfigurasi, atau tes.
+- **Temuan teknis:** error, crash, bug, kegagalan tes, atau perilaku tak terduga yang akar penyebabnya sudah terverifikasi dan dapat digunakan kembali pada pekerjaan berikutnya.
+
+Satu pengetahuan dapat berasal dari dua kelompok sekaligus, misalnya kode yang tidak diinginkan beserta kode penggantinya yang diinginkan; catat keduanya dan hubungkan sebagai pola lama dan pola baru, bukan sebagai dua pengetahuan yang berdiri sendiri.
 
 Tentukan:
 
 - Apa pengetahuan baru yang ditemukan?
-- Masalah apa yang dapat diselesaikan oleh pengetahuan tersebut?
+- Masalah atau keputusan apa yang dapat diselesaikan oleh pengetahuan tersebut?
+- Kode yang tidak diinginkan mana yang menjadi sumbernya, bila ada, dan alasan pengguna menolak atau menghapusnya?
+- Kode yang diinginkan mana yang menjadi sumbernya atau penggantinya, bila ada, dan alasan pengguna menyetujui atau mempertahankannya?
 - Dalam kondisi apa pengetahuan tersebut berlaku?
 - Teknologi, framework, atau komponen apa yang terkait?
 - Apakah pengetahuan tersebut sudah ada di skill?
 - Apakah pengetahuan tersebut dapat digunakan kembali pada pekerjaan berikutnya?
 
-Pisahkan fakta yang sudah diverifikasi dari asumsi, pendapat, dan dugaan.
+Pisahkan fakta yang sudah diverifikasi dari asumsi, pendapat, dan dugaan. Keputusan pengguna tentang kode yang diinginkan dan yang tidak diinginkan juga termasuk fakta yang perlu dicatat apa adanya, lengkap dengan alasan yang diberikan pengguna bila alasan itu tersedia; jangan menggantinya dengan tebakan agen tentang alasan tersebut.
 
 Jangan memasukkan informasi yang belum jelas kebenarannya sebagai instruksi atau fakta.
 
@@ -89,6 +97,8 @@ Jika terdapat beberapa kandidat yang sama-sama masuk akal dan pemilihannya dapat
 Sebelum menambahkan pengetahuan:
 
 - Periksa apakah informasi sudah didukung kode, konfigurasi, hasil pengujian, atau dokumentasi yang relevan.
+- Untuk pengetahuan dari kode yang tidak diinginkan, pastikan kode itu benar-benar ditolak, dihapus, atau diganti oleh pengguna atau hasil pekerjaan yang terverifikasi, dan catat alasan penolakannya; jangan menyimpulkan suatu kode tidak diinginkan hanya dari dugaan agen.
+- Untuk pengetahuan dari kode yang diinginkan, pastikan kode itu benar-benar disetujui, dipertahankan, atau terpasang di kode, konfigurasi, atau tes, dan catat alasan pemilihannya bila tersedia; bila alasan pengguna tidak tersedia, tulis hanya pola dan kondisi penerapannya tanpa mengarang alasan.
 - Untuk informasi framework, SDK, package, dan API, utamakan dokumentasi resmi sesuai versi yang digunakan proyek.
 - Periksa tanggal dan versi dokumentasi jika informasi dapat berubah.
 - Bedakan perilaku yang sudah terbukti dengan perilaku yang masih berupa hipotesis.
@@ -124,6 +134,9 @@ Tambahkan pengetahuan pada bagian yang paling tepat dengan ketentuan:
 6. Sertakan sumber dokumentasi resmi jika tersedia.
 7. Hindari pengulangan informasi.
 8. Perbaiki bagian lama jika memang bertentangan dengan temuan baru.
+9. Untuk pengetahuan dari kode yang tidak diinginkan, tuliskan sebagai pola yang harus dihindari lengkap dengan kondisi pemicu, alasan penolakannya, dan pengganti yang diinginkan bila ada; jangan menuliskan kode yang ditolak itu sebagai contoh yang boleh dipakai.
+10. Untuk pengetahuan dari kode yang diinginkan, tuliskan sebagai pola yang harus dipakai ulang lengkap dengan kondisi penerapannya dan contoh terpasangnya; bila pengetahuan itu menggantikan kode yang tidak diinginkan, hubungkan keduanya sebagai pola lama dan pola baru pada bagian yang sama.
+11. Bila keputusan tentang kode yang diinginkan atau yang tidak diinginkan berlaku hanya pada satu titik atau satu berkas, nyatakan batas itu secara eksplisit dan jangan mengumumkannya sebagai larangan atau kewajiban untuk semua titik tanpa bukti yang mendukung.
 
 Pisahkan informasi berdasarkan sifatnya:
 
@@ -262,7 +275,8 @@ Sampaikan:
 **Sumber pengetahuan**
 
 - Asal pengetahuan.
-- Ringkasan temuan.
+- Kelompok asal pengetahuan: kode yang tidak diinginkan, kode yang diinginkan, temuan teknis, atau gabungannya.
+- Ringkasan pengetahuan, termasuk pola yang harus dihindari atau dipakai ulang dan alasan pengguna bila tersedia.
 - Status verifikasi.
 
 **Skill target**
