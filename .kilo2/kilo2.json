@@ -2,13 +2,13 @@
   "agents": {
     "code": {
       "model": {
-        "providerID": "kilo",
+        "providerID": "openrouter",
         "model": "meta/muse-ember-1.1:free"
       }
     },
     "ask": {
       "model": {
-        "providerID": "kilo",
+        "providerID": "openrouter",
         "model": "meta/muse-ember-1.1:free"
       },
       "permissions": [
@@ -105,6 +105,10 @@
       "hidden": true
     },
     "title": {
+      "model": {
+        "providerID": "openrouter",
+        "model": "meta/muse-ember-1.1:free"
+      }
     }
   },
   "instructions": [
