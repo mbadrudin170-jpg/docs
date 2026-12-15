@@ -104,6 +104,12 @@
     "plan": {
       "disabled": true,
       "hidden": true
+    },
+    "title": {
+      "model": {
+        "providerID": "openrouter",
+        "model": "meta/muse-ember-1.1:free"
+      }
     }
   },
   "instructions": [
