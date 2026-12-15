@@ -462,6 +462,43 @@ Kelima job tersebut harus berdiri sendiri tanpa `needs:` yang membuatnya saling 
 - Jangan menambahkan langkah build APK, signing, atau upload APK ke workflow lint. Build APK tetap berada pada workflow build yang terpisah.
 - Jangan mengklaim semua pemeriksaan lolos sebelum memeriksa status masing-masing job dan log step yang gagal.
 
+### Konteks `secrets` tidak tersedia pada `if:` dan pola keystore tetap opsional
+
+Konteks `secrets` (nilai rahasia repositori) **tidak tersedia** pada `if:` level job maupun level step. Tabel ketersediaan konteks pada dokumentasi resmi hanya mencantumkan `github`, `needs`, `vars`, dan `inputs` untuk `jobs.<job_id>.if`, serta `github`, `needs`, `strategy`, `matrix`, `job`, `runner`, `env`, `vars`, `steps`, dan `inputs` untuk `jobs.<job_id>.steps.if`. Menulis kondisi keberadaan secret langsung pada `if:` step menghasilkan diagnostic error editor "Unrecognized named-value: 'secrets'" dan berpotensi membuat run ditolak sebelum step apa pun berjalan. Jangan memakai pola berikut:
+
+```yaml
+- name: Siapkan keystore penandatanganan
+  if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+```
+
+Pola yang benar: teruskan secret lewat `env:` step (konteks `secrets` memang tersedia pada `env:`), lalu uji variabel shell di dalam `run:` dan lewati pekerjaan secara efektif pada cabang kosongnya:
+
+```yaml
+- name: Siapkan keystore penandatanganan
+  env:
+    ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+  run: |
+    if [ -n "${ANDROID_KEYSTORE_BASE64}" ]; then
+      if ! printf '%s' "${ANDROID_KEYSTORE_BASE64}" | tr -d '[:space:]' | base64 --decode > "${RUNNER_TEMP}/toko-apk.keystore"; then
+        echo "Isi secret bukan base64 yang valid; buat ulang nilainya lalu tempel utuh sebagai satu baris."
+        exit 1
+      fi
+    else
+      echo "Secret belum dibuat; penandatanganan tetap dilewati."
+    fi
+```
+
+- Secret yang belum dibuat dievaluasi menjadi string kosong (dokumentasi resmi: dereferensi properti yang tidak ada menghasilkan empty string), sehingga cabang `else` pada pola di atas aman dan build dapat tetap berjalan tanpa penandatanganan tetap. Nilai secret dinormalisasi dengan membuang whitespace (`tr -d '[:space:]'`) sebelum decode, karena base64 GNU menolak spasi, tab, dan carriage return hasil tempelan dengan error "invalid input" (terverifikasi dari run gagal 2026-12-15 yang berhenti tepat pada step dekode keystore, sedangkan newline polos diterima). Bila decode tetap gagal, step wajib berhenti dengan pesan perbaikan agar kegagalan terlihat pada penyebabnya, bukan berlanjut menjadi kegagalan signing di Gradle.
+- Peringatan editor ber-severity rendah "Context access might be invalid: <NAMA_SECRET>" muncul selama secret tersebut memang belum ada pada pengaturan repositori; itu keadaan repositori, bukan error sintaks YAML. Jangan menekan peringatan itu dengan suppression, dan jangan memindahkan nilai rahasia ke `vars` (variabel repositori biasa yang bukan rahasia) hanya untuk menghilangkan peringatan. Peringatan berhenti setelah pemilik repositori membuat secret bernama sama dan editor memuat ulang daftar secret repositori.
+- Pola keystore tetap untuk proyek Expo CNG agar SHA-1 (sidik jari sertifikat penandatanganan, dipakai layanan seperti Google Sign-In Android untuk mencocokkan OAuth client dengan package aplikasi) stabil antar-build:
+  1. Berkas keystore dan kata sandinya tetap di luar repository; pola `.keystore` wajib masuk `.gitignore` dan agent tidak pernah mencetak atau menulis nilai secret ke berkas maupun log.
+  2. Pemilik repositori menyimpan secret berisi isi keystore dalam satu baris base64 (pada GNU coreutils misalnya `base64 -w 0 <berkas-keystore>`; sesuaikan flag dengan sistem operasi yang dipakai), secret kata sandi keystore, dan secret kata sandi kunci alias. Alias yang bukan rahasia ditulis langsung pada `env:` workflow.
+  3. Step dekode di atas menulis keystore ke folder temporer runner (`RUNNER_TEMP`, diekspos juga sebagai `runner.temp`) di luar workspace, sehingga berkas hasil dekode tidak pernah masuk artefak atau commit.
+  4. Expo config plugin dengan `withAppBuildGradle` menyuntikkan blok `signingConfigs` ke `android/app/build.gradle` hasil Prebuild hanya bila seluruh variabel `ANDROID_SIGNING_*` terisi pada saat Prebuild. Blok Groovy membaca `System.getenv` saat Gradle berjalan, sehingga kata sandi tidak pernah tertulis pada berkas hasil generate. Tetapkan `signingConfig` yang sama pada `buildTypes` debug dan release bila kedua varian harus memakai SHA-1 yang sama.
+  5. Variabel signing wajib ada pada **dua** step terpisah: step Prebuild (tempat plugin mengambil keputusan saat generate) dan step Gradle (tempat `System.getenv` dibaca saat runtime). Berkas plugin signing wajib ikut masuk `hashFiles` pada key cache Gradle karena mengubah hasil Prebuild.
+  6. Tanpa secret yang lengkap, plugin tidak menyuntikkan blok signing apa pun dan build memakai penandatanganan debug bawaan, yang SHA-1-nya dapat berubah pada setiap build; OAuth client Android yang sudah terdaftar hanya cocok sampai build berikutnya. SHA-1 keystore tetap (diperoleh pemilik dari `keytool -list -v -keystore <berkas> -alias <alias>`) wajib didaftarkan pada console layanan yang membutuhkannya, dan keberhasilan akhir hanya terbukti dari run manual pengguna.
+- Sumber resmi: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts (tabel Context availability untuk `jobs.<job_id>.if` dan `jobs.<job_id>.steps.if`, serta catatan dereferensi properti yang tidak ada menghasilkan string kosong).
+
 ### Integritas hasil pemeriksaan
 
 - Pertahankan aturan ESLint, TypeScript, Android Lint, Detekt, dan ktlint. Perbaiki akar masalah pada source; jangan menghapus rule, menurunkan severity, mengecualikan file, atau menambahkan suppression hanya untuk membuat CI hijau.
@@ -607,6 +644,8 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 - [ ] Versi GitHub Actions masih didukung dan tidak deprecated.
 - [ ] Branch, submodule, dan lockfile ditangani dengan benar.
 - [ ] Submodule privat di-checkout dengan token dari secret pemilik repositori pada setiap step checkout rekursif di semua workflow.
+- [ ] Tidak ada konteks `secrets` pada `if:` level job maupun step; penjagaan keberadaan secret memakai `env:` ditambah uji variabel shell di dalam `run:`, dan peringatan editor "Context access might be invalid" untuk secret yang belum dibuat tidak diperlakukan sebagai error sintaks maupun ditekan dengan suppression.
+- [ ] Bila penandatanganan tetap dipakai: keystore hanya berasal dari Secrets dan didekode ke folder temporer runner, berkas keystore lokal ter-`.gitignore`, plugin signing kondisional terdaftar di konfigurasi Expo, variabel signing ada pada step Prebuild dan step Gradle, berkas plugin masuk `hashFiles` cache Gradle, dan tidak ada nilai secret tertulis pada berkas hasil generate.
 - [ ] Cache sesuai framework dan memiliki invalidasi yang tepat.
 - [ ] Tidak ada build lokal, SDK, atau symlink yang dipaksakan.
 - [ ] Prebuild Expo tidak menghapus perubahan native.

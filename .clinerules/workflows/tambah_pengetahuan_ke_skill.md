@@ -47,7 +47,7 @@ Jangan mengubah file sebelum memahami struktur dan aturan proyek.
 
 ## 2. Identifikasi pengetahuan baru
 
-Ambil pengetahuan dari konteks pekerjaan, hasil analisis, dokumentasi resmi, eksperimen, atau temuan yang diberikan pengguna.
+Ambil pengetahuan dari konteks pekerjaan, hasil analisis, dokumentasi resmi, eksperimen, atau temuan yang diberikan pengguna, termasuk temuan dari error, crash, dan bug yang akar penyebabnya sudah terverifikasi dan dapat digunakan kembali pada pekerjaan berikutnya.
 
 Tentukan:
 
