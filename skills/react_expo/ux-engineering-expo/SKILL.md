@@ -80,13 +80,27 @@ function IkonGoogleBerwarna() {
 
 Ikon logo itu dekoratif: bungkus dengan `View` yang memakai `accessibilityElementsHidden` dan `importantForAccessibility="no-hide-descendants"`, lalu sampaikan nama tombolnya lewat `accessibilityLabel` pada `Pressable` induk, misalnya tindakan masuk dengan layanan tersebut. Pada `Pressable` induk, jajarkan ikon dan teks secara mendatar dengan `flexDirection` baris mendatar, `gap` memakai token jarak repository, dan tinggi efektif tetap memenuhi minimum area sentuh; ukuran ikon berupa angka langsung tetap boleh karena ukuran ikon bukan jarak. Contoh terpasang sebagai bukti, bukan syarat bagi repository lain: komponen `IkonGoogleBerwarna` di `src/app/login.tsx:42`, bungkusan dekoratifnya di `src/app/login.tsx:362`, tombol induknya di `src/app/login.tsx:349`, dan gaya tombolnya di `src/app/login.tsx:392`. Contoh terpasang itu terverifikasi lewat gerbang statis repository dan tes layar login, sedangkan tampilan akhirnya di perangkat tetap menunggu bukti perangkat dan tidak cukup dibuktikan hanya dari pemeriksaan statis.
 
+## Nama aksesibilitas pada Pressable berteks
+
+Aturan umumnya tetap: setiap `Pressable` yang berperan tombol wajib memakai `accessibilityRole="button"`, dan `Pressable` yang hanya berisi ikon wajib `accessibilityLabel` berisi tindakan pengguna. Pengecualian sempit hanya untuk `Pressable` berteks dan hanya bila pengguna secara eksplisit meminta label aksesibilitasnya dihilangkan pada titik tersebut.
+
+Syaratnya seluruhnya wajib terpenuhi: teks anak yang terlihat di dalam `Pressable` sudah menyatakan tindakan secara lengkap dan tidak ambigu; `accessibilityRole="button"` dan penangan tekan tetap ada sehingga perilaku tombol tidak berubah; ikon dekoratif di dalamnya tidak menambah teks yang bertentangan; tidak ada beberapa kontrol lain pada layar dan keadaan yang sama dengan teks terlihat sama tetapi tindakan berbeda; dan area sentuh efektif tetap memenuhi minimum. Bila satu syarat tidak terpenuhi, pasang kembali `accessibilityLabel` eksplisit.
+
+```tsx
+<Pressable accessibilityRole="button" onPress={tanganiTekan}>
+  <ThemedText>{teksTindakan}</ThemedText>
+</Pressable>
+```
+
+Pengecualian ini tidak pernah berlaku untuk `Pressable` ikon-saja. Teks anak tidak boleh diklaim pasti dibacakan pembaca layar sebagai nama kontrol tanpa bukti pada perangkat yang dijalankan; bila pembaca layar tidak mengumumkan teks itu sebagai nama, label eksplisit wajib dipulihkan. Tes mengikuti bentuk yang sama: temukan tombol lewat peran `button`, penangan tekan berupa fungsi, dan teks terlihat pada anaknya, bukan lewat `accessibilityLabel`. Contoh terpasang sebagai bukti dan bukan syarat bagi repository lain: tombol Pengaturan di `src/app/(tabs)/profil.tsx:160` mempertahankan peran di `src/app/(tabs)/profil.tsx:161`, tanpa `accessibilityLabel`, dengan teks terlihat dari `{labelPengaturan}` di `src/app/(tabs)/profil.tsx:170`; penyesuaian tesnya memakai `cariTombolDenganTeks` di `test/profil.test.tsx:172` dan dipakai pada `test/profil.test.tsx:198` dan `test/profil.test.tsx:218`. Penghapusan itu dilakukan atas permintaan eksplisit pengguna dan terverifikasi secara statis serta lewat tes profil pada saat diterapkan, tetapi perilaku pembaca layar di perangkat belum terverifikasi.
+
 ## Langkah
 
 1. Muat `ux-engineering` lapis global (folder `global`) terlebih dahulu, lalu baca layar target, komponen tema dan teks, token jarak, komponen input, indikator proses, dan dialog yang benar-benar tersedia pada repository target; jangan menebak nama komponen atau token dari repository lain.
 2. Petakan setiap prinsip global ke baris pola pada tabel di atas; untuk prinsip yang tidak berlaku, catat alasannya.
 3. Terapkan perubahan terkecil yang memakai token dan komponen bersama yang sudah ada; tanpa token, komponen, atau pustaka baru kecuali pengguna menyetujuinya secara eksplisit.
 4. Bila perubahan menyentuh makna data kosong/gagal/belum dimuat, ikuti `penanganan-data-null-expo`; bila menyentuh konfigurasi tab, ikuti `setup-tabs-expo-router`; bila menyentuh mekanisme daftar/gulir, ikuti `scrollview-layout`; bila menyentuh nilai/pemilih tema, ikuti `setup-tema-expo`.
-5. Periksa ulang berkas yang diubah: tidak ada jarak angka ajaib baru, sebaran anak pada baris statistik sesuai maksud tampilannya menurut bagian Memilih sebaran jarak anak pada baris statistik, setiap `Pressable` ikon berlabel dan berperan tombol, dan area sentuhnya memenuhi minimum.
+5. Periksa ulang berkas yang diubah: tidak ada jarak angka ajaib baru, sebaran anak pada baris statistik sesuai maksud tampilannya menurut bagian Memilih sebaran jarak anak pada baris statistik, setiap `Pressable` ikon berlabel dan berperan tombol, pengecualian label pada `Pressable` berteks hanya mengikuti syarat pada bagian Nama aksesibilitas pada Pressable berteks, dan area sentuhnya memenuhi minimum.
 6. Jalankan gerbang selesai repository (Prettier pada berkas yang diubah bila berkas kode berubah, lalu ESLint dan `npx tsc --noEmit`), serta pencarian `accessibilityLabel`/`hitSlop` pada berkas yang diubah.
 7. Laporkan hasil pemeriksaan kode dan statis secara terpisah dari perilaku perangkat yang belum terverifikasi.
 
@@ -95,6 +109,7 @@ Ikon logo itu dekoratif: bungkus dengan `View` yang memakai `accessibilityElemen
 - Pengguna meminta membuat atau meninjau antarmuka, layar, komponen interaktif, atau formulir pada proyek React Native Expo.
 - Keluhan UX pada aplikasi Expo: tombol sulit ditekan, ikon tanpa nama, formulir tanpa label, atau umpan balik tidak jelas.
 - Menambah layar atau komponen `Pressable` baru di aplikasi Expo.
+- Pengguna secara eksplisit meminta label aksesibilitas pada `Pressable` berteks dihilangkan pada titik tertentu.
 
 ## Yang tidak dilakukan
 
@@ -106,13 +121,14 @@ Ikon logo itu dekoratif: bungkus dengan `View` yang memakai `accessibilityElemen
 - Jangan mengklaim kenyamanan sentuh atau keterbacaan di perangkat sudah terbukti hanya dari pemeriksaan statis; tanpa emulator, bukti perangkat menunggu APK dari GitHub Actions yang dijalankan manual oleh pengguna.
 - Jangan menebak nama glyph Ionicons hanya dari kata bentuk seperti segitiga kanan atau segitiga tidak penuh; konfirmasi bentuk persisnya menurut bagian Memilih ikon penunjuk lanjut dari kata bentuk.
 - Jangan mengganti logo merek resmi yang berwarna dengan ikon glyph satu warna, dan jangan mewarnai ulang logo merek tersebut dengan warna tema.
+- Jangan menghilangkan `accessibilityLabel` dari `Pressable` ikon-saja, atau dari `Pressable` mana pun tanpa permintaan eksplisit pengguna pada titik tersebut; jangan mengklaim teks anak pasti dibacakan sebagai nama aksesibilitas tanpa bukti pada perangkat.
 
 ## Aturan wajib
 
 1. Selalu gunakan bahasa Indonesia dalam komunikasi dan isi skill ini.
 2. Skill ini selalu dipakai berpasangan dengan `ux-engineering` lapis global; prinsip global tidak boleh dilonggarkan oleh pola Expo mana pun, dan konflik dilaporkan kepada pengguna.
 3. Warna dan jarak pada layar baru wajib berasal dari hook tema, komponen teks bertema, dan token jarak yang sudah ada pada repository target; nama khusus pada contoh terpasang bukan kewajiban repository lain.
-4. Setiap `Pressable` wajib mempunyai tujuan aksesibilitas yang jelas; `Pressable` ikon wajib `accessibilityLabel` tindakan dan `accessibilityRole="button"` dengan area sentuh efektif minimal 44 unit layar.
+4. Setiap `Pressable` wajib mempunyai tujuan aksesibilitas yang jelas; `Pressable` ikon wajib `accessibilityLabel` tindakan dan `accessibilityRole="button"` dengan area sentuh efektif minimal 44 unit layar, kecuali pengecualian sempit pada bagian Nama aksesibilitas pada Pressable berteks yang syaratnya terpenuhi seluruhnya atas permintaan eksplisit pengguna.
 5. Kolom penting wajib memakai komponen input repository dengan label yang terisi, terlihat, dan terhubung ke input; placeholder tidak menggantikan label.
 6. Proses memakai indikator proses bersama repository bila tersedia dan aksi berisiko memakai dialog konfirmasi bersama bila tersedia; jangan membuat tiruan lokal bila padanan bersama sudah ada.
 7. Setelah mengubah berkas kode, selesaikan gerbang Prettier–ESLint–TypeScript repository dan sebutkan titik pemeriksaan beserta hasilnya pada laporan akhir.
