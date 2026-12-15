@@ -111,6 +111,19 @@ Data dari jaringan, penyimpanan, deep link, atau native module adalah data runti
 
 Jangan menganggap generic pada `response.json()`, deklarasi interface, atau `as User` sebagai validasi runtime.
 
+#### Validasi baris backend HTTP dengan Zod
+
+Bila proyek memakai pustaka validasi skema seperti Zod untuk respons JSON atau baris database jarak jauh, perlakukan skema sebagai satu sumber kebenaran bentuk data dan jangan menulis type guard manual kolom per kolom sebagai penggantinya. Pola ini melengkapi aturan validasi bentuk baris pada skill `sqlite-expo` untuk sumber SQLite; untuk backend HTTP, sesuaikan dengan kontrak kolom dan perilaku galat klien yang dipakai proyek.
+
+1. Definisikan satu skema object per bentuk baris atau DTO yang benar-benar dibaca aplikasi, lengkap dengan aturan yang sama seperti kontrak data: string wajib tidak kosong untuk identifier dan nama wajib, field nullable dinyatakan nullable secara eksplisit, angka memakai batas yang bermakna, dan nilai enum memakai daftar nilai yang sah.
+2. Turunkan tipe TypeScript baris dari skema dengan `z.infer`, bukan mendefinisikan tipe manual terpisah untuk bentuk yang sama. Tipe hasil turunan yang dikembalikan validator adalah tipe yang boleh mengalir ke pemetaan model aplikasi; jangan menambahkan definisi ganda yang dapat berubah tidak sinkron.
+3. Periksa data mentah yang tipenya `unknown` dengan `safeParse`. Hanya gunakan properti `data` setelah `success` bernilai true, lalu petakan ke model aplikasi melalui fungsi pemetaan yang jelas. Pada cabang gagal, baris tidak boleh dipakai sebagai data sukses; tangani sesuai kontrak fitur, misalnya dilewati satu per satu untuk daftar yang toleran atau dilempar sebagai error untuk operasi tunggal dan mutasi.
+4. Jaga kontrak kolom antara permintaan dan skema. Untuk kueri yang dapat memilih kolom, pilih hanya kolom yang divalidasi skema dan benar-benar dibutuhkan aplikasi; hindari wildcard yang mengambil semua kolom bila daftar kolom sudah diketahui. Kolom ekstra dari respons object Zod dibuang secara bawaan, tetapi wildcard tetap menyembunyikan perubahan kontrak dan mengambil data yang tidak perlu.
+5. Pertahankan lapisan keamanan berlapis dan jangan saling menggantikan: tipe database pada klien membantu pemeriksaan saat kompilasi, skema Zod memvalidasi data runtime yang belum dipercaya, constraint dan kebijakan keamanan baris pada server menegakkan aturan di database, dan pemeriksaan status atau galat dari klien tetap membedakan gagal jaringan atau server dari data yang memang kosong. Deklarasi tipe saja bukan bukti data runtime sudah valid.
+6. Pada cabang validasi gagal yang perlu dicatat, catat informasi ringkas yang aman seperti nama entitas dan jumlah isu dari variabel yang sudah dijadikan variabel terlebih dahulu, bukan seluruh payload, token, atau isi baris mentah. Jangan mengubah kegagalan validasi menjadi daftar kosong secara diam-diam bila pemanggil membutuhkan sinyal kegagalan.
+7. Periksa perilaku versi pustaka aktual sebelum memakai API validasi: pada Zod 4, angka tak hingga sudah ditolak secara bawaan sehingga modifier lama yang deprecated tidak boleh dipertahankan, parsing object membuang kolom yang tidak dinyatakan dalam skema, dan enum TypeScript dapat dipakai langsung sebagai daftar nilai bila tipenya kompatibel. Jangan menebak perilaku ini dari versi lain.
+8. Tambahkan atau perbarui pengujian untuk baris valid, baris dengan field wajib hilang atau kosong, tipe kolom yang salah, nilai nullable, dan respons daftar yang berisi campuran baris valid dan tidak valid. Periksa juga daftar kolom yang diminta kueri bila klien mendukung pencatatan rantai panggilan pada pengujian.
+
 ### 4. Gunakan pemeriksaan null yang tepat
 
 Gunakan pemeriksaan eksplisit sesuai nilai yang hendak ditangani.
