@@ -1,13 +1,13 @@
 ---
-name: ux-engeneering-expo
+name: ux-engineering-expo
 description: Gunakan saat menerapkan prinsip pengalaman pengguna pada React Native Expo, termasuk hierarki layar, token tema dan jarak, area sentuh, aksesibilitas komponen, formulir, umpan balik, dan peninjauan antarmuka dengan komponen bersama proyek.
 ---
 
-# UX Engeneering Expo
+# UX Engineering Expo
 
 ## Tujuan
 
-Menerapkan prinsip `ux-engeneering` lapis global pada React Native Expo dengan token, komponen bersama, dan properti yang benar-benar ada di proyek. Skill ini berada di folder `react_expo` sebagai pasangan lapis globalnya, dan wajib dimuat bersama pasangannya di folder `global`; bila hanya satu yang dimuat, muat pasangannya terlebih dahulu. Skill ini tidak memiliki prinsip sendiri dan tidak melonggarkan prinsip global.
+Menerapkan prinsip `ux-engineering` lapis global pada React Native Expo dengan token, komponen bersama, dan properti yang benar-benar ada di proyek. Skill ini berada di folder `react_expo` sebagai pasangan lapis globalnya, dan wajib dimuat bersama pasangannya di folder `global`; bila hanya satu yang dimuat, muat pasangannya terlebih dahulu. Skill ini tidak memiliki prinsip sendiri dan tidak melonggarkan prinsip global.
 
 ## Pemetaan prinsip global ke pola proyek
 
@@ -25,7 +25,7 @@ Menerapkan prinsip `ux-engeneering` lapis global pada React Native Expo dengan t
 
 ## Langkah
 
-1. Muat `ux-engeneering` lapis global (folder `global`) terlebih dahulu, lalu baca layar target, komponen bersama yang dipakai, `shared_react_native/src/tema/theme.ts`, dan `ThemedText` aktual; jangan menebak token dari proyek lain.
+1. Muat `ux-engineering` lapis global (folder `global`) terlebih dahulu, lalu baca layar target, komponen bersama yang dipakai, `shared_react_native/src/tema/theme.ts`, dan `ThemedText` aktual; jangan menebak token dari proyek lain.
 2. Petakan setiap prinsip global ke baris pola pada tabel di atas; untuk prinsip yang tidak berlaku, catat alasannya.
 3. Terapkan perubahan terkecil yang memakai token dan komponen bersama yang sudah ada; tanpa token, komponen, atau pustaka baru kecuali pengguna menyetujuinya secara eksplisit.
 4. Bila perubahan menyentuh makna data kosong/gagal/belum dimuat, ikuti `penanganan-data-null-expo`; bila menyentuh konfigurasi tab, ikuti `setup-tabs-expo-router`; bila menyentuh mekanisme daftar/gulir, ikuti `scrollview-layout`; bila menyentuh nilai/pemilih tema, ikuti `setup-tema-expo`.
@@ -43,14 +43,14 @@ Menerapkan prinsip `ux-engeneering` lapis global pada React Native Expo dengan t
 
 - Jangan membuat token warna, jarak, radius, atau skala huruf baru; jangan menambah pustaka UI atau ikon tanpa persetujuan eksplisit pengguna.
 - Jangan menimpa tanggung jawab `setup-tema-expo`, `setup-tabs-expo-router`, `scrollview-layout`, atau `penanganan-data-null-expo`.
-- Jangan menduplikasi prinsip global dengan rumusan berbeda di sini; bila perlu merujuk prinsip, sebut namanya pada skill `ux-engeneering` lapis global.
+- Jangan menduplikasi prinsip global dengan rumusan berbeda di sini; bila perlu merujuk prinsip, sebut namanya pada skill `ux-engineering` lapis global.
 - Jangan memakai `hitSlop` kecil sebagai klaim area sentuh sudah memenuhi tanpa menghitung ukuran efektifnya.
 - Jangan mengklaim kenyamanan sentuh atau keterbacaan di perangkat sudah terbukti hanya dari pemeriksaan statis; tanpa emulator, bukti perangkat menunggu APK dari GitHub Actions yang dijalankan manual oleh pengguna.
 
 ## Aturan wajib
 
 1. Selalu gunakan bahasa Indonesia dalam komunikasi dan isi skill ini.
-2. Skill ini selalu dipakai berpasangan dengan `ux-engeneering` lapis global; prinsip global tidak boleh dilonggarkan oleh pola Expo mana pun, dan konflik dilaporkan kepada pengguna.
+2. Skill ini selalu dipakai berpasangan dengan `ux-engineering` lapis global; prinsip global tidak boleh dilonggarkan oleh pola Expo mana pun, dan konflik dilaporkan kepada pengguna.
 3. Warna dan jarak pada layar baru wajib berasal dari `useTheme()`/`ThemedText` dan token `Spacing` yang sudah ada di `shared_react_native/src/tema/theme.ts`.
 4. Setiap `Pressable` wajib mempunyai tujuan aksesibilitas yang jelas; `Pressable` ikon wajib `accessibilityLabel` tindakan dan `accessibilityRole="button"` dengan area sentuh efektif minimal 44 unit layar.
 5. Kolom penting wajib memakai `InputTeks` dengan `label` terisi; placeholder tidak menggantikan label.

@@ -1,13 +1,13 @@
 ---
-name: ux-engeneering
+name: ux-engineering
 description: Gunakan saat merancang, membuat, meninjau, atau memperbaiki pengalaman pengguna lintas framework, termasuk hierarki layar, area sentuh, label aksesibilitas, formulir, umpan balik, dan pencegahan kesalahan pengguna.
 ---
 
-# UX Engeneering
+# UX Engineering
 
 ## Tujuan
 
-Menstandarkan keputusan pengalaman pengguna yang berlaku untuk semua framework dan platform, agar setiap layar mudah dipahami, nyaman dioperasikan, dan memberi umpan balik yang jelas. Skill ini hanya memiliki prinsip dan kriteria penerimaan; cara menerapkan prinsip pada teknologi tertentu dimiliki skill teknologi pendampingnya (mis. `ux-engeneering-expo` untuk React Native Expo). Skill ini tidak menggantikan skill tema, navigasi/tab, daftar/gulir, keadaan data, atau konstruksi komponen yang sudah ada.
+Menstandarkan keputusan pengalaman pengguna yang berlaku untuk semua framework dan platform, agar setiap layar mudah dipahami, nyaman dioperasikan, dan memberi umpan balik yang jelas. Skill ini hanya memiliki prinsip dan kriteria penerimaan; cara menerapkan prinsip pada teknologi tertentu dimiliki skill teknologi pendampingnya (mis. `ux-engineering-expo` untuk React Native Expo). Skill ini tidak menggantikan skill tema, navigasi/tab, daftar/gulir, keadaan data, atau konstruksi komponen yang sudah ada.
 
 ## Prinsip
 
@@ -53,5 +53,5 @@ Menstandarkan keputusan pengalaman pengguna yang berlaku untuk semua framework d
 5. Setiap kolom formulir yang penting wajib mempunyai label yang tetap terlihat; placeholder tidak boleh menjadi satu-satunya petunjuk.
 6. Keadaan memuat, kosong, tidak ditemukan, gagal, dan berhasil wajib dibedakan dalam penilaian UX; kegagalan proses tidak boleh disamarkan sebagai data kosong.
 7. Aksi yang merusak data atau sulit dibatalkan wajib melewati konfirmasi atau pembatalan, dan dapat dibedakan tanpa warna semata.
-8. Bila pekerjaan menyentuh teknologi tertentu, muat skill teknologi pendampingnya di folder teknologinya (untuk Expo: `ux-engeneering-expo` di folder `react_expo`) dan terapkan kedua skill bersamaan.
+8. Bila pekerjaan menyentuh teknologi tertentu, muat skill teknologi pendampingnya di folder teknologinya (untuk Expo: `ux-engineering-expo` di folder `react_expo`) dan terapkan kedua skill bersamaan.
 9. Jalankan pemeriksaan yang diwajibkan skill pendamping dan aturan repository; laporkan hal yang belum terverifikasi secara jujur.
