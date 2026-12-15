@@ -69,6 +69,11 @@ Saat membuat komponen/layar baru yang kerangkanya selalu sama, atau merapikan su
 4. Selektor state eksternal/store: nilai yang dibaca dulu, lalu aksi dan setter-nya.
 5. Nilai turunan tetap diletakkan setelah deklarasi yang menjadi sumbernya, dan callback/effect setelah deklarasi yang dipakainya.
 
+Penempatan di dalam poin 5 mengikuti rantai ketergantungannya:
+
+- `useMemo` termasuk nilai turunan: letakkan setelah semua deklarasi yang dibacanya dan sebelum callback atau effect yang memakai hasilnya.
+- `useCallback` termasuk callback: letakkan setelah nilai turunan, termasuk hasil `useMemo`, yang dipakainya, lalu kelompokkan bersama callback lain sebelum effect yang memakai callback tersebut.
+
 Contoh kerangka setelah dirapikan (perhatikan kelompok dan baris kosong antar kelompok):
 
 ```tsx
@@ -87,6 +92,19 @@ export default function Explore() {
   const currentIndex = useMusikState((s) => s.currentIndex);
   const loadAndPlay = useMusikState((s) => s.loadAndPlay);
   // selektor store lainnya: nilai dulu, lalu aksi
+
+  const laguAktif = useMemo(() => hasil[currentIndex], [currentIndex, hasil]);
+  const judulLaguAktif = laguAktif?.judul ?? 'Belum ada lagu';
+
+  const putarLagu = useCallback(() => {
+    if (laguAktif) {
+      loadAndPlay(currentIndex);
+    }
+  }, [currentIndex, laguAktif, loadAndPlay]);
+
+  useEffect(() => {
+    putarLagu();
+  }, [putarLagu]);
 }
 ```
 
@@ -96,6 +114,11 @@ Saat merapikan file yang sudah ada, hanya susunan kelompoknya yang diubah:
 - Periksa ketergantungan inisialisasi terlebih dahulu: jangan memindahkan deklarasi yang inisialisasinya mereferensikan `const` lokal lain ke atas `const` tersebut.
 - Semua pemanggilan hook harus tetap tanpa syarat pada urutan statis yang sama di setiap render; pengelompokan ulang hanya untuk hook di tingkat atas komponen, bukan memindahkannya ke dalam kondisi, loop, atau callback.
 - Verifikasi perapian dengan membandingkan himpunan baris deklarasi sebelum dan sesudah (mis. urutkan baris deklarasi lalu bandingkan; hasilnya harus sama selain baris kosong), kemudian jalankan pemeriksaan statis repo yang relevan.
+
+Pada file komponen React Native, penempatan komponen lokal dan style mengikuti pola berikut:
+
+- Komponen lokal, termasuk komponen hasil pembungkus seperti `memo(...)`, dideklarasikan di level modul sebelum komponen utama yang memakainya; urutan antar komponen lokal mengikuti urutan pemakaiannya. Bentuk export komponen tersebut mengikuti Prinsip 8 di skill `kerapian-kode`.
+- Objek style statis per file (misalnya `StyleSheet.create`) diletakkan setelah semua komponen di akhir file; konstanta pendukung yang dipakai style dan komponen diletakkan tepat di atas blok style tersebut. Nilai style yang bergantung pada tema atau nilai runtime tetap dihitung di tempat pakai dan digabungkan dengan style statis.
 
 ## Pola perapian dalam satu file tanpa mengubah perilaku
 
