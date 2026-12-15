@@ -1,18 +1,18 @@
 ---
-name: panduan-ux
+name: ux-engeneering
 description: Gunakan saat merancang, membuat, meninjau, atau memperbaiki pengalaman pengguna lintas framework, termasuk hierarki layar, area sentuh, label aksesibilitas, formulir, umpan balik, dan pencegahan kesalahan pengguna.
 ---
 
-# Panduan UX
+# UX Engeneering
 
 ## Tujuan
 
-Menstandarkan keputusan pengalaman pengguna yang berlaku untuk semua framework dan platform, agar setiap layar mudah dipahami, nyaman dioperasikan, dan memberi umpan balik yang jelas. Skill ini hanya memiliki prinsip dan kriteria penerimaan; cara menerapkan prinsip pada teknologi tertentu dimiliki skill teknologi pendampingnya (mis. `panduan-ux-expo` untuk React Native Expo). Skill ini tidak menggantikan skill tema, navigasi/tab, daftar/gulir, keadaan data, atau konstruksi komponen yang sudah ada.
+Menstandarkan keputusan pengalaman pengguna yang berlaku untuk semua framework dan platform, agar setiap layar mudah dipahami, nyaman dioperasikan, dan memberi umpan balik yang jelas. Skill ini hanya memiliki prinsip dan kriteria penerimaan; cara menerapkan prinsip pada teknologi tertentu dimiliki skill teknologi pendampingnya (mis. `ux-engeneering-expo` untuk React Native Expo). Skill ini tidak menggantikan skill tema, navigasi/tab, daftar/gulir, keadaan data, atau konstruksi komponen yang sudah ada.
 
 ## Prinsip
 
 1. **Satu hierarki yang jelas.** Setiap layar mempunyai satu tujuan utama dan satu aksi utama untuk tujuan itu. Informasi disusun menurut tugas pengguna, bukan menurut struktur data atau urutan penyimpanan.
-2. **Semua kontrol mudah dijangkau.** Area sentuh setiap tombol dan baris yang dapat ditekan minimal 44 unit layar pada dimensi yang lebih kecil; 48 unit dianjurkan bila ruang memungkinkan. Kontrol yang berdekatan tidak boleh sampai mudah salah tekan.
+2. **Semua kontrol mudah dijangkau.** Area sentuh setiap tombol dan baris yang dapat ditekan minimal 44 unit layar pada dimensi yang lebih kecil; 48 unit dianjurkan bila ruang memungkinkan. Kontrol yang berdekatan tidak boleh sampai mudah salah tekan. Angka ini adalah patokan kenyamanan platform dan secara sengaja lebih ketat daripada batas minimum hukum WCAG tingkat AA (kriteria 2.5.8: 24×24 CSS px, dengan pengecualian jarak dan kontrol setara); bila suatu pekerjaan mengklaim kepatuhan WCAG, kedua angka itu wajib dibedakan dan tidak saling menggantikan.
 3. **Kontrol tanpa teks tetap dapat dikenali.** Tombol yang hanya memakai ikon wajib mempunyai nama aksesibilitas yang menjelaskan tindakan pengguna, bukan penampilan ikon (mis. "Hapus sandi", bukan "ikon tempat sampah").
 4. **Formulir dapat diisi tanpa menebak.** Setiap kolom wajib mempunyai label yang tetap terlihat. Placeholder hanya membantu pengisian dan tidak pernah menjadi pengganti label. Pesan galat ditempatkan dekat kolomnya, memakai bahasa pengguna, dan menjelaskan cara memperbaikinya.
 5. **Keadaan tampil apa adanya.** Keadaan sedang memuat, kosong, tidak ditemukan, gagal, dan berhasil adalah lima keadaan berbeda; tidak ada satu keadaan pun yang disamarkan sebagai keadaan lain.
@@ -53,5 +53,5 @@ Menstandarkan keputusan pengalaman pengguna yang berlaku untuk semua framework d
 5. Setiap kolom formulir yang penting wajib mempunyai label yang tetap terlihat; placeholder tidak boleh menjadi satu-satunya petunjuk.
 6. Keadaan memuat, kosong, tidak ditemukan, gagal, dan berhasil wajib dibedakan dalam penilaian UX; kegagalan proses tidak boleh disamarkan sebagai data kosong.
 7. Aksi yang merusak data atau sulit dibatalkan wajib melewati konfirmasi atau pembatalan, dan dapat dibedakan tanpa warna semata.
-8. Bila pekerjaan menyentuh teknologi tertentu, muat skill teknologi pendampingnya (untuk Expo: `panduan-ux-expo`) dan terapkan kedua skill bersamaan.
+8. Bila pekerjaan menyentuh teknologi tertentu, muat skill teknologi pendampingnya di folder teknologinya (untuk Expo: `ux-engeneering-expo` di folder `react_expo`) dan terapkan kedua skill bersamaan.
 9. Jalankan pemeriksaan yang diwajibkan skill pendamping dan aturan repository; laporkan hal yang belum terverifikasi secara jujur.
