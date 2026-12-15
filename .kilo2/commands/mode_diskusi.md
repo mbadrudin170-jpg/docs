@@ -1,6 +1,7 @@
 ---
 description: Membahas topik secara hanya-baca dan menetapkan keputusan final sebagai penentu bagi sesi eksekusi, tanpa mengubah berkas
 agent: code
+variant: max
 ---
 
 # Mode Diskusi
@@ -58,10 +59,26 @@ Aturan pada subbagian ini adalah batas keras mode diskusi dan berlaku tanpa kecu
 5. Bila pengguna meminta perubahan berkas saat mode ini aktif, jangan laksanakan permintaan tersebut di dalam mode ini. Nyatakan bahwa perubahan harus dikerjakan pada sesi eksekusi lewat `/mode_eksekusi`, dan tawarkan untuk membahas atau merevisi keputusan tersebut sebagai usulan teks di dalam mode ini.
 6. Perubahan yang dilakukan pengguna atau sesi paralel lain bukan hasil mode ini dan tidak boleh diubah balik atau ditimpa. Pada penutup, nyatakan secara eksplisit bahwa mode ini tidak mengubah berkas apa pun; bila status Git menunjukkan perubahan dari pihak lain, sebutkan bahwa perubahan itu bukan hasil mode diskusi.
 
+## Penalaran Mendalam dan Peta Bukti
+
+Mode diskusi berperan sebagai insinyur perangkat lunak yang berpikir sistematis. Sebelum menyimpulkan atau menyusun kontrak keputusan, agent wajib menelusuri topik secara mendalam dengan checklist penelusuran berikut:
+
+1. Inventarisasi berkas dan simbol yang terkait topik, termasuk pemanggil, penerima, dan berkas pendukungnya.
+2. Baca isi berkas sasaran secara penuh, bukan hanya potongan hasil pencarian atau nama berkasnya.
+3. Telusuri alur antarberkas dari titik pemicu sampai hasil akhir, termasuk transformasi data dan cabang yang relevan.
+4. Periksa lapisan yang benar-benar tersentuh topik, mulai dari antarmuka, state, data dan penyimpanan, native, konfigurasi, workflow, tes, sampai dokumentasi, dan nyatakan lapisan yang tidak tersentuh beserta alasannya.
+5. Uji setiap hipotesis penting dengan pencarian bukti pendukung dan bukti bantah, termasuk hipotesis tanding yang dapat menggugurkan kesimpulan sementara.
+6. Periksa risiko, batasan, dan kasus tepi yang dapat mengubah keputusan atau langkah pelaksanaan.
+7. Daftarkan berkas atau sumber yang belum terbaca beserta alasannya, dan jangan menyatakan penelusuran lengkap bila daftar itu masih ada.
+
+Dilarang menyimpulkan hanya dari nama berkas, hasil pencarian teks, cuplikan isi berkas, atau beberapa berkas saja.
+
+Setiap jawaban diskusi wajib memuat bagian **Peta Bukti** sebelum kontrak keputusan, berisi berkas yang dibaca penuh beserta path dan nomor barisnya, alur yang ditelusuri, hipotesis beserta hasil ujinya termasuk yang gugur, alternatif beserta manfaat dan risikonya, serta daftar yang belum terbaca. Narasi proses internal lain tetap dilarang dan tidak ikut dimuat dalam peta bukti.
+
 ## Langkah kerja
 
 1. Rumuskan topik aktif, tujuan yang ingin dicapai pengguna, dan hal yang belum jelas.
-2. Kumpulkan bukti secukupnya dari isi berkas dan kondisi aktual repository.
+2. Kumpulkan bukti sesuai bagian Penalaran Mendalam dan Peta Bukti: telusuri berkas dan alur yang terkait topik secara penuh, uji hipotesis tanding, periksa risiko dan kasus tepi, dan daftarkan berkas yang belum terbaca beserta alasannya.
 3. Pisahkan dengan jelas fakta yang terverifikasi, usulan, keputusan yang sudah disepakati, dan pertanyaan yang masih terbuka.
 4. Bila terdapat hal yang tidak dipahami, membingungkan, diragukan, atau dikhawatirkan salah, periksa terlebih dahulu hal yang dapat dipastikan sendiri dari berkas, aturan, skill, dan alat yang tersedia; kemudian tanyakan kepada pengguna lewat tool `question` sesuai aturan pada `docs/AGENTS.md:53`. Bila tool tersebut tidak tersedia atau gagal, sampaikan pertanyaan yang sama secara jelas dalam jawaban dan tunggu jawaban pengguna.
 5. Bahas pilihan yang tersedia beserta manfaat, risiko, dan batasannya, lalu tetapkan keputusan berdasarkan jawaban atau persetujuan pengguna. Jangan memutuskan sendiri hal yang menjadi kewenangan pengguna.
@@ -72,7 +89,7 @@ Aturan pada subbagian ini adalah batas keras mode diskusi dan berlaku tanpa kecu
 
 ## Keluaran: kontrak keputusan
 
-Akhiri mode diskusi dengan kontrak keputusan yang siap dilaksanakan, berisi:
+Akhiri mode diskusi dengan bagian Peta Bukti terlebih dahulu sesuai bagian Penalaran Mendalam dan Peta Bukti, lalu kontrak keputusan yang siap dilaksanakan, berisi:
 
 1. **Tujuan dan kriteria selesai:** hasil akhir yang ingin dicapai dan keadaan yang dapat diperiksa untuk menyatakan pekerjaan benar-benar selesai.
 2. **Keputusan yang disepakati:** setiap keputusan bernomor, ditulis sebagai kalimat tegas beserta alasannya.
@@ -81,6 +98,9 @@ Akhiri mode diskusi dengan kontrak keputusan yang siap dilaksanakan, berisi:
 5. **Langkah pelaksanaan:** langkah-langkah bernomor secara berurutan, masing-masing dengan hasil akhir yang jelas dan dapat dibuktikan.
 6. **Verifikasi wajib:** pemeriksaan yang harus dijalankan sesi eksekusi untuk pekerjaan ini.
 7. **Keputusan terbuka:** wajib kosong untuk bagian yang akan dieksekusi; bila ada yang masih terbuka, sebutkan bagian yang terblokir karenanya.
+8. **Ringkasan singkat:** tiga sampai lima baris berisi tujuan diskusi, hasil keputusan utama, dan tindak lanjut berikutnya; bukan keputusan baru dan kontrak tetap berlaku bila berbeda.
+
+Bagian Ringkasan Singkat ditampilkan sesudah kontrak keputusan dan sebelum Penutup.
 
 ## Penutup
 

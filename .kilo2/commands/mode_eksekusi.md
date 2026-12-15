@@ -61,6 +61,7 @@ Bila pengguna mengirim pesan yang hanya berisi `cek`, atau pesan yang diawali ka
 4. Gabungkan item lintas sesi per topik: item pada topik yang berbeda dari sesi mana pun tetap ditawarkan; item pada topik yang sama dengan keputusan yang sama dari beberapa sesi digabungkan menjadi satu item yang mencantumkan semua sesi sumbernya, agar tidak dikerjakan dua kali; item pada topik yang sama dengan keputusan yang berbeda dari sesi yang berbeda ditandai sebagai konflik per topik dan tidak boleh digabungkan atau dipilihkan oleh sesi ini.
 5. Pisahkan item yang keputusannya sudah final dari hal yang di transkrip masih terbuka atau belum diputuskan. Item yang masih terbuka tidak ditawarkan untuk dieksekusi; laporkan sebagai belum diputuskan.
 6. Periksa keadaan aktual repository secara awal untuk setiap item, misalnya berkas sasaran, keadaan isinya, dan status Git, untuk mengetahui item yang mungkin sudah diselesaikan sesi paralel lain.
+7. Bila kontrak diskusi memuat peta bukti dan keadaan awal terverifikasi, baca keduanya sebagai bukti pendukung bersama transkrip, dengan asal sesi masing-masing tetap dicatat. Peta bukti tidak menjadi sumber keputusan baru dan tidak mengubah isi keputusan; bila isinya berbeda dari keadaan aktual repository, perbedaan itu dilaporkan sebagai keadaan yang wajib diperiksa pada item yang terpengaruh, bukan dipilihkan atau diselesaikan oleh sesi ini.
 
 ### 3. Pemilihan item oleh pengguna
 
