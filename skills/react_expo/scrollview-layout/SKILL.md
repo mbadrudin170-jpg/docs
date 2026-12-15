@@ -1,6 +1,6 @@
 ---
 name: scrollview-layout
-description: Gunakan saat menangani layout, spacing, dan debugging ScrollView dan daftar virtualized (LegendList/FlatList) pada React Native Expo, termasuk ScrollView horizontal, contentContainerStyle, style, flexGrow, recycleItems, pemeriksaan tinggi atau ruang kosong, serta mempertahankan posisi gulir tiap daftar saat berpindah tab atas tanpa mencopot daftar.
+description: Gunakan saat menangani layout, spacing, dan debugging ScrollView dan daftar virtualized (LegendList/FlatList) pada React Native Expo, termasuk ScrollView horizontal, contentContainerStyle, style, flexGrow, recycleItems, pemeriksaan tinggi atau ruang kosong, arah gulir horizontal atau vertikal pada LegendList beserta jarak antar-itemnya melalui ItemSeparatorComponent, serta mempertahankan posisi gulir tiap daftar saat berpindah tab atas tanpa mencopot daftar.
 ---
 
 # Skill: scrollview-layout
@@ -19,6 +19,7 @@ Gunakan skill ini saat:
 - Daftar lagu/hasil pencarian di-render dengan `LegendList` atau `FlatList` dan perlu memilih `recycleItems`, `estimatedItemSize`, atau perilaku daur ulang baris.
 - Muncul warning `[legend-list] recycleItems was not provided` atau baris daftar berkedip/berubah isi saat di-scroll.
 - Pengguna berpindah antar tab atas dan posisi gulir tiap daftar diharapkan tetap, atau daftar terlihat kembali ke atas setiap tab diganti.
+- Daftar `LegendList` perlu digulir menyamping (`horizontal`) atau dikembalikan vertikal, atau pengguna meminta jarak antar-item pada daftar virtualized tersebut.
 
 ## Pengetahuan Utama
 
@@ -68,6 +69,32 @@ Proyek ini memakai `LegendList` dari `@legendapp/list/react-native` untuk daftar
   renderItem={renderItem}
 />
 ```
+
+### Arah gulir dan jarak antar-item pada LegendList
+
+Arah gulir `LegendList` ditentukan oleh satu prop bawaan `ScrollView` bernama `horizontal`, bukan oleh gaya. Nilai bawaan tanpa prop itu adalah vertikal. Untuk menyampingkan daftar, tulis prop tunggal `horizontal` pada `LegendList`; untuk mengembalikannya vertikal, tulis `horizontal={false}` secara eksplisit agar maksud arahnya tidak lagi bergantung pada nilai bawaan. Kebutuhan menentukan selalu dimulai dari versi `@legendapp/list` yang terpasang di proyek dan definisi tipenya, bukan dari contoh versi lain.
+
+Membalik arah bukan pekerjaan satu prop. Pada `LegendList` menyamping yang memuat kartu sebesar layar, tiga penyesuaian wajib menyertainya:
+
+1. **Ukuran item dibalik sumbunya.** Kartu yang penuh selebar layar pada arah vertikal menjadi setinggi ruang daftar pada arah menyamping. Tinggi gambar diturunkan dari tinggi jendela lewat `useWindowDimensions` (misalnya separuhnya), lalu lebar gambarnya mengikuti rasio aspek yang sama dengan kartu, sehingga kartu yang sama tetap terisi penuh pada kedua arah. Nama properti resmi API `height` dan `width` dipertahankan apa adanya; hanya nama variabel lokalnya yang boleh dialiaskan ke bahasa Indonesia.
+2. **`estimatedItemSize` menjadi perkiraan lebar item, bukan tinggi.** Hitung dari lebar gambar yang sama ditambah jarak pemisah bila pemisahnya dihitung sebagai bagian item; bila jaraknya berasal dari komponen pemisah, perkiraan lebar item cukup berisi lebar gambar polos karena pemisah tidak dihitung sebagai item oleh `LegendList`.
+3. **Daftar menyamping tidak mengambil seluruh sisa ruang vertikal.** Gaya `flex: 1` yang sewajarnya dipakai daftar vertikal diganti dengan tinggi tetap sebesar tinggi gambar ditambah teks nomor di bawahnya, agar konten di atas daftar tidak terdorong keluar layar.
+
+Jarak antar-item pada `LegendList` tidak ditulis sebagai prop `gap` langsung pada komponen daftar. Cara yang sah adalah komponen pemisah melalui `ItemSeparatorComponent`, yang dirender di antara dua item berurutan. Pada proyek ini pemisahnya memakai komponen bersama `SizedBox` dari submodule komponen bersama: `width` untuk daftar menyamping dan `height` untuk daftar vertikal, dengan nilai jarak mengikuti token `Spacing` yang sudah dipakai layar pemanggil. Pola vertikalnya sudah terpasang pada daftar Beranda, dan pola menyampingnya adalah kebalikannya:
+
+```tsx
+<LegendList
+  horizontal
+  data={daftarKoleksi}
+  keyExtractor={(item) => item.id}
+  recycleItems
+  estimatedItemSize={perkiraanLebarItem}
+  renderItem={({ item }) => <BarisKoleksi koleksi={item} />}
+  ItemSeparatorComponent={() => <SizedBox width={Spacing.one} />}
+/>
+```
+
+Bila daftar terlihat menyamping padahal prop `horizontal` tidak pernah ditulis di mana pun pada pemakainya, penyebabnya hampir pasti bukan prop gulirnya. Periksa tata letak barisnya: baris berbentuk baris mendatar dengan gambar kecil membuat daftar tampak menyamping meskipun gulirnya vertikal, dan perbaikannya adalah mengubah baris itu menjadi kolom vertikal, bukan mengutak-atik prop arah. Rasa gulir menyamping dan jarak antar-kartu di perangkat tetap harus dibuktikan langsung pada development build sebelum dianggap selesai.
 
 ### Mempertahankan posisi gulir antar tab atas
 

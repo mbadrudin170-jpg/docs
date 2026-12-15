@@ -1,6 +1,5 @@
 ---
 description: Memulai sesi kerja dengan memeriksa repository, dokumentasi, dan seluruh aturan tanpa mengubah file
-agent: code
 ---
 
 # Mulai Sesi

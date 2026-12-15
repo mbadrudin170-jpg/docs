@@ -1,6 +1,6 @@
 ---
 name: setup-tema-expo
-description: Gunakan saat perlu menyiapkan/mengkonfigurasi tema mode (Terang/Gelap/Otomatis) lewat store tema submodule shared_react_native dan hook useTheme, termasuk label/ikon Mode.getLabel/Mode.getIcon serta sinkronisasi NavigationBar dan StatusBar di aplikasi React Native Expo dengan Expo Router.
+description: Gunakan saat perlu menyiapkan/mengkonfigurasi tema mode (Terang/Gelap/Otomatis) lewat store tema submodule shared_react_native dan hook useTheme, termasuk label/ikon Mode.getLabel/Mode.getIcon, sinkronisasi NavigationBar dan StatusBar di aplikasi React Native Expo dengan Expo Router, serta menahan isi Modal React Native di dalam area aman layar lewat inset useSafeAreaInsets karena modal tidak mewarisi padding SafeArea layar induknya.
 ---
 
 # Skill Setup Tema Expo
@@ -17,6 +17,7 @@ Pemicu:
 - Menyinkronkan background dan warna ikon NavigationBar Android sesuai tema
 - Menyetel latar belakang StatusBar di Android
 - Membuat komponen daun yang membutuhkan warna tema
+- Isi `Modal` React Native menutupi status bar, navigation bar, atau notch karena tidak tertahan area aman layar
 
 ## File yang relevan
 
@@ -48,6 +49,7 @@ Submodule tema mengimpor `@react-native-async-storage/async-storage`; paket runt
 9. **Jangan pakai** `ThemedView`/`ThemedText` expo-router untuk tema kustom; gunakan `useTheme()` dan token dari `Colors`.
 10. Jangan membuat ulang `ThemeModeProvider`/`useColorScheme` kustom di aplikasi utama bila store tema submodule sudah menyediakan `useTemaStore` dan `useTheme`; ekstensi dilakukan di submodule agar dipakai semua proyek.
 11. Perubahan yang menyentuh modul native (`expo-system-ui`, `expo-navigation-bar`, AsyncStorage) memerlukan rebuild APK/development build agar diterapkan; perubahan JavaScript tema saja cukup lewat Metro.
+12. **Isi `Modal` React Native wajib menahan diri sendiri di dalam area aman.** `Modal` dirender di jendela terpisah oleh sistem, sehingga padding aman dari `SafeArea` layar induk tidak terbawa ke dalamnya; membungkus `<Modal>` dengan `SafeArea` dari luar tidak berpengaruh karena yang berada di jendela terpisah adalah isi modal. Baca inset lewat `useSafeAreaInsets` dari `react-native-safe-area-context` di komponen pemilik modal, lalu terapkan keempat sisinya sebagai padding pada penampung terdalam di dalam modal. Pola ini sudah dipakai `AppBar` proyek pada `shared_react_native/src/componen/appbar.tsx:18`. Nama properti resmi API (`top`, `bottom`, `left`, `right`) dipertahankan apa adanya; hanya nama variabel lokalnya yang boleh dialiaskan ke bahasa Indonesia.
 
 ## Contoh implementasi
 
@@ -188,6 +190,7 @@ export default function SettingsScreen() {
 - `barStyle`, NavigationBar, atau StatusBar tidak kontras setelah ganti tema.
 - Komponen baru membutuhkan token warna tetapi belum ada sumber temanya.
 - Melihat impor `@/constants/theme` atau hook tema lokal yang tidak ada di repo.
+- Gambar atau konten di dalam `Modal` React Native tampil di bawah status bar atau navigation bar karena isi modal tidak tertahan area aman layar.
 
 ## Yang tidak dilakukan
 
@@ -206,6 +209,7 @@ export default function SettingsScreen() {
 - `barStyle` harus kontras dengan latar belakang: `#000000` + `light-content` (ikon putih), atau `#ffffff` + `dark-content` (ikon hitam).
 - Pilihan tema harus persisten setelah app di-restart (via `AsyncStorage` dan `loadMode` di root layout).
 - Impor tema dari submodule memakai path submodule yang benar; impor alias host (`@/constants/theme`, `@/hooks/...`) untuk tema submodule akan gagal bundling Metro.
+- Isi `Modal` tidak menutupi status bar, navigation bar, atau notch: inset dibaca lewat `useSafeAreaInsets` dan diterapkan sebagai padding penampung terdalam di dalam modal. Tampilan ini tetap harus dibuktikan langsung di perangkat, karena keberhasilan pemeriksaan statis tidak membuktikan posisi gambar di dalam jendela modal.
 
 ## Referensi
 
