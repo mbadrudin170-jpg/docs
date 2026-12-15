@@ -94,13 +94,64 @@ Syaratnya seluruhnya wajib terpenuhi: teks anak yang terlihat di dalam `Pressabl
 
 Pengecualian ini tidak pernah berlaku untuk `Pressable` ikon-saja. Teks anak tidak boleh diklaim pasti dibacakan pembaca layar sebagai nama kontrol tanpa bukti pada perangkat yang dijalankan; bila pembaca layar tidak mengumumkan teks itu sebagai nama, label eksplisit wajib dipulihkan. Tes mengikuti bentuk yang sama: temukan tombol lewat peran `button`, penangan tekan berupa fungsi, dan teks terlihat pada anaknya, bukan lewat `accessibilityLabel`. Contoh terpasang sebagai bukti dan bukan syarat bagi repository lain: tombol Pengaturan di `src/app/(tabs)/profil.tsx:160` mempertahankan peran di `src/app/(tabs)/profil.tsx:161`, tanpa `accessibilityLabel`, dengan teks terlihat dari `{labelPengaturan}` di `src/app/(tabs)/profil.tsx:170`; penyesuaian tesnya memakai `cariTombolDenganTeks` di `test/profil.test.tsx:172` dan dipakai pada `test/profil.test.tsx:198` dan `test/profil.test.tsx:218`. Penghapusan itu dilakukan atas permintaan eksplisit pengguna dan terverifikasi secara statis serta lewat tes profil pada saat diterapkan, tetapi perilaku pembaca layar di perangkat belum terverifikasi.
 
+## Memusatkan kelompok tombol dan membedakan warna latarnya
+
+Bila beberapa tombol aksi berjejer dalam satu kelompok, tentukan posisi kelompok dan lebar tiap tombol secara sadar sebelum menulis gayanya; jangan membiarkan keduanya mengikuti nilai bawaan wadah tanpa diperiksa.
+
+- Posisi kelompok: `justifyContent` wadah menentukan tempat kelompok pada sumbu utama wadah. Pada wadah kolom, nilai `center` memusatkan kelompok secara vertikal di layar, sedangkan nilai awal dan akhir menempelkannya ke atas atau ke bawah.
+- Lebar tombol: perataan silang wadah menentukan lebar tiap tombol. Nilai `center` membuat lebar tombol mengikuti isi teksnya, sehingga tombol berteks pendek tampak lebih sempit daripada tombol berteks panjang. Nilai `stretch` membuat semua tombol sama lebar selebar area dalam wadah dikurangi padding wadah. Pilih `stretch` bila semua tombol harus sama lebar; jangan mempertahankan lebar mengikuti teks lalu mengharap lebarnya menjadi sama dengan sendirinya.
+- Teks di dalam tombol dipusatkan sendiri lewat perataan isi tombol. Teks yang sudah di tengah tidak berarti tombolnya sendiri sudah berada di tengah atau sama lebar, jadi keputusan lebar tombol dan perataan teksnya dicatat terpisah.
+
+Bila wadah bersama pada repository target menerima prop `style` dari pemanggil dan menggabungkannya sesudah gaya bakunya, terapkan perataan kelompok, jarak antar tombol, dan padding tepi lewat gaya wadah itu. Jangan membungkus kelompok dengan wadah baru hanya untuk memusatkannya sebelum memeriksa kontrak komponen bersama target; bungkusan baru hanya diperlukan bila wadah bersama tidak menerima gaya pemanggil atau kontraknya tidak mendukung pemusatan itu.
+
+Warna latar tiap tombol dibedakan menurut makna aksinya, bukan sekadar berbeda-beda:
+
+- Aksi utama atau penambahan memakai warna penegas yang sudah dipakai repository target untuk tombol baik bila tersedia. Aksi destruktif memakai warna destruktif yang sudah terpasang pada repository target. Aksi netral tetap memakai token permukaan tema dengan warna teks tema bakunya.
+- Bila token tema repository tidak menyediakan warna untuk peran itu, tetapkan satu konstanta lokal bernama bahasa Indonesia untuk tiap warna khusus, dan ikat konstanta itu pada data tombolnya. Jangan mengarang nama token tema yang tidak ada, dan jangan menulis nilai warna yang sama berulang secara inline pada tiap tombol. Bila repository target sudah memiliki konstanta warna sejenis, samakan nilainya dengan konstanta terpasang itu daripada mengetik nilai baru dari ingatan.
+- Teks di atas latar berwarna memakai konstanta warna teks terang yang kontras pada kedua mode tema. Jangan memakai warna teks tema apa adanya di atas latar berwarna, karena pada satu mode tema warna itu dapat menjadi gelap dan kontrasnya jatuh. Tombol netral yang latarnya berasal dari token tema tetap memakai warna teks tema bakunya.
+- Pembedaan warna hanya penguat makna label yang terlihat. Aksi yang merusak data tetap wajib melewati konfirmasi sesuai baris Aksi berisiko pada tabel pemetaan di atas dan tidak boleh dibedakan hanya lewat warna. Keadaan ditekan dibedakan lewat gaya ditekan pada tombol, misalnya opacity, tanpa mengganti warna latar per tombol.
+
+Bentuk datanya mengikat warna pada tombolnya sendiri, bukan pada urutan render:
+
+```tsx
+const WARNA_AKSI_UTAMA = '#3c87f7';
+const WARNA_AKSI_BERISIKO = '#FF3B30';
+const WARNA_TEKS_TERANG = '#ffffff';
+
+const daftarTombol: { teks: string; warnaLatar?: string }[] = [
+  { teks: 'Tambah semua', warnaLatar: WARNA_AKSI_UTAMA },
+  { teks: 'Hapus semua', warnaLatar: WARNA_AKSI_BERISIKO },
+  { teks: 'Reset' },
+];
+```
+
+Pada rendernya, latar tombol memakai warna dari datanya dengan token permukaan tema sebagai cadangan untuk tombol netral, dan teks terang hanya dipakai bila tombol itu memiliki warna latar khusus:
+
+```tsx
+<Pressable
+  accessibilityRole="button"
+  accessibilityLabel={tombol.teks}
+  style={({ pressed }) => [
+    gaya.tombol,
+    { backgroundColor: tombol.warnaLatar ?? tema.backgroundSelected },
+    pressed ? gaya.tombolDitekan : undefined,
+  ]}
+>
+  <ThemedText style={tombol.warnaLatar !== undefined ? { color: WARNA_TEKS_TERANG } : undefined}>
+    {tombol.teks}
+  </ThemedText>
+</Pressable>
+```
+
+Contoh terpasang sebagai bukti, bukan syarat bagi repository lain: daftar tombolnya yang mengikat konstanta biru dan merah pada tiap label berada di `shared_react_native/src/dummy/dummy-screen.tsx:12` dengan konstanta warnanya di `shared_react_native/src/dummy/dummy-screen.tsx:8`; latar per tombol dipilih dengan cadangan token `backgroundSelected` untuk tombol netral di `shared_react_native/src/dummy/dummy-screen.tsx:38` dan teks terangnya pada tombol berwarna di `shared_react_native/src/dummy/dummy-screen.tsx:45`, dengan nilai biru dan merah yang sama dengan konstanta tombol baik dan destruktif dialog di `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:37` dan `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:36`. Gaya wadahnya di `shared_react_native/src/dummy/dummy-screen.tsx:58` memakai `stretch` dan padding tepi token jarak sehingga semua tombol sama lebar selebar area dalam, serta `center` pada sumbu utama sehingga kelompoknya berada di tengah vertikal, sedangkan teks tiap tombol dipusatkan sendiri di `shared_react_native/src/dummy/dummy-screen.tsx:65`. Wadah bersama yang menerima gaya pemanggil sesudah gaya bakunya terlihat pada gabungan style di `shared_react_native/src/componen/safe-area.tsx:31`. Penerapan contoh itu terverifikasi lewat pemeriksaan format, lint, dan tipe pada saat diterapkan, sedangkan tampilan akhirnya di perangkat belum terverifikasi dan nilai token atau nama komponennya tidak wajib diikuti repository Expo lain.
+
 ## Langkah
 
 1. Muat `ux-engineering` lapis global (folder `global`) terlebih dahulu, lalu baca layar target, komponen tema dan teks, token jarak, komponen input, indikator proses, dan dialog yang benar-benar tersedia pada repository target; jangan menebak nama komponen atau token dari repository lain.
 2. Petakan setiap prinsip global ke baris pola pada tabel di atas; untuk prinsip yang tidak berlaku, catat alasannya.
 3. Terapkan perubahan terkecil yang memakai token dan komponen bersama yang sudah ada; tanpa token, komponen, atau pustaka baru kecuali pengguna menyetujuinya secara eksplisit.
 4. Bila perubahan menyentuh makna data kosong/gagal/belum dimuat, ikuti `penanganan-data-null-expo`; bila menyentuh konfigurasi tab, ikuti `setup-tabs-expo-router`; bila menyentuh mekanisme daftar/gulir, ikuti `scrollview-layout`; bila menyentuh nilai/pemilih tema, ikuti `setup-tema-expo`.
-5. Periksa ulang berkas yang diubah: tidak ada jarak angka ajaib baru, sebaran anak pada baris statistik sesuai maksud tampilannya menurut bagian Memilih sebaran jarak anak pada baris statistik, setiap `Pressable` ikon berlabel dan berperan tombol, pengecualian label pada `Pressable` berteks hanya mengikuti syarat pada bagian Nama aksesibilitas pada Pressable berteks, dan area sentuhnya memenuhi minimum.
+5. Periksa ulang berkas yang diubah: tidak ada jarak angka ajaib baru, sebaran anak pada baris statistik sesuai maksud tampilannya menurut bagian Memilih sebaran jarak anak pada baris statistik, setiap `Pressable` ikon berlabel dan berperan tombol, pengecualian label pada `Pressable` berteks hanya mengikuti syarat pada bagian Nama aksesibilitas pada Pressable berteks, posisi kelompok tombol dan lebar tiap tombolnya dipilih secara sadar menurut bagian Memusatkan kelompok tombol dan membedakan warna latarnya termasuk warna latar per tombol menurut makna aksinya, dan area sentuhnya memenuhi minimum.
 6. Jalankan gerbang selesai repository (Prettier pada berkas yang diubah bila berkas kode berubah, lalu ESLint dan `npx tsc --noEmit`), serta pencarian `accessibilityLabel`/`hitSlop` pada berkas yang diubah.
 7. Laporkan hasil pemeriksaan kode dan statis secara terpisah dari perilaku perangkat yang belum terverifikasi.
 
@@ -134,4 +185,5 @@ Pengecualian ini tidak pernah berlaku untuk `Pressable` ikon-saja. Teks anak tid
 7. Setelah mengubah berkas kode, selesaikan gerbang Prettier–ESLint–TypeScript repository dan sebutkan titik pemeriksaan beserta hasilnya pada laporan akhir.
 8. Logo merek resmi pada tombol masuk pihak ketiga wajib tetap berwarna sesuai logo resminya, digambar sebagai vektor SVG bila pustaka pendukungnya sudah terpasang, disembunyikan dari teknologi bantu sebagai dekorasi, dan nama tombolnya disampaikan oleh `Pressable` induk.
 9. Jarak antar anak pada baris wajib dipilih polanya secara sadar antara pola tepi, pola gugus, dan pola rata, dengan `gap` token jarak repository sebagai jarak minimum; jangan membiarkan pola bawaan contoh menentukan tampilan akhir tanpa memeriksa maksud sebarannya.
+10. Posisi kelompok tombol beberapa aksi, lebar tiap tombolnya, dan warna latar menurut makna aksinya wajib dipilih secara sadar menurut bagian Memusatkan kelompok tombol dan membedakan warna latarnya; warna khusus tanpa token tema wajib menjadi konstanta lokal bernama bahasa Indonesia yang terikat pada data tombolnya, dan teks di atas latar berwarna wajib memakai warna teks terang yang kontras pada kedua mode tema.
 

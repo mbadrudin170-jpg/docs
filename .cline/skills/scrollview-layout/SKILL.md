@@ -1,6 +1,6 @@
 ---
 name: scrollview-layout
-description: Gunakan saat menangani layout, spacing, dan debugging ScrollView dan daftar virtualized (LegendList/FlatList) pada React Native Expo, termasuk ScrollView horizontal, contentContainerStyle, style, flexGrow, recycleItems, pemeriksaan tinggi atau ruang kosong, arah gulir horizontal atau vertikal pada LegendList beserta jarak antar-itemnya melalui ItemSeparatorComponent, serta mempertahankan posisi gulir tiap daftar saat berpindah tab atas tanpa mencopot daftar.
+description: Gunakan saat menangani layout, spacing, dan debugging ScrollView dan daftar virtualized (LegendList/FlatList) pada React Native Expo, termasuk ScrollView horizontal, contentContainerStyle, style, flexGrow, recycleItems, pemeriksaan tinggi atau ruang kosong, arah gulir horizontal atau vertikal pada LegendList beserta jarak antar-itemnya melalui ItemSeparatorComponent, serta mempertahankan posisi gulir tiap daftar saat berpindah tab atas tanpa mencopot daftar, termasuk tombol atau baris daftar yang tidak merespons ketukan saat keyboard muncul pada layar pencarian.
 ---
 
 # Skill: scrollview-layout
@@ -20,6 +20,7 @@ Gunakan skill ini saat:
 - Muncul warning `[legend-list] recycleItems was not provided` atau baris daftar berkedip/berubah isi saat di-scroll.
 - Pengguna berpindah antar tab atas dan posisi gulir tiap daftar diharapkan tetap, atau daftar terlihat kembali ke atas setiap tab diganti.
 - Daftar `LegendList` perlu digulir menyamping (`horizontal`) atau dikembalikan vertikal, atau pengguna meminta jarak antar-item pada daftar virtualized tersebut.
+- Tombol atau baris di dalam `LegendList` pada layar pencarian tidak merespons ketukan saat keyboard sedang muncul, atau keyboard perlu ditutup saat daftar diseret.
 
 ## Pengetahuan Utama
 
@@ -59,6 +60,7 @@ Proyek ini memakai `LegendList` dari `@legendapp/list/react-native` untuk daftar
 3. **Beri `estimatedItemSize`** yang mendekati tinggi baris aktual (mis. `72` untuk baris lagu di `src/app/(tabs)/index.tsx:111`) agar estimasi awal scroll dan posisi item tidak melompat.
 4. Bila baris tidak dapat dibuat recycle-aware (state lokal kompleks per baris), pilih `recycleItems={false}` secara eksplisit — itu keputusan sadar dengan konsekuensi remount, bukan membiarkan default library yang memperingatkan.
 5. `keyExtractor` tetap wajib stabil per item (`(t) => t.id`); `recycleItems` tidak menggantikan kunci yang benar.
+6. **Tetapkan perilaku ketukan saat keyboard muncul pada layar pencarian.** Secara bawaan penggulir memakai `keyboardShouldPersistTaps` senilai `never`: ketukan pertama saat keyboard terbuka dipakai menutup keyboard sehingga baris atau tombol di dalam daftar tidak menerima ketukan itu, dan gejala yang terlihat adalah tombol terasa tidak merespons pada tekanan pertama. Pada layar dengan input pencarian dan daftar hasil yang barisnya dapat ditekan, tulis `keyboardShouldPersistTaps="handled"` agar ketukan diteruskan ke baris atau tombol yang menanganinya, sedangkan ketukan pada area kosong tetap menutup keyboard; pasangkan dengan `keyboardDismissMode="on-drag"` agar keyboard tertutup saat daftar diseret. Nilai `"always"` hanya bila keyboard memang tidak boleh tertutup oleh ketukan mana pun. Kedua prop adalah prop bawaan `ScrollView` yang termasuk tipe `LegendListProps` pada versi terpasang (`@legendapp/list` 3.9.4 terverifikasi dari definisi tipenya), jadi periksa definisi tipe library terpasang sebelum menggunakannya pada versi lain. Perilaku ini hanya berlaku untuk tombol di dalam daftar; tombol di luar penggulir (mis. ikon di dalam kotak input) tidak terdampak dan tidak perlu diubah.
 
 ```tsx
 <LegendList
