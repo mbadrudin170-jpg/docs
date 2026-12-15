@@ -23,6 +23,20 @@ Menerapkan prinsip `ux-engineering` lapis global pada semua repository React Nat
 | Aksi berisiko | Aksi destruktif melewati dialog konfirmasi bersama repository bila tersedia, dengan peran destruktif yang dapat dibedakan dari batal dan baik, termasuk cara menutup dialog dan tombol kembali Android. Contoh pola terpasang: `DialogKonfirmasi` dengan peran `destructive` pada `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:14` dan penanganan tombol kembali pada `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:128`. |
 | Tahan teks membesar | Hindari tinggi tetap dan `numberOfLines` yang memotong isi penting; komponen tidak boleh mengunci tinggi teks secara kaku. |
 
+## Memilih ikon penunjuk lanjut dari kata bentuk
+
+Deskripsi bentuk ikon dalam bahasa Indonesia sering ambigu karena beberapa glyph Ionicons sama-sama bisa disebut segitiga. Bila pengguna hanya menyebut bentuknya (misalnya segitiga kanan atau segitiga tidak penuh) tanpa nama glyph, jangan menebak satu nama: konfirmasi dulu bentuk persisnya di antara dua garis membentuk sudut, segitiga kecil terisi, segitiga kecil garis tepi, atau segitiga besar garis tepi. Tabel padanan berikut berlaku untuk repository Expo yang memakai Ionicons dari `@expo/vector-icons` versi terpasangnya; periksa ulang nama pada definisi tipe paket bila versinya berubah.
+
+| Kata bentuk yang dipakai pengguna | Nama glyph Ionicons | Bentuk | Pemakaian yang tepat |
+| --- | --- | --- | --- |
+| cuma dua garis menghadap kanan, tanda sudut kanan | `chevron-forward` | Dua garis membentuk sudut menghadap kanan | Penanda lanjut pada baris navigasi di dalam aplikasi, misalnya baris profil dan pengaturan |
+| segitiga kanan terisi penuh | `caret-forward` | Segitiga kecil terisi penuh menghadap kanan | Penanda pemuaian kecil; hindari untuk baris navigasi biasa karena mudah terbaca sebagai tombol putar |
+| segitiga kanan tidak penuh, segitiga garis kecil | `caret-forward-outline` | Segitiga kecil hanya garis tepinya menghadap kanan | Penanda pemuaian kecil bergaya garis |
+| segitiga putar garis besar | `play-outline` | Segitiga besar hanya garis tepinya menghadap kanan | Kontrol putar atau media, bukan penanda lanjut baris |
+| panah serong keluar dari kotak | `arrow-up-right-box` | Panah ke kanan atas keluar dari kotak | Membuka tujuan di luar aplikasi atau tautan eksternal; jangan dipakai untuk navigasi di dalam aplikasi |
+
+Aturan ringkasnya: baris yang membawa pengguna ke halaman lain di dalam aplikasi memakai `chevron-forward` sebagai penanda lanjut, sedangkan `arrow-up-right-box` dicadangkan untuk makna keluar aplikasi. Ikon penanda lanjut tetap dekoratif: nama aksesibilitasnya disampaikan oleh kontrol induk yang bisa ditekan, dan area sentuhnya mengikuti kontrol induk tersebut.
+
 ## Langkah
 
 1. Muat `ux-engineering` lapis global (folder `global`) terlebih dahulu, lalu baca layar target, komponen tema dan teks, token jarak, komponen input, indikator proses, dan dialog yang benar-benar tersedia pada repository target; jangan menebak nama komponen atau token dari repository lain.
@@ -47,6 +61,7 @@ Menerapkan prinsip `ux-engineering` lapis global pada semua repository React Nat
 - Jangan memakai `hitSlop` kecil sebagai klaim area sentuh sudah memenuhi tanpa menghitung ukuran efektifnya.
 - Jangan mewajibkan nama komponen, path berkas, token, atau struktur repository contoh pada repository Expo lain; petakan norma generik ke padanan yang benar-benar ada pada repository target.
 - Jangan mengklaim kenyamanan sentuh atau keterbacaan di perangkat sudah terbukti hanya dari pemeriksaan statis; tanpa emulator, bukti perangkat menunggu APK dari GitHub Actions yang dijalankan manual oleh pengguna.
+- Jangan menebak nama glyph Ionicons hanya dari kata bentuk seperti segitiga kanan atau segitiga tidak penuh; konfirmasi bentuk persisnya menurut bagian Memilih ikon penunjuk lanjut dari kata bentuk.
 
 ## Aturan wajib
 
