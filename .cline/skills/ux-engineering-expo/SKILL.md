@@ -143,7 +143,61 @@ Pada rendernya, latar tombol memakai warna dari datanya dengan token permukaan t
 </Pressable>
 ```
 
-Contoh terpasang sebagai bukti, bukan syarat bagi repository lain: daftar tombolnya yang mengikat konstanta biru dan merah pada tiap label berada di `shared_react_native/src/dummy/dummy-screen.tsx:12` dengan konstanta warnanya di `shared_react_native/src/dummy/dummy-screen.tsx:8`; latar per tombol dipilih dengan cadangan token `backgroundSelected` untuk tombol netral di `shared_react_native/src/dummy/dummy-screen.tsx:38` dan teks terangnya pada tombol berwarna di `shared_react_native/src/dummy/dummy-screen.tsx:45`, dengan nilai biru dan merah yang sama dengan konstanta tombol baik dan destruktif dialog di `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:37` dan `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:36`. Gaya wadahnya di `shared_react_native/src/dummy/dummy-screen.tsx:58` memakai `stretch` dan padding tepi token jarak sehingga semua tombol sama lebar selebar area dalam, serta `center` pada sumbu utama sehingga kelompoknya berada di tengah vertikal, sedangkan teks tiap tombol dipusatkan sendiri di `shared_react_native/src/dummy/dummy-screen.tsx:65`. Wadah bersama yang menerima gaya pemanggil sesudah gaya bakunya terlihat pada gabungan style di `shared_react_native/src/componen/safe-area.tsx:31`. Penerapan contoh itu terverifikasi lewat pemeriksaan format, lint, dan tipe pada saat diterapkan, sedangkan tampilan akhirnya di perangkat belum terverifikasi dan nilai token atau nama komponennya tidak wajib diikuti repository Expo lain.
+Contoh terpasang sebagai bukti, bukan syarat bagi repository lain: daftar tombolnya yang mengikat konstanta biru dan merah pada tiap label berada di `shared_react_native/src/dummy/dummy-screen.tsx:12` dengan konstanta warnanya di `shared_react_native/src/dummy/dummy-screen.tsx:8`; latar per tombol dipilih dengan cadangan token `backgroundSelected` untuk tombol netral di `shared_react_native/src/dummy/dummy-screen.tsx:44` dan teks terangnya pada tombol berwarna di `shared_react_native/src/dummy/dummy-screen.tsx:51`, dengan nilai biru dan merah yang sama dengan konstanta tombol baik dan destruktif dialog di `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:37` dan `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:36`. Gaya wadahnya di `shared_react_native/src/dummy/dummy-screen.tsx:65` memakai `stretch` dan padding tepi token jarak sehingga semua tombol sama lebar selebar area dalam, serta `center` pada sumbu utama sehingga kelompoknya berada di tengah vertikal, sedangkan teks tiap tombol dipusatkan sendiri di `shared_react_native/src/dummy/dummy-screen.tsx:72`. Wadah bersama yang menerima gaya pemanggil sesudah gaya bakunya terlihat pada gabungan style di `shared_react_native/src/componen/safe-area.tsx:31`. Penerapan contoh itu terverifikasi lewat pemeriksaan format, lint, dan tipe pada saat diterapkan, sedangkan tampilan akhirnya di perangkat belum terverifikasi dan nilai token atau nama komponennya tidak wajib diikuti repository Expo lain.
+
+## Membedakan handler tombol yang digambar dari daftar data
+
+Bila beberapa tombol digambar dari satu daftar data yang sama dan semuanya meneruskan satu prop handler yang sama tanpa keterangan, pemanggil tidak dapat membedakan tombol mana yang ditekan. Pola berikut berlaku bila tombol-tombol itu digambar dengan `map` dari daftar data pada komponen yang sama.
+
+- Teruskan identitas tombol: prop handler menerima identitas tombol yang ditekan sebagai parameter, bukan fungsi tanpa parameter untuk semua tombol. Tiap item membuat handlernya sendiri di dalam pemetaan data yang menangkap identitas item itu, lalu memanggil handler induk dengan identitas tersebut. Jangan meneruskan handler induk apa adanya ke semua item lalu mengharap pemanggil tahu item mana yang ditekan.
+- Satu sumber identitas per item: ambil identitas item menjadi variabel sendiri sebelum handler item dibuat, lalu pakai variabel itu untuk kunci item, label aksesibilitas, teks terlihat, dan argumen handler, agar semuanya tidak mungkin berbeda sumber.
+- Handler induk opsional: bila prop handler tidak dikirim pemanggil, tombol tetap boleh ditekan tanpa efek ke pemanggil; pemanggilannya memakai pemanggilan opsional hanya pada titik penerusan ke handler induk. Bentuk pencatatan pada titik penerusan dan pada titik cabang pemanggil mengikuti aturan skill pemilik log pada repository target; bagian ini tidak menerbitkan ulang rumusan log tersebut.
+- Cabang pemanggil: pemanggil membedakan identitas dengan membandingkan identitas terhadap label atau identitas tiap aksi dan menjalankan cabang masing-masing dengan keluar dari fungsi lebih awal. Jalur untuk identitas di luar daftar wajib tetap ada sebagai pengaman, agar handler tidak berakhir diam-diam tanpa hasil bila identitas berubah.
+- Batasan identitas: identitas berupa teks terlihat mengikat pemanggil pada bunyi labelnya; mengganti teks label, termasuk lokalisasi, tanpa mengganti identitas dapat memutus cabang pemanggil secara diam-diam. Bila label dapat berubah atau dilokalisasi, simpan identitas stabil yang terpisah dari teks terlihat pada data tombol dan teruskan identitas stabil itu. Pola teks sebagai identitas hanya layak bila labelnya adalah label aksi tetap pada daftar yang sama dan perubahannya ikut meninjau cabang pemanggil.
+
+Bentuk penerusannya pada komponen daftar:
+
+```tsx
+{daftarTombol.map((tombol) => {
+  const teks = tombol.teks;
+  const tanganiTekanTombol = () => {
+    log.info({ teks, punyaOnPress });
+    onPress?.(teks);
+  };
+  return (
+    <Pressable onPress={tanganiTekanTombol} accessibilityLabel={teks}>
+      <ThemedText>{teks}</ThemedText>
+    </Pressable>
+  );
+})}
+```
+
+Bentuk cabang pemanggilnya menurunkan satu variabel pembeda untuk tiap aksi sebelum titik pencatatannya, sesuai aturan pemilik log:
+
+```tsx
+function tanganiTekanTombol(teks: string) {
+  const tambahSemua = teks === 'Tambah semua';
+  const hapusSemua = teks === 'Hapus semua';
+  const reset = teks === 'Reset';
+  const tidakDikenal = !tambahSemua && !hapusSemua && !reset;
+
+  if (tambahSemua) {
+    log.info({ teks, tambahSemua });
+    return;
+  }
+  if (hapusSemua) {
+    log.info({ teks, hapusSemua });
+    return;
+  }
+  if (reset) {
+    log.info({ teks, reset });
+    return;
+  }
+  log.info({ teks, tidakDikenal });
+}
+```
+
+Contoh terpasang sebagai bukti, bukan syarat bagi repository lain: prop handlernya menerima teks tombol di `shared_react_native/src/dummy/dummy-screen.tsx:19`; handler per tombolnya dibuat dari variabel teks item di `shared_react_native/src/dummy/dummy-screen.tsx:31`, mencatat label dan ketersediaan handler di `shared_react_native/src/dummy/dummy-screen.tsx:33`, lalu meneruskannya ke handler induk di `shared_react_native/src/dummy/dummy-screen.tsx:34` dan memasangnya pada tombolnya di `shared_react_native/src/dummy/dummy-screen.tsx:41`. Pemanggilnya menurunkan variabel pembeda tiap aksi di `src/app/dummy.tsx:5`, menjalankan cabangnya dengan pencatatannya masing-masing di `src/app/dummy.tsx:11`, `src/app/dummy.tsx:15`, dan `src/app/dummy.tsx:19`, memakai pengaman identitas tidak dikenal di `src/app/dummy.tsx:22`, dan memasang handler itu di `src/app/dummy.tsx:26`. Penerapan contoh itu terverifikasi lewat pemeriksaan format, lint, dan tipe pada saat diterapkan, sedangkan perilaku tekannya di perangkat belum terverifikasi. Pola teks sebagai identitas pada contoh itu hanya berlaku karena label aksinya tetap pada daftar yang sama; repository lain dengan label yang dapat berubah wajib memakai identitas stabil terpisah seperti batasan di atas.
 
 ## Langkah
 
@@ -151,7 +205,7 @@ Contoh terpasang sebagai bukti, bukan syarat bagi repository lain: daftar tombol
 2. Petakan setiap prinsip global ke baris pola pada tabel di atas; untuk prinsip yang tidak berlaku, catat alasannya.
 3. Terapkan perubahan terkecil yang memakai token dan komponen bersama yang sudah ada; tanpa token, komponen, atau pustaka baru kecuali pengguna menyetujuinya secara eksplisit.
 4. Bila perubahan menyentuh makna data kosong/gagal/belum dimuat, ikuti `penanganan-data-null-expo`; bila menyentuh konfigurasi tab, ikuti `setup-tabs-expo-router`; bila menyentuh mekanisme daftar/gulir, ikuti `scrollview-layout`; bila menyentuh nilai/pemilih tema, ikuti `setup-tema-expo`.
-5. Periksa ulang berkas yang diubah: tidak ada jarak angka ajaib baru, sebaran anak pada baris statistik sesuai maksud tampilannya menurut bagian Memilih sebaran jarak anak pada baris statistik, setiap `Pressable` ikon berlabel dan berperan tombol, pengecualian label pada `Pressable` berteks hanya mengikuti syarat pada bagian Nama aksesibilitas pada Pressable berteks, posisi kelompok tombol dan lebar tiap tombolnya dipilih secara sadar menurut bagian Memusatkan kelompok tombol dan membedakan warna latarnya termasuk warna latar per tombol menurut makna aksinya, dan area sentuhnya memenuhi minimum.
+5. Periksa ulang berkas yang diubah: tidak ada jarak angka ajaib baru, sebaran anak pada baris statistik sesuai maksud tampilannya menurut bagian Memilih sebaran jarak anak pada baris statistik, setiap `Pressable` ikon berlabel dan berperan tombol, pengecualian label pada `Pressable` berteks hanya mengikuti syarat pada bagian Nama aksesibilitas pada Pressable berteks, posisi kelompok tombol dan lebar tiap tombolnya dipilih secara sadar menurut bagian Memusatkan kelompok tombol dan membedakan warna latarnya termasuk warna latar per tombol menurut makna aksinya, handler tiap tombol dari daftar data meneruskan identitas tombol yang ditekan dan cabang pemanggil membedakan identitas itu menurut bagian Membedakan handler tombol yang digambar dari daftar data, dan area sentuhnya memenuhi minimum.
 6. Jalankan gerbang selesai repository (Prettier pada berkas yang diubah bila berkas kode berubah, lalu ESLint dan `npx tsc --noEmit`), serta pencarian `accessibilityLabel`/`hitSlop` pada berkas yang diubah.
 7. Laporkan hasil pemeriksaan kode dan statis secara terpisah dari perilaku perangkat yang belum terverifikasi.
 
@@ -186,4 +240,5 @@ Contoh terpasang sebagai bukti, bukan syarat bagi repository lain: daftar tombol
 8. Logo merek resmi pada tombol masuk pihak ketiga wajib tetap berwarna sesuai logo resminya, digambar sebagai vektor SVG bila pustaka pendukungnya sudah terpasang, disembunyikan dari teknologi bantu sebagai dekorasi, dan nama tombolnya disampaikan oleh `Pressable` induk.
 9. Jarak antar anak pada baris wajib dipilih polanya secara sadar antara pola tepi, pola gugus, dan pola rata, dengan `gap` token jarak repository sebagai jarak minimum; jangan membiarkan pola bawaan contoh menentukan tampilan akhir tanpa memeriksa maksud sebarannya.
 10. Posisi kelompok tombol beberapa aksi, lebar tiap tombolnya, dan warna latar menurut makna aksinya wajib dipilih secara sadar menurut bagian Memusatkan kelompok tombol dan membedakan warna latarnya; warna khusus tanpa token tema wajib menjadi konstanta lokal bernama bahasa Indonesia yang terikat pada data tombolnya, dan teks di atas latar berwarna wajib memakai warna teks terang yang kontras pada kedua mode tema.
+11. Tombol yang digambar dari daftar data bersama satu handler induk wajib meneruskan identitas tombol yang ditekan menurut bagian Membedakan handler tombol yang digambar dari daftar data; handler induk yang sama tanpa identitas tidak boleh dipakai bila pemanggil harus membedakan aksi tiap tombol, dan identitas stabil terpisah wajib dipakai bila teks terlihat dapat berubah atau dilokalisasi.
 

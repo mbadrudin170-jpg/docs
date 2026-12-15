@@ -1,6 +1,6 @@
 ---
 name: scrollview-layout
-description: Gunakan saat menangani layout, spacing, dan debugging ScrollView dan daftar virtualized (LegendList/FlatList) pada React Native Expo, termasuk ScrollView horizontal, contentContainerStyle, style, flexGrow, recycleItems, pemeriksaan tinggi atau ruang kosong, arah gulir horizontal atau vertikal pada LegendList beserta jarak antar-itemnya melalui ItemSeparatorComponent, serta mempertahankan posisi gulir tiap daftar saat berpindah tab atas tanpa mencopot daftar, termasuk tombol atau baris daftar yang tidak merespons ketukan saat keyboard muncul pada layar pencarian.
+description: Gunakan saat menangani layout, spacing, dan debugging ScrollView dan daftar virtualized (LegendList/FlatList) pada React Native Expo, termasuk ScrollView horizontal, contentContainerStyle, style, flexGrow, recycleItems, pemeriksaan tinggi atau ruang kosong, arah gulir horizontal atau vertikal pada LegendList beserta jarak antar-itemnya melalui ItemSeparatorComponent, serta mempertahankan posisi gulir tiap daftar saat berpindah tab atas tanpa mencopot daftar, termasuk tombol atau baris daftar yang tidak merespons ketukan saat keyboard muncul pada layar pencarian, serta jarak tepi dan atas wadah daftar pada layar tab root agar baris daftar tidak menempel tepi dan atas layar.
 ---
 
 # Skill: scrollview-layout
@@ -21,6 +21,7 @@ Gunakan skill ini saat:
 - Pengguna berpindah antar tab atas dan posisi gulir tiap daftar diharapkan tetap, atau daftar terlihat kembali ke atas setiap tab diganti.
 - Daftar `LegendList` perlu digulir menyamping (`horizontal`) atau dikembalikan vertikal, atau pengguna meminta jarak antar-item pada daftar virtualized tersebut.
 - Tombol atau baris di dalam `LegendList` pada layar pencarian tidak merespons ketukan saat keyboard sedang muncul, atau keyboard perlu ditutup saat daftar diseret.
+- Baris pertama daftar pada layar tab root menempel tepi samping atau atas layar karena jarak wadah daftar terlalu kecil atau tidak selaras dengan tab lain.
 
 ## Pengetahuan Utama
 
@@ -61,6 +62,7 @@ Proyek ini memakai `LegendList` dari `@legendapp/list/react-native` untuk daftar
 4. Bila baris tidak dapat dibuat recycle-aware (state lokal kompleks per baris), pilih `recycleItems={false}` secara eksplisit — itu keputusan sadar dengan konsekuensi remount, bukan membiarkan default library yang memperingatkan.
 5. `keyExtractor` tetap wajib stabil per item (`(t) => t.id`); `recycleItems` tidak menggantikan kunci yang benar.
 6. **Tetapkan perilaku ketukan saat keyboard muncul pada layar pencarian.** Secara bawaan penggulir memakai `keyboardShouldPersistTaps` senilai `never`: ketukan pertama saat keyboard terbuka dipakai menutup keyboard sehingga baris atau tombol di dalam daftar tidak menerima ketukan itu, dan gejala yang terlihat adalah tombol terasa tidak merespons pada tekanan pertama. Pada layar dengan input pencarian dan daftar hasil yang barisnya dapat ditekan, tulis `keyboardShouldPersistTaps="handled"` agar ketukan diteruskan ke baris atau tombol yang menanganinya, sedangkan ketukan pada area kosong tetap menutup keyboard; pasangkan dengan `keyboardDismissMode="on-drag"` agar keyboard tertutup saat daftar diseret. Nilai `"always"` hanya bila keyboard memang tidak boleh tertutup oleh ketukan mana pun. Kedua prop adalah prop bawaan `ScrollView` yang termasuk tipe `LegendListProps` pada versi terpasang (`@legendapp/list` 3.9.4 terverifikasi dari definisi tipenya), jadi periksa definisi tipe library terpasang sebelum menggunakannya pada versi lain. Perilaku ini hanya berlaku untuk tombol di dalam daftar; tombol di luar penggulir (mis. ikon di dalam kotak input) tidak terdampak dan tidak perlu diubah.
+7. **Samakan jarak tepi wadah daftar antar-tab pada layar tab root.** Beri wadah pembungkus daftar `flex: 1`, `paddingHorizontal` dari token jarak yang sama dengan wadah daftar tab lain pada repo target, dan `paddingTop` dari token jarak kecil agar baris pertama tidak menempel ke area aman atas; daftarnya sendiri tetap `flex: 1`. Jangan memakai token jarak terkecil untuk tepi samping karena baris akan menempel tepi layar dan terlihat tidak selaras dengan tab lain. Periksa dulu nilai wadah tab lain yang sudah terpasang sebelum memilih token, dan jangan menebak nama atau nilai token repo target. Contoh terpasang sebagai bukti, bukan kewajiban nilai bagi repo lain: wadah daftar Beranda di `src/app/(tabs)/index.tsx:61` memakai `paddingHorizontal: Spacing.three` dan `paddingTop: Spacing.two`, mengikuti wadah daftar tab Cari di `src/app/(tabs)/cari.tsx:132` dan wadah tab Profil di `src/app/(tabs)/profil.tsx:229`, sedangkan pola umumnya adalah keselarasan nilai jarak antar-tab pada repo target.
 
 ```tsx
 <LegendList
