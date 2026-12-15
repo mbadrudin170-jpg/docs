@@ -1,16 +1,8 @@
 {
   "agents": {
     "code": {
-      "model": {
-        "providerID": "openrouter",
-        "model": "meta/muse-ember-1.1:free"
-      }
     },
     "ask": {
-      "model": {
-        "providerID": "openrouter",
-        "model": "meta/muse-ember-1.1:free"
-      },
       "permissions": [
         {
           "action": "shell",
@@ -105,10 +97,6 @@
       "hidden": true
     },
     "title": {
-      "model": {
-        "providerID": "openrouter",
-        "model": "meta/muse-ember-1.1:free"
-      }
     }
   },
   "instructions": [
@@ -156,6 +144,5 @@
     "dimension": null
   },
   "compaction": {
-    "buffer": "80%"
   }
 }
