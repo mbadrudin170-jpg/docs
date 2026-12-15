@@ -1,6 +1,6 @@
 # Memori Pengguna dan Proyek
 
-> Diperbarui: 2026-12-15 14:31:45 WIB (Asia/Jakarta)
+> Diperbarui: 2026-12-15 14:47:35 WIB (Asia/Jakarta)
 >
 > Memori ini menggabungkan konteks pengguna, preferensi kerja, dan riwayat teknis proyek. Isi setiap section tidak mencantumkan tanggal pada catatan; waktu pembaruan dokumen dicatat hanya pada bagian atas menggunakan zona waktu Asia/Jakarta (WIB). Setiap kali Kilo mengubah memori, Kilo wajib memperbarui tanggal dan waktu pada bagian atas. Status yang belum diverifikasi tetap ditandai.
 
@@ -33,6 +33,10 @@ Gaya jawaban: Bahasa Indonesia sederhana, inti dulu 1 kalimat, istilah asing dij
 #### Bertanya Saat Tidak Paham
 
 Bila agent tidak paham, bingung, ragu, atau takut salah, agent wajib bertanya kepada pengguna lewat tool `question` sebelum menebak atau melanjutkan bagian pekerjaan yang bergantung pada jawaban tersebut, mengikuti aturan wajib di `docs/AGENTS.md:53`; hal yang dapat dipastikan sendiri dari file, aturan, skill, dan alat yang tersedia wajib diperiksa terlebih dahulu, dan bila tool `question` tidak tersedia pertanyaan yang sama disampaikan secara jelas dalam jawaban sambil menunggu jawaban pengguna.
+
+#### Mode Diskusi Dan Mode Eksekusi
+
+Pengguna membuka dua atau tiga sesi sekaligus dan membagi pekerjaan menjadi mode diskusi dan mode eksekusi: command `mode_diskusi` di `docs/.kilo2/commands/mode_diskusi.md:8` memakai agen `code` karena bash pada agen `ask` dibatasi, berperan sebagai satu-satunya penentu keputusan yang hanya membaca dan membahas tanpa mengubah berkas dengan aturan ketat anti-perubahan berkas yang melarang tool pengeditan dan perintah terminal yang menulis selama mode aktif, menetapkan kontrak keputusan bernomor dengan keputusan terbaru menggantikan keputusan lama pada topik yang sama, sedangkan command `mode_eksekusi` di `docs/.kilo2/commands/mode_eksekusi.md:12` berperan hanya sebagai pelaksana yang membaca transkrip diskusi terlampir, mengekstrak keputusan terbaru per topik, wajib mengajukan pilihan item lewat tool `question` dengan pilihan ganda sebelum bekerja, hanya mengerjakan item yang dipilih pengguna, memeriksa keadaan aktual repository sebelum setiap item agar tidak mengerjakan ulang pekerjaan sesi paralel lain, dan berhenti untuk bertanya bila keputusan dapat ditafsirkan dua cara atau masih terbuka, mengikuti aturan bertanya di `docs/AGENTS.md:53`.
 
 ### Proyek `Scan_wifi`
 
