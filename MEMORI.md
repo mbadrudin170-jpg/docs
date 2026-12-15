@@ -1,6 +1,6 @@
 # Memori Pengguna dan Proyek
 
-> Diperbarui: 2026-12-15 12:35:17 WIB (Asia/Jakarta)
+> Diperbarui: 2026-12-15 12:52:18 WIB (Asia/Jakarta)
 >
 > Memori ini menggabungkan konteks pengguna, preferensi kerja, dan riwayat teknis proyek. Isi setiap section tidak mencantumkan tanggal pada catatan; waktu pembaruan dokumen dicatat hanya pada bagian atas menggunakan zona waktu Asia/Jakarta (WIB). Setiap kali Kilo mengubah memori, Kilo wajib memperbarui tanggal dan waktu pada bagian atas. Status yang belum diverifikasi tetap ditandai.
 
@@ -251,6 +251,10 @@ Hook tema lokal `src/hooks/use-theme.ts` digantikan hook bersama `useTheme` dari
 #### Berkas global.css Aplikasi Host
 
 Bundling Metro Android pada repo ini sempat gagal dengan pesan Unable to resolve `@/global.css` dari `shared_react_native/src/tema/theme.ts:6` lewat rantai `src/app/explore.tsx`, barrel komponen submodule, dan `dialog-konfirmasi`, karena kontrak submodule mewajibkan aplikasi pemanggil menyediakan `src/global.css` yang ter-resolve lewat alias `@/*` di `shared_react_native/README.md:34` sedangkan repo ini belum memilikinya; perbaikan membuat berkas host `src/global.css:1` berisi variabel font web `--font-display`, `--font-serif`, `--font-rounded`, dan `--font-mono` yang dipakai cabang web `Fonts` di `shared_react_native/src/tema/theme.ts:47` tanpa mengubah submodule agar aplikasi pemanggil lain tidak terdampak; verifikasi non-build Prettier `--write` lalu `--check` pada berkas baru lolos dan ESLint terarah pada `theme.ts`, `explore.tsx`, serta `dialog-konfirmasi.tsx` bersih, sedangkan ESLint penuh tetap melaporkan 189 error lama pada kedua berkas test dialog-konfirmasi di submodule dan `tsc --noEmit` tetap melaporkan error lama yang sama berupa tipe `jest` dan `test-renderer` yang tidak terselesaikan tanpa error baru pada berkas yang diubah, dan keberhasilan bundling ulang Metro belum terverifikasi sampai pengguna me-reload sesi Metro yang sedang berjalan sendiri dari terminalnya karena perubahan ini tidak menjalankan build lokal maupun memicu GitHub Actions.
+
+#### Izin Git Hanya Baca Agent Ask
+
+Izin shell agent `ask` pada `.kilo2/kilo2.json:26` kini mencakup perintah Git hanya baca tambahan selain `git status *`, `git log *`, `git diff *`, dan `git show *` yang sudah ada, yaitu bentuk tanpa argumen dan bentuk terbatas seperti `git branch --show-current`, `git remote -v`, `git submodule status`, `git config --get *`, dan `git stash list` pada `.kilo2/kilo2.json:30` — bentuk umum seperti `git branch *`, `git remote *`, `git submodule *`, dan `git config *` sengaja tidak dipakai karena juga membuka perintah yang mengubah repository, sedangkan verifikasi pekerjaan ini meliputi JSON valid lewat `jq`, Prettier `--write` lalu `--check` lolos pada `.kilo2/kilo2.json`, serta `npx eslint && npx tsc --noEmit` lolos tanpa diagnostic.
 
 ### Desain Dan Pemilihan Pustaka
 
