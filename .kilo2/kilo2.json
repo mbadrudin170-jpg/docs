@@ -122,9 +122,9 @@
   "commit_message": {
     "prompt": "Buatlah satu pesan commit dalam Bahasa Indonesia yang baik dan benar berdasarkan perubahan yang diberikan. Keluarkan hanya pesan commitnya saja dalam satu baris yang singkat dan jelas, tanpa pilihan lain, tanpa penjelasan, tanpa analisis perubahan, dan tanpa tanda kutip."
   },
-  "terminal_command_display": "expanded",
-  "reasoning_display": "expanded",
-  "code_edit_display": "expanded",
+  "terminal_command_display": "collapsed",
+  "reasoning_display": "preview",
+  "code_edit_display": "collapsed",
   "mcp_tool_display": "collapsed",
   "code_mode_display": "expanded",
 

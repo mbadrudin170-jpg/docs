@@ -23,6 +23,16 @@ Menerapkan prinsip `ux-engineering` lapis global pada semua repository React Nat
 | Aksi berisiko | Aksi destruktif melewati dialog konfirmasi bersama repository bila tersedia, dengan peran destruktif yang dapat dibedakan dari batal dan baik, termasuk cara menutup dialog dan tombol kembali Android. Contoh pola terpasang: `DialogKonfirmasi` dengan peran `destructive` pada `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:14` dan penanganan tombol kembali pada `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:128`. |
 | Tahan teks membesar | Hindari tinggi tetap dan `numberOfLines` yang memotong isi penting; komponen tidak boleh mengunci tinggi teks secara kaku. |
 
+## Memilih sebaran jarak anak pada baris statistik
+
+Bila baris selebar layar memuat beberapa kolom yang peranannya setara, misalnya rating, ukuran, dan jumlah unduhan, pilihan `justifyContent` menentukan apakah anak terlihat terlalu jauh atau terlalu rapat, bukan hanya nilai `gap`. Pilih pola sebarannya secara sadar menurut maksud tampilannya:
+
+- Pola tepi dengan `space-between` menempelkan anak pertama dan terakhir ke tepi dalam padding, lalu membagi ruang tersisa hanya di antara anak. Pola ini cocok bila tepi memang dimaksudkan terisi, tetapi pada baris statistik mudah membuat jarak antar anak terlihat terlalu jauh.
+- Pola gugus dengan `flex-start` atau `center` ditambah `gap` token mengelompokkan anak sebagai satu kelompok, cocok bila kelompok harus mulai dari awal atau tengah baris. Pada baris statistik yang diharapkan menyebar selebar layar, pola ini dapat terlihat terlalu rapat dan menyisakan ruang kosong besar di sisi lain.
+- Pola rata dengan `space-evenly` membagi ruang tersisa secara rata sebelum anak pertama, antar anak, dan sesudah anak terakhir, dengan `gap` token sebagai jarak minimum. Pola ini adalah pilihan tengah untuk statistik setara: tidak menempel ke tepi, tidak mengelompok rapat, tetapi tetap menyebar merata selebar baris.
+
+Pola umumnya: tetapkan `gap` dari token jarak repository sebagai minimum, gunakan `space-evenly` bila anak yang setara diharapkan menyebar rata, dan biarkan padding menentukan jarak ke tepi. Contoh terpasang sebagai bukti, bukan syarat bagi repository lain: gaya `barStatistik` di `src/app/detail-apk.tsx:521` memakai `gap: Spacing.five` dan `justifyContent: 'space-evenly'`, dengan nilai token `Spacing` terdefinisi di `shared_react_native/src/tema/theme.ts:52`, sedangkan komponen `Row` bersama secara asal memakai `flex-start` di `shared_react_native/src/componen/row.tsx:25`. Urutan percobaan pada contoh terpasang itu adalah bukti konteks setempat: pola tepi dinilai terlalu jauh, pola gugus dengan jarak minimum yang sama dinilai terlalu rapat, lalu pola rata dipilih sesudahnya dan lolos pemeriksaan statis. Urutan itu bukan jaminan bahwa pola rata selalu pas di semua lebar layar. Pada wadah sangat lebar sebaran tetap mengikuti lebar wadah, jadi batasi lebar baris atau kembali ke pola gugus bila hasilnya terlihat terlalu jauh; bila isi anak panjang sebaliknya ruang sebar menyusut sampai `gap` minimum, jadi periksa teks panjang tidak berhimpit atau meluap keluar baris.
+
 ## Memilih ikon penunjuk lanjut dari kata bentuk
 
 Deskripsi bentuk ikon dalam bahasa Indonesia sering ambigu karena beberapa glyph Ionicons sama-sama bisa disebut segitiga. Bila pengguna hanya menyebut bentuknya (misalnya segitiga kanan atau segitiga tidak penuh) tanpa nama glyph, jangan menebak satu nama: konfirmasi dulu bentuk persisnya di antara dua garis membentuk sudut, segitiga kecil terisi, segitiga kecil garis tepi, atau segitiga besar garis tepi. Tabel padanan berikut berlaku untuk repository Expo yang memakai Ionicons dari `@expo/vector-icons` versi terpasangnya; periksa ulang nama pada definisi tipe paket bila versinya berubah.
@@ -76,7 +86,7 @@ Ikon logo itu dekoratif: bungkus dengan `View` yang memakai `accessibilityElemen
 2. Petakan setiap prinsip global ke baris pola pada tabel di atas; untuk prinsip yang tidak berlaku, catat alasannya.
 3. Terapkan perubahan terkecil yang memakai token dan komponen bersama yang sudah ada; tanpa token, komponen, atau pustaka baru kecuali pengguna menyetujuinya secara eksplisit.
 4. Bila perubahan menyentuh makna data kosong/gagal/belum dimuat, ikuti `penanganan-data-null-expo`; bila menyentuh konfigurasi tab, ikuti `setup-tabs-expo-router`; bila menyentuh mekanisme daftar/gulir, ikuti `scrollview-layout`; bila menyentuh nilai/pemilih tema, ikuti `setup-tema-expo`.
-5. Periksa ulang berkas yang diubah: tidak ada jarak angka ajaib baru, setiap `Pressable` ikon berlabel dan berperan tombol, dan area sentuhnya memenuhi minimum.
+5. Periksa ulang berkas yang diubah: tidak ada jarak angka ajaib baru, sebaran anak pada baris statistik sesuai maksud tampilannya menurut bagian Memilih sebaran jarak anak pada baris statistik, setiap `Pressable` ikon berlabel dan berperan tombol, dan area sentuhnya memenuhi minimum.
 6. Jalankan gerbang selesai repository (Prettier pada berkas yang diubah bila berkas kode berubah, lalu ESLint dan `npx tsc --noEmit`), serta pencarian `accessibilityLabel`/`hitSlop` pada berkas yang diubah.
 7. Laporkan hasil pemeriksaan kode dan statis secara terpisah dari perilaku perangkat yang belum terverifikasi.
 
@@ -107,4 +117,5 @@ Ikon logo itu dekoratif: bungkus dengan `View` yang memakai `accessibilityElemen
 6. Proses memakai indikator proses bersama repository bila tersedia dan aksi berisiko memakai dialog konfirmasi bersama bila tersedia; jangan membuat tiruan lokal bila padanan bersama sudah ada.
 7. Setelah mengubah berkas kode, selesaikan gerbang Prettier–ESLint–TypeScript repository dan sebutkan titik pemeriksaan beserta hasilnya pada laporan akhir.
 8. Logo merek resmi pada tombol masuk pihak ketiga wajib tetap berwarna sesuai logo resminya, digambar sebagai vektor SVG bila pustaka pendukungnya sudah terpasang, disembunyikan dari teknologi bantu sebagai dekorasi, dan nama tombolnya disampaikan oleh `Pressable` induk.
+9. Jarak antar anak pada baris wajib dipilih polanya secara sadar antara pola tepi, pola gugus, dan pola rata, dengan `gap` token jarak repository sebagai jarak minimum; jangan membiarkan pola bawaan contoh menentukan tampilan akhir tanpa memeriksa maksud sebarannya.
 

@@ -477,18 +477,40 @@ Pola yang benar: teruskan secret lewat `env:` step (konteks `secrets` memang ter
 - name: Siapkan keystore penandatanganan
   env:
     ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+    ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
   run: |
     if [ -n "${ANDROID_KEYSTORE_BASE64}" ]; then
-      if ! printf '%s' "${ANDROID_KEYSTORE_BASE64}" | tr -d '[:space:]' | base64 --decode > "${RUNNER_TEMP}/toko-apk.keystore"; then
-        echo "Isi secret bukan base64 yang valid; buat ulang nilainya lalu tempel utuh sebagai satu baris."
-        exit 1
+      python3 - <<'PYEOF'
+    import base64
+    import os
+    import sys
+    nilai = os.environ.get("ANDROID_KEYSTORE_BASE64", "")
+    alfabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/="
+    jumlah_dibuang = sum(1 for karakter in nilai if karakter not in alfabet)
+    s = "".join(karakter for karakter in nilai if karakter in alfabet)
+    print(f"Panjang base64 setelah pembersihan: {len(s)} karakter; karakter luar alfabet yang dibuang: {jumlah_dibuang}.")
+    s += "=" * (-len(s) % 4)
+    try:
+        data = base64.b64decode(s, validate=False)
+    except Exception:
+        print("Isi secret bukan base64 yang valid; buat ulang nilainya dari berkas keystore yang sama.")
+        sys.exit(1)
+    if len(data) < 4 or not (data[:4] == bytes.fromhex("feedfeed") or data[0] == 0x30):
+        print("Hasil decode bukan berkas keystore PKCS12 atau JKS yang dikenal.")
+        sys.exit(1)
+    jalur = os.path.join(os.environ["RUNNER_TEMP"], "<nama-berkas-keystore>")
+    with open(jalur, "wb") as berkas:
+        berkas.write(data)
+    PYEOF
+      if [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ]; then
+        keytool -list -keystore "${RUNNER_TEMP}/<nama-berkas-keystore>" -alias "<alias>" -storepass:env ANDROID_KEYSTORE_PASSWORD >/dev/null 2>&1 || exit 1
       fi
     else
       echo "Secret belum dibuat; penandatanganan tetap dilewati."
     fi
 ```
 
-- Secret yang belum dibuat dievaluasi menjadi string kosong (dokumentasi resmi: dereferensi properti yang tidak ada menghasilkan empty string), sehingga cabang `else` pada pola di atas aman dan build dapat tetap berjalan tanpa penandatanganan tetap. Nilai secret dinormalisasi dengan membuang whitespace (`tr -d '[:space:]'`) sebelum decode, karena base64 GNU menolak spasi, tab, dan carriage return hasil tempelan dengan error "invalid input" (terverifikasi dari run gagal 2026-12-15 yang berhenti tepat pada step dekode keystore, sedangkan newline polos diterima). Bila decode tetap gagal, step wajib berhenti dengan pesan perbaikan agar kegagalan terlihat pada penyebabnya, bukan berlanjut menjadi kegagalan signing di Gradle.
+- Secret yang belum dibuat dievaluasi menjadi string kosong (dokumentasi resmi: dereferensi properti yang tidak ada menghasilkan empty string), sehingga cabang `else` pada pola di atas aman dan build dapat tetap berjalan tanpa penandatanganan tetap. Pencatatan dari dua run gagal berurutan pada repo toko-apk: run pertama berhenti dengan `base64: invalid input` dari decode GNU biasa, lalu run kedua tetap gagal dengan pesan yang sama **sesudah** whitespace saja yang dibuang, membuktikan penyebabnya bukan hanya spasi/tab/carriage return (newline polos terbukti diterima decode GNU). Karena itu normalisasi whitespace saja tidak cukup: contoh di atas memakai Python untuk membuang semua karakter di luar alfabet base64 (termasuk kutip hasil tempelan), melengkapi padding yang hilang sampai kelipatan empat, lalu memvalidasi hasil decode dari awalan byte file (PKCS12 berawalan `0x30`, JKS berawalan `feedfeed`) dan membukanya dengan `keytool -list -storepass:env` bila secret kata sandi keystore terisi. Diagnostik yang boleh dicetak runner hanya panjang nilai ternormalisasi, jumlah karakter luar alfabet yang dibuang, dan ukuran hasil decode; isi nilai secret tidak pernah dicetak. Terverifikasi lokal dengan keystore sementara berkata sandi dikenal: nilai yang dikotori kutip, spasi, carriage return, dan tanpa padding berhasil ter-decode identik byte-per-byte, sedangkan kata sandi salah, isi bukan keystore, dan nilai kosong masing-masing berakhir dengan perilaku yang benar. Bila pemilik masih harus mengisi ulang secret, cara paling anti-rusak adalah menyalurkan berkas langsung tanpa tempelan visual, misalnya pemilik menjalankan `base64 -w 0 <berkas-keystore> | gh secret set <NAMA_SECRET>` dari terminal proyek; pembuatan atau pengisian secret tetap tindakan pemilik repositori, agent tidak menjalankannya dan tidak mencetak nilainya.
 - Peringatan editor ber-severity rendah "Context access might be invalid: <NAMA_SECRET>" muncul selama secret tersebut memang belum ada pada pengaturan repositori; itu keadaan repositori, bukan error sintaks YAML. Jangan menekan peringatan itu dengan suppression, dan jangan memindahkan nilai rahasia ke `vars` (variabel repositori biasa yang bukan rahasia) hanya untuk menghilangkan peringatan. Peringatan berhenti setelah pemilik repositori membuat secret bernama sama dan editor memuat ulang daftar secret repositori.
 - Pola keystore tetap untuk proyek Expo CNG agar SHA-1 (sidik jari sertifikat penandatanganan, dipakai layanan seperti Google Sign-In Android untuk mencocokkan OAuth client dengan package aplikasi) stabil antar-build:
   1. Berkas keystore dan kata sandinya tetap di luar repository; pola `.keystore` wajib masuk `.gitignore` dan agent tidak pernah mencetak atau menulis nilai secret ke berkas maupun log.
