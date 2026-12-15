@@ -223,6 +223,23 @@ Pola ini hanya contoh. Pertahankan struktur state management yang telah dipilih 
 
 Jika refresh gagal tetapi data cache masih tersedia, pertimbangkan mempertahankan konten lama sambil menampilkan indikator error refresh secara terpisah. Jangan menghapus data valid hanya karena permintaan terbaru gagal.
 
+#### Memuat daftar sekali saat aplikasi mulai pada store
+
+Bila sebuah store Zustand (atau store in-memory sejenis) harus mengisi daftarnya dari repository atau backend tepat satu kali saat aplikasi mulai, bedakan tiga keadaan berikut secara eksplisit: belum pernah dimuat, sudah dimuat dengan hasil kosong yang sah, dan pemuatan gagal.
+
+1. Mulai daftar dari `[]` dan sediakan satu flag, yaitu penanda boolean terpisah bernama `sudahDimuat<Entitas>`, yang mulai `false`. Penanda ini bukan panjang daftar dan bukan isi daftar awal.
+2. Sediakan aksi muat sekali yang hanya bekerja saat penanda masih `false`: catat penanda dan jumlah daftar saat ini sebagai variabel lalu log, keluar segera bila penanda sudah `true`, dan bila belum, ambil data dari repository, catat jumlah hasil sebagai variabel lalu log, lalu tetapkan daftar beserta penanda `true` dalam satu `set`. Hanya hasil sukses yang menetapkan penanda; pada cabang `catch`, catat pesan kesalahan dari `ambilPesanKesalahan` sebagai variabel lalu log, dan biarkan penanda tetap `false` agar pemanggilan berikutnya dapat mencoba lagi.
+3. Jangan menetapkan penanda sebelum pengambilan data berhasil dan jangan menetapkannya di dalam `catch`.
+4. Jangan memakai panjang daftar sebagai penanda sudah dimuat. Daftar kosong yang sah dari backend terlihat sama dengan belum pernah dimuat, sehingga muat berulang terjadi; daftar awal berisi data contoh selalu terlihat sudah ada isinya, sehingga muat dari backend tidak pernah berjalan. Keduanya adalah pola yang tidak diinginkan.
+5. Bila muat paksa diperlukan, pisahkan aksinya dari aksi muat sekali: aksi paksa selalu mengambil dari repository dan menetapkan penanda `true` sesudah berhasil, sedangkan aksi muat sekali memeriksa penanda lebih dulu. Keduanya wajib menyimpan hasil repository ke daftar; mengambil data lalu membuang hasilnya adalah pola yang tidak diinginkan.
+6. Bila nama aksi store sama dengan nama fungsi repository yang diimpor, beri alias pada import dengan akhiran `DiRepo` mengikuti pola alias yang sudah ada pada store tersebut, misalnya `ambilSemuaApkDiRepo`, lalu simpan hasil pemanggilan alias itu ke daftar. Jangan biarkan hasil pemanggilan hilang karena namanya tertutup oleh nama aksi store.
+7. Panggil aksi muat sekali dari satu titik pemuatan awal yang ditetapkan, misalnya efek layout root bersama pemuatan tema dan sesi yang sudah ada, cukup satu kali. Callback efek wajib mencantumkan identitas aksi stabil dari store sebagai dependensi agar sesuai aturan pemeriksaan efek; jangan menambah pemanggil kedua tanpa kebutuhan.
+
+Contoh terpasang berikut hanya membuktikan pola, bukan norma yang mengunci nama entitas pada proyek lain: pada `src/store/apk-store.ts:17` penanda `sudahDimuatApk` mulai `false` dengan `daftarApk: []` di `src/store/apk-store.ts:26`; aksi `muatApk` di `src/store/apk-store.ts:34` memeriksa penanda lebih dulu dan hanya menetapkannya pada sukses; dan pemanggilannya terjadi sekali di efek layout root pada `src/app/_layout.tsx:36`.
+
+Tes yang wajib menyertai pola ini: pemanggilan pertama menyimpan hasil repository ke daftar dan menetapkan penanda; pemanggilan kedua berhenti tanpa memanggil repository lagi; hasil kosong yang sah dari repository tetap menetapkan penanda sehingga tidak dimuat ulang; kegagalan repository meninggalkan penanda `false` dan pemanggilan berikutnya dapat mencoba lagi; titik pemuatan awal memanggil aksi muat sekali tepat satu kali.
+
+
 ### 7. Penanganan pada React Native UI
 
 **Props dan komponen anak**
