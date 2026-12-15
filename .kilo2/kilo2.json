@@ -34,7 +34,7 @@
     ".agents/rules/skill_index/react_expo.md"
   ],
   "commit_message": {
-    "prompt": "saya tidak bisa bahasa inggris jadi gunakan bahasa indonesia untuk pesan commitnya"
+    "prompt": "Buatlah satu pesan commit dalam Bahasa Indonesia yang baik dan benar berdasarkan perubahan yang diberikan. Keluarkan hanya pesan commitnya saja dalam satu baris yang singkat dan jelas, tanpa pilihan lain, tanpa penjelasan, tanpa analisis perubahan, dan tanpa tanda kutip."
   },
   "terminal_command_display": "expanded",
   "reasoning_display": "expanded",
