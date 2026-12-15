@@ -91,6 +91,13 @@ Skill ini tidak menggantikan linter, formatter, testing, code review, atau skill
 - Periksa lifecycle resource seperti timer, listener, subscription, koneksi, dan request saat memindahkan atau menyederhanakan kode.
 - Jangan menambahkan optimasi seperti memoization atau cache tanpa kebutuhan yang jelas; jangan menganggap kode lebih rapi otomatis lebih cepat.
 
+### 8. Bedakan export screen dan non-screen
+
+- Pada modul TypeScript/JavaScript, file yang bukan screen atau route memakai named export berupa deklarasi fungsi (`export function Nama() {}`), bukan `export default`.
+- Hasil pembungkus komponen (misalnya `memo(...)`) diekspor sebagai named export const, bukan default export.
+- File screen atau route yang kontrak frameworknya mewajibkan default export tetap memakai default export mengikuti kontrak tersebut.
+- Aturan ini berlaku untuk kode baru dan kode yang sedang diubah; jangan mengubah bentuk export file lama di luar ruang lingkup tugas hanya demi aturan ini.
+
 ## Langkah
 
 1. **Pahami ruang lingkup.** Tentukan file, fungsi, fitur, dan jenis pekerjaan yang diminta. Jangan memperluas perubahan ke seluruh proyek tanpa alasan.
