@@ -19,7 +19,9 @@ Jika pemuat skill gagal, baca langsung file `SKILL.md` sesuai aturan `.agents/ru
 | Lokasi | Kegunaan |
 |---|---|
 | `AGENTS.md` | Instruksi utama agent dalam repository ini. |
-| `MEMORI.md` | Konteks dan keputusan khusus repository docs. |
+| `MEMORI.md` | Memori global pengguna dan pengetahuan lintas repository. |
+| `memori/repos/` | Memori khusus setiap repository; baca hanya untuk proyek yang aktif. |
+| `memori/repos/TEMPLATE.md` | Kerangka untuk membuat memori repository baru. |
 | `.agents/rules/` | Aturan kerja; termasuk indeks pada `skill_index/`. |
 | `.agents/skills/` | Skill global dan tautan ke skill teknologi. |
 | `skills/flutter/`, `skills/react_expo/` | Sumber skill Flutter dan React Native Expo. |
