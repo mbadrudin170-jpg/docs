@@ -693,6 +693,19 @@ Jangan mengubah opsi rule secara otomatis hanya untuk menghilangkan error. Perik
 - Jangan mematikan rule atau mengendurkan konfigurasi TypeScript untuk membuat lint lolos.
 - Jangan mengklaim false positive hanya karena developer mengetahui bahwa fungsi lain memiliki efek samping; telusuri implementasi dan alur nilai terlebih dahulu.
 
+## Prosedur Wajib Saat Menangani Diagnostic ESLint
+
+Sebelum menganalisis atau memperbaiki error ESLint:
+
+1. Baca file konfigurasi ESLint yang berlaku pada repository aktif (`eslint.config.js` atau `.eslintrc.*`).
+2. Ambil rule ID persis dari diagnostic dan cari deklarasinya di file konfigurasi.
+3. Baca hanya tautan dokumentasi yang dipasangkan dengan rule yang sedang menyebabkan diagnostic. Jangan membuka tautan rule lain, seluruh daftar dokumentasi, atau halaman indeks.
+4. Jika beberapa rule berbeda menghasilkan diagnostic, baca tautan hanya untuk rule-rule yang muncul tersebut.
+5. Jika tautan rule yang memicu diagnostic belum ada, cari dokumentasi resmi khusus rule tersebut dan tambahkan tautannya pada deklarasi rule setelah perubahan konfigurasi disetujui.
+6. Cocokkan dokumentasi rule dengan diagnostic, konfigurasi efektif, dan kode sebelum memilih perbaikan.
+
+Jangan mulai diagnosis ESLint dengan mengandalkan pesan error atau ingatan sebelum dokumentasi rule yang tepat dibaca.
+
 ## Aturan Wajib
 
 1. Selalu gunakan bahasa Indonesia dalam komunikasi dan isi skill.
