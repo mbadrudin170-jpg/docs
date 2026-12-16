@@ -19,6 +19,12 @@ Untuk setiap diagnostic, baca pesan lengkap, nama tool, rule ID, file, nomor bar
 
 Periksa dokumentasi resmi rule atau tool bila penyebab maupun perbaikannya bergantung pada perilaku teknis tertentu. Identifikasi akar masalah dan bedakan bug implementasi, tipe yang tidak akurat, validasi yang kurang, konfigurasi yang keliru, keterbatasan tool, dan kemungkinan false positive. Jangan menebak penyebab hanya dari nama rule atau satu baris pesan error.
 
+
+
+### Wajib Membuka Dokumentasi Rule Sebelum Diagnosis
+
+Jika diagnostic memiliki rule ID atau berasal dari aturan tertentu, **wajib buka dan baca halaman dokumentasi resmi yang khusus membahas rule tersebut sebelum menganalisis akar masalah atau menentukan perbaikan**. Prioritaskan tautan rule-specific yang dicantumkan pada konfigurasi linter. Jika tautan tidak tercantum, cari halaman resmi berdasarkan nama tool/plugin dan rule ID. Jangan menggantinya dengan halaman indeks, dokumentasi umum, ingatan model, atau sekadar membaca pesan error. Setelah membaca dokumentasi, cocokkan tujuan rule, kondisi pemicu, opsi konfigurasi, contoh, dan batasannya dengan kode serta konfigurasi efektif. Jika tidak ada halaman khusus, gunakan referensi resmi terdekat dan sebutkan bahwa dokumentasi khusus tidak tersedia. Aturan ini berlaku untuk Kilo Code dan ChatGPT.
+
 ### 2. Perbaikan pada sumber masalah
 
 Perbaiki kode pada sumber masalah dengan perubahan paling kecil yang tetap benar, aman, dan sesuai arsitektur serta standar proyek. Pertahankan perilaku aplikasi, kontrak API, keselamatan tipe, dan validasi runtime. Jangan mengubah standar linter untuk menyesuaikan kode yang salah.
