@@ -63,7 +63,8 @@ Periksa `.gitmodules`, status submodule, dan symlink pada repository proyek. Jan
 ## Pemeliharaan dan sinkronisasi
 
 - Ubah sumber kanonik pada `.agents/rules/`, `.agents/skills/`, dan `.kilo2/commands/`; jangan mengedit salinan hasil sinkronisasi secara langsung.
-- Setelah mengubah rules, skill, atau command, jalankan `script/buat_clinerules.sh` dari workspace yang mengintegrasikan repository ini, lalu verifikasi salinan `.clinerules/` dan `.cline/`.
+- Pemetaan mirror: `.agents/rules/` → `.clinerules/rules/` (termasuk `skill_index/`); `.kilo2/commands/` → `.kilo/commands/` dan `.clinerules/workflows/`; `.agents/skills/` → `.cline/skills/`. **`.cline/` hanya berisi mirror skill**, bukan rules atau commands.
+- Setelah mengubah rules, skill, atau command, jalankan `script/buat_clinerules.sh` dari workspace yang mengintegrasikan repository ini jika terminal lokal terhubung; jika tidak, sinkronkan manual seluruh mirror yang sesuai. Verifikasi setiap pasangan sumber dan salinan.
 - Perbarui indeks ketika skill ditambah, dihapus, dipindahkan, atau metadata-nya berubah.
 - Kelola skill plugin Khusus melalui `plugins/khusus/` dan manifest sinkronisasinya; folder ini terpisah dari skill Kilo Code.
 - Pastikan path dan tautan benar, hindari duplikasi, dan jangan menyimpan secret atau keputusan khusus satu aplikasi ke aturan global.

@@ -91,7 +91,7 @@ Setiap aturan harus punya cara verifikasi, misalnya keberadaan file, hasil penca
 9. Perbarui secara minimal: ubah hanya bagian yang perlu, pertahankan konten yang masih valid.
 10. Perbarui referensi dan registrasi Kilo: sinkronkan tautan dan indeks.
 11. Jika aturan baru: tambahkan atau perbarui pada `AGENTS.md` di root repository aktif. Jangan buat file aturan baru sebagai tempat utama.
-12. Sinkronkan salinan `.clinerules`: jalankan `docs/script/buat_clinerules.sh`, verifikasi `diff -rq` kosong dan `git status` hanya menunjukkan perubahan yang diharapkan.
+12. Sinkronkan seluruh mirror sesuai jenis aset: `.agents/rules/` → `.clinerules/rules/` (termasuk `skill_index/`), `.kilo2/commands/` → `.kilo/commands/` dan `.clinerules/workflows/`, serta `.agents/skills/` → `.cline/skills/`. `.cline/` hanya untuk skill; jangan membuat mirror rules atau commands di sana. Jalankan `docs/script/buat_clinerules.sh` bila terminal lokal terhubung, atau sinkronkan manual seluruh tujuan yang sesuai bila tidak tersedia; verifikasi setiap pasangan sumber-salinan.
 13. Verifikasi: baca ulang, periksa format, konflik, duplikasi, cakupan, bukti penerapan.
 14. Laporkan: aturan yang berubah, lokasi, cakupan, alasan, keterbatasan verifikasi.
 
