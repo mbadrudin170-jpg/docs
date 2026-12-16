@@ -48,6 +48,21 @@ Command ini menjalankan investigasi dan perbaikan secara bertahap sampai hasil y
 7. Jangan menghilangkan variabel dari inventaris hanya karena AI menilai nilainya tidak penting, mudah ditebak, atau tidak akan memengaruhi hasil. Variabel hanya boleh dikeluarkan jika terbukti berada di luar alur masalah, dan alasan pengecualiannya harus dicatat.
 8. Saat perbaikan menambahkan, menghapus, atau mengubah alur variabel, perbarui inventaris untuk bagian yang berubah sebelum memasang log verifikasi.
 
+## 4A. Wajib menelusuri dan mencatat data dari sumber sampai seluruh pemakai yang relevan
+
+1. **Instrumentasi wajib mengikuti perjalanan data secara utuh, bukan hanya fungsi yang menampilkan gejala.** Mulai dari sumber asli data hingga setiap pemakai yang relevan dengan masalah.
+2. Identifikasi sumber data sebenarnya, misalnya parameter API, hasil database, props, input pengguna, event native, respons jaringan, state/store, cache, atau nilai konfigurasi. Tambahkan `log.debug` saat nilai pertama kali diterima atau dibuat.
+3. Telusuri setiap jalur perantara yang meneruskan atau mengubah data: pemanggil dan penerima fungsi, argumen dan parameter, return value, destructuring, pemetaan/filtering, normalisasi, validasi, konversi tipe, state/store/ref, cache, callback, event, antrean, operasi asinkron, serta batas TypeScript–native bila terlibat.
+4. Pada setiap batas perpindahan, catat nilai yang dikirim oleh sisi sumber dan nilai yang benar-benar diterima sisi tujuan. Pada setiap transformasi atau mutasi, catat nilai sebelum dan sesudahnya. Dengan demikian, perubahan atau kehilangan nilai dapat dilokalisasi pada satu batas atau tahap tertentu.
+5. Lanjutkan penelusuran sampai ke pemakai akhir yang relevan: kondisi/guard, perhitungan, rendering komponen, operasi penyimpanan, permintaan jaringan, navigasi, pemanggilan native, atau efek samping lain. Tambahkan log tepat sebelum data digunakan dan catat hasil operasi setelahnya bila tersedia.
+6. Jika satu sumber mengalir ke beberapa cabang atau pemakai yang mungkin memengaruhi gejala, telusuri dan instrumentasikan setiap cabang/pemakai tersebut. Jangan berhenti pada pemakai pertama. Jangan memperluas ke cabang yang terbukti tidak berkaitan dengan target; catat alasan pengecualiannya pada peta alur.
+7. Untuk alur balik, catat hasil yang dikembalikan atau dipancarkan oleh operasi, penerima hasil tersebut, setiap transformasi berikutnya, dan pemakai akhirnya sampai hasil yang diminta dapat diamati.
+8. Pertahankan identitas penelusuran yang konsisten antar-log bila diperlukan untuk membedakan beberapa eksekusi atau item data. Gunakan ID yang sudah tersedia jika ada; buat penanda diagnostik baru hanya bila benar-benar diperlukan dan tidak mengubah perilaku bisnis.
+9. Buat peta alur eksplisit dengan urutan `sumber → perantara/batas → transformasi → cabang → pemakai akhir → hasil`. Cocokkan setiap simpul dan panah yang relevan dengan titik `log.debug`; jangan menganggap pencatatan di sumber dan pemakai akhir saja cukup jika ada tahap perantara yang belum teramati.
+10. Jika sumber atau pemakai berada di file lain, baca dan telusuri file tersebut juga. Jangan membatasi instrumentasi pada file yang pertama kali disebut pengguna apabila aliran data melintasi beberapa file atau lapisan.
+11. Setelah setiap perubahan kode pada iterasi berikutnya, perbarui peta alur karena perbaikan dapat mengubah jalur data, lalu pastikan log verifikasi tetap mengikuti data dari sumber sampai pemakai akhir.
+12. Terapkan seluruh aturan inventaris variabel dan penyamaran data sensitif pada setiap titik alur. Nilai rahasia tidak boleh dicatat mentah meskipun berpindah melalui banyak lapisan.
+
 ## 5. Tahap pertama — pasang log sebelum perbaikan
 
 **Pada pemanggilan awal, tambahkan log diagnostik terlebih dahulu dan jangan mengubah logika kode bisnis.**
