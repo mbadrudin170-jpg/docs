@@ -21,9 +21,19 @@ Periksa dokumentasi resmi rule atau tool bila penyebab maupun perbaikannya berga
 
 
 
-### Wajib Membuka Dokumentasi Rule Sebelum Diagnosis
+### Wajib Membaca Hanya Dokumentasi Rule yang Menghasilkan Diagnostic
 
-Jika diagnostic memiliki rule ID atau berasal dari aturan tertentu, **wajib buka dan baca halaman dokumentasi resmi yang khusus membahas rule tersebut sebelum menganalisis akar masalah atau menentukan perbaikan**. Prioritaskan tautan rule-specific yang dicantumkan pada konfigurasi linter. Jika tautan tidak tercantum, cari halaman resmi berdasarkan nama tool/plugin dan rule ID. Jangan menggantinya dengan halaman indeks, dokumentasi umum, ingatan model, atau sekadar membaca pesan error. Setelah membaca dokumentasi, cocokkan tujuan rule, kondisi pemicu, opsi konfigurasi, contoh, dan batasannya dengan kode serta konfigurasi efektif. Jika tidak ada halaman khusus, gunakan referensi resmi terdekat dan sebutkan bahwa dokumentasi khusus tidak tersedia. Aturan ini berlaku untuk Kilo Code dan ChatGPT.
+Untuk setiap diagnostic ESLint, Kilo Code dan ChatGPT wajib melakukan urutan berikut sebelum menganalisis akar masalah atau memilih perbaikan:
+
+1. Baca file konfigurasi ESLint yang berlaku pada repository aktif, utamanya `eslint.config.js` atau `.eslintrc.*`, untuk mengetahui rule yang aktif dan tautan dokumentasi yang dipasangkan dengannya. Jangan mengasumsikan konfigurasi repository lain berlaku.
+2. Ambil rule ID persis dari diagnostic. Cocokkan dengan deklarasi rule pada file konfigurasi tersebut.
+3. Buka dan baca **hanya tautan dokumentasi yang berada pada deklarasi rule yang sedang menghasilkan diagnostic**. Jangan membuka seluruh tautan dalam file konfigurasi, halaman indeks rules, atau dokumentasi rule lain yang tidak menyebabkan diagnostic.
+4. Jika satu proses lint menghasilkan beberapa rule ID berbeda, baca tautan untuk setiap rule ID yang benar-benar muncul, masing-masing satu kali. Abaikan semua tautan rule yang tidak muncul sebagai diagnostic.
+5. Setelah membaca halaman yang tepat, cocokkan tujuan rule, kondisi pemicu, opsi konfigurasi, contoh, dan batasannya dengan kode serta konfigurasi efektif.
+6. Jika tautan untuk rule tersebut tidak ada, cari dokumentasi resmi yang khusus membahas rule ID itu, lalu usulkan penambahan tautan ke konfigurasi. Jangan menggantinya dengan halaman indeks atau membaca semua dokumentasi sebagai jalan pintas.
+7. Jika dokumentasi khusus tidak tersedia, gunakan referensi resmi terdekat dan nyatakan keterbatasannya.
+
+Jangan menganalisis atau memperbaiki diagnostic ESLint sebelum langkah di atas selesai. Kewajiban ini berlaku hanya pada rule yang benar-benar menyebabkan diagnostic, bukan semua rule yang dikonfigurasi.
 
 ### 2. Perbaikan pada sumber masalah
 
