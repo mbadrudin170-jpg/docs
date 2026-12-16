@@ -15,13 +15,13 @@ Bedakan log berdasarkan tujuan dengan level logger yang berbeda. Jangan menambah
 
 | Level | Kategori | Kegunaan |
 |---|---|---|
-| `log.info` | Permanen | Kejadian operasional penting dan hasil proses utama yang tetap berguna saat aplikasi berjalan normal. |
+| `log.info` | Khusus instruksi pengguna | Hanya boleh ditambahkan jika pengguna secara eksplisit memerintahkan penambahan `log.info`. AI dilarang menambahkannya atas inisiatif sendiri, termasuk untuk proses yang dianggap penting. |
 | `log.warn` | Permanen | Kondisi tidak normal, fallback, atau kegagalan yang berhasil ditangani tetapi perlu diketahui. |
 | `log.error` | Permanen | Operasi benar-benar gagal dan perlu ditelusuri atau ditindaklanjuti. |
 | `log.debug` | Sementara | Informasi tambahan untuk menyelidiki bug atau memeriksa perilaku tertentu. |
 | `log.trace` | Sementara | Rincian alur, iterasi, dan nilai langkah demi langkah ketika investigasi membutuhkan detail tinggi. |
 
-**Log permanen** tetap dipertahankan di source code setelah investigasi selesai karena berguna untuk pemantauan normal. Error penting yang menandakan operasi benar-benar gagal dan perlu ditelusuri atau ditindaklanjuti wajib dicatat dengan `log.error` atau logger setara, pada semua bahasa. Catat satu kali pada batas penanganan yang tepat; jangan mencatat error yang sama berulang di setiap lapisan. Kondisi normal, validasi yang memang diperkirakan, atau data kosong bukan otomatis error. Gunakan `warn` untuk fallback/kondisi tidak normal yang berhasil ditangani tetapi tetap perlu diketahui. Jangan memenuhi aplikasi dengan log `info`; pilih hanya peristiwa operasional yang bernilai.
+**Log permanen** tetap dipertahankan di source code setelah investigasi selesai karena berguna untuk pemantauan normal. Error penting yang menandakan operasi benar-benar gagal dan perlu ditelusuri atau ditindaklanjuti wajib dicatat dengan `log.error` atau logger setara, pada semua bahasa. Catat satu kali pada batas penanganan yang tepat; jangan mencatat error yang sama berulang di setiap lapisan. Kondisi normal, validasi yang memang diperkirakan, atau data kosong bukan otomatis error. Gunakan `warn` untuk fallback/kondisi tidak normal yang berhasil ditangani tetapi tetap perlu diketahui. Jangan menambahkan `log.info` atas inisiatif sendiri. Hanya tambahkan jika pengguna secara eksplisit memberi instruksi khusus untuk menambahkan level tersebut. Larangan ini tidak menghapus kewajiban `log.warn` dan `log.error` sesuai kondisi yang dijelaskan di atas.
 
 **Log sementara** ditambahkan untuk menjawab pertanyaan investigasi tertentu. Setelah akar masalah ditemukan dan diperbaiki, tinjau apakah log `debug`/`trace` masih diperlukan. Usulkan penghapusannya bila tidak lagi berguna, tetapi jangan menghapus atau mengubah log yang sudah ada tanpa persetujuan eksplisit pengguna.
 
@@ -45,7 +45,7 @@ Gunakan logger yang sudah tersedia pada proyek. Untuk React Native Expo yang men
 Gunakan variabel yang sudah ada. Ekspresi sederhana dan aman boleh langsung digunakan dalam objek log; jangan membuat variabel perantara hanya demi bentuk log. Contoh:
 
 ```ts
-log.info({ q, jumlahHasil: hasil.length });
+log.debug({ q, jumlahHasil: hasil.length });
 log.warn({ jumlahPercobaan, waktuTunggu });
 log.error({ pesanKesalahan: ambilPesanKesalahan(error) });
 
@@ -70,7 +70,7 @@ Gunakan logger yang sudah tersedia pada proyek Dart/Flutter. Jangan membuat logg
 4. **Setiap cabang hasil:** catat cabang sukses, gagal, tanpa data/null/kosong, fallback, atau kondisi keluar dini yang relevan.
 5. **Setiap `catch`/exception:** catat pesan kesalahan dan konteks aman, termasuk exception yang sebelumnya ditelan diam-diam. Jangan membiarkan blok `catch` kosong tanpa pencatatan.
 
-Pilih nilai yang relevan untuk tiap titik; jangan mencetak objek besar, payload utuh, atau rahasia. Gunakan level sesuai peristiwa: `info` untuk proses dan hasil operasional penting, `warn` untuk fallback/kondisi tidak normal yang ditangani, `error` untuk operasi gagal, dan `debug`/`trace` untuk rincian tambahan yang hanya diperlukan selama investigasi. Log dasar pada titik-titik wajib Kotlin/Java bukan log sementara yang boleh dihilangkan hanya karena satu bug sudah selesai.
+Pilih nilai yang relevan untuk tiap titik; jangan mencetak objek besar, payload utuh, atau rahasia. Gunakan `log.info` hanya jika pengguna secara eksplisit memerintahkannya. Selain itu, gunakan `warn` untuk fallback/kondisi tidak normal yang ditangani, `error` untuk operasi yang benar-benar gagal, dan `debug`/`trace` untuk rincian verifikasi atau investigasi. Log dasar pada titik-titik wajib Kotlin/Java bukan log sementara yang boleh dihilangkan hanya karena satu bug sudah selesai.
 
 ### Meneruskan log native ke TypeScript
 
@@ -157,7 +157,7 @@ Pekerjaan yang hanya mengubah format, komentar, atau penataan tanpa mengubah per
 
 - Jangan menambah log pada setiap fungsi TypeScript/JavaScript atau Dart/Flutter secara mekanis; untuk perubahan perilaku, pilih titik minimum yang membuktikan hasil.
 - Jangan membuat variabel, helper, wrapper, metadata, atau namespace khusus hanya untuk memenuhi bentuk log.
-- Jangan menggunakan `info` untuk rincian investigasi yang seharusnya sementara; gunakan `debug` atau `trace`.
+- Jangan menambahkan `log.info` tanpa instruksi khusus dari pengguna. Untuk rincian verifikasi atau investigasi, gunakan `debug` atau `trace`.
 - Jangan menggunakan `error` untuk kondisi yang sebenarnya normal atau fallback yang berhasil ditangani; gunakan `warn` bila perlu diketahui.
 - Jangan mencetak rahasia, payload lengkap, objek besar, atau seluruh isi scope.
 - Jangan menghapus atau mengubah log lama tanpa persetujuan eksplisit pengguna.
@@ -166,7 +166,7 @@ Pekerjaan yang hanya mengubah format, komentar, atau penataan tanpa mengubah per
 ## Aturan wajib
 
 1. Setiap perubahan perilaku kode wajib memiliki log.debug (atau padanan logger proyek) secukupnya untuk membuktikan alur dan output yang diharapkan; logging operasional tambahan pada TypeScript/JavaScript dan Dart/Flutter tetap selektif.
-2. Gunakan `log.debug` untuk bukti verifikasi sementara; gunakan `info`/`warn`/`error` untuk log operasional yang dipertahankan dan `trace` untuk rincian investigasi yang lebih dalam.
+2. Gunakan `log.debug` untuk bukti verifikasi sementara; `log.info` hanya boleh ditambahkan atas instruksi khusus pengguna; gunakan `warn`/`error` untuk log operasional sesuai kondisi dan `trace` untuk rincian investigasi yang lebih dalam.
 3. Visibilitas produksi dan retensi log ditentukan konfigurasi logger serta transport, bukan nama level saja.
 4. Gunakan logger proyek yang sudah tersedia dan lindungi data sensitif.
 5. Jangan membuat variabel perantara untuk ekspresi sederhana yang aman hanya demi logging.
