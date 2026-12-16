@@ -81,6 +81,34 @@ Makna opsi tambahan:
 
 Catatan: `tsconfig` memperkuat pemeriksaan statis, tetapi tidak menjamin bebas memory leak, crash native, kesalahan lifecycle, atau bottleneck performa. Tetap perlukan ESLint, pemeriksaan implementasi, dan pengujian runtime.
 
+
+
+## Dokumentasi Resmi Rule Wajib Dibaca
+
+Setiap rule yang diaktifkan atau dikonfigurasi di eslint.config.js wajib memiliki tautan dokumentasi resmi yang spesifik untuk rule tersebut. Letakkan tautan pada komentar tepat di dekat deklarasi rule agar mudah ditemukan, misalnya:
+
+```js
+rules: {
+  // https://typescript-eslint.io/rules/no-unsafe-assignment/
+  '@typescript-eslint/no-unsafe-assignment': 'error',
+
+  // https://eslint.org/docs/latest/rules/no-debugger
+  'no-debugger': 'error',
+}
+```
+
+Ketentuan:
+
+1. Gunakan halaman resmi rule yang tepat, bukan beranda dokumentasi, halaman daftar rules, atau dokumentasi umum plugin.
+2. Berlaku untuk rule ESLint core dan seluruh plugin, termasuk TypeScript ESLint, React, React Hooks, React Native, import, dan plugin lain yang digunakan proyek.
+3. Satu rule satu tautan; jangan menggabungkan banyak rule di bawah satu tautan dokumentasi umum.
+4. Saat menambah atau mengubah konfigurasi rule, pertahankan tautan rule lain dan perbarui tautan bila rule ID atau sumber dokumentasinya berubah.
+5. Jika rule tidak memiliki halaman resmi khusus, gunakan referensi resmi terdekat yang secara langsung menjelaskan rule tersebut dan beri keterangan bahwa halaman khusus tidak tersedia. Jangan mengarang URL.
+6. **Saat diagnostic muncul, Kilo Code maupun ChatGPT wajib membuka dan membaca tautan dokumentasi untuk rule yang bersangkutan sebelum menganalisis penyebab atau memperbaiki kode.** Jika tautan belum ada, cari dan baca dokumentasi resmi rule tersebut terlebih dahulu, kemudian tambahkan tautannya pada konfigurasi bila konfigurasi itu sedang dikelola dalam pekerjaan.
+7. Membaca tautan tidak menggantikan pemeriksaan kode, konfigurasi efektif, versi plugin, dan konteks pemanggil; dokumentasi harus digunakan bersama bukti dari proyek.
+
+Tautan dokumentasi yang hanya dicantumkan pada bagian Referensi umum atau daftar plugin tidak memenuhi kewajiban tautan individual di konfigurasi.
+
 ## Format konfigurasi `eslint.config.js`
 
 ```js
