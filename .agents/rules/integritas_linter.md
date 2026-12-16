@@ -17,6 +17,12 @@ Aturan ini wajib berlaku untuk seluruh repository, bahasa, framework, platform, 
 5. Jangan menganggap permintaan "perbaiki lint", "buat linter lolos", atau izin mengedit kode sebagai persetujuan untuk memakai suppression atau mengubah standar pemeriksaan.
 6. Alasan teknis yang dibuat agent sendiri **bukan persetujuan pengguna**. False positive, keterbatasan API, kode generated, dan alasan kompatibilitas tetap harus dibuktikan dan diajukan kepada pengguna sebelum suppression diterapkan.
 
+
+
+### Wajib Membaca Dokumentasi Resmi Rule
+
+Setiap kali diagnostic berasal dari rule tertentu (termasuk ESLint dan plugin-nya), agent **wajib membuka dan membaca dokumentasi resmi yang khusus membahas rule tersebut sebelum menyimpulkan penyebab atau memilih perbaikan**. Jangan hanya mengandalkan nama rule, cuplikan pesan error, ingatan, atau dokumentasi umum. Gunakan URL rule yang tercantum pada konfigurasi linter; bila belum tersedia, cari halaman resmi berdasarkan rule ID. Setelah membaca, cocokkan penjelasan, opsi, contoh, dan batasan rule dengan kode serta konfigurasi efektif yang menghasilkan diagnostic. Jika dokumentasi rule tidak tersedia, gunakan referensi resmi terdekat yang menjelaskan rule/API terkait dan nyatakan keterbatasannya. Kewajiban ini berlaku bagi Kilo Code maupun ChatGPT dan tidak boleh dilewati hanya karena penyebab terlihat sederhana.
+
 ## Prosedur Saat Menemukan Diagnostic
 
 Setiap kali linter, analyzer, formatter, compiler, atau type checker melaporkan diagnostic, muat skill `.agents/skills/global/penanganan-linter/SKILL.md` dan ikuti prosedur diagnosis akar masalah, perbaikan pada sumber masalah, pemeriksaan ulang, audit diff, penanganan suppression lama, dan format laporannya. Aturan ini tetap menjadi pemilik larangan membungkam diagnostic, syarat persetujuan eksplisit, dan kewajiban audit; skill tersebut tidak boleh melonggarkannya.
