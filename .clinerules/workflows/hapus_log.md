@@ -28,15 +28,18 @@ Hapus semua pemanggilan `log.debug(...)` sementara yang ditambahkan oleh command
 5. Pertahankan semua metode log lain, termasuk `log.info`, `log.warn`, `log.error`, `log.trace`, `log.track`, dan logger lain. Jangan mengubah level atau isi log yang bukan target.
 6. Jangan menghapus teks `log.debug` yang hanya muncul dalam komentar, dokumentasi, string, atau contoh kode dan bukan pemanggilan runtime.
 
-## 3. Hapus tanpa mengubah perilaku
+## 3. Hapus log tanpa mengubah kode lain
 
-1. Hapus pernyataan pemanggilan `log.debug(...)` beserta pemisah sintaks yang memang menjadi bagian dari pernyataan tersebut. Tangani batas pernyataan berdasarkan sintaks bahasa; jangan memakai penggantian teks atau regex global yang berisiko merusak kode.
-2. Pertahankan kondisi, percabangan, loop, callback, urutan operasi, assignment, state, query, nilai return, exception handling, dan seluruh logika bisnis yang sudah ada.
-3. Jangan menghapus fungsi, blok, atau percabangan hanya karena di dalamnya terdapat log. Hapus pembungkus/alur tambahan hanya bila diff membuktikan bagian itu dibuat khusus untuk logging, tidak memiliki efek samping, dan penghapusannya tidak mengubah perilaku; jika tidak pasti, pertahankan dan laporkan.
-4. Hapus import logger hanya bila tidak lagi digunakan sama sekali setelah log sementara dibersihkan. Pertahankan import bila masih dipakai oleh log atau kode lain.
-5. Hapus variabel/helper perantara yang dibuat khusus untuk log hanya bila terbukti tidak memiliki penggunaan lain dan evaluasinya tidak memiliki efek samping. Jangan menghapus pemanggilan fungsi atau perhitungan yang berpotensi memiliki efek samping hanya karena hasilnya tidak lagi dicatat.
-6. Jangan membuat log baru, mengganti logger, merapikan kode yang tidak terkait, atau memperbaiki bug saat pembersihan.
-7. Jangan mengubah file di luar target yang diizinkan. Jika sisa instrumentasi berada pada file di luar cakupan, laporkan dan minta izin untuk memperluas target.
+**Larangan utama: selain menghapus pemanggilan `log.debug(...)` sementara yang terbukti berasal dari investigasi target, jangan mengubah kode aplikasi apa pun.** Pengecualian satu-satunya adalah variabel yang terbukti dibuat khusus untuk menampung nilai demi log debug tersebut.
+
+1. Hapus hanya pernyataan pemanggilan `log.debug(...)` sementara yang sudah teridentifikasi dan terbukti berasal dari investigasi yang sedang dibersihkan. Tangani batas pernyataan berdasarkan sintaks bahasa; jangan memakai penggantian teks atau regex global yang berisiko merusak kode.
+2. **Jangan mengubah bagian kode lain**, termasuk import, deklarasi fungsi/class, parameter, kondisi, percabangan, loop, callback, assignment, state, query, pemanggilan fungsi, urutan operasi, nilai return, exception handling, komentar, format, maupun struktur kode.
+3. **Pengecualian terbatas:** variabel lokal yang sengaja dibuat hanya untuk menyimpan nilai bagi `log.debug` boleh dihapus jika seluruh bukti menunjukkan variabel itu tidak digunakan oleh logika aplikasi, tidak memiliki penggunaan lain, dan tidak menjalankan perhitungan atau pemanggilan yang memiliki efek samping. Jika variabel memiliki penggunaan lain atau asal-usulnya tidak pasti, jangan ubah.
+4. Jangan menghapus atau mengubah import logger, meskipun menjadi tidak terpakai setelah log debug dihapus. Jangan menghapus helper, fungsi, class, blok, kondisi, atau kode pendukung lainnya. Jangan mengubah ekspresi yang sebelumnya dipakai untuk menghasilkan nilai log.
+5. Jangan memindahkan, menyederhanakan, memformat ulang, memperbaiki, atau merapikan kode selama pembersihan. Jangan mengganti logger atau menambahkan log baru.
+6. Pertahankan seluruh metode log selain pemanggilan sementara yang menjadi target, termasuk `log.info`, `log.warn`, `log.error`, `log.trace`, `log.track`, dan logger lain.
+7. Jika penghapusan sebuah log mengharuskan perubahan lain agar kode tetap valid, **jangan lakukan perubahan tambahan**. Hentikan pembersihan pada bagian tersebut dan laporkan kepada pengguna.
+8. Jangan mengubah file di luar target yang diizinkan. Jika log target berada di luar cakupan, laporkan dan minta izin untuk memperluas target.
 
 ## 4. Verifikasi
 
