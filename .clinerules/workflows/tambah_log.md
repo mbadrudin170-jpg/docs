@@ -1,106 +1,128 @@
 ---
-description: Tanyakan masalah terlebih dahulu lalu tambahkan log.debug hanya pada alur yang relevan
+description: Tambahkan log.debug untuk investigasi dan tentukan penyebab hanya dari hasil log runtime
 agent: code
 ---
 
-# Tambah Log Debug Terarah
+# Tambah Log Berdasarkan Bukti Runtime
 
-## 1. Pastikan masalah sebelum bekerja
+## 1. Prinsip utama diagnosis
 
-1. Periksa argumen $ARGUMENTS dan konteks percakapan untuk mengetahui masalah yang sedang diinvestigasi.
-2. Jika masalah belum dijelaskan atau masih terlalu umum untuk menentukan alur yang relevan, tanyakan terlebih dahulu: **"Masalah apa yang sedang terjadi? Jelaskan gejalanya, hasil yang diharapkan, dan kapan masalah muncul jika diketahui."**
-3. Setelah bertanya, berhenti. Jangan mulai menelusuri kode untuk menambahkan log, memilih dugaan sendiri, atau mengedit file sebelum pengguna menjawab.
-4. Jangan menanyakan ulang informasi yang sudah jelas dari argumen atau percakapan. Jika ada beberapa masalah yang tidak berkaitan, pastikan masalah mana yang ingin diinvestigasi terlebih dahulu.
-5. Jangan menganggap nama file atau fitur yang disebut pengguna sudah cukup menjelaskan masalah. Tetap pastikan gejala atau perilaku yang perlu dibuktikan.
+**Akar masalah hanya boleh ditentukan dan dinyatakan berdasarkan hasil log runtime yang benar-benar dikirim pengguna. Pembacaan kode tidak pernah cukup untuk menetapkan akar masalah.**
 
-## 2. Batas perubahan
+1. Tujuan utama command ini adalah memasang `log.debug` agar perilaku aplikasi dapat diamati ketika dijalankan.
+2. Pembacaan source code hanya digunakan untuk memahami alur yang perlu dipantau, memilih titik instrumentasi, dan memastikan nilai yang dicatat aman. Pembacaan kode bukan bukti bahwa suatu fungsi benar-benar dijalankan, cabang benar-benar dipilih, operasi berhasil/gagal, atau dugaan penyebab benar.
+3. Sebelum hasil log runtime diterima, jangan menyimpulkan, memastikan, atau melaporkan akar masalah. Jangan mengganti diagnosis berbasis log dengan perkiraan dari struktur kode, nama fungsi, alur yang tampak, pesan pengguna, atau dugaan AI.
+4. Temuan dari pembacaan kode hanya boleh dipakai sebagai dasar memilih titik log yang akan membuktikan atau membantah suatu kemungkinan. Jangan menyajikan kemungkinan tersebut sebagai penyebab.
+5. Gejala, langkah reproduksi, dan hasil yang diharapkan dari pengguna adalah konteks untuk menentukan bagian yang harus dipantau, bukan bukti akar masalah.
+6. Jika log belum tersedia, belum lengkap, atau belum cukup membedakan penyebab, nyatakan bahwa penyebab belum dapat ditentukan. Tambahkan log lanjutan bila diperlukan dan minta pengguna mengirim hasilnya.
+7. Perbaikan kode hanya boleh dilakukan setelah hasil log membuktikan penyebab dan pengguna secara terpisah meminta perbaikan. Command ini sendiri hanya menginstrumentasikan kode.
+
+## 2. Pastikan masalah yang akan dipantau
+
+1. Periksa argumen `$ARGUMENTS` dan konteks percakapan untuk mengetahui gejala yang sedang dialami pengguna.
+2. Jika gejala, hasil yang diharapkan, atau kondisi pemicu belum cukup jelas untuk memilih alur instrumentasi, tanyakan satu pertanyaan yang paling diperlukan. Setelah bertanya, berhenti dan tunggu jawaban.
+3. Jangan menanyakan ulang informasi yang sudah dijelaskan pengguna. Jika ada beberapa masalah yang tidak berkaitan, pastikan masalah mana yang sedang dipantau terlebih dahulu.
+4. Jika pengguna sudah memberikan keluaran log runtime, periksa keluaran tersebut sebagai bukti. Namun, jangan berhenti pada analisis bila masih dibutuhkan titik log tambahan untuk membuktikan alur secara lengkap.
+5. Jangan meminta konfirmasi tambahan hanya untuk menunda pekerjaan ketika gejala dan alur yang perlu dipantau sudah cukup jelas. Lanjutkan ke penelusuran titik instrumentasi dan penambahan log.
+
+## 3. Batas perubahan
 
 1. Jika pengguna menyebut file yang boleh diubah, batasi seluruh penambahan log pada file tersebut.
-2. Jika pengguna tidak menentukan file, pilih file berdasarkan hasil penelusuran alur masalah. Ubah hanya file yang memiliki titik diagnostik relevan.
-3. File lain boleh dibaca untuk menelusuri pemanggil, fungsi yang dipanggil, dependency, state, callback, dan alur eksekusi; membaca bukan izin untuk menambahkan log di sana.
-4. Jika titik diagnostik penting berada di luar daftar file yang secara eksplisit dibatasi pengguna, jangan mengubah file tersebut. Jelaskan titik yang belum terjangkau dan minta izin sebelum memperluas cakupan.
-5. Jangan mengubah kode bisnis, konfigurasi, kondisi, urutan operasi, nilai return, penanganan exception, atau perilaku aplikasi.
-6. Jangan menghapus, mengubah, memindahkan, atau merapikan log lama.
+2. Jika pengguna tidak menentukan file, pilih file berdasarkan penelusuran alur yang berkaitan dengan gejala. Ubah hanya file yang memiliki titik diagnostik relevan.
+3. File lain boleh dibaca untuk menelusuri pemanggil, fungsi yang dipanggil, dependency, state, callback, dan alur eksekusi. Membaca file lain bukan izin untuk mengubahnya.
+4. Jika titik diagnostik penting berada di luar file yang secara eksplisit dibatasi pengguna, jangan mengubah file tersebut. Jelaskan titik yang belum terjangkau dan minta izin sebelum memperluas cakupan.
+5. Jangan mengubah kode bisnis, kondisi, urutan operasi, nilai return, penanganan exception, konfigurasi, atau perilaku aplikasi.
+6. Variabel lokal boleh dibuat atau disesuaikan hanya jika benar-benar diperlukan untuk menangkap nilai yang akan dicatat oleh log. Perubahan variabel tersebut tidak boleh mengubah perhitungan, alur, efek samping, atau hasil kode bisnis.
+7. Jangan menghapus, mengubah, memindahkan, atau merapikan log lama.
 
-## 3. Pemeriksaan dan penentuan alur
+## 4. Penelusuran untuk menentukan titik instrumentasi
 
-1. Ikuti instruksi repository, README, aturan, serta skill relevan. Terapkan panduan-log dari .agents/skills/global/panduan-log/SKILL.md.
-2. Periksa framework, bahasa, logger, konfigurasi logging, dan API logger yang benar-benar digunakan.
-3. Baca file kandidat secara utuh dan telusuri hubungan pemanggilan dari pemicu sampai hasil yang bermasalah. Jangan memilih titik log hanya berdasarkan nama fungsi atau hasil pencarian teks.
-4. Catat secara terpisah: gejala yang dilaporkan, hasil yang diharapkan, kondisi pemicu, hasil aktual, dan bukti yang sudah tersedia. Jangan menyajikan dugaan sebagai fakta.
-5. Susun peta alur yang berpotensi menyebabkan gejala. Prioritaskan titik ketika data masuk, keputusan dibuat, state berubah, operasi dijalankan, atau hasil dikembalikan.
-6. Pilih hanya alur yang dapat membuktikan atau menyanggah dugaan penyebab. Jangan menambahkan log ke fungsi, cabang, fitur, atau proses lain yang tidak memengaruhi masalah.
-7. Tentukan untuk setiap titik log pertanyaan diagnosis yang hendak dijawab dan variabel aman yang diperlukan. Jangan mengedit sebelum tujuan tiap log jelas.
-8. Jika beberapa alur masih sama-sama mungkin dan pemilihan salah satunya akan membuat instrumentasi tidak memadai, telusuri bukti tambahan atau tanyakan satu hal yang paling menentukan kepada pengguna.
+1. Ikuti instruksi repository, README, aturan, dan skill yang relevan. Terapkan `.agents/skills/global/panduan-log/SKILL.md`.
+2. Periksa framework, bahasa, logger, konfigurasi logging, serta API logger yang benar-benar digunakan.
+3. Baca file kandidat secara utuh dan telusuri hubungan pemanggilan dari pemicu sampai hasil yang dikeluhkan. Telusuri lintas file sejauh diperlukan untuk menentukan titik masuk, perpindahan data, keputusan, perubahan state, operasi, callback, dan hasil.
+4. Susun peta alur instrumentasi. Peta ini hanya menunjukkan lokasi yang perlu diamati; peta tersebut bukan kesimpulan tentang alur yang benar-benar terjadi saat runtime.
+5. Untuk setiap titik yang dipilih, tentukan pertanyaan yang harus dijawab oleh log dan variabel aman yang diperlukan untuk menjawabnya.
+6. Pilih titik yang dapat membuktikan atau membantah kemungkinan penyebab. Jangan menyimpulkan kemungkinan mana yang benar sebelum hasil runtime tersedia.
+7. Jika informasi untuk memilih alur belum memadai, tanyakan satu hal yang paling menentukan. Jangan mengarang alur atau memasang log secara acak.
 
-## 4. Satu-satunya metode logging
+## 5. Wajib menambahkan log pada giliran yang sama
 
-- **Semua log baru dari command ini wajib menggunakan log.debug(...).**
-- Jangan menggunakan log.track, log.trace, log.info, log.warn, log.error, console.*, print, debugPrint, Log.d, atau metode logging lain sebagai pengganti.
-- Gunakan logger proyek yang sudah tersedia. Jika logger tidak menyediakan log.debug, hentikan penambahan log dan laporkan; jangan membuat logger, wrapper, dependency, atau pengganti sendiri.
-- Command ini hanya menambahkan log investigasi sementara. Kebutuhan log operasional permanen harus dilaporkan terpisah dan mengikuti panduan-log serta aturan repository.
-- Gunakan variabel yang benar-benar ada. Untuk beberapa variabel, utamakan object shorthand, misalnya log.debug({ ssid, daftarKandidat }).
-- Jangan membuat label, metadata, nama properti, atau variabel perantara hanya untuk mempercantik log. Jangan menghitung ulang ekspresi yang berpotensi memiliki efek samping hanya untuk dicatat.
-- Jangan mencatat rahasia atau seluruh isi objek/payload besar. Pilih nilai minimum yang dapat menjawab pertanyaan diagnosis.
+**Setelah gejala dan alur yang perlu dipantau cukup jelas, langsung tambahkan log pada giliran kerja yang sama. Jangan berhenti pada diagnosis statis, daftar kemungkinan penyebab, peta alur, atau rencana lokasi log.**
 
-## 5. Titik logging pada alur yang relevan
+Semua log baru dari command ini wajib menggunakan `log.debug(...)`.
 
-**Setiap titik diagnostik penting dalam alur yang dipilih wajib memiliki bukti log. Kewajiban menyeluruh ini hanya berlaku pada alur yang relevan dengan masalah, bukan seluruh fungsi atau seluruh aplikasi.**
+- Jangan menggunakan `log.track`, `log.trace`, `log.info`, `log.warn`, `log.error`, `console.*`, `print`, `debugPrint`, `Log.d`, atau metode logging lain sebagai pengganti.
+- Gunakan logger proyek yang sudah tersedia. Jika logger tidak menyediakan `log.debug`, hentikan penambahan log dan laporkan kendalanya; jangan membuat logger, wrapper, dependency, atau pengganti sendiri.
+- Pasang log pada setiap titik penting di dalam alur terpilih yang diperlukan untuk mengetahui urutan dan hasil eksekusi, bukan pada seluruh aplikasi.
+- **Masuk alur:** catat titik masuk pemicu dan fungsi perantara yang benar-benar dilewati, beserta input aman yang memengaruhi hasil.
+- **Keputusan:** catat nilai kondisi/guard/validasi dan cabang yang benar-benar dipilih agar hasil setiap cabang dapat dibedakan.
+- **Perubahan data atau state:** catat nilai relevan sebelum dan sesudah perubahan yang dapat memengaruhi gejala, termasuk setter, store, cache, daftar, antrean, indeks, atau nilai aktif.
+- **Operasi penting:** catat konteks sebelum dan hasil sesudah pemanggilan fungsi, database, storage, jaringan, native module, atau SDK jika operasi tersebut dapat memengaruhi gejala.
+- **Asynchronous:** bedakan pemanggilan, mulai, hasil berhasil, kegagalan, timeout, dan pembatalan sejauh status tersebut tersedia dan relevan.
+- **Callback/event:** catat penerimaan event atau callback jika masalah mungkin berkaitan dengan event yang tidak datang, terlambat, berulang, atau membawa nilai yang tidak sesuai.
+- **Loop/iterasi:** catat indeks, kandidat, keputusan, atau hasil iterasi yang menentukan hasil. Hindari mencatat seluruh iterasi jika ringkasan yang aman sudah cukup.
+- **Jalur keluar/error:** catat return dini, throw, catch, atau penghentian jika alasan dan nilai keluarnya diperlukan untuk membedakan penyebab.
+- **Hasil alur:** catat hasil akhir yang menunjukkan apakah operasi selesai, berhasil, gagal, dilewati, atau dibatalkan.
 
-Periksa dan tambahkan log.debug pada titik berikut bila titik tersebut dapat memengaruhi atau menjelaskan gejala:
+Jangan menambahkan log pada fungsi, cabang, atau proses yang tidak berkaitan dengan gejala. Jangan melewatkan titik keputusan atau batas operasi dalam alur terpilih jika titik itu diperlukan untuk membedakan penyebab. Hindari log duplikat yang tidak memberi bukti baru.
 
-1. **Masuk alur:** titik masuk pemicu dan fungsi perantara yang benar-benar dilewati oleh alur masalah, beserta input aman yang memengaruhi hasil.
-2. **Keputusan:** kondisi, validasi, guard, pemilihan kandidat, fallback, atau percabangan yang menentukan jalur eksekusi. Catat nilai penentu dan cabang yang benar-benar dipilih agar setiap kemungkinan hasil dapat dibedakan.
-3. **Perubahan data/state:** nilai sebelum dan sesudah mutasi yang dapat menyebabkan hasil bermasalah, termasuk setter, store, cache, daftar, antrean, indeks, atau nilai aktif. Abaikan perubahan yang tidak berkaitan dengan gejala.
-4. **Pemanggilan operasi:** sebelum dan sesudah operasi penting seperti fungsi lain, database, storage, jaringan, native module, atau SDK ketika kegagalan, nilai masukan, atau hasilnya dapat menjelaskan masalah.
-5. **Proses asynchronous:** bedakan pemanggilan/penjadwalan, pekerjaan mulai, hasil berhasil, kegagalan, timeout, dan pembatalan hanya sejauh status tersebut tersedia dan relevan. Jangan mencatat seluruh tahapan jika tidak membantu membedakan penyebab.
-6. **Callback/event:** catat penerimaan event atau pelaksanaan callback bila masalah mungkin berasal dari event yang tidak datang, terlambat, berulang, atau membawa nilai yang tidak sesuai.
-7. **Loop/iterasi:** catat indeks, kandidat, keputusan, atau hasil iterasi yang menentukan hasil. Jangan mencatat semua iterasi tanpa kebutuhan; gunakan ringkasan atau iterasi yang menjadi sumber masalah.
-8. **Jalur keluar dan error:** catat return dini, throw, catch, atau penghentian ketika alasan dan nilai keluarnya diperlukan untuk menemukan titik masalah. Catat apakah error diteruskan, dipulihkan, atau dialihkan ke fallback.
-9. **Hasil alur:** catat hasil akhir yang membuktikan apakah operasi berhasil, gagal, dilewati, dibatalkan, atau belum selesai.
+## 6. Aturan bentuk dan keamanan log
 
-Jangan memasang log secara otomatis pada setiap fungsi, setiap baris, setiap kondisi yang tidak berpengaruh, atau seluruh cabang aplikasi. Namun, jangan melewatkan titik keputusan, perubahan nilai, atau batas operasi di dalam alur terpilih yang diperlukan untuk membedakan penyebab masalah.
+1. Gunakan variabel yang benar-benar tersedia. Untuk beberapa variabel, utamakan object shorthand, misalnya `log.debug({ ssid, jumlahKandidat })`.
+2. Jangan membuat label, metadata, nama properti, helper, atau variabel perantara yang tidak diperlukan. Variabel khusus debugging hanya boleh dibuat bila dibutuhkan untuk menangkap nilai yang akan dicatat.
+3. Jangan mengevaluasi ulang fungsi, getter, atau operasi yang berpotensi memiliki efek samping hanya untuk logging.
+4. Jangan mencatat password, token, API key, secret, cookie, private key, isi `.env`, kredensial, data autentikasi, atau data pribadi mentah.
+5. Jangan mencetak seluruh objek, antrean, daftar hasil, array, atau payload besar. Catat status, identitas aman, jumlah, ukuran, atau ringkasan minimum.
+6. Periksa pesan exception dan stack trace sebelum mencatatnya. Jika nilai yang diperlukan bersifat sensitif dan tidak dapat disamarkan tanpa menghilangkan makna diagnosis, jangan catat nilainya dan laporkan keterbatasannya.
+7. Jangan mengubah urutan operasi, timing, hasil, state, atau penanganan error demi memasang log.
 
-Jika satu log sudah membuktikan beberapa hal tanpa mengaburkan urutan atau cabang, hindari log duplikat. Jika satu titik memiliki beberapa cabang dengan hasil berbeda, pastikan log dapat menunjukkan cabang yang benar-benar dijalankan.
+## 7. Verifikasi setelah memasang log
 
-## 6. Penelusuran alur lintas file
+Sebelum meminta pengguna menjalankan ulang aplikasi:
 
-1. Telusuri call chain lintas file seluas yang diperlukan untuk memahami asal gejala dan aliran data.
-2. Tambahkan log hanya pada file yang diizinkan pengguna atau file relevan yang boleh dipilih karena pengguna tidak membatasi file.
-3. Jika pemanggil, callback, implementasi native, atau operasi penting berada di luar cakupan edit, jangan mengubahnya. Sebutkan keterbatasan dan minta izin bila log di lokasi itu diperlukan.
-4. Jangan menyimpulkan fungsi tidak dipanggil hanya karena log masuknya tidak muncul. Periksa pemanggil, pendaftaran callback, antrean pekerjaan, serta status menunggu atau pembatalan.
-5. Untuk alur lintas bahasa, verifikasi logger dan mekanisme penerusan log pada setiap lapisan. Jangan mengarang API atau mengganti log.debug dengan metode lain.
-
-## 7. Keamanan data
-
-- Jangan mencatat password, token, API key, secret, cookie, private key, isi .env, kredensial, data autentikasi, atau data pribadi mentah.
-- Samarkan nilai sensitif. Periksa pesan exception dan stack trace sebelum mencatatnya.
-- Hindari mencetak seluruh objek, array, antrean, daftar hasil, atau payload besar. Catat identitas aman, status, jumlah, ukuran, atau ringkasan minimum.
-- Jika nilai yang dibutuhkan sensitif dan tidak dapat disamarkan tanpa menghilangkan makna diagnosis, jangan catat nilainya dan jelaskan keterbatasannya.
-
-## 8. Verifikasi kelengkapan
-
-Sebelum menyatakan selesai:
-
-1. Baca ulang seluruh perubahan dan setiap pemanggilan logger baru.
-2. Pastikan semua log baru hanya menggunakan log.debug.
-3. Cocokkan log dengan peta alur masalah. Pastikan setiap titik yang diperlukan untuk membedakan penyebab memiliki bukti dan tidak ada log tambahan pada alur yang tidak relevan.
-4. Pastikan variabel tersedia dalam scope, nama dan tipenya benar, tidak ada evaluasi ganda, serta tidak ada efek samping akibat logging.
-5. Pastikan log tidak mengubah urutan operasi, timing, hasil, atau perilaku aplikasi.
+1. Baca ulang semua perubahan dan setiap pemanggilan logger baru.
+2. Pastikan semua log baru hanya menggunakan `log.debug`.
+3. Cocokkan setiap log dengan peta alur instrumentasi. Pastikan titik penting yang diperlukan untuk membedakan kemungkinan hasil sudah tercakup.
+4. Pastikan variabel tersedia dalam scope, tipe/nullability benar, tidak ada evaluasi ganda, dan tidak ada efek samping akibat logging.
+5. Pastikan tidak ada perubahan perilaku kode bisnis atau penghapusan/perubahan log lama.
 6. Jalankan pemeriksaan non-build yang relevan dan aman pada file yang diubah. Jangan memasang dependency atau mengubah konfigurasi hanya demi pemeriksaan.
-7. Jangan menjalankan build lokal atau memicu GitHub Actions.
-8. Pastikan hanya file dalam cakupan yang berubah dan seluruh log lama dipertahankan.
-9. Jika ada titik alur yang belum diberi log karena berada di luar cakupan, tidak aman dicatat, atau tidak dapat diakses, sebutkan secara spesifik. Jangan mengklaim seluruh alur sudah terinstrumentasi.
+7. Jangan menjalankan build aplikasi secara lokal dan jangan memicu, mengulang, atau membatalkan GitHub Actions.
+8. Audit diff dan pastikan hanya file dalam cakupan yang berubah. Jika ada titik penting yang belum terinstrumentasi karena berada di luar cakupan, tidak aman dicatat, atau tidak dapat diakses, jelaskan secara spesifik.
 
-## 9. Laporan
+## 8. Setelah log dipasang: tunggu bukti runtime
 
-Laporkan secara ringkas:
+1. Laporkan file dan titik alur yang sudah diberi log, lalu minta pengguna menjalankan ulang skenario yang memunculkan masalah.
+2. Minta pengguna mengirim keluaran `log.debug` secara utuh dan berurutan, termasuk bagian sebelum dan sesudah gejala muncul. Jangan meminta pengguna hanya mengirim potongan yang mendukung satu dugaan.
+3. Setelah meminta hasil log, berhenti. Jangan memberikan diagnosis akar masalah atau memperbaiki kode sebelum hasil log runtime diterima.
+4. Jangan mengklaim log yang tidak terlihat berarti fungsi tidak dijalankan. Log mungkin belum tercakup, tidak tertangkap, tersaring oleh konfigurasi logger, atau keluarannya tidak lengkap.
+5. Jika pengguna mengirim keluaran yang kosong, terpotong, atau tidak mencakup titik yang dibutuhkan, jangan menebak. Periksa kekurangan instrumentasi, tambahkan log lanjutan yang relevan, lalu minta pengguna mengulang skenario.
 
-1. Gejala dan alur yang diinvestigasi.
-2. File yang diubah serta fungsi/cabang yang diberi log.
-3. Pertanyaan diagnosis yang dijawab oleh log dan variabel penting yang dicatat.
-4. Titik yang belum dapat diberi log beserta alasannya.
-5. Pemeriksaan yang dijalankan dan hasilnya.
-6. Tegaskan bahwa semua log baru menggunakan log.debug, log lama tidak diubah, serta tidak ada build lokal atau pemicuan workflow.
+## 9. Menentukan penyebab setelah hasil log diterima
 
-**Prinsip akhir: tanyakan masalah terlebih dahulu, lalu instrumentasikan secara menyeluruh hanya pada alur yang relevan agar penyebabnya dapat ditelusuri tanpa membanjiri bagian aplikasi yang tidak berkaitan dengan log.**
+1. **Gunakan hasil log runtime yang dikirim pengguna sebagai satu-satunya dasar untuk menetapkan akar masalah.** Jangan menetapkan akar masalah hanya dari source code, asumsi, dugaan, atau gejala yang dilaporkan.
+2. Telusuri urutan log, nilai variabel, keputusan/cabang, perubahan state, hasil operasi, callback, dan jalur keluar yang benar-benar tercatat.
+3. Hubungkan kesimpulan dengan entri log konkret. Jelaskan urutan bukti yang menunjukkan penyebab dan dampaknya.
+4. Bedakan fakta yang langsung terlihat dalam log dari bagian yang belum terbukti. Jangan mengisi celah urutan atau nilai yang tidak tercatat dengan asumsi.
+5. Jika log hanya membuktikan sebagian alur, nyatakan bahwa akar masalah belum terbukti. Tentukan titik yang masih perlu diamati, tambahkan log lanjutan, dan minta hasil runtime berikutnya.
+6. Log yang hilang bukan bukti tunggal bahwa fungsi tidak dipanggil. Pastikan keluaran log lengkap dan titik masuk yang relevan sudah dipasang sebelum membuat kesimpulan tersebut.
+7. Setelah penyebab terbukti melalui log, laporkan akar masalah beserta bukti log dan lokasi kode yang terkait. Jangan melakukan perbaikan sampai pengguna meminta perbaikan secara terpisah.
+
+## 10. Laporan
+
+Setelah instrumentasi awal, laporkan:
+
+1. Gejala yang dipantau.
+2. File dan fungsi/cabang yang diberi `log.debug`.
+3. Pertanyaan yang ingin dijawab oleh masing-masing kelompok log.
+4. Titik yang belum terinstrumentasi beserta alasannya.
+5. Pemeriksaan non-build dan hasilnya.
+6. Langkah reproduksi yang perlu dijalankan pengguna dan permintaan untuk mengirim hasil log runtime.
+
+Setelah log runtime dianalisis, laporkan:
+
+1. Kesimpulan hanya sejauh didukung hasil log.
+2. Urutan entri log yang menjadi bukti.
+3. Hal yang masih belum terbukti dan log tambahan yang diperlukan.
+4. Nyatakan bahwa perbaikan belum dilakukan kecuali pengguna telah memintanya.
+
+**Prinsip akhir: kode digunakan untuk menentukan di mana harus memasang log; hasil log runtime digunakan untuk menentukan apa yang benar-benar terjadi dan apa penyebab masalahnya. Tanpa bukti log runtime, jangan menetapkan akar masalah.**
