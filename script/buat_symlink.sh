@@ -62,13 +62,13 @@ if [ "${#POSITIONAL[@]}" -eq 0 ]; then
     "docs/.agents" ".agents"
     "docs/.cline" ".cline"
     "docs/.clinerules" ".clinerules"
+    "docs/.kilo" ".kilo"
     "docs/.kilo2" ".kilo2"
     "docs/.prettierrc" ".prettierrc"
     "docs/.vscode" ".vscode"
     "docs/AGENTS.md" "AGENTS.md"
     "docs/MEMORI.md" "MEMORI.md"
     "docs/react_expo/eslint.config.js" "eslint.config.js"
-    "docs/skills/global" "docs/.agents/skills/global"
   )
 
   # Tambahkan skill sesuai framework yang dipilih
