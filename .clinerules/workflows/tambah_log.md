@@ -126,6 +126,17 @@ Command hanya boleh menyatakan masalah selesai jika seluruh kondisi berikut terp
 
 Jangan menghentikan siklus hanya karena satu perbaikan selesai, log error tidak muncul, pemeriksaan statis lulus, atau command sudah mencapai satu iterasi. Jika target belum tercapai, teruskan siklus. Jika pekerjaan terhalang oleh akses, batas file, kebutuhan tindakan pengguna, atau bukti yang belum tersedia, jelaskan hambatan spesifik dan tindakan yang diperlukan; jangan menyebut masalah selesai.
 
+## 12. Wajib menuntaskan tindakan tool, bukan hanya mengumumkannya
+
+1. **Narasi rencana bukan pelaksanaan.** Kalimat seperti “saya akan membaca file”, “saya periksa secara paralel”, atau “saya akan membandingkan” tidak dihitung sebagai tindakan. Setelah menyatakan tindakan tersebut, langsung panggil tool yang sesuai pada giliran yang sama.
+2. Jika perlu membaca beberapa file, panggil tool pembacaan untuk seluruh file yang diperlukan. Jika dilakukan paralel, tunggu seluruh pemanggilan selesai, lalu periksa hasil masing-masing sebelum melanjutkan.
+3. Jangan berhenti atau mengakhiri giliran tepat setelah menyampaikan narasi proses, menyiapkan daftar file, atau mengumumkan bahwa tool sedang/akan dipanggil. Lanjutkan pekerjaan setelah hasil tool diterima.
+4. Setelah tool mengembalikan hasil, baca dan evaluasi hasilnya. Jika hasil terpotong, lanjutkan pembacaan dari bagian yang belum diterima. Jika sebagian pemanggilan gagal, tampilkan error sebenarnya dan gunakan metode alternatif yang tersedia; jangan menganggap file telah terbaca.
+5. Jangan menyebut file telah dibaca, dibandingkan, diedit, atau diverifikasi sebelum hasil tool yang membuktikannya benar-benar diterima dan diperiksa.
+6. Lanjutkan rangkaian tindakan yang sudah disetujui sampai mencapai titik yang memang membutuhkan tindakan pengguna, misalnya menjalankan aplikasi dan mengirim log runtime, atau sampai hambatan tool/akses yang nyata ditemukan. Pada titik itu, jelaskan secara spesifik tindakan pengguna atau akses yang diperlukan.
+7. Jika tool yang diperlukan tidak tersedia, gagal, atau membutuhkan izin yang belum diberikan, jangan berpura-pura melanjutkan. Laporkan nama tindakan yang terhambat, error atau keterbatasan yang terlihat, serta langkah minimum untuk membuka hambatan.
+8. Setiap jawaban progres harus memuat hasil nyata yang sudah diperoleh atau hambatan spesifik. Jangan mengirim jawaban yang hanya mengulang rencana tanpa hasil atau tindakan berikutnya.
+
 ## 11. Format laporan setiap iterasi
 
 Setelah instrumentasi atau perbaikan, laporkan secara ringkas:
