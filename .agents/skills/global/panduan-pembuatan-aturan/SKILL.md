@@ -183,32 +183,31 @@ Jangan mewajibkan test, build, atau command yang tidak tersedia atau dilarang ol
 7. **Rancang butir aturan.** Tuliskan tindakan, pemicu, batasan, dan hasil yang diharapkan.
 8. **Periksa konflik dan tetapkan pemilik topik.** Bandingkan dengan aturan induk, aturan lain, instruksi agent, serta workflow yang berlaku. Untuk setiap topik, tetapkan tepat satu pemilik normatif (teks kewajiban) dan tempatkan detail prosedural hanya di pemilik itu; berkas lain cukup merujuk ke pemilik tersebut tanpa menyalin perintah yang sama. Contoh yang bertentangan dengan teks kewajiban wajib diperbaiki mengikuti praktik nyata proyek, bukan diikuti; bagian contoh negatif yang sengaja memuat pola terlarang diberi label jelas dan dikecualikan secara eksplisit dari pemeriksaan grep.
 9. **Perbarui secara minimal.** Tambahkan atau ubah bagian yang diperlukan tanpa menulis ulang konten yang tidak terkait.
-10. **Perbarui referensi dan registrasi Kilo.** Sinkronkan tautan serta indeks yang merujuk pada aturan. Jika membuat file aturan baru, daftarkan path file tersebut pada `.kilo/kilo.jsonc` bagian `instructions` sesuai prosedur registrasi wajib di bawah.
+10. **Perbarui referensi dan registrasi Kilo.** Sinkronkan tautan serta indeks yang merujuk pada aturan. Jika membuat aturan baru, tambahkan atau perbarui pada `AGENTS.md` di root repository aktif sesuai prosedur penempatan di bawah.
 11. **Sinkronkan salinan .clinerules.** Setiap kali rules/aturan diubah, wajib menjalankan `docs/script/buat_clinerules.sh` sebelum pekerjaan dinyatakan selesai agar `.clinerules/rules` selaras penuh dengan `docs/.agents/rules` (termasuk `skill_index/`), lalu verifikasi hasilnya dengan `diff -rq` yang kosong dan `git status` yang hanya menunjukkan perubahan yang diharapkan. Jangan mengedit salinan di `.clinerules/` sebagai sumber utama. Kewajiban ini juga berlaku saat aturan baru mewajibkan perubahan skill/command: jalankan script yang sama setelah seluruh sumber kanoniknya selesai diubah.
 12. **Verifikasi.** Baca ulang hasil, periksa format, konflik, duplikasi, cakupan, dan bukti penerapan. Pastikan tidak ada perintah baru di file aturan atau folder aturan yang gagal uji wajib dibaca setiap saat pada langkah 4.
 13. **Laporkan.** Jelaskan aturan yang berubah, lokasi, cakupan, alasan, dan keterbatasan verifikasi.
 
 
-## Registrasi Wajib File Aturan Baru pada Kilo
+## Penempatan Aturan Baru
 
-Setiap kali membuat file aturan atau instruksi AI agent baru, file tersebut **wajib didaftarkan** ke array `instructions` pada konfigurasi Kilo aktif, yaitu `.kilo/kilo.jsonc`.
+Setiap kali membuat aturan baru, **tambahkan atau perbarui aturan pada `AGENTS.md`** di root repository aktif. **Jangan membuat file aturan baru** sebagai tempat penyimpanan utama.
 
-Lakukan langkah berikut segera setelah file aturan dibuat:
+Lakukan langkah berikut setiap kali aturan ditambahkan atau diubah:
 
-1. Temukan konfigurasi `.kilo/kilo.jsonc` yang benar-benar digunakan oleh workspace aktif. Jangan mengasumsikan konfigurasi milik repository lain adalah konfigurasi yang sedang dipakai.
-2. Baca isi konfigurasi sebelum mengubahnya dan temukan array `instructions`.
-3. Tambahkan path file aturan baru sebagai satu entri string di dalam array `instructions`. Gunakan path relatif terhadap root konfigurasi/workspace yang menjadi dasar path instruksi.
-4. Pastikan entri menunjuk ke file yang benar-benar ada. Jangan mendaftarkan folder, path tebakan, atau file yang belum dibuat.
-5. Periksa seluruh entri yang sudah ada agar path yang sama tidak ditambahkan dua kali.
-6. Pertahankan semua entri lama, urutan yang masih bermakna, gaya penulisan, dan format JSONC. Jangan menimpa atau menghapus instruksi lain yang tidak terkait.
-7. Jika file aturan dipindahkan atau diganti nama, perbarui path lama di `instructions` menjadi path baru. Jika file aturan dihapus, hapus juga entri path yang sudah tidak valid.
-8. Baca ulang konfigurasi setelah perubahan dan verifikasi bahwa path baru tercantum tepat satu kali serta file tujuannya tersedia.
+1. Temukan `AGENTS.md` pada root repository aktif. Jangan mengasumsikan file di repository lain adalah file yang sedang dipakai.
+2. Baca isi `AGENTS.md` sebelum mengubahnya dan temukan bagian aturan yang relevan.
+3. Tambahkan aturan baru atau perbarui aturan lama di bagian yang sesuai. Gunakan heading dan struktur yang konsisten dengan isi yang sudah ada.
+4. Pastikan aturan baru tidak duplikat dengan aturan yang sudah ada. Jika ada aturan lama yang tujuannya sama, perbarui aturan lama tersebut alih-alih menambah aturan baru.
+5. Pertahankan semua aturan lama yang masih valid. Jangan menghapus atau mengubah aturan yang tidak terkait.
+6. Jika aturan lama diganti nama atau dipindahkan, perbarui referensi ke aturan tersebut di tempat lain.
+7. Baca ulang `AGENTS.md` setelah perubahan dan verifikasi bahwa aturan baru tercantum tepat satu kali serta tidak bertentangan dengan aturan lain.
 
-Aturan ini berlaku untuk file aturan baru pada cakupan global, teknologi, maupun proyek, selama file tersebut dimaksudkan sebagai instruksi yang harus dimuat oleh Kilo. Daftarkan pada konfigurasi Kilo yang benar-benar mengendalikan workspace tempat aturan itu digunakan.
+Penempatan di `AGENTS.md` berlaku untuk aturan pada cakupan global, teknologi, maupun proyek, selama file tersebut dimaksudkan sebagai instruksi yang harus dimuat oleh Kilo. Daftarkan pada `AGENTS.md` di repository yang benar-benar mengendalikan workspace tempat aturan itu digunakan.
 
-Jika `.kilo/kilo.jsonc` atau array `instructions` tidak tersedia, jangan menganggap pendaftaran berhasil. Cari konfigurasi Kilo aktif yang sesuai; bila tetap tidak ditemukan atau tidak dapat diubah, laporkan hambatan tersebut secara jelas dan jangan menyatakan file aturan sudah terdaftar.
+Jika `AGENTS.md` tidak tersedia atau tidak dapat diubah, laporkan hambatan tersebut secara jelas dan jangan menyatakan aturan sudah didaftarkan.
 
-**Pendaftaran ke `instructions` adalah bagian dari penyelesaian pembuatan aturan, bukan pekerjaan opsional atau tindak lanjut terpisah.**
+**Penambahan atau pembaruan pada `AGENTS.md` adalah bagian dari penyelesaian pembuatan aturan, bukan pekerjaan opsional atau tindak lanjut terpisah.**
 
 
 ## Memperbarui Aturan yang Sudah Ada
@@ -274,7 +273,7 @@ Gunakan skill ini saat pengguna atau agent perlu:
 7. Periksa konflik dengan instruksi dan aturan lain sebelum menyimpan perubahan.
 8. Pertahankan konten lama yang masih valid dan lakukan perubahan sekecil mungkin.
 9. Sinkronkan referensi atau indeks yang diwajibkan oleh struktur repository.
-10. Jika membuat file aturan baru, tambahkan path-nya ke `.kilo/kilo.jsonc` bagian `instructions` dan verifikasi file serta entri tersebut.
+10. Jika membuat aturan baru, tambahkan atau perbarui pada `AGENTS.md` di root repository aktif sesuai prosedur penempatan di bawah.
 11. Setiap kali mengubah rules/aturan (termasuk file di `.agents/rules/skill_index/`), wajib menjalankan `docs/script/buat_clinerules.sh` sebelum menyatakan pekerjaan selesai, lalu verifikasi salinan di `.clinerules/rules` selaras penuh dengan sumbernya.
 12. Tetapkan tepat satu pemilik topik untuk setiap kewajiban; berkas lain cukup merujuk ke pemilik tersebut dan dilarang menyalin perintah yang sama dengan rumusan berbeda. Contoh positif yang bertentangan dengan teks kewajiban wajib diperbaiki; contoh negatif wajib diberi label jelas.
 13. Verifikasi hasil dan laporkan keterbatasan secara jujur.

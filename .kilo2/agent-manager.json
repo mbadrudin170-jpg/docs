@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "worktrees": {
+    "wt-1797426245209-1": {
+      "branch": "clammy-airbus",
+      "path": "/home/mbadrudin170/toko-apk/.kilo/worktrees/clammy-airbus",
+      "parentBranch": "main",
+      "createdAt": "2026-12-16T13:04:05.209Z",
+      "remote": "origin",
+      "branchOwned": true
+    }
+  },
+  "sessions": {
+    "ses_d810c105dffedYJXGikypoV9tX": {
+      "worktreeId": "wt-1797426245209-1",
+      "createdAt": "2026-12-16T13:04:12.429Z"
+    }
+  },
+  "worktreeOrder": [
+    "wt-1797426245209-1"
+  ],
+  "sessionsCollapsed": true
+}
