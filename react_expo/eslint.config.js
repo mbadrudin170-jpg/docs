@@ -142,6 +142,7 @@ export default [
       /* === Unused / Console / Debugger === */
       // https://eslint.org/docs/latest/rules/no-unused-vars
       'no-unused-vars': 'off',
+      // https://typescript-eslint.io/rules/no-unused-vars/
       '@typescript-eslint/no-unused-vars': 'warn',
       // https://eslint.org/docs/latest/rules/no-console
       'no-console': 'off',
