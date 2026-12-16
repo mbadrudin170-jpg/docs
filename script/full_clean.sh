@@ -98,6 +98,20 @@ HOME_TARGETS=(
   "$HOME/.npm/_npx"
   "$HOME/.codeoss/data/User/globalStorage/redhat.java"
   "$HOME/gopath/pkg/mod"
+  "$HOME/.cline"
+  "$HOME/Documents"
+  "$HOME/.cache/kilo2"
+  "$HOME/.local/share/kilo2-uts"
+  "$HOME/.local/share/kilo-uts"
+  "$HOME/.local/share/kilo2"
+  "$HOME/.local/state/kilo2"
+  "$HOME/.cache/kilo"
+
+
+
+
+
+
 )
 
 # ---------- kumpulkan ----------

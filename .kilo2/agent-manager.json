@@ -10,12 +10,7 @@
       "branchOwned": true
     }
   },
-  "sessions": {
-    "ses_d810c105dffedYJXGikypoV9tX": {
-      "worktreeId": "wt-1797426245209-1",
-      "createdAt": "2026-12-16T13:04:12.429Z"
-    }
-  },
+  "sessions": {},
   "worktreeOrder": [
     "wt-1797426245209-1"
   ],
