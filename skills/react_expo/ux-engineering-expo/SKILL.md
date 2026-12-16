@@ -102,6 +102,22 @@ Contoh terpasang sebagai bukti untuk pola penghapusan atas permintaan eksplisit 
 
 Toast adalah pesan singkat yang melayang sesaat di atas layar untuk memberi tahu berhasil atau gagal tanpa mengubah isi layar. Galat inline adalah teks galat yang digambar di dalam formulir, biasanya dari state khusus seperti `galat` dan `setGalat`. Norma umumnya tetap menempatkan pesan galat dekat kolomnya pada skill global; mengganti galat inline menjadi toast sah dipakai bila pengguna secara eksplisit meminta atau repository target menetapkan konvensi toast bersama untuk kegagalan simpan, dan konfliknya dengan prinsip global wajib dilaporkan. Bila pola itu diminta, hapus state galat, render teks galat inline, dan pengosongan state pada handler yang tidak lagi relevan; pada cabang yang melaporkan ke pemanggil, pertahankan log lama dan urutan keluar lebih awal, lalu panggil action toast bersama yang sesuai dengan teks pesan persis sama seperti sebelumnya. Nama action tidak boleh dikarang: baca store toast yang benar-benar terpasang dan pakai selektor action yang ada pada repository target. Contoh terpasang sebagai bukti dan bukan syarat bagi repository lain: selektor `tampilkanGagal` diambil dari store toast bersama di `src/app/form-apk.tsx:42` mengikuti pola yang sama di `src/app/ubah-profil.tsx:27`; cabang Application ID terpakai menampilkan `tampilkanGagal('Application ID sudah dipakai.')` di `src/app/form-apk.tsx:160`, cabang gagal simpan menampilkan `tampilkanGagal('Gagal menyimpan APK. Silakan coba lagi.')` di `src/app/form-apk.tsx:184` sesudah log error yang sama, dan cabang berhasil tetap lewat `tampilkanSukses` di `src/app/form-apk.tsx:203`. Pengujian yang memakai mock store toast wajib selaras dengan bentuk store target: bila selektor baru dipakai layar, mock pada tes perlu menyediakan action dengan nama yang sama, dan cabang galat yang belum diberi tes khusus tidak boleh diklaim sudah teruji hanya karena tes layar lain lulus.
 
+## Input gambar dari lokal melalui pemilih gambar
+
+Bila kolom formulir meminta gambar profil atau serupa, jangan memaksa pengguna mengetik URL gambar secara manual. Gunakan pemilih gambar lokal lewat `expo-image-picker` sehingga pengguna memilih berkas gambar dari galeri perangkat. Komponen input teks untuk URL gambar diganti dengan tombol pemilih yang membuka galeri, pratinjau gambar yang sudah dipilih, dan tombol hapus untuk mengosongkan pilihan.
+
+Pola penerapan:
+
+1. Impor `expo-image-picker` dan `expo-image` pada layar target.
+2. Buat fungsi async yang meminta izin galeri lewat `ImagePicker.requestMediaLibraryPermissionsAsync()`; bila tidak diizinkan, tampilkan toast gagal dan hentikan.
+3. Buka pemilih galeri lewat `ImagePicker.launchImageLibraryAsync()` dengan `allowsMultipleSelection: false` dan `mediaTypes: ['images']`.
+4. Bila hasil tidak dibatalkan, ambil `uri` dari aset pertama dan simpan ke state gambar.
+5. Tampilkan pratinjau gambar lewat `Image` dari `expo-image` dengan `contentFit="cover"` saat state gambar tidak kosong, disertai tombol hapus yang mengosongkan state.
+6. Gunakan toast bersama (`tampilkanGagal` dari store toast) untuk umpan balik izin ditolak atau gagal memilih gambar, dengan teks pesan persis sama seperti sebelumnya.
+7. Catat log diagnostik menggunakan logger bersama `log` dengan object shorthand berisi variabel asli (`izinGaleri`, `dibatalkan`, `pesanKesalahan`); jangan cetak objek `Error` utuh atau path gambar penuh.
+
+Contoh terpasang sebagai bukti, bukan syarat bagi repository lain: layar `src/app/ubah-profil.tsx` mengganti `InputTeks` label "URL gambar (opsional)" dengan `View` berisi pratinjau gambar dan tombol "Pilih gambar dari lokal" lewat fungsi `pilihGambarDariLokal` pada baris 65–94, pratinjau `Image` pada baris 116–120, tombol hapus pada baris 121–128, dan tombol pemilih pada baris 131–144. Log baru mencatat `izinGaleri`, `dibatalkan`, dan `pesanKesalahan` tanpa mengubah log lama yang ada. Penerapan ini terverifikasi lewat Prettier, ESLint, dan `npx tsc --noEmit` pada berkas yang diubah, sedangkan pemilihan gambar nyata di perangkat belum terverifikasi karena `expo-image-picker` adalah modul native yang membutuhkan APK baru.
+
 ## Memusatkan kelompok tombol dan membedakan warna latarnya
 
 Bila beberapa tombol aksi berjejer dalam satu kelompok, tentukan posisi kelompok dan lebar tiap tombol secara sadar sebelum menulis gayanya; jangan membiarkan keduanya mengikuti nilai bawaan wadah tanpa diperiksa.

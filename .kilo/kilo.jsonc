@@ -3,17 +3,7 @@
   "commit_message": {
     "prompt": "saya tidak bisa bahasa inggris jadi gunakan bahasa indonesia untuk pesan commitnya",
   },
-  "instructions": [
-    ".agents/rules/pemuatan_skill.md",
-    ".agents/rules/build_hanya_github_actions.md",
-    ".agents/rules/integritas_linter.md",
-    ".agents/rules/nama_variabel.md",
-    "MEMORI.md",
-    "README.md",
-    ".agents/rules/skill_index/flutter.md",
-    ".agents/rules/skill_index/global_md.md",
-    ".agents/rules/skill_index/react_expo.md",
-  ],
+  "instructions": ["MEMORI.md", "README.md", "AGENTS.md"],
   "code_edit_display": "collapsed",
   "mcp_tool_display": "collapsed",
   "reasoning_display": "headline",
