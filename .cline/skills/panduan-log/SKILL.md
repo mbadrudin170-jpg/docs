@@ -1,6 +1,6 @@
 ---
 name: panduan-log
-description: Gunakan saat menambah, meninjau, atau mengelola log diagnostik, termasuk logging selektif TypeScript/JavaScript dan Dart/Flutter, error penting permanen di semua bahasa, serta logging wajib Kotlin/Java.
+description: Gunakan saat menambah, meninjau, atau mengelola log operasional dan diagnostik; termasuk penelusuran data dari sumber hingga seluruh pemakai saat debugging menyeluruh, logging selektif TypeScript/JavaScript dan Dart/Flutter, serta logging native Kotlin/Java.
 ---
 
 # Panduan Log
@@ -88,6 +88,34 @@ Kegagalan penerusan log tidak boleh menggagalkan fitur utama. Samarkan password,
 - Jangan mencatat error yang sama berulang di setiap lapisan. Pilih batas penanganan yang tepat dan jangan menelan exception hanya demi log.
 - Bedakan kegagalan operasi dari keadaan normal seperti data kosong, permission belum diminta, atau modul opsional yang tidak tersedia pada platform yang memang tidak mendukungnya.
 - Pertahankan log lama. Penghapusan, pemindahan, atau perubahan log lama memerlukan persetujuan eksplisit pengguna.
+
+## Penelusuran diagnostik menyeluruh dari sumber hingga pemakai
+
+Gunakan bagian ini ketika pengguna meminta instrumentasi debugging menyeluruh, menjalankan command `/tambah_log`, atau secara eksplisit meminta perjalanan data dilacak dari sumber sampai pemakai. Bagian ini merupakan mode investigasi khusus; **tidak mengubah prinsip bahwa logging TypeScript/JavaScript dan Dart/Flutter untuk pekerjaan biasa tetap selektif**.
+
+1. Mulai dari sumber data yang sebenarnya: parameter masuk, input pengguna, props, event, respons jaringan, database, cache, konfigurasi, state/store, atau hasil native. Catat nilai saat pertama kali diterima/dibuat.
+2. Telusuri seluruh jalur data yang relevan, bukan hanya fungsi tempat gejala terlihat. Baca pemanggil dan penerima lintas file/lapisan sampai jalur pemrosesan dan pemakai akhir diketahui.
+3. Instrumentasikan setiap batas perpindahan: nilai yang dikirim oleh pemanggil dan nilai yang benar-benar diterima penerima, termasuk parameter, argumen, return value, callback, event, state/store, antrean, operasi asinkron, dan batas TypeScript–native.
+4. Instrumentasikan setiap transformasi atau mutasi: nilai sebelum dan sesudah pemetaan, filter, validasi, normalisasi, konversi, perhitungan, penggabungan, pemotongan, atau perubahan state. Catat hasil yang benar-benar dipakai tahap berikutnya.
+5. Lanjutkan hingga semua pemakai yang relevan: kondisi/guard, perhitungan, rendering, penyimpanan, permintaan jaringan, navigasi, pemanggilan native, dan efek samping lain. Catat nilai tepat sebelum dipakai serta hasil operasi setelahnya jika tersedia.
+6. Jika data bercabang ke beberapa jalur atau pemakai yang dapat memengaruhi gejala, instrumentasikan setiap jalur tersebut. Jangan berhenti pada pemakai pertama. Pengecualian harus berdasarkan bukti bahwa jalur tidak berkaitan dengan target, bukan asumsi.
+7. Telusuri alur balik dari hasil operasi: hasil yang dikembalikan/dipancarkan, penerima hasil, transformasi berikutnya, hingga pemakai akhir yang menentukan hasil terlihat.
+8. Buat peta ringkas `sumber → batas/perantara → transformasi → cabang → pemakai → hasil`. Cocokkan setiap simpul dan perpindahan yang relevan dengan titik log. Pembacaan source code menentukan lokasi instrumentasi, bukan bukti bahwa jalur benar-benar dijalankan saat runtime.
+9. Inventarisasikan seluruh variabel yang berada dalam alur target sesuai kebutuhan command atau instruksi investigasi. Pastikan setiap variabel relevan dapat ditelusuri saat pertama tersedia, ketika berubah, saat memengaruhi keputusan/pemakaian, dan pada batas keluar yang diperlukan. Jangan mencatat variabel di luar alur hanya demi memenuhi checklist.
+10. Gunakan penanda korelasi yang sudah tersedia untuk menghubungkan catatan dari satu eksekusi atau item data. Buat penanda diagnostik baru hanya jika benar-benar diperlukan dan tidak mengubah perilaku bisnis.
+11. Untuk koleksi atau payload besar, catat representasi aman yang cukup untuk membuktikan aliran data—misalnya jumlah, ukuran, status kosong/null, identitas aman, serta elemen/properti yang benar-benar dipakai. Jangan mencetak seluruh payload atau data sensitif.
+12. Setelah perbaikan mengubah jalur data, perbarui peta alur dan pindahkan/tambahkan log verifikasi agar jalur baru juga dapat ditelusuri dari sumber sampai pemakai akhir.
+
+### Prioritas aturan ketika command debugging dipakai
+
+Jika instrumentasi dilakukan melalui command `/tambah_log`, ikuti seluruh ketentuan command tersebut yang lebih ketat, termasuk:
+- Semua log diagnostik baru hanya menggunakan `log.debug(...)`; jangan menggantinya dengan level atau API logger lain.
+- Semua variabel dalam inventaris command wajib tercatat dengan representasi aman.
+- Tahap pertama hanya menambahkan log, tanpa mengubah logika bisnis.
+- Setelah bukti runtime diterima, perbaikan yang terbukti harus disertai log verifikasi dan siklus diulang sampai target tercapai.
+- Jangan menghapus atau mengubah log lama tanpa persetujuan eksplisit.
+
+Skill ini menjelaskan prinsip logging umum. Ketika command menetapkan prosedur investigasi yang lebih spesifik dan ketat, prosedur command tersebut menjadi acuan operasional untuk tugas itu.
 
 ## Langkah
 
