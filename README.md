@@ -42,6 +42,7 @@ Jangan memuat seluruh isi skill secara membabi buta. Namun, **seluruh entri dala
 | `.kilo/prompts/`             | Prompt yang dapat digunakan dalam alur kerja Kilo Code.                                                                          |
 | `.kilo/kilo.jsonc`           | Konfigurasi Kilo Code.                                                                                                           |
 | `skills/`                    | Materi skill berdasarkan teknologi: Flutter di `skills/flutter/` dan React Native Expo di `skills/react_expo/`.                  |
+| `plugins/khusus/`            | Sumber kanonik skill khusus plugin ChatGPT Khusus dan manifest pemetaan sinkronisasi; terpisah dari skill Kilo Code.              |
 | `script/`                    | Skrip pembantu workspace, konfigurasi, pencarian, dan pengelolaan repository.                                                    |
 | `flutter/`                   | Konfigurasi analisis dan referensi teknis Flutter/Dart.                                                                          |
 | `react_expo/`                | Konfigurasi dan referensi teknis React/React Native/Expo.                                                                        |

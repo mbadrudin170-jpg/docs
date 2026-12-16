@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "plugin": {
+    "name": "khusus",
+    "id": "plugins_6b05eb4260688191bf05de9c9620cbc9",
+    "scope": "USER",
+    "discoverability": "PRIVATE"
+  },
+  "source": {
+    "repository": "mbadrudin170-jpg/docs",
+    "branch": "main"
+  },
+  "mappings": [
+    {
+      "name": "asisten-custom",
+      "source_path": "plugins/khusus/skills/asisten-custom/SKILL.md",
+      "plugin_path": "skills/asisten-custom/SKILL.md",
+      "strategy": "copy"
+    },
+    {
+      "name": "expo-modules-native-integration",
+      "source_path": "skills/react_expo/expo-modules-native-integration/SKILL.md",
+      "plugin_path": "skills/expo-modules-native-integration/SKILL.md",
+      "strategy": "adapt"
+    },
+    {
+      "name": "penanganan-data-null-expo",
+      "source_path": "skills/react_expo/penanganan-data-null-expo/SKILL.md",
+      "plugin_path": "skills/penanganan-data-null-expo/SKILL.md",
+      "strategy": "adapt"
+    },
+    {
+      "name": "penanganan-linter",
+      "source_path": ".agents/skills/global/penanganan-linter/SKILL.md",
+      "plugin_path": "skills/penanganan-linter/SKILL.md",
+      "strategy": "adapt"
+    },
+    {
+      "name": "sinkronisasi-skill-plugin",
+      "source_path": "plugins/khusus/skills/sinkronisasi-skill-plugin/SKILL.md",
+      "plugin_path": "skills/sinkronisasi-skill-plugin/SKILL.md",
+      "strategy": "copy"
+    },
+    {
+      "name": "sqlite-expo",
+      "source_path": "skills/react_expo/sqlite-expo/SKILL.md",
+      "plugin_path": "skills/sqlite-expo/SKILL.md",
+      "strategy": "adapt"
+    },
+    {
+      "name": "supabase-expo",
+      "source_path": "skills/react_expo/supabase-expo/SKILL.md",
+      "plugin_path": "skills/supabase-expo/SKILL.md",
+      "strategy": "adapt"
+    },
+    {
+      "name": "ux-engineering",
+      "source_path": ".agents/skills/global/ux-engineering/SKILL.md",
+      "plugin_path": "skills/ux-engineering/SKILL.md",
+      "strategy": "adapt"
+    }
+  ],
+  "policy": {
+    "default_mode": "analysis",
+    "auto_add_unmapped_repo_skills": false,
+    "preserve_unmapped_plugin_skills": true,
+    "delete_requires_explicit_request": true
+  },
+  "known_plugin_native_skills": [
+    "skills/auditor-kode/SKILL.md",
+    "skills/auditor-kode-flutter/SKILL.md",
+    "skills/observabilitas-aplikasi/SKILL.md",
+    "skills/pembuat-prd/SKILL.md",
+    "skills/pencari-paket-pub-dev/SKILL.md",
+    "skills/penelusur-kesalahan-flutter/SKILL.md",
+    "skills/penelusur-kode-sumber-paket/SKILL.md",
+    "skills/pengurangan-boilerplate/SKILL.md",
+    "skills/standar-pembuatan-skill/SKILL.md"
+  ]
+}
