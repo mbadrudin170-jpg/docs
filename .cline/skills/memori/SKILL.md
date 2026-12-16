@@ -1,6 +1,6 @@
 ---
 name: memori
-description: Gunakan saat menemukan informasi berguna yang perlu dipertahankan antar sesi, seperti keputusan arsitektur, konvensi, konfigurasi penting, root cause bug, batasan, konteks proyek yang tidak cukup dijelaskan oleh kode, maupun informasi baru mengenai keperibadian/preferensi pengguna. Skill ini mengatur pembaruan MEMORI.md di root proyek secara aman, ringkas, dan tanpa duplikasi. Sifatnya global: berlaku untuk semua jenis repo (Flutter/Expo dan lain-lain), tidak terkait submodule docs tertentu.
+description: Gunakan saat menemukan informasi berguna yang perlu dipertahankan antar sesi, seperti keputusan arsitektur, konvensi, konfigurasi penting, root cause bug, batasan, konteks proyek yang tidak cukup dijelaskan oleh kode, maupun informasi baru mengenai keperibadian/preferensi pengguna. Skill ini mengatur pembaruan MEMORI.md di root proyek secara aman, sangat ringkas, dan tanpa duplikasi. Sifatnya global: berlaku untuk semua jenis repo (Flutter/Expo dan lain-lain), tidak terkait submodule docs tertentu.
 ---
 
 # Memori Proyek
@@ -97,6 +97,7 @@ Paragraf tunggal tentang metode riset, sumber yang dipercaya, dan pola pencarian
 6. Jika satu section memuat beberapa fakta atau perubahan, gabungkan menjadi kalimat-kalimat berurutan dalam paragraf yang sama. Pisahkan kalimat dengan tanda baca yang sesuai, bukan dengan bullet atau baris baru.
 7. Gunakan kategori deskriptif dan subsection tematik agar fakta yang berbeda tetap mudah ditemukan meskipun ditulis dalam satu paragraf.
 8. Jangan membuat heading kosong atau paragraf deskripsi kategori yang hanya mengulang nama heading.
+9. **Keringkasan wajib:** Setiap penambahan atau revisi harus memakai redaksi sesingkat mungkin. Gabungkan fakta terkait dan hapus pengulangan atau kata pengisi, tetapi jangan hilangkan informasi yang diperlukan untuk memahami keputusan dan menerapkannya, termasuk alasan, batasan, path, status verifikasi, dan referensi penting.
 
 **Pola paragraf adalah aturan penyajian, bukan alasan untuk menghapus atau mengganti isi memori lama.** Saat menata ulang, pertahankan seluruh fakta, alasan, path, status verifikasi, dan referensi yang masih berlaku. Hilangkan tanggal yang tertanam pada isi tanpa menghilangkan substansi keputusan atau perubahan.
 
@@ -108,7 +109,7 @@ Paragraf tunggal tentang metode riset, sumber yang dipercaya, dan pola pencarian
 3. Periksa duplikasi: jika informasi sudah ada, perbarui isi entri yang ada alih-alih menambah duplikat. Jangan menambahkan tanggal ke dalam paragraf. Gunakan `reply_to`/konteks jika perlu, tetapi cukup edit langsung.
 4. Tambahkan informasi baru sebagai kalimat di dalam paragraf section yang sesuai tanpa mencantumkan tanggal pada isi paragraf.
 5. Perbarui penanda tanggal di bagian paling atas menjadi tanggal sistem saat ini dengan format `> Diperbarui: YYYY-MM-DD HH:mm:ss WIB (Asia/Jakarta)`. Lakukan ini pada setiap perubahan isi, bukan hanya saat pertama kali membuat file.
-6. Setiap section harus tetap tepat satu paragraf; jangan menambahkan bullet, daftar bernomor, atau baris fakta terpisah. Jika paragraf panjang, rapikan susunan kalimat tanpa menghilangkan detail penting.
+6. Tulis setiap section dalam satu paragraf sepadat mungkin; gabungkan fakta terkait dan hapus pengulangan tanpa menghilangkan detail penting.
 7. Jangan menulis ulang seluruh file; gunakan edit minimal pada bagian yang relevan. Jika diperlukan penataan kategori, pindahkan entri tanpa menghilangkan fakta, alasan, path, status verifikasi, atau referensi yang masih berlaku.
 8. Setelah memperbarui, verifikasi file terbaca dengan benar (tidak rusak format Markdown), tanggal hanya muncul pada penanda pembaruan di bagian atas, dan penandanya sesuai tanggal sistem.
 
@@ -149,4 +150,5 @@ Backend memakai SQLite dan filesystem sebagai keputusan awal untuk menjaga biaya
 - [ ] Seluruh informasi lama yang masih relevan tetap dipertahankan saat penataan ulang.
 - [ ] Penanda `> Diperbarui: YYYY-MM-DD HH:mm:ss WIB (Asia/Jakarta)` di bagian paling atas memakai tanggal dan waktu sistem zona Asia/Jakarta saat perubahan terakhir.
 - [ ] Tidak ada tanggal pada isi section atau paragraf.
+- [ ] Redaksi penambahan/revisi sudah sesingkat mungkin tanpa pengulangan atau kehilangan informasi penting.
 - [ ] File terbaca dengan benar setelah edit.
