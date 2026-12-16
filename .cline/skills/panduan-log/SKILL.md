@@ -1,13 +1,13 @@
 ---
 name: panduan-log
-description: Gunakan saat menambah, meninjau, atau mengelola log operasional dan diagnostik; termasuk penelusuran data dari sumber hingga seluruh pemakai saat debugging menyeluruh, logging selektif TypeScript/JavaScript dan Dart/Flutter, serta logging native Kotlin/Java.
+description: Gunakan saat mengerjakan perubahan perilaku kode yang wajib dibuktikan dengan log debug, serta saat menambah, meninjau, atau mengelola log operasional dan diagnostik lintas bahasa.
 ---
 
 # Panduan Log
 
 ## Tujuan
 
-Mencatat kejadian yang benar-benar membantu pemantauan operasional atau diagnosis masalah tanpa membuat kode penuh boilerplate. TypeScript/JavaScript dan Dart/Flutter menggunakan logging selektif, sedangkan Kotlin/Java pada modul native tetap wajib mencatat setiap titik penting fungsi yang dibuat atau diubah. Error penting yang benar-benar menandakan operasi gagal wajib dicatat secara permanen pada semua bahasa.
+Mencatat kejadian operasional yang bernilai dan menyediakan bukti runtime bahwa setiap perubahan perilaku kode menghasilkan output yang dituju, tanpa membuat kode penuh boilerplate. Setiap perubahan perilaku kode wajib memiliki log debug verifikasi pada titik minimum yang relevan; ini bukan kewajiban log per fungsi. Kotlin/Java pada modul native tetap mengikuti kewajiban titik log khususnya. Error penting yang benar-benar menandakan operasi gagal wajib dicatat secara permanen pada semua bahasa.
 
 ## Level log: permanen dan sementara
 
@@ -29,14 +29,14 @@ Level tidak menjamin log pasti terlihat di produksi atau tersimpan selamanya. Vi
 
 ## Kapan perlu menambah log TypeScript/JavaScript dan Dart/Flutter
 
-Logging pada TypeScript/JavaScript dan Dart/Flutter bersifat selektif. Tambahkan log bila ada pertanyaan operasional atau diagnosis yang jelas, misalnya:
+Log operasional TypeScript/JavaScript dan Dart/Flutter tetap selektif. Namun, setiap perubahan yang memengaruhi perilaku kode wajib menambahkan log.debug (atau padanan logger proyek) secukupnya untuk membuktikan hasil yang diharapkan. Letakkan log pada batas alur yang relevan—misalnya input, transformasi penting, cabang keputusan, pemanggilan pemakai, dan hasil akhir—bukan pada setiap fungsi atau baris. Selain log verifikasi wajib tersebut, tambahkan log operasional bila ada kebutuhan pemantauan atau diagnosis yang jelas, misalnya:
 - Apakah login, koneksi, penyimpanan, sinkronisasi, atau operasi penting berhasil?
 - Mengapa permintaan jaringan atau penyimpanan gagal?
 - Fallback apa yang dipakai ketika layanan atau modul tidak tersedia?
 - Cabang mana yang dijalankan dan nilai aman apa yang menyebabkan hasil berbeda selama investigasi?
 - Berapa jumlah hasil atau durasi operasi penting?
 
-Jangan menambahkan log hanya karena fungsi, komponen, handler, atau aksi store baru dibuat/diubah; karena ingin mencatat setiap pemanggilan fungsi; atau untuk memenuhi checklist. Fungsi sederhana tidak perlu log bila perilakunya sudah jelas dan tidak ada kebutuhan pemantauan atau diagnosis.
+Jangan menambahkan log pada setiap fungsi, komponen, handler, atau aksi store secara mekanis. Perubahan yang hanya berupa format, komentar, atau penataan tanpa mengubah perilaku tidak memerlukan log verifikasi baru. Untuk perubahan perilaku, pilih hanya titik yang diperlukan untuk membuktikan alur dan output target; jangan membuat log berulang yang tidak menambah bukti.
 
 ## Pola penulisan TypeScript/JavaScript
 
@@ -89,9 +89,24 @@ Kegagalan penerusan log tidak boleh menggagalkan fitur utama. Samarkan password,
 - Bedakan kegagalan operasi dari keadaan normal seperti data kosong, permission belum diminta, atau modul opsional yang tidak tersedia pada platform yang memang tidak mendukungnya.
 - Pertahankan log lama. Penghapusan, pemindahan, atau perubahan log lama memerlukan persetujuan eksplisit pengguna.
 
+## Verifikasi perilaku pada setiap perubahan kode
+
+Bagian ini berlaku setiap kali kode diubah sehingga perilaku runtime, hasil pemrosesan, tampilan, state, penyimpanan, komunikasi, atau efek sampingnya berubah. Ini adalah kewajiban global untuk membuktikan hasil perubahan, bukan permintaan debugging opsional.
+
+1. Sebelum mengedit, tentukan hasil yang diharapkan dan bagaimana hasil itu dapat diamati.
+2. Telusuri jalur kode yang benar-benar menentukan hasil, dari sumber input hingga pemakai atau efek samping akhir. Jangan menganggap pembacaan source code sebagai bukti eksekusi.
+3. Tambahkan `log.debug` atau padanan logger proyek pada titik minimum yang dapat membuktikan input, transformasi/batas penting, keputusan atau cabang relevan, dan output yang benar-benar dihasilkan/dipakai. Jangan menambahkan log ke setiap fungsi atau setiap baris.
+4. Jalankan tes atau alur runtime yang relevan dan aman, lalu periksa log aktual. Cocokkan nilai/status/urutan yang tercatat dengan hasil yang diharapkan; keberadaan log saja bukan bukti bahwa hasilnya benar.
+5. Jika hasil tidak sesuai, gunakan log untuk mempersempit penyebab, perbaiki implementasi, dan perbarui titik log yang diperlukan agar perubahan dapat diuji. Ulangi siklus **log → uji → analisis → perbaiki → uji ulang** sampai hasil yang dituju terbukti.
+6. Jangan berhenti hanya karena kode berhasil dikompilasi, lint lolos, atau fungsi tidak melempar error jika output yang dituju belum terbukti.
+7. Jika lingkungan, izin, perangkat, atau layanan membuat alur runtime tidak dapat dijalankan atau log aktual tidak tersedia, laporkan bukti yang sudah ada dan bagian yang belum terbukti. Jangan mengklaim hasil benar atau pekerjaan tuntas berdasarkan dugaan.
+8. Pertahankan log verifikasi sampai pengguna meminta penghapusan/perubahan atau menyetujui pembersihannya. Jangan mengubah atau menghapus log lama tanpa persetujuan eksplisit.
+
+Perubahan yang hanya menyentuh format, komentar, atau penataan tanpa perubahan perilaku tidak memerlukan log verifikasi baru. Tes otomatis dan pemeriksaan statis tetap digunakan sebagai pelengkap; keduanya tidak menggantikan log runtime ketika yang harus dibuktikan adalah perilaku runtime.
+
 ## Penelusuran diagnostik menyeluruh dari sumber hingga pemakai
 
-Gunakan bagian ini ketika pengguna meminta instrumentasi debugging menyeluruh, menjalankan command `/tambah_log`, atau secara eksplisit meminta perjalanan data dilacak dari sumber sampai pemakai. Bagian ini merupakan mode investigasi khusus; **tidak mengubah prinsip bahwa logging TypeScript/JavaScript dan Dart/Flutter untuk pekerjaan biasa tetap selektif**.
+Gunakan bagian ini ketika pengguna meminta instrumentasi debugging menyeluruh, menjalankan command `/tambah_log`, atau secara eksplisit meminta perjalanan data dilacak dari sumber sampai pemakai. Bagian ini merupakan mode investigasi menyeluruh. Untuk perubahan kode biasa, terapkan bagian **Verifikasi perilaku pada setiap perubahan kode**; gunakan penelusuran menyeluruh ketika gejala atau alur data memerlukannya.
 
 1. Mulai dari sumber data yang sebenarnya: parameter masuk, input pengguna, props, event, respons jaringan, database, cache, konfigurasi, state/store, atau hasil native. Catat nilai saat pertama kali diterima/dibuat.
 2. Telusuri seluruh jalur data yang relevan, bukan hanya fungsi tempat gejala terlihat. Baca pemanggil dan penerima lintas file/lapisan sampai jalur pemrosesan dan pemakai akhir diketahui.
@@ -136,11 +151,11 @@ Skill ini menjelaskan prinsip logging umum. Ketika command menetapkan prosedur i
 - Kode Dart/Flutter atau TypeScript/JavaScript membutuhkan log operasional atau bukti runtime untuk investigasi.
 - Kode Kotlin/Java pada modul native dibuat atau diubah sehingga wajib menerapkan pencatatan pada setiap titik penting.
 
-Pekerjaan TypeScript/JavaScript biasa tidak otomatis memicu kewajiban menambah log.
+Pekerjaan yang hanya mengubah format, komentar, atau penataan tanpa mengubah perilaku tidak otomatis memicu log verifikasi baru. Setiap perubahan perilaku kode tetap wajib memiliki log debug verifikasi.
 
 ## Yang tidak dilakukan
 
-- Jangan menambah log pada setiap fungsi TypeScript/JavaScript atau Dart/Flutter tanpa kebutuhan operasional atau diagnostik.
+- Jangan menambah log pada setiap fungsi TypeScript/JavaScript atau Dart/Flutter secara mekanis; untuk perubahan perilaku, pilih titik minimum yang membuktikan hasil.
 - Jangan membuat variabel, helper, wrapper, metadata, atau namespace khusus hanya untuk memenuhi bentuk log.
 - Jangan menggunakan `info` untuk rincian investigasi yang seharusnya sementara; gunakan `debug` atau `trace`.
 - Jangan menggunakan `error` untuk kondisi yang sebenarnya normal atau fallback yang berhasil ditangani; gunakan `warn` bila perlu diketahui.
@@ -150,8 +165,8 @@ Pekerjaan TypeScript/JavaScript biasa tidak otomatis memicu kewajiban menambah l
 
 ## Aturan wajib
 
-1. Logging TypeScript/JavaScript dan Dart/Flutter bersifat selektif dan harus memiliki tujuan operasional atau diagnostik yang jelas.
-2. Gunakan `info`/`warn`/`error` untuk log operasional yang dipertahankan dan `debug`/`trace` untuk rincian investigasi sementara.
+1. Setiap perubahan perilaku kode wajib memiliki log.debug (atau padanan logger proyek) secukupnya untuk membuktikan alur dan output yang diharapkan; logging operasional tambahan pada TypeScript/JavaScript dan Dart/Flutter tetap selektif.
+2. Gunakan `log.debug` untuk bukti verifikasi sementara; gunakan `info`/`warn`/`error` untuk log operasional yang dipertahankan dan `trace` untuk rincian investigasi yang lebih dalam.
 3. Visibilitas produksi dan retensi log ditentukan konfigurasi logger serta transport, bukan nama level saja.
 4. Gunakan logger proyek yang sudah tersedia dan lindungi data sensitif.
 5. Jangan membuat variabel perantara untuk ekspresi sederhana yang aman hanya demi logging.
