@@ -45,6 +45,10 @@ Ketentuan bentuk ini:
 - Jangan menulis properti `lokasi` secara manual: plugin Babel lokal `babel-plugin-lokasi-log.js:1` (terdaftar di `babel.config.js:5`) menyisipkan `lokasi: "namaFile:baris"` untuk panggilan `debug`/`info`/`warn`/`error` pada variabel berawalan `log` — nama `log` dari logger bersama sudah memenuhi syarat itu.
 - `console.log`/`console.error`/`console.warn`/`console.info` baru untuk log diagnostik dilarang pada file yang ditambah log; aturan ini berlaku untuk log yang ditambahkan, bukan izin memigrasi log lama (lihat Langkah dan Aturan wajib).
 
+### Plugin Babel untuk Lokasi Log
+
+Plugin Babel lokal `babel-plugin-lokasi-log.js` di root proyek menyisipkan properti `lokasi: "path/file.tsx:baris"` secara otomatis pada setiap pemanggilan `log.debug`/`log.info`/`log.warn`/`log.error` pada variabel `log`, sehingga tidak perlu menulis properti `lokasi` secara manual. Plugin ini didaftarkan di `babel.config.js` bersama preset `babel-preset-expo`. Opsi `printFileLine` bawaan `react-native-logs` versi 5.6.0 tidak berfungsi karena hanya muncul pada default konfigurasi internal tanpa pernah dibaca, sehingga plugin Babel adalah solusi yang tepat. Plugin membungkus argumen non-objek menjadi `{ nilai, lokasi }` dan tidak mengubah kode sumber lain. Perubahan konfigurasi Babel memerlukan restart Metro bundler, bukan hanya reload JavaScript, dan tidak memerlukan rebuild native. Verifikasi dapat dilakukan dengan `@babel/core` transformSync untuk memastikan `lokasi` muncul pada baris pemanggilan yang benar.
+
 ## Pola
 
 Contoh bentuk yang benar pada titik hasil pencarian (impor `log` dari `shared_react_native/src/log/logger.ts` sudah ada di kepala file):
