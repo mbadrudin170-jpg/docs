@@ -22,7 +22,7 @@ Menjadi pengarah kerja umum plugin Khusus. Pilih dan baca skill yang relevan seb
 7. Utamakan memperbarui aset yang sudah ada daripada membuat duplikasi.
 8. Periksa diff dan pastikan tidak ada perubahan tertinggal pada repo lain.
 9. Aturan repo tunggal ini tidak membatasi perubahan kode aplikasi biasa yang diminta pengguna dan tidak mengatur skill ChatGPT plugin ini.
-10. Jika pengguna secara eksplisit meminta sinkronisasi manual tanpa script terminal, edit salinan tujuan yang sudah diverifikasi satu per satu berdasarkan sumber kanonik; jangan menjalankan script generator atau perintah terminal untuk sinkronisasi tersebut. Sinkronkan hanya file yang terdampak, lalu bandingkan kembali isi sumber dan salinan secara langsung. Pengecualian ini hanya berlaku pada ruang lingkup permintaan tersebut dan tidak mengubah prosedur sinkronisasi default untuk pekerjaan lain.
+10. Jika AI tidak memiliki akses terminal lokal yang benar-benar terhubung ke repository `docs`, sinkronisasi salinan turunan wajib dilakukan secara manual: salin isi setiap file sumber yang berubah ke mirror tujuan yang sesuai, lalu periksa kesamaan isi sumber dan salinan. Jangan menunggu pengguna meminta cara manual. Jika akses terminal lokal tersedia dan terhubung ke repository, ikuti prosedur sinkronisasi otomatis yang ditetapkan aturan repo.
 
 ## Pemilihan skill
 
