@@ -31,11 +31,15 @@ agent: code
 
 ## 3. Aturan instrumentasi
 
+- **Setiap log baru yang ditambahkan oleh command ini wajib menggunakan `log.debug`.** Command ini khusus untuk menambahkan log debugging sementara; jangan gunakan `log.info`, `log.warn`, `log.error`, atau `log.trace` untuk log baru.
+- Gunakan `log.debug` juga saat mencatat cabang gagal atau exception yang sedang diinvestigasi. Jangan mengubahnya menjadi `log.error`, karena command ini tidak membuat log operasional permanen.
+- Jika logger proyek tidak menyediakan `log.debug`, jangan menggantinya diam-diam dengan `console.log`, `debugPrint`, `Log.d`, atau level lain. Laporkan ketidakcocokan logger dan minta arahan sebelum menambahkan log.
+- Aturan ini hanya mengatur log baru yang ditambahkan melalui command debugging ini; log permanen operasional tetap mengikuti skill `panduan-log`.
 - Utamakan bukti diagnostik yang cukup, bukan jumlah log.
-- **Masukkan variabel yang benar-benar ingin diperiksa secara langsung dengan object shorthand.** Contoh yang diutamakan: `console.log({ ssid, idSsid, daftar });`. Dengan cara ini nama variabel dan nilainya tampil bersama.
+- **Masukkan variabel yang benar-benar ingin diperiksa secara langsung dengan object shorthand.** Contoh yang diutamakan: `log.debug({ ssid, idSsid, daftar });`. Dengan cara ini nama variabel dan nilainya tampil bersama.
 - Jangan membuat properti metadata atau label buatan seperti `tipe: 'completed'`, `fungsi: 'useEffect:opsiSandi'`, atau `jumlah: daftar.length` hanya untuk mempercantik log. Jangan mengganti variabel asli dengan hasil turunan seperti `.length`, kecuali pengguna memang meminta nilai turunan tersebut atau nilai itu penting untuk diagnosis.
 - Jangan membungkus variabel dalam objek dengan nama properti yang dibuat-buat. Gunakan nama variabel asli sebagai shorthand: `{ ssid, idSsid, daftar }`, bukan `{ namaSsid: ssid, jumlah: daftar.length }`.
-- Jika hanya satu nilai yang diperlukan, boleh gunakan `console.log(namaVariabel)`; jika beberapa variabel, utamakan `console.log({ namaVariabel, variabelLain })` agar nama dan nilai mudah dikenali.
+- Jika hanya satu nilai yang diperlukan, boleh gunakan `log.debug(namaVariabel)`; jika beberapa variabel, utamakan `log.debug({ namaVariabel, variabelLain })` agar nama dan nilai mudah dikenali.
 - Setiap log baru wajib menyertakan variabel yang relevan beserta nilainya. Untuk data rahasia, tetap gunakan nama variabel tetapi samarkan nilainya; jangan mencetak nilai rahasia mentah.
 - Catat hanya variabel yang membantu membuktikan alur, keputusan, perubahan state, hasil, atau penyebab kegagalan.
 - Jangan mencatat semua parameter/lokal secara otomatis kecuali pengguna secara eksplisit meminta pencatatan seluruh variabel dalam cakupan yang diizinkan.
@@ -73,7 +77,7 @@ Identifikasi framework dari manifest dan kode aktual. Jangan mencampur API antar
 
 ### Flutter / Dart
 
-- Ikuti logger yang sudah dipakai. Jika belum ada, gunakan fasilitas yang sesuai seperti `debugPrint` atau `dart:developer` setelah memeriksa pola proyek.
+- Gunakan `log.debug` dari logger proyek yang sudah tersedia. Jika logger tidak menyediakan API tersebut, hentikan penambahan log dan laporkan kendalanya.
 - Untuk error, sertakan exception dan stack trace; jangan menelan error.
 - Perhatikan `Future`, `Stream`, callback, timer, lifecycle widget, `initState`, `dispose`, dan `build`.
 - Untuk Riverpod atau state management lain, catat pemicu, perubahan state, dan hasil pada titik yang berada di file yang diizinkan.
@@ -82,7 +86,7 @@ Identifikasi framework dari manifest dan kode aktual. Jangan mencampur API antar
 
 ### React Native / Expo / TypeScript
 
-- Ikuti logger yang sudah dipakai; jika belum ada, gunakan fasilitas yang sesuai dengan pola proyek.
+- Gunakan `log.debug` dari logger proyek yang sudah tersedia. Jika logger tidak menyediakan API tersebut, hentikan penambahan log dan laporkan kendalanya.
 - Untuk Promise, `async/await`, dan callback, catat awal, hasil, error, serta durasi bila relevan.
 - Perhatikan render komponen, `useEffect`, cleanup, dependency, event handler, navigation, dan lifecycle aplikasi.
 - Untuk Zustand, Context, atau state management lain, catat action dan perubahan state pada file yang diizinkan.
@@ -98,7 +102,7 @@ Gunakan API logging resmi atau logger yang sudah digunakan proyek. Verifikasi ve
 - Jangan pernah mencatat password, token, API key, secret, kredensial, cookie, private key, isi `.env`, atau data autentikasi mentah.
 - Untuk nilai sensitif, catat nama variabel dengan nilai aman seperti `[REDACTED]`, `provided`, atau `missing`.
 - Hindari data pribadi dan identifier perangkat/jaringan yang tidak diperlukan.
-- Gunakan level yang didukung logger proyek: TRACE/DEBUG untuk detail diagnostik, INFO untuk ringkasan, WARNING untuk kondisi tidak ideal, ERROR untuk kegagalan.
+- Untuk setiap log baru dari command ini, gunakan hanya `log.debug`; jangan memilih level lain berdasarkan jenis peristiwa.
 - Jangan menganggap log otomatis hilang di release. Ikuti konfigurasi/filter logger proyek; jangan mengubah kebijakan release tanpa izin.
 - Jangan menghapus log lama yang berisiko membocorkan data. Laporkan lokasi dan risikonya, lalu minta izin untuk mengubahnya.
 
@@ -107,7 +111,7 @@ Gunakan API logging resmi atau logger yang sudah digunakan proyek. Verifikasi ve
 **Jangan berhenti setelah menulis log. Periksa setiap log yang ditambahkan dan jalankan pemeriksaan yang sesuai sebelum menyatakan pekerjaan selesai.**
 
 1. Periksa setiap pemanggilan logger: API dan argumennya valid untuk versi framework/logger proyek, semua variabel benar-benar tersedia dalam scope, nama variabel benar, tipe/nullability sesuai, import tersedia, dan tidak ada referensi undefined.
-2. Pastikan object shorthand hanya memakai variabel yang memang ada, misalnya `console.log({ ssid, idSsid, daftar })`. Pastikan tidak ada metadata buatan atau ekspresi turunan yang tidak diminta.
+2. Pastikan object shorthand hanya memakai variabel yang memang ada, misalnya `log.debug({ ssid, idSsid, daftar })`. Pastikan tidak ada metadata buatan atau ekspresi turunan yang tidak diminta.
 3. Pastikan logging tidak mengubah alur, nilai return, urutan operasi, timing, perilaku async, atau mengevaluasi ekspresi yang memiliki efek samping lebih dari sekali.
 4. Jalankan pemeriksaan non-build yang tersedia dan sesuai konfigurasi proyek, dengan target sesempit mungkin:
    - **Flutter/Dart:** jalankan formatter check pada file yang diizinkan, lalu `dart analyze` atau `flutter analyze` sesuai proyek. Jangan menjalankan build.
