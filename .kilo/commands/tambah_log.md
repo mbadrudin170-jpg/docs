@@ -41,9 +41,11 @@ agent: code
 2. Periksa framework, bahasa, logger, konfigurasi logging, serta API logger yang benar-benar digunakan.
 3. Baca file kandidat secara utuh dan telusuri hubungan pemanggilan dari pemicu sampai hasil yang dikeluhkan. Telusuri lintas file sejauh diperlukan untuk menentukan titik masuk, perpindahan data, keputusan, perubahan state, operasi, callback, dan hasil.
 4. Susun peta alur instrumentasi. Peta ini hanya menunjukkan lokasi yang perlu diamati; peta tersebut bukan kesimpulan tentang alur yang benar-benar terjadi saat runtime.
-5. Untuk setiap titik yang dipilih, tentukan pertanyaan yang harus dijawab oleh log dan variabel aman yang diperlukan untuk menjawabnya.
-6. Pilih titik yang dapat membuktikan atau membantah kemungkinan penyebab. Jangan menyimpulkan kemungkinan mana yang benar sebelum hasil runtime tersedia.
-7. Jika informasi untuk memilih alur belum memadai, tanyakan satu hal yang paling menentukan. Jangan mengarang alur atau memasang log secara acak.
+5. **Buat inventaris lengkap seluruh variabel dalam alur yang dipantau.** Jangan hanya memilih variabel yang menurut AI tampak penting. Inventaris mencakup seluruh parameter dan argumen, variabel lokal dan konstanta, hasil perhitungan/nilai turunan, variabel hasil destructuring, properti state/store/ref yang dibaca atau diubah, nilai return dan hasil operasi, argumen callback/event, variabel exception, kondisi boolean/guard, serta indeks, kandidat, akumulator, dan variabel sementara di dalam iterasi.
+6. Telusuri variabel dari fungsi pemicu hingga fungsi penerima yang berkaitan dengan gejala. Catat lokasi nilai pertama kali diterima/dibuat, diteruskan, dihitung, diubah, diuji, dipakai sebagai argumen, dan dikembalikan. Masukkan setiap variabel pada peta inventaris agar dapat dicocokkan dengan log.
+7. Untuk setiap titik instrumentasi, tentukan pertanyaan runtime yang harus dijawab dan bentuk nilai aman yang akan dicatat. **Jangan menghilangkan variabel dari inventaris hanya karena AI menilai nilainya tidak penting atau sudah dapat ditebak dari kode.**
+8. Pilih titik yang dapat membuktikan atau membantah kemungkinan penyebab. Jangan menyimpulkan kemungkinan mana yang benar sebelum hasil runtime tersedia.
+9. Jika informasi untuk memilih alur belum memadai, tanyakan satu hal yang paling menentukan. Jangan mengarang alur atau memasang log secara acak.
 
 ## 5. Wajib menambahkan log pada giliran yang sama
 
@@ -60,21 +62,26 @@ Semua log baru dari command ini wajib menggunakan `log.debug(...)`.
 - **Operasi penting:** catat konteks sebelum dan hasil sesudah pemanggilan fungsi, database, storage, jaringan, native module, atau SDK jika operasi tersebut dapat memengaruhi gejala.
 - **Asynchronous:** bedakan pemanggilan, mulai, hasil berhasil, kegagalan, timeout, dan pembatalan sejauh status tersebut tersedia dan relevan.
 - **Callback/event:** catat penerimaan event atau callback jika masalah mungkin berkaitan dengan event yang tidak datang, terlambat, berulang, atau membawa nilai yang tidak sesuai.
-- **Loop/iterasi:** catat indeks, kandidat, keputusan, atau hasil iterasi yang menentukan hasil. Hindari mencatat seluruh iterasi jika ringkasan yang aman sudah cukup.
+- **Loop/iterasi:** catat indeks, kandidat, akumulator, variabel sementara, kondisi, dan hasil pada setiap iterasi yang terlibat dalam alur bermasalah. Jangan melewatkan variabel iterasi hanya karena jumlah iterasi banyak. Hindari dump seluruh koleksi sekaligus; catat variabel setiap iterasi dalam bentuk aman.
 - **Jalur keluar/error:** catat return dini, throw, catch, atau penghentian jika alasan dan nilai keluarnya diperlukan untuk membedakan penyebab.
 - **Hasil alur:** catat hasil akhir yang menunjukkan apakah operasi selesai, berhasil, gagal, dilewati, atau dibatalkan.
 
-Jangan menambahkan log pada fungsi, cabang, atau proses yang tidak berkaitan dengan gejala. Jangan melewatkan titik keputusan atau batas operasi dalam alur terpilih jika titik itu diperlukan untuk membedakan penyebab. Hindari log duplikat yang tidak memberi bukti baru.
+**Kewajiban pencatatan semua variabel:** setiap variabel yang masuk inventaris pada bagian 4 wajib muncul sebagai nilai atau representasi aman di satu atau lebih pemanggilan `log.debug(...)`. Catat parameter saat fungsi menerima input; variabel lokal/nilai turunan saat pertama kali tersedia; nilai sebelum dan sesudah perubahan; nilai saat dipakai dalam kondisi atau operasi; serta nilai pada batas fungsi/callback dan jalur keluar yang relevan. Variabel yang tidak berubah tidak perlu dicetak berulang tanpa alasan, tetapi setiap variabel tetap harus tercatat dan harus dicatat lagi ketika nilainya berubah atau memengaruhi keputusan/hasil. Jika banyak variabel aktif, pecah menjadi beberapa pemanggilan `log.debug` agar tidak ada yang terlewat.
+
+Jangan menambahkan log pada fungsi, cabang, atau proses yang tidak berkaitan dengan gejala. Namun, di dalam alur yang dipantau, jangan mengurangi cakupan variabel berdasarkan penilaian subjektif AI. Jangan melewatkan titik keputusan atau batas operasi yang diperlukan untuk membedakan penyebab. Hindari hanya pengulangan log untuk nilai yang sama dan belum berubah.
 
 ## 6. Aturan bentuk dan keamanan log
 
-1. Gunakan variabel yang benar-benar tersedia. Untuk beberapa variabel, utamakan object shorthand, misalnya `log.debug({ ssid, jumlahKandidat })`.
-2. Jangan membuat label, metadata, nama properti, helper, atau variabel perantara yang tidak diperlukan. Variabel khusus debugging hanya boleh dibuat bila dibutuhkan untuk menangkap nilai yang akan dicatat.
-3. Jangan mengevaluasi ulang fungsi, getter, atau operasi yang berpotensi memiliki efek samping hanya untuk logging.
-4. Jangan mencatat password, token, API key, secret, cookie, private key, isi `.env`, kredensial, data autentikasi, atau data pribadi mentah.
-5. Jangan mencetak seluruh objek, antrean, daftar hasil, array, atau payload besar. Catat status, identitas aman, jumlah, ukuran, atau ringkasan minimum.
-6. Periksa pesan exception dan stack trace sebelum mencatatnya. Jika nilai yang diperlukan bersifat sensitif dan tidak dapat disamarkan tanpa menghilangkan makna diagnosis, jangan catat nilainya dan laporkan keterbatasannya.
-7. Jangan mengubah urutan operasi, timing, hasil, state, atau penanganan error demi memasang log.
+1. **Semua variabel dalam inventaris wajib dicatat.** Setiap nama variabel harus muncul pada satu atau lebih `log.debug` dengan nilainya atau representasi aman. AI tidak boleh memilih hanya sebagian variabel karena menganggap variabel lain tidak penting.
+2. Cakupan wajib meliputi parameter fungsi, argumen masuk, variabel lokal/konstanta, nilai sementara dan hasil perhitungan, variabel destructuring, nilai state/store/ref yang dibaca atau diubah, hasil pemanggilan fungsi/operasi, argumen callback/event, variabel exception, kondisi boolean/guard, serta indeks, kandidat, akumulator, dan variabel di dalam loop.
+3. Catat setiap variabel saat pertama kali tersedia. Untuk variabel yang berubah, catat nilai sebelum dan sesudah perubahan. Catat juga nilainya ketika digunakan untuk menentukan cabang, membentuk argumen operasi, diteruskan ke fungsi lain, atau menentukan hasil/return. Pada fungsi penerima, catat nilai yang benar-benar diterima agar perubahan antar batas fungsi dapat diketahui.
+4. Gunakan object shorthand untuk mengelompokkan variabel yang tersedia, misalnya `log.debug({ ssid, jumlahKandidat, indeksTerpilih })`. Jika jumlah variabel banyak, gunakan beberapa pemanggilan `log.debug`; jangan menghapus sebagian variabel hanya agar satu log lebih pendek.
+5. Untuk objek, array, koleksi, dan payload besar, tetap catat variabelnya tetapi gunakan representasi aman dan terarah: tipe, status null/kosong, jumlah/panjang, serta properti/elemen yang dipakai dalam alur bermasalah. Jangan mencetak seluruh objek atau payload besar secara mentah. Setiap properti/nilai turunan yang dipakai sebagai variabel tersendiri tetap harus masuk inventaris dan dicatat.
+6. Untuk password, token, API key, secret, cookie, private key, isi `.env`, kredensial, data autentikasi, dan data pribadi sensitif, jangan mencatat nilai mentah. Variabel tersebut tetap harus terwakili dalam log melalui penanda tersamarkan atau metadata aman yang cukup untuk diagnosis, misalnya apakah nilainya tersedia, null, kosong, atau panjang/jumlahnya bila aman.
+7. Jangan membuat label, metadata, nama properti, helper, atau variabel perantara yang tidak diperlukan. Variabel khusus debugging hanya boleh dibuat bila benar-benar dibutuhkan untuk menangkap nilai yang akan dicatat dan tidak mengubah perilaku kode bisnis.
+8. Jangan mengevaluasi ulang fungsi, getter, atau operasi yang berpotensi memiliki efek samping hanya untuk logging. Gunakan nilai yang sudah dihitung atau diterima.
+9. Periksa pesan exception dan stack trace sebelum mencatatnya. Samarkan atau ringkas bagian yang mengandung informasi rahasia atau data pribadi.
+10. Jangan mengubah urutan operasi, timing, hasil, state, atau penanganan error demi memasang log.
 
 ## 7. Verifikasi setelah memasang log
 
@@ -82,12 +89,13 @@ Sebelum meminta pengguna menjalankan ulang aplikasi:
 
 1. Baca ulang semua perubahan dan setiap pemanggilan logger baru.
 2. Pastikan semua log baru hanya menggunakan `log.debug`.
-3. Cocokkan setiap log dengan peta alur instrumentasi. Pastikan titik penting yang diperlukan untuk membedakan kemungkinan hasil sudah tercakup.
-4. Pastikan variabel tersedia dalam scope, tipe/nullability benar, tidak ada evaluasi ganda, dan tidak ada efek samping akibat logging.
-5. Pastikan tidak ada perubahan perilaku kode bisnis atau penghapusan/perubahan log lama.
-6. Jalankan pemeriksaan non-build yang relevan dan aman pada file yang diubah. Jangan memasang dependency atau mengubah konfigurasi hanya demi pemeriksaan.
-7. Jangan menjalankan build aplikasi secara lokal dan jangan memicu, mengulang, atau membatalkan GitHub Actions.
-8. Audit diff dan pastikan hanya file dalam cakupan yang berubah. Jika ada titik penting yang belum terinstrumentasi karena berada di luar cakupan, tidak aman dicatat, atau tidak dapat diakses, jelaskan secara spesifik.
+3. Cocokkan setiap log dengan peta alur instrumentasi. Pastikan titik masuk, perpindahan data, keputusan, perubahan state, operasi, callback, loop, dan jalur keluar yang diperlukan sudah tercakup.
+4. **Lakukan audit variabel satu per satu:** cocokkan setiap nama dalam inventaris dengan pemanggilan `log.debug` yang mencatat nilainya. Pastikan tidak ada variabel yang terlewat. Untuk variabel yang berubah, pastikan nilai sebelum dan sesudah perubahan tercatat; untuk variabel sensitif, pastikan ada representasi tersamarkan; untuk objek/koleksi besar, pastikan ringkasan aman mencakup bagian yang digunakan dalam alur.
+5. Pastikan variabel tersedia dalam scope, tipe/nullability benar, tidak ada evaluasi ganda, dan tidak ada efek samping akibat logging.
+6. Pastikan tidak ada perubahan perilaku kode bisnis atau penghapusan/perubahan log lama.
+7. Jalankan pemeriksaan non-build yang relevan dan aman pada file yang diubah. Jangan memasang dependency atau mengubah konfigurasi hanya demi pemeriksaan.
+8. Jangan menjalankan build aplikasi secara lokal dan jangan memicu, mengulang, atau membatalkan GitHub Actions.
+9. Audit diff dan pastikan hanya file dalam cakupan yang berubah. Jika ada variabel/titik penting yang belum terinstrumentasi karena berada di luar cakupan, tidak aman dicatat, atau tidak dapat diakses, jelaskan secara spesifik beserta alasannya.
 
 ## 8. Setelah log dipasang: tunggu bukti runtime
 
@@ -114,9 +122,10 @@ Setelah instrumentasi awal, laporkan:
 1. Gejala yang dipantau.
 2. File dan fungsi/cabang yang diberi `log.debug`.
 3. Pertanyaan yang ingin dijawab oleh masing-masing kelompok log.
-4. Titik yang belum terinstrumentasi beserta alasannya.
-5. Pemeriksaan non-build dan hasilnya.
-6. Langkah reproduksi yang perlu dijalankan pengguna dan permintaan untuk mengirim hasil log runtime.
+4. Hasil audit inventaris variabel: pastikan seluruh variabel yang terlibat sudah tercatat atau diberi representasi aman; sebutkan pengecualian dan alasannya.
+5. Titik yang belum terinstrumentasi beserta alasannya.
+6. Pemeriksaan non-build dan hasilnya.
+7. Langkah reproduksi yang perlu dijalankan pengguna dan permintaan untuk mengirim hasil log runtime.
 
 Setelah log runtime dianalisis, laporkan:
 
