@@ -1,83 +1,51 @@
 ---
 name: ripgrep
-description: Gunakan saat perlu mencari teks atau kode di repositori dengan ripgrep (rg), termasuk pola, filter file/tipe, konteks output, dan optimasi performa. Jika ripgrep gagal atau tidak terpasang, gunakan tool pencarian bawaan (`grep` / `grep -r`) sebagai fallback.
+description: Gunakan saat mencari teks atau kode di repository dengan ripgrep (rg), termasuk pola, filter file/tipe, konteks output, dan performa. Jika rg gagal atau tidak terpasang, gunakan grep/grep -r sebagai fallback. Muat saat pencarian simbol, teks, referensi, atau file menjadi bagian dari analisis dan debugging.
 ---
 
 # Ripgrep
 
 ## Tujuan
 
-Menstandarkan penggunaan ripgrep (`rg`) untuk pencarian teks/kode di proyek ini agar cepat, akurat, dan tidak membanjiri output.
+Menstandarkan pencarian repository agar cepat, akurat, dan output terkendali.
 
-## Pemuatan skill (penting)
+## Pemeriksaan dan fallback
 
-Skill ini **tidak dimuat otomatis** saat tool pencarian gagal. Model hanya membaca skill ketika secara eksplisit memanggil `skill(name: "ripgrep")`. Sebelum mencari, pastikan skill sudah dimuat terlebih dahulu.
+- Periksa rg dengan rg --version dan which rg.
+- Jika tidak tersedia pada Ubuntu/Debian, instal ripgrep sesuai izin; instalasi system-wide Cloud Shell dapat hilang saat sesi baru.
+- Kilo dapat memakai ~/.cache/kilo/bin/rg. Jika binary hilang, periksa lokasi /usr/bin/rg dan symlink yang digunakan. Jika tool tetap gagal, jalankan rg langsung melalui terminal atau gunakan grep/grep -r.
+- Jangan mengulang tool yang gagal tanpa memeriksa penyebabnya.
 
-## Pemeriksaan dan instalasi
+## Perintah penting
 
-- Pastikan `rg` terpasang: `rg --version`.
-- Jika tidak tersedia (Ubuntu/Debian): `sudo apt-get update && sudo apt-get install -y ripgrep`.
-- Alternatif: `cargo install ripgrep` (memerlukan Rust toolchain).
-- Catatan: perubahan system-wide di Cloud Shell bersifat ephemeral; instal ulang bila sesi baru.
-- Jika tidak bisa instal, gunakan tool pencarian bawaan (`grep`).
+- rg "pola" — cari dari direktori kerja.
+- rg -n "pola" path — tampilkan nomor baris.
+- rg -i "pola" — abaikan kapitalisasi.
+- rg -w "kata" — cocokkan kata utuh.
+- rg -F "teks" — pencarian literal.
+- rg -e "pola1" -e "pola2" — beberapa pola OR.
+- rg -v "pola" — keluarkan baris yang cocok.
+- rg "pola" -g "*.dart" atau -t dart — filter file/tipe.
+- rg "pola" -g "!*.g.dart" — kecualikan file.
+- rg --hidden — sertakan file tersembunyi; -u/-uu melonggarkan aturan ignore.
+- rg --files — daftar file yang dicakup.
+- -A/-B/-C N — tampilkan konteks; -l nama file; -c jumlah match; -o bagian cocok; --max-count N batas per file; --json output JSON.
 
-## Pemecahan masalah tool (Kilo)
+## Performa
 
-- Tool pencarian (glob/grep) memanggil binary `rg` di `~/.cache/kilo/bin/rg`.
-- Jika binary hilang: `mkdir -p ~/.cache/kilo/bin && ln -sf /usr/bin/rg ~/.cache/kilo/bin/rg`.
-- Jika tool tetap gagal meskipun `rg` terpasang, gunakan `rg` langsung via bash atau fallback `grep`.
-- Selalu cek `which rg` dan `ls -la ~/.cache/kilo/bin/rg` sebelum menyalahkan skill.
+Batasi direktori dan tipe file; hormati .gitignore; gunakan -u hanya jika perlu. Untuk file besar, gunakan --max-filesize. Batasi hasil dengan --max-count atau head. Jangan mencari di seluruh root besar tanpa filter.
 
-## Pola perintah dasar
+## Pemicu
 
-- `rg "pattern"` — cari di direktori kerja.
-- `rg -n "pattern" path` — tampilkan nomor baris.
-- `rg -i "pattern"` — case-insensitive.
-- `rg -w "word"` — whole word.
-- `rg -F "literal"` — string literal (tanpa regex).
-- `rg -e "p1" -e "p2"` — beberapa pola (OR).
-- `rg -v "pattern"` — invert match.
+Gunakan untuk pencarian teks/kode, referensi simbol/variabel, analisis codebase, dan debugging.
 
-## Filter file
+## Jangan dilakukan
 
-- `rg "pattern" -g "*.dart"` — glob include.
-- `rg "pattern" -g "!*.g.dart"` — exclude file generated.
-- `rg "pattern" -t dart` — filter tipe file.
-- `rg "pattern" --hidden` — sertakan file hidden.
-- `rg "pattern" -u` / `-uu` — abaikan sebagian/penuh aturan ignore.
-- `rg --files` — daftar file yang akan dicari.
-
-## Konteks dan output
-
-- `-A N`, `-B N`, `-C N` — konteks baris.
-- `-l` — hanya nama file.
-- `-c` — jumlah match per file.
-- `-o` — hanya bagian yang cocok.
-- `--max-count N` — batasi match per file.
-- `--json` — output JSON.
-- `--sortr modified` — urutkan berdasarkan waktu modifikasi.
-
-## Performa dan batasan
-
-- Batasi path pencarian; hindari root besar tanpa filter.
-- Gunakan `--max-filesize` untuk melewati file besar.
-- Hormati `.gitignore`; gunakan `-u` hanya saat perlu.
-- Batasi output dengan `--max-count` atau pipe ke `head`.
-
-## Pemicu penggunaan
-
-- Pengguna meminta pencarian teks/kode.
-- Analisis atau debugging codebase.
-- Menemukan referensi simbol/variabel.
-
-## Yang tidak dilakukan
-
-- Jangan gunakan `rg` untuk mengedit file.
-- Jangan jalankan pada binary tanpa kebutuhan; gunakan `-a` jika perlu.
+Jangan gunakan rg untuk mengedit file. Hindari binary kecuali memang perlu; gunakan -a hanya bila sesuai.
 
 ## Aturan wajib
 
-1. Selalu gunakan bahasa Indonesia dalam komunikasi.
-2. Utamakan `rg` untuk pencarian teks di repositori.
-3. Batasi output agar tidak membanjiri.
-4. Jangan tambahkan komentar kecuali diminta.
+- Gunakan Bahasa Indonesia.
+- Utamakan rg untuk pencarian repository.
+- Batasi output dan gunakan path/filter yang relevan.
+- Jika rg gagal, gunakan fallback yang aman; jangan berhenti hanya karena tool pencarian tidak tersedia.
