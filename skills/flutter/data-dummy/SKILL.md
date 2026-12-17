@@ -1,64 +1,43 @@
 ---
 name: data-dummy
-description: Gunakan saat perlu membuat, memperbarui, atau memeriksa data dummy/mock untuk model aplikasi Flutter (file di lib/dummy/*_dummy.dart), termasuk pola penamaan, lokasi, import, tipe List, dan konsistensi dengan model Freezed.
+description: Gunakan saat membuat, memperbarui, atau memeriksa data dummy/mock untuk model aplikasi Flutter. Skill ini menetapkan lokasi lib/dummy/, pola nama file per model, class penyimpan data, ID unik, List bertipe, constructor model, serta kesesuaian dengan model Freezed. Muat saat menyiapkan data contoh untuk screen/provider, bukan untuk membuat model atau logika bisnis. Skill ini berlaku untuk proyek Flutter dan tidak mengatur data produksi.
 ---
 
-# Data Dummy
+# Data Dummy Flutter
 
-## Tujuan
+## Tujuan dan lokasi
 
-Menstandarkan pembuatan data dummy/mock di proyek Flutter ini agar konsisten, mudah dipakai di screen/provider, dan tidak menyimpang dari model yang ada.
+Menstandarkan data dummy agar konsisten dengan model dan mudah digunakan screen/provider. Simpan di lib/dummy/ dengan nama <model_snake>_dummy.dart; satu file untuk satu model.
 
-## Lokasi dan penamaan file
+## Pola
 
-- Semua data dummy disimpan di `lib/dummy/`.
-- Nama file: `<model_snake>_dummy.dart` (contoh: `musik_dummy.dart` untuk `MusikModel`).
-- Satu file dummy per model; jangan mencampur model berbeda dalam satu file.
+- Import model melalui package import yang sesuai, misalnya package:<app>/model/<model_snake>.dart.
+- Buat class <Model>Dummy.
+- Simpan ID unik sebagai static const String idN.
+- Simpan data sebagai static final List<Model> data.
+- Buat setiap item melalui constructor model (termasuk model Freezed); isi semua field required dengan nilai contoh bermakna.
+- Isi file hanya dengan data statis, tanpa logika bisnis.
 
-## Pola kode
+## Langkah
 
-- Import model dengan path paket: `import 'package:music/model/<model_snake>.dart';`.
-- Bungkus data dummy dalam class bernama `<Model>Dummy` (contoh: `MusikDummy`).
-- ID disimpan sebagai `static const String idN = '...';` di dalam class.
-- Daftar dummy disimpan sebagai `static final List<<Model>> data = [...];`.
-- Setiap entri dibuat via constructor model (Freezed `const factory`), isi semua field `required`.
-- Gunakan id unik (string) dan nilai contoh yang bermakna.
-- Jangan tambahkan logika bisnis, hanya data statis.
+1. Pastikan model sudah tersedia dan baca definisi lengkapnya.
+2. Periksa pola file dummy yang sudah ada.
+3. Buat/ubah file pada lib/dummy/ dengan nama sesuai model.
+4. Cocokkan seluruh field, tipe, nilai wajib, dan ID unik.
+5. Verifikasi import serta analisis Flutter.
 
-Contoh (proyek `music-f`, `lib/dummy/musik_dummy.dart`):
+## Pemicu
 
-```dart
-import 'package:music/model/musik_model.dart';
+Gunakan saat pengguna meminta dummy/mock untuk model, data contoh bagi screen/provider, atau pemeriksaan konsistensi data dummy.
 
-class MusikDummy {
-  static const String id1 = '1';
-  static const String id2 = '2';
-  static const String id3 = '3';
+## Jangan dilakukan
 
-  static final List<MusikModel> data = [
-    MusikModel(id: id1, nama: 'Lagu 1'),
-    MusikModel(id: id2, nama: 'Lagu 2'),
-    MusikModel(id: id3, nama: 'Lagu 3'),
-  ];
-}
-```
-
-## Pemicu penggunaan
-
-Gunakan skill ini saat:
-- Pengguna meminta "buat dummy" untuk suatu model.
-- Menambahkan data contoh untuk screen/provider baru.
-- Memeriksa konsistensi file dummy yang sudah ada.
-
-## Yang tidak dilakukan
-
-- Jangan membuat dummy untuk model yang belum ada; buat model dulu.
-- Jangan menaruh dummy di luar `lib/dummy/`.
-- Jangan commit otomatis.
+Jangan membuat dummy untuk model yang belum ada; jangan menyimpan di luar lib/dummy/; jangan menambahkan logika bisnis; jangan commit otomatis.
 
 ## Aturan wajib
 
-1. Selalu gunakan bahasa Indonesia dalam komunikasi.
-2. Ikuti pola penamaan dan lokasi di atas.
-3. Pastikan file bisa dianalisis (import valid, tipe cocok).
-4. Jangan menambahkan komentar kecuali diminta.
+- Gunakan Bahasa Indonesia.
+- Satu file per model dengan nama <model_snake>_dummy.dart.
+- Gunakan class <Model>Dummy, ID static const, dan List<Model> static final.
+- Semua field required harus terisi dan tipe harus cocok.
+- Pastikan import valid dan file lolos analisis sesuai aturan proyek.
