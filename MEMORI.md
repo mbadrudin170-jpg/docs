@@ -1,6 +1,6 @@
 # Memori Global Pengguna
 
-> Diperbarui: 2026-12-17 20:12:00 WIB (Asia/Jakarta)
+> Diperbarui: 2026-12-17 19:00:00 WIB (Asia/Jakarta)
 
 > Memori ini hanya memuat preferensi, batasan, keputusan, dan pengetahuan lintas repository. Konteks teknis khusus proyek disimpan di `memori/repos/<nama-repository>.md`.
 
@@ -18,15 +18,9 @@ Untuk TypeScript/JavaScript, logging tidak wajib pada setiap fungsi; tambahkan s
 
 Jika agent bingung, ragu, atau belum memahami sesuatu, wajib bertanya melalui tool `question` sebelum menebak atau melanjutkan pekerjaan yang bergantung pada jawaban. Periksa dahulu hal yang dapat dipastikan dari file, aturan, skill, dan alat. Jika tool `question` tidak tersedia, ajukan pertanyaan dengan jelas dan tunggu jawaban (`docs/AGENTS.md:53`).
 
-#### Mode Diskusi dan Eksekusi
+#### Mode Diskusi dan Penerapan
 
-Pengguna dapat membuka dua atau tiga sesi sekaligus dengan pembagian mode. `mode_diskusi` (`docs/.kilo2/commands/mode_diskusi.md:8`) menggunakan agen `code` karena bash pada agen `ask` dibatasi. Mode ini menjadi satu-satunya penentu keputusan, hanya membaca dan membahas, serta melarang tool edit dan perintah terminal yang menulis. Sebelum membahas, baca seluruh aturan dan muat semua skill relevan; baca ulang file terkait pada setiap pertanyaan lanjutan karena sesi eksekusi atau sesi paralel mungkin telah mengubahnya. Buat kontrak keputusan bernomor; keputusan terbaru menggantikan keputusan lama pada topik yang sama.
-
-`mode_eksekusi` (`docs/.kilo2/commands/mode_eksekusi.md:12`) hanya melaksanakan keputusan dari transkrip diskusi melalui recall. Pengguna cukup memberikan judul atau ID sesi diskusi sekali; catat ID tersebut pada handoff agar sesi eksekusi berikutnya dapat mengirim `cek` untuk recall ulang tanpa menempelkan transkrip. Sebelum mengekstrak keputusan atau mengedit, mode ini juga wajib membaca seluruh aturan dan memuat skill relevan. Prompt `cek` memicu pembacaan ulang sesi diskusi yang tercatat dan pengajuan pilihan item tanpa mengubah file. Ajukan pilihan melalui tool `question` sebelum bekerja; kerjakan hanya item terpilih dan periksa kondisi repository sebelum setiap item agar tidak mengulang pekerjaan sesi paralel. Tanyakan pengguna jika keputusan ambigu atau masih terbuka. Jika ada dua sesi diskusi, gabungkan item yang sama sambil mencatat asal sesi; tanyakan per topik bila keputusan bertentangan, agar pengguna memilih satu versi atau menunda. Jangan menentukan pemenang berdasarkan waktu pesan atau urutan penyebutan. Ikuti kewajiban bertanya pada `docs/AGENTS.md:53`.
-
-#### Handoff Sesi Diskusi Aktif
-
-Handoff pertama: sesi `ses_d87486989ffe8glodm6TBvzg0P`, judul `Diskusi mode rules`, kontrak K1–K8 dan langkah L1–L6 tentang daftar APK unggahan pengguna pada Detail Profil. Handoff kedua: sesi `ses_d87466f87ffebhugUSGRWe7xsx`, judul `2`, kontrak K1–K6 dan L1–L3 tentang layar Pengaturan berkas aplikasi menggunakan bahan shared, serta penguatan `mode_diskusi.md` dan penyelarasannya pada `mode_eksekusi.md` (K1–K6, L1–L3). Sesi eksekusi membaca ulang ID sesi melalui recall; pengguna cukup mengirim `cek` untuk memuat keputusan terbaru dan memilih item sebelum perubahan.
+Pengguna membahas kebutuhan melalui percakapan atau command `/mode_diskusi`. Mode diskusi hanya-baca: baca aturan dan skill relevan, analisis konteks, bahas pilihan, lalu susun keputusan dan rencana yang jelas. Semua perubahan repository, tanpa pengecualian ukuran atau tingkat risiko, dilarang sebelum pengguna memanggil `/terapkan` secara eksplisit dalam sesi yang sama. Kata persetujuan biasa seperti "oke", "lanjutkan", atau "implementasikan" tidak menggantikan command tersebut. `/terapkan` hanya mengizinkan keputusan dan file yang disepakati; perubahan di luar rencana memerlukan diskusi dan pemanggilan `/terapkan` baru. Commit, push, merge, build, dan pemicu workflow tetap memerlukan instruksi eksplisit tersendiri.
 
 ### Batasan Kerja Lintas Repository
 

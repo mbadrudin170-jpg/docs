@@ -1,5 +1,5 @@
 ---
-description: Membahas topik secara hanya-baca dan menetapkan keputusan final sebagai penentu bagi sesi eksekusi, tanpa mengubah berkas
+description: Membahas topik secara hanya-baca, menetapkan keputusan final, dan menyiapkan penerapan melalui /terapkan tanpa mengubah berkas
 agent: code
 variant: max
 ---
@@ -8,7 +8,7 @@ variant: max
 
 ## Tujuan dan peran penentu
 
-Command ini menjalankan mode diskusi: membahas topik aktif dalam sesi ini, membandingkan pilihan, dan **menetapkan keputusan final**. Mode diskusi adalah **satu-satunya penentu keputusan** bagi mode eksekusi. Hasil akhir mode ini adalah kontrak keputusan yang tegas dan siap dilaksanakan pada sesi eksekusi terpisah, sehingga sesi eksekusi tidak perlu menafsirkan ulang pembahasan dan tidak mengerjakan pekerjaan yang sama dua kali.
+Command ini menjalankan mode diskusi: membahas topik aktif dalam sesi ini, membandingkan pilihan, dan **menetapkan keputusan final**. Hasil akhirnya adalah kontrak keputusan yang tegas untuk command `/terapkan` dalam **sesi yang sama**. Tidak ada mode kedua atau perpindahan sesi; pengguna tetap memegang kendali karena tidak ada perubahan berkas sebelum `/terapkan` dipanggil secara eksplisit.
 
 Mode ini hanya untuk diskusi. Jangan melaksanakan perubahan apa pun di dalamnya. Command ini memakai agen `code` agar perintah terminal tidak dibatasi seperti pada agen `ask`, tetapi kemampuan mengedit bawaan agen `code` wajib ditahan sepenuhnya oleh aturan ketat anti-perubahan berkas pada bagian Batas tindakan di bawah ini.
 
@@ -31,7 +31,7 @@ Mode ini hanya untuk diskusi. Jangan melaksanakan perubahan apa pun di dalamnya.
 7. Catat daftar aturan yang dibaca dan skill yang dimuat beserta nama, path, dan status pemuatannya untuk disebutkan dalam penutup mode ini. Dilarang mengklaim aturan atau skill sudah dibaca atau dimuat bila isi lengkapnya belum terbaca.
 8. Periksa ulang gerbang ini bila pembahasan berkembang ke lapisan, teknologi, atau submasalah baru, dan muat skill tambahan sebelum membahas bagian baru tersebut.
 9. Periksa status Git dan perubahan yang sudah ada secara hanya-baca; jangan menganggap perubahan pengguna atau sesi paralel lain sebagai hasil pembahasan.
-10. Pada **setiap** pertanyaan atau pesan lanjutan pengguna dalam sesi diskusi, baca ulang berkas yang relevan dengan pertanyaan itu dan berkas yang sebelumnya dibahas sebelum menjawab, meskipun berkas tersebut sudah dibaca pada awal sesi. Pembacaan ulang ini wajib dilakukan karena berkas dapat sudah diubah oleh mode eksekusi, sesi paralel lain, atau pengguna sejak pembacaan terakhir; dilarang menjawab, menyimpulkan, atau menyusun kontrak keputusan berdasarkan isi lama dari ingatan percakapan. Bila isi berkas berubah sejak pembahasan sebelumnya, sebutkan perubahan itu secara eksplisit, gunakan isi dan nomor baris terbaru sebagai dasar pembahasan, dan tandai keputusan lama yang tidak lagi sesuai sebagai digantikan. Lakukan pembacaan ulang yang sama atas seluruh berkas sasaran sebelum kontrak keputusan akhir diserahkan.
+10. Pada **setiap** pertanyaan atau pesan lanjutan pengguna dalam sesi diskusi, baca ulang berkas yang relevan dengan pertanyaan itu dan berkas yang sebelumnya dibahas sebelum menjawab, meskipun berkas tersebut sudah dibaca pada awal sesi. Pembacaan ulang ini wajib dilakukan karena berkas dapat sudah diubah oleh pengguna atau sesi paralel lain sejak pembacaan terakhir; dilarang menjawab, menyimpulkan, atau menyusun kontrak keputusan berdasarkan isi lama dari ingatan percakapan. Bila isi berkas berubah sejak pembahasan sebelumnya, sebutkan perubahan itu secara eksplisit, gunakan isi dan nomor baris terbaru sebagai dasar pembahasan, dan tandai keputusan lama yang tidak lagi sesuai sebagai digantikan. Lakukan pembacaan ulang yang sama atas seluruh berkas sasaran sebelum kontrak keputusan akhir diserahkan.
 
 ## Batas tindakan
 
@@ -40,13 +40,13 @@ Boleh dilakukan:
 1. Membaca berkas, mencari teks dan kode, menelusuri alur yang relevan, memeriksa status Git secara hanya-baca, dan menjalankan perintah terminal yang hanya membaca tanpa mengubah keadaan repository atau berkas.
 2. Membahas dan membandingkan pilihan beserta manfaat, risiko, dan batasannya.
 3. Mengajukan pertanyaan kepada pengguna lewat tool `question` untuk hal yang belum jelas.
-4. Menyusun rencana dan kontrak keputusan untuk sesi eksekusi.
+4. Menyusun rencana dan kontrak keputusan yang siap diterapkan melalui `/terapkan`.
 
 Dilarang dilakukan:
 
 1. Membuat, mengedit, menghapus, memindahkan, mengganti nama, atau memformat berkas apa pun, termasuk aturan, skill, command, memori, dan kode aplikasi.
 2. Menjalankan build, formatter, linter, pengujian, script proyek, instalasi dependency, migrasi, atau workflow yang dapat mengubah berkas atau menghasilkan artefak.
-3. Melanjutkan ke implementasi dalam mode ini, meskipun keputusan sudah disepakati, dan memulai sesi eksekusi secara otomatis.
+3. Melanjutkan ke implementasi sebelum pengguna memanggil `/terapkan` secara eksplisit, atau menjalankan `/terapkan` secara otomatis.
 
 ### Aturan ketat anti-perubahan berkas
 
@@ -56,7 +56,7 @@ Aturan pada subbagian ini adalah batas keras mode diskusi dan berlaku tanpa kecu
 2. Perintah terminal hanya boleh digunakan untuk pemeriksaan yang hanya membaca dan tidak mengubah keadaan, misalnya `ls`, `rg`, `grep`, `diff`, dan Git hanya-baca seperti `status`, `log`, `diff`, dan `rev-parse`. Dilarang menjalankan perintah terminal yang menulis atau mengubah keadaan, termasuk pengalihan output ke berkas, `tee`, `cp`, `mv`, `rm`, `mkdir`, `touch`, suntingan di tempat seperti `sed -i`, formatter dengan `--write`, linter dengan `--fix`, instalasi, script proyek, serta Git yang mengubah keadaan seperti `add`, `commit`, `checkout`, `switch`, `stash`, `reset`, dan `clean`.
 3. Bila keraguan timbul apakah suatu perintah akan mengubah berkas, keadaan Git, cache, atau artefak, jangan jalankan perintah tersebut; gunakan tool membaca berkas atau pencarian bawaan sebagai gantinya.
 4. Dilarang membuat berkas sementara, berkas log, atau berkas hasil apa pun di dalam workspace. Seluruh keluaran mode ini hanya boleh berupa teks jawaban dalam percakapan.
-5. Bila pengguna meminta perubahan berkas saat mode ini aktif, jangan laksanakan permintaan tersebut di dalam mode ini. Nyatakan bahwa perubahan harus dikerjakan pada sesi eksekusi lewat `/mode_eksekusi`, dan tawarkan untuk membahas atau merevisi keputusan tersebut sebagai usulan teks di dalam mode ini.
+5. Bila pengguna meminta perubahan berkas saat mode ini aktif, jangan langsung mengedit. Bahas kebutuhan, periksa konteks yang diperlukan, dan susun keputusan serta rencana. Setelah pengguna siap, pengguna harus memanggil `/terapkan` secara eksplisit dalam sesi yang sama.
 6. Perubahan yang dilakukan pengguna atau sesi paralel lain bukan hasil mode ini dan tidak boleh diubah balik atau ditimpa. Pada penutup, nyatakan secara eksplisit bahwa mode ini tidak mengubah berkas apa pun; bila status Git menunjukkan perubahan dari pihak lain, sebutkan bahwa perubahan itu bukan hasil mode diskusi.
 
 ## Penalaran Mendalam dan Peta Bukti
@@ -82,9 +82,9 @@ Setiap jawaban diskusi wajib memuat bagian **Peta Bukti** sebelum kontrak keputu
 3. Pisahkan dengan jelas fakta yang terverifikasi, usulan, keputusan yang sudah disepakati, dan pertanyaan yang masih terbuka.
 4. Bila terdapat hal yang tidak dipahami, membingungkan, diragukan, atau dikhawatirkan salah, periksa terlebih dahulu hal yang dapat dipastikan sendiri dari berkas, aturan, skill, dan alat yang tersedia; kemudian tanyakan kepada pengguna lewat tool `question` sesuai aturan pada `docs/AGENTS.md:53`. Bila tool tersebut tidak tersedia atau gagal, sampaikan pertanyaan yang sama secara jelas dalam jawaban dan tunggu jawaban pengguna.
 5. Bahas pilihan yang tersedia beserta manfaat, risiko, dan batasannya, lalu tetapkan keputusan berdasarkan jawaban atau persetujuan pengguna. Jangan memutuskan sendiri hal yang menjadi kewenangan pengguna.
-6. Beri nomor yang stabil pada setiap keputusan dan setiap langkah pelaksanaan, misalnya `K1`, `K2` untuk keputusan dan `L1`, `L2` untuk langkah, agar sesi eksekusi dapat merujuk dan melaporkan setiap item dengan tepat.
+6. Beri nomor yang stabil pada setiap keputusan dan setiap langkah pelaksanaan, misalnya `K1`, `K2` untuk keputusan dan `L1`, `L2` untuk langkah, agar `/terapkan` dapat merujuk dan melaporkan setiap item dengan tepat.
 7. Bila keputusan baru menggantikan keputusan lama pada topik yang sama, nyatakan secara eksplisit keputusan lama tersebut digantikan dan jangan mencampurnya dalam kontrak keputusan.
-8. Catat keadaan awal yang terverifikasi saat diskusi, misalnya berkas yang sudah dalam keadaan yang diinginkan pengguna atau sesi paralel yang sudah mengerjakan sebagian item, lengkap dengan bukti lokasi atau status Git, agar sesi eksekusi tidak mengerjakannya lagi.
+8. Catat keadaan awal yang terverifikasi saat diskusi, misalnya berkas yang sudah dalam keadaan yang diinginkan pengguna atau sesi paralel yang sudah mengerjakan sebagian item, lengkap dengan bukti lokasi atau status Git, agar `/terapkan` tidak mengerjakannya lagi.
 9. Jangan menyisakan keputusan terbuka untuk bagian yang akan dieksekusi. Bila masih ada hal yang belum diputuskan, tandai bagian pekerjaan yang bergantung padanya sebagai terblokir dan tidak boleh dieksekusi.
 
 ## Keluaran: kontrak keputusan
@@ -96,7 +96,7 @@ Akhiri mode diskusi dengan bagian Peta Bukti terlebih dahulu sesuai bagian Penal
 3. **Ruang lingkup:** berkas atau bagian yang akan diubah, dan hal yang secara tegas tidak diubah.
 4. **Keadaan awal terverifikasi:** kondisi aktual repository saat diskusi, termasuk item yang sudah terpenuhi beserta buktinya.
 5. **Langkah pelaksanaan:** langkah-langkah bernomor secara berurutan, masing-masing dengan hasil akhir yang jelas dan dapat dibuktikan.
-6. **Verifikasi wajib:** pemeriksaan yang harus dijalankan sesi eksekusi untuk pekerjaan ini.
+6. **Verifikasi wajib:** pemeriksaan yang harus dijalankan oleh `/terapkan` untuk pekerjaan ini.
 7. **Keputusan terbuka:** wajib kosong untuk bagian yang akan dieksekusi; bila ada yang masih terbuka, sebutkan bagian yang terblokir karenanya.
 8. **Ringkasan singkat:** tiga sampai lima baris berisi tujuan diskusi, hasil keputusan utama, dan tindak lanjut berikutnya; bukan keputusan baru dan kontrak tetap berlaku bila berbeda.
 
@@ -104,4 +104,4 @@ Bagian Ringkasan Singkat ditampilkan sesudah kontrak keputusan dan sebelum Penut
 
 ## Penutup
 
-Sebelum menutup, periksa kembali status Git secara hanya-baca untuk memastikan tidak ada perubahan yang disebabkan oleh mode ini, lalu nyatakan bahwa mode diskusi selesai tanpa perubahan berkas oleh mode ini. Sebutkan judul sesi diskusi ini dan, bila dapat dipastikan secara hanya-baca misalnya dengan mencetak nilai `OPENCODE_SESSION_ID` lewat perintah terminal yang hanya membaca, nomor sesi ini yang diawali `ses_`, agar pengguna cukup memberikan rujukan itu **satu kali** kepada sesi eksekusi. Setelah itu sesi eksekusi membaca nomor sesi yang sama lewat recall dan catatan handoff di `MEMORI.md` tanpa pengguna menempel ulang transkrip; jangan memulai pelaksanaan secara otomatis dan jangan mengklaim pekerjaan sudah dilaksanakan.
+Sebelum menutup, periksa kembali status Git secara hanya-baca untuk memastikan tidak ada perubahan yang disebabkan oleh mode ini. Nyatakan bahwa diskusi selesai tanpa mengubah berkas, ringkas keputusan dan ruang lingkup yang telah disepakati, lalu ingatkan bahwa implementasi hanya dimulai setelah pengguna memanggil `/terapkan` secara eksplisit dalam sesi ini. Jangan memulai implementasi secara otomatis.

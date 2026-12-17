@@ -9,6 +9,16 @@ agent: code
 
 Implementasikan keputusan yang sudah disepakati untuk **topik yang sedang dibahas dalam sesi percakapan saat ini**. Command ini menjembatani diskusi aktif dengan penerapan ke file terkait. Command bukan untuk mengambil pekerjaan dari sesi lain, mencari topik lain, memulai diskusi baru, atau memperluas ruang lingkup.
 
+## Gerbang Persetujuan Eksplisit
+
+Pemanggilan command `/terapkan` oleh pengguna adalah **persetujuan eksplisit** untuk mulai mengubah berkas sesuai keputusan dan rencana yang telah disepakati dalam diskusi topik aktif pada sesi ini. Sebelum command ini dipanggil, semua pekerjaan berada dalam tahap diskusi dan analisis hanya-baca; jangan membuat, mengedit, menghapus, memindahkan, memformat, atau menulis berkas apa pun.
+
+Aturan ini berlaku untuk **semua perubahan tanpa pengecualian ukuran atau tingkat risiko**, termasuk perbaikan satu baris, typo kode, bug kecil, perubahan konfigurasi, dokumentasi, rules, skills, commands, workflow, refactor, dan fitur baru. Permintaan seperti "perbaiki", "ubah", "buat", "lanjutkan", "implementasikan", "oke", atau persetujuan biasa lainnya tidak menggantikan pemanggilan `/terapkan`.
+
+Persetujuan melalui `/terapkan` hanya mencakup keputusan, file, dan batasan yang sudah disepakati dalam topik aktif. Jangan memperluas ruang lingkup, melakukan refactor tambahan, atau mengubah file lain. Jika implementasi membutuhkan perubahan di luar rencana atau menemukan keputusan yang belum disepakati, hentikan bagian tersebut dan kembali berdiskusi; lanjutkan hanya setelah pengguna memanggil `/terapkan` lagi untuk keputusan yang diperbarui.
+
+Pemanggilan `/terapkan` **tidak** dengan sendirinya mengizinkan commit, push, merge, build, menjalankan workflow, atau tindakan eksternal/destruktif. Tindakan tersebut tetap memerlukan instruksi eksplisit tersendiri sesuai aturan repository.
+
 ## Penentu topik dan hasil yang diterapkan
 
 Gunakan aturan berikut secara berurutan:
