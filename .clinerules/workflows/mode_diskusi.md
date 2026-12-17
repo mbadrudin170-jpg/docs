@@ -96,6 +96,24 @@ Ketentuan tambahan:
 - Kode yang ditampilkan adalah bahan diskusi/rekomendasi, bukan izin untuk mengubah repository. Implementasi tetap menunggu pemanggilan `/terapkan`.
 - Analisis teknis tetap harus mendalam sesuai bukti; yang diringkas adalah penyajiannya, bukan pemeriksaan, pengujian hipotesis, atau penilaian risikonya.
 
+
+### Kewajiban Menampilkan Kode Aktual
+
+1. Jika pembahasan menyangkut implementasi, perubahan kode, konfigurasi, atau debugging, tampilkan kode aktual yang relevan sebelum memberikan usulan.
+2. Kode aktual wajib diperoleh dari pembacaan langsung file repository pada sesi berjalan. Nama fungsi, path, nomor baris, ringkasan, atau ingatan sesi sebelumnya tidak dapat menggantikan isi kode.
+3. Jika kode belum dibaca, baca file dan bagian terkait terlebih dahulu. Jangan menjawab hanya dengan menyebut lokasi kode.
+4. Jika akses atau isi kode tidak tersedia, nyatakan keterbatasannya. Jangan menggantinya dengan kode ilustrasi atau contoh rekaan.
+5. Pisahkan secara tegas:
+   - **Kode aktual:** salinan kode yang benar-benar ditemukan di repository.
+   - **Usulan perubahan:** kode lengkap yang direkomendasikan untuk menggantikan atau melengkapi kode aktual.
+   - **Contoh konseptual:** ilustrasi untuk menjelaskan konsep, bukan bukti kondisi repository.
+6. Jika pembahasan menyangkut beberapa fungsi atau file, tampilkan setiap bagian kode aktual yang diperlukan untuk memahami alurnya. Sertakan konteks pemanggil atau dependensi bila memengaruhi solusi.
+7. Setelah kode aktual, tampilkan usulan kode dalam unit terkecil yang tetap utuh dan dapat dinilai. Jangan memotong import, tipe, validasi, penanganan error, atau dependensi yang diperlukan.
+8. Jika kode terlalu panjang, tampilkan bagian-bagian relevan secara terpisah dan jelaskan bagian yang sengaja tidak ditampilkan. Jangan mengganti kode aktual dengan ringkasan.
+9. Jangan mengarang kode, API, tipe, helper, atau nomor baris. Jika pembacaan file gagal atau bukti belum cukup, hentikan kesimpulan yang bergantung pada bagian tersebut dan jelaskan apa yang belum dapat diverifikasi.
+10. Jangan memaksakan blok kode untuk pertanyaan konseptual yang tidak membutuhkan pemeriksaan implementasi.
+11. Menampilkan kode aktual atau usulan hanya untuk diskusi; hal itu tidak memberi izin mengubah repository. Implementasi tetap menunggu pemanggilan `/terapkan`.
+
 ## Langkah kerja
 
 1. Rumuskan topik aktif, tujuan yang ingin dicapai pengguna, dan hal yang belum jelas.
