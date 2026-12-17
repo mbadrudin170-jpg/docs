@@ -1,6 +1,6 @@
 ---
 name: pengelolaan-boilerplate
-description: Gunakan saat perlu membuat, meninjau, atau mengurangi boilerplate (kode kerangka/template berulang) pada proyek Flutter, Expo, maupun repo lain, termasuk memilih antara snippet, template file, helper bersama, komponen bersama (termasuk modal konfirmasi bersama gaya Alert di shared_react_native dan penutupan Modal React Native lewat onRequestClose untuk tombol kembali Android), generator resmi, perubahan persisten pada file hasil generate, dan merapikan urutan deklarasi kerangka komponen (pengelompokan useState, useRef, dan selektor store), hanya untuk menata cara penulisan kode agar rapi dan tidak boilerplate tanpa mengganti tujuan atau perilaku fungsi.
+description: Gunakan saat perlu membuat, meninjau, atau mengurangi boilerplate (kode kerangka/template berulang) pada proyek Flutter, Expo, maupun repo lain, termasuk wajib mencari dan memeriksa helper yang sudah ada sebelum membuat helper baru atau mengulang logika, memilih antara snippet, template file, helper bersama, komponen bersama (termasuk modal konfirmasi bersama gaya Alert di shared_react_native dan penutupan Modal React Native lewat onRequestClose untuk tombol kembali Android), generator resmi, perubahan persisten pada file hasil generate, dan merapikan urutan deklarasi kerangka komponen (pengelompokan useState, useRef, dan selektor store), hanya untuk menata cara penulisan kode agar rapi dan tidak boilerplate tanpa mengganti tujuan atau perilaku fungsi.
 ---
 
 # Pengelolaan Boilerplate
@@ -41,6 +41,23 @@ Jawab pertanyaan berikut secara berurutan dan pilih jawaban pertama yang cocok:
 4. Apakah perilaku/logikanya sama persis di banyak tempat? Pakai helper atau komponen bersama.
 5. Apakah perubahan harus tetap berlaku setelah generate ulang? Ubah sumber persistennya, bukan hanya file hasil generate.
 6. Apakah pola ini hanya muncul sekali atau masih sering berubah? Tulis langsung; jangan membuat template atau abstraksi.
+
+## Memastikan Helper yang Sudah Ada Dipakai
+
+Sebelum menulis ulang logika, membuat helper baru, atau menyebut suatu blok sebagai boilerplate, periksa terlebih dahulu apakah repository sudah memiliki helper yang menangani kebutuhan tersebut. Kode yang tampak panjang atau berulang tidak otomatis perlu diabstraksikan.
+
+Lakukan pemeriksaan berikut secara berurutan:
+
+1. Cari helper berdasarkan nama fungsi yang diketahui, istilah domain, sinonim, dan tujuan perilakunya. Periksa direktori utilitas/helper, modul bersama, barrel export, serta lokasi pemanggilnya.
+2. Baca implementasi helper dan signature/tipe input-output secara lengkap. Jangan mengambil keputusan hanya dari nama helper, deskripsi, komentar, atau contoh pemakaiannya.
+3. Periksa seluruh pemakaian yang relevan dan pengujian helper untuk memahami perilaku nyata: data yang dikembalikan, normalisasi, validasi, penanganan `null`/`undefined`, kemungkinan exception, efek samping, serta batas kasus yang didukung.
+4. Bandingkan kontrak helper dengan kebutuhan pemanggil. Bila helper sudah menghasilkan nilai atau informasi yang diperlukan, gunakan hasilnya langsung. Jangan mengulang ekstraksi properti, pemeriksaan tipe, validasi, konversi, atau normalisasi yang sama di pemanggil.
+5. Bila helper hanya memenuhi sebagian kebutuhan, periksa apakah perluasannya masih berada dalam tanggung jawab yang sama dan tidak mengubah kontrak pemakai lama. Pertimbangkan memperluas helper beserta pengujian dan pemakainya sebelum membuat helper kedua. Jangan menggabungkan tanggung jawab yang berbeda hanya untuk mengurangi jumlah fungsi.
+6. Buat helper baru hanya jika tidak ada helper yang sesuai, perilakunya memang layak digunakan ulang, dan batas tanggung jawabnya jelas. Untuk logika kecil yang hanya dipakai sekali, tulis langsung kecuali ada alasan kuat untuk abstraksi.
+
+**Nama helper bukan jaminan isi kontraknya.** Contohnya, jangan menyimpulkan bahwa `ambilPesanKesalahan(kesalahan)` juga mengembalikan `code` hanya karena menerima objek kesalahan. Periksa tipe kembalian dan implementasinya: bila hasilnya hanya `string`, helper tersebut hanya menyediakan pesan. Cari helper lain yang memang menyediakan kode atau data kesalahan terstruktur sebelum menambahkan ekstraksi manual. Sebaliknya, bila helper sudah mengembalikan objek terstruktur yang berisi pesan dan kode, gunakan field dari hasil helper tersebut dan jangan mengulang type guard, pemeriksaan properti, cast, atau konversi di setiap pemanggil.
+
+Jangan menghapus pemeriksaan yang memang diperlukan hanya demi mempersingkat kode. Hilangkan hanya pemeriksaan atau transformasi yang terbukti telah dilakukan oleh helper dan tercakup dalam kontraknya; pertahankan penanganan khusus yang memang menjadi tanggung jawab pemanggil.
 
 ## Pola
 
@@ -162,7 +179,7 @@ Pola ini berlaku juga untuk modal sekali pakai yang bukan dialog konfirmasi bers
 
 ## Langkah
 
-1. Telusuri pola yang sudah ada terlebih dahulu: cari template, snippet, helper, komponen bersama, dan file sejenis (mis. dengan `rg`) agar tidak membuat mekanisme kedua untuk hal yang sama. Jangan berasumsi tanpa memeriksa data terbaru.
+1. Telusuri pola yang sudah ada terlebih dahulu: cari template, snippet, helper, komponen bersama, dan file sejenis (mis. dengan `rg`). Untuk setiap kandidat helper, baca implementasi, tipe input-output, pemakai, dan pengujiannya sebelum memutuskan untuk memakai, memperluas, atau membuat helper baru. Jangan berasumsi dari nama helper atau membuat mekanisme kedua untuk hal yang sama.
 2. Klasifikasikan kebutuhan sebagai boilerplate perlu, boilerplate buatan berlebih, atau bukan boilerplate.
 3. Pilih bentuk terkecil yang tepat dari bagian Memilih bentuk; utamakan generator resmi dan mekanisme yang sudah dipakai repo sebagai satu sumber kebenaran.
 4. Bila membuat template/helper/komponen bersama baru, tempatkan di lokasi konvensional repo, beri nama identifier baru dalam bahasa Indonesia yang alami sesuai aturan penamaan proyek, dan jangan menyertakan secret/token/kredensial nyata (pakai placeholder aman).
@@ -174,6 +191,7 @@ Pola ini berlaku juga untuk modal sekali pakai yang bukan dialog konfirmasi bers
 
 - Pengguna meminta membuat boilerplate atau template kerangka file, fitur, layar, modul, atau proyek.
 - Pengguna mengeluhkan kode berulang dan ingin mengurangi boilerplate/duplikasi.
+- Pengguna menemukan ekstraksi, validasi, normalisasi, atau penanganan kesalahan yang tampak berulang dan perlu memastikan apakah helper yang tersedia sudah menangani kebutuhan tersebut.
 - Perlu meninjau apakah pola berulang sebaiknya menjadi snippet, template file, helper bersama, komponen bersama, atau dibiarkan ditulis langsung.
 - Perlu menangani perubahan yang harus persisten pada file hasil generate.
 - Pengguna meminta merapikan urutan deklarasi di awal komponen (mis. mengelompokkan `useState`, `useRef`, dan selektor store) tanpa mengubah perilaku.
@@ -191,6 +209,8 @@ Pola ini berlaku juga untuk modal sekali pakai yang bukan dialog konfirmasi bers
 - Jangan menumpuk dua mekanisme untuk hal yang sama (mis. snippet, template file, dan helper sekaligus untuk satu potongan yang sama) tanpa alasan yang jelas.
 - Jangan menyalin secret, token, atau kredensial nyata ke dalam template; gunakan placeholder.
 - Jangan menyembunyikan validasi, penanganan error, atau pemeriksaan tipe demi template yang lebih singkat. Jangan memakai `any`, cast paksa, atau suppression linter untuk menyederhanakan template.
+- Jangan membuat helper baru sebelum mencari dan memeriksa helper yang sudah ada. Jangan menyimpulkan cakupan helper dari namanya saja atau menganggap hasil helper menyediakan field yang tidak tercantum dalam tipe kembalian dan implementasinya.
+- Jangan menganggap ekstraksi atau pemeriksaan kecil yang hanya muncul sekali sebagai boilerplate yang harus diabstraksikan.
 - Jangan mengklaim boilerplate sudah konsisten atau aman tanpa menjalankan pemeriksaan yang relevan pada repo.
 - Jangan mengganti tujuan atau maksud suatu fungsi menjadi tujuan lain, menambah fitur baru, atau mengubah perilaku fungsi hanya demi merapikan kode; perapian hanya boleh menata cara penulisan kode.
 
@@ -210,3 +230,4 @@ Pola ini berlaku juga untuk modal sekali pakai yang bukan dialog konfirmasi bers
 12. Modal konfirmasi yang dipakai berulang wajib menjadi satu komponen bersama bermodel props `Alert` di lokasi konvensional repo (mis. submodule komponen bersama), dan bila submodule bersama menyediakan store serta host globalnya, pemanggil tidak menahan `terlihat` dan tidak me-render komponen presentasi per layar melainkan memanggil action store (`tampilkanKonfirmasi` untuk konfigurasi bebas atau `tampilkanHapus` khusus pasangan Batal/Hapus) dengan host terpasang satu kali di root layout, sedangkan pemakaian props langsung tanpa store tetap menahan `terlihat` pada pemanggil, kartu dalam `Pressable` tanpa aksi agar ketukan kartu tidak menutup dialog, warna dari token tema yang benar-benar ada, dan log wajib pada cabang pilih tombol serta tutup latar (lihat bagian Pola modal konfirmasi bersama gaya Alert). Setiap `Modal` React Native, termasuk yang sekali pakai, wajib memasang `onRequestClose` ke handler tutup yang sama dengan penutup visualnya agar tombol back pada nav bar HP Android menutup modal, bukan menelannya tanpa efek (lihat bagian Pola penutupan Modal React Native lewat onRequestClose). Jangan mengganti token tema yang tidak ada dengan tebakan; tetapkan konstanta lokal bila warna khusus diperlukan.
 13. Uji komponen bersama ditempatkan di folder pengujian milik submodule atau modul pemilik komponen, dengan jalur impor relatif yang disesuaikan; jangan membiarkan tes komponen submodule hanya tinggal di folder pengujian aplikasi pemakai. Saat mencari tombol di pohon render pengujian, cocokkan label aksesibilitas secara persis agar judul atau pesan dialog tidak tertukar dengan tombol.
 14. Perapian hanya menata cara penulisan kode agar rapi dan tidak boilerplate; perapian tidak boleh mengganti tujuan atau maksud fungsi, menambah fitur baru, atau mengubah perilaku fungsi. Perapian dalam satu file wajib mempertahankan nilai konfigurasi, urutan, opsi API, dan cleanup secara persis; satukan hanya bentuk yang perilakunya sama persis (sumber tunggal dari larik konfigurasi, helper konfigurasi lokal, satu jalur mulai dan berhenti, dan pemakaian ulang variabel turunan). Entri gaya yang nilainya sama dengan gaya dasar boleh dihapus, tetapi prop pada tipe komponen yang masih diteruskan pemanggil tidak dihapus hanya karena tidak lagi dibaca; pertahankan kontrak antarfile kecuali pengguna secara eksplisit meminta pemanggil ikut dibersihkan (lihat bagian Pola perapian dalam satu file tanpa mengubah perilaku).
+15. Sebelum menyarankan helper baru atau menulis ulang ekstraksi/validasi/normalisasi, cari dan periksa helper yang sudah ada beserta implementasi, tipe input-output, pemakai, dan pengujiannya. Gunakan helper yang kontraknya sudah mencakup kebutuhan; perluas helper yang ada hanya bila tanggung jawabnya tetap sama dan kontrak pemakai lamanya terjaga. Jangan menebak cakupan dari nama helper, jangan mengulang pekerjaan helper di pemanggil, dan jangan memaksakan abstraksi untuk logika satu kali.
