@@ -1,71 +1,36 @@
 ---
 name: urutan-metode-siklus-hidup
-description: Gunakan saat perlu menentukan atau memeriksa urutan method siklus hidup (initState, dispose, build) di kelas State Flutter, khususnya menempatkan initState dan dispose di atas build.
+description: Gunakan saat menentukan atau meninjau urutan method lifecycle pada kelas State Flutter, khususnya penempatan initState dan dispose sebelum build. Skill ini menetapkan urutan konsisten, cara memeriksa kelas State, dan verifikasi setelah pemindahan method. Muat ketika pengguna meminta merapikan urutan lifecycle atau saat review menemukan urutan berbeda. Skill ini hanya mengatur susunan method, bukan perubahan logika lifecycle atau arsitektur widget.
 ---
 
-# Urutan Metode Siklus Hidup
+# Urutan Metode Siklus Hidup Flutter
 
-## Tujuan
+## Tujuan dan pola
 
-Menstandarkan urutan method siklus hidup di kelas `State` Flutter agar konsisten, mudah dibaca, dan mengikuti konvensi proyek (initState dan dispose di atas build).
-
-## Pola
-
-Method di kelas `State` diurutkan sebagai berikut:
-
-1. `initState()` — di atas
-2. `dispose()` — di tengah
-3. `build(BuildContext context)` — di bawah
-
-Contoh lain yang mengikuti pola (proyek `music-f`, `lib/screens/pemutar_musik.dart`):
-
-```dart
-class _PemutarMusikState extends ConsumerState<PemutarMusik> {
-  final AudioPlayer _player = AudioPlayer();
-  bool _loading = true;
-  String? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    _init();
-  }
-
-  @override
-  void dispose() {
-    _player.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // ...
-  }
-}
-```
+Menjaga urutan method lifecycle pada kelas State agar konsisten dan mudah dibaca. Urutan wajib:
+1. initState()
+2. dispose()
+3. build(BuildContext context)
 
 ## Langkah
 
-1. Buka file kode yang berisi kelas `State` (contoh: `lib/home.dart`).
-2. Pastikan `initState()` diletakkan sebelum `dispose()`.
-3. Pastikan `build()` diletakkan setelah `dispose()`.
-4. Jika urutan tidak sesuai, pindahkan method menggunakan edit file.
+1. Baca kelas State dan pahami isi method serta pemanggilannya.
+2. Periksa urutan initState, dispose, dan build.
+3. Jika diminta atau relevan dalam cakupan, pindahkan method tanpa mengubah isi atau urutan operasi di dalamnya.
+4. Periksa override, pemanggilan super, cleanup resource, dan struktur kelas.
+5. Jalankan flutter analyze sesuai aturan repository.
 
-## Pemicu penggunaan
+## Pemicu
 
-Gunakan skill ini saat:
-- Pengguna meminta memindahkan `initState`/`dispose` ke atas `build`.
-- Memeriksa konsistensi urutan method di kelas `State` Flutter.
+Gunakan saat pengguna meminta menata method lifecycle Flutter atau review menemukan urutan method tidak sesuai pola.
 
-## Yang tidak dilakukan
+## Jangan dilakukan
 
-- Jangan menempatkan `build` di atas `initState` atau `dispose`.
-- Jangan menambahkan logika bisnis di luar method yang sesuai.
-- Jangan commit otomatis.
+Jangan menaruh build sebelum initState/dispose; jangan menambahkan logika bisnis ke method yang salah; jangan mengubah perilaku lifecycle sebagai bagian dari pemindahan kosmetik; jangan commit otomatis.
 
 ## Aturan wajib
 
-1. Selalu gunakan bahasa Indonesia dalam komunikasi dan isi skill.
-2. Urutan method: `initState` → `dispose` → `build`.
-3. Pastikan file tetap bisa dianalisis (`flutter analyze`) setelah perubahan.
-4. Jangan menambahkan komentar kecuali diminta.
+- Gunakan Bahasa Indonesia.
+- Urutan: initState → dispose → build.
+- Pertahankan isi method, pemanggilan super, dan cleanup.
+- Pastikan analisis Flutter berhasil atau laporkan kendalanya.
