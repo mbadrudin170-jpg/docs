@@ -74,19 +74,19 @@ if [ "${#POSITIONAL[@]}" -eq 0 ]; then
   # Tambahkan skill sesuai framework yang dipilih
   case "$FRAMEWORK" in
     flutter)
-      POSITIONAL+=("docs/skills/flutter" "docs/.agents/skills/flutter")
-      POSITIONAL+=("docs/snippets/flutter.code-snippets" "docs/.vscode/flutter.code-snippets")
+      POSITIONAL+=("../../skills/flutter" "docs/.agents/skills/flutter")
+      POSITIONAL+=("../snippets/flutter.code-snippets" "docs/.vscode/flutter.code-snippets")
       ;;
     expo)
-      POSITIONAL+=("docs/skills/react_expo" "docs/.agents/skills/react_expo")
-      POSITIONAL+=("docs/snippets/react-expo.code-snippets" "docs/.vscode/react-expo.code-snippets")
+      POSITIONAL+=("../../skills/react_expo" "docs/.agents/skills/react_expo")
+      POSITIONAL+=("../snippets/react-expo.code-snippets" "docs/.vscode/react-expo.code-snippets")
       ;;
     *)
       # Default: sertakan kedua skill
-      POSITIONAL+=("docs/skills/flutter" "docs/.agents/skills/flutter")
-      POSITIONAL+=("docs/skills/react_expo" "docs/.agents/skills/react_expo")
-      POSITIONAL+=("docs/snippets/flutter.code-snippets" "docs/.vscode/flutter.code-snippets")
-      POSITIONAL+=("docs/snippets/react-expo.code-snippets" "docs/.vscode/react-expo.code-snippets")
+      POSITIONAL+=("../../skills/flutter" "docs/.agents/skills/flutter")
+      POSITIONAL+=("../../skills/react_expo" "docs/.agents/skills/react_expo")
+      POSITIONAL+=("../snippets/flutter.code-snippets" "docs/.vscode/flutter.code-snippets")
+      POSITIONAL+=("../snippets/react-expo.code-snippets" "docs/.vscode/react-expo.code-snippets")
       ;;
   esac
 fi
@@ -109,8 +109,9 @@ while [ $i -lt "${#POSITIONAL[@]}" ]; do
   # pastikan folder induk ada
   mkdir -p "$(dirname "$linkpath")"
 
-  # biarkan target relatif agar symlink portabel lintas mesin
-  # target relatif sudah benar karena linkpath berada di $PROJECT_DIR
+  # Biarkan target relatif agar symlink portabel lintas mesin.
+  # Target relatif dibaca dari folder tempat tautan berada, bukan dari
+  # $PROJECT_DIR; pasangan di atas sudah sesuai lokasi masing-masing tautan.
 
   if [ "$DRY_RUN" = true ]; then
     if [ "$BACKUP" = true ] && [ -e "$linkpath" ] && [ ! -L "$linkpath" ]; then
