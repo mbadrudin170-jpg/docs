@@ -1,7 +1,11 @@
 ---
 name: panduan-log
 description: >-
-  Gunakan skill ini setiap kali perubahan kode memengaruhi perilaku runtime, aliran data, state, tampilan, penyimpanan, komunikasi, atau efek samping, dan saat pengguna meminta menambah, meninjau, mengubah, atau membersihkan log. Skill ini mewajibkan pemetaan alur dari sumber hingga seluruh pemakai relevan, termasuk pemanggilan helper/service, parameter dan return value, props/event/callback, transformasi, cabang, operasi asinkron, state/store, I/O, rendering, dan jembatan TypeScript–native. Gunakan log debug pada setiap perpindahan atau perubahan nilai penting, keputusan, serta hasil yang benar-benar digunakan; uji alur dan cocokkan log aktual dengan hasil yang diharapkan. Berlaku lintas TypeScript/JavaScript, Dart/Flutter, Kotlin/Java, dan bahasa lain yang memakai logger proyek. Perubahan format, komentar, atau penataan tanpa perubahan perilaku dikecualikan; integrasi native dan command debugging tetap mengikuti prosedur khusus masing-masing.
+  Gunakan skill ini setiap kali perubahan kode memengaruhi perilaku runtime, aliran data, state, tampilan, penyimpanan, komunikasi, atau efek samping, dan saat pengguna meminta menambah, meninjau, mengubah, atau membersihkan log.
+  Skill ini mewajibkan pemetaan alur dari sumber sampai seluruh pemakai relevan, termasuk batas helper/service, parameter, props/callback/event, transformasi, cabang, operasi asinkron, state/store, I/O, rendering, serta integrasi native.
+  Skill ini menetapkan pencatatan log debug pada setiap perpindahan data dan perubahan nilai penting, dengan mengutamakan variabel atau objek/array secara utuh alih-alih hanya properti, jumlah, atau panjangnya.
+  Berlaku lintas TypeScript/JavaScript, Dart/Flutter, Kotlin/Java, dan bahasa lain dengan logger proyek; rahasia wajib disamarkan dan data sangat besar dapat dicatat bertahap tanpa menghilangkan isinya.
+  Perubahan format, komentar, atau penataan tanpa perubahan perilaku dikecualikan.
 ---
 
 # Panduan Log
@@ -52,16 +56,25 @@ Gunakan logger yang sudah tersedia pada proyek. Untuk React Native Expo yang men
 Gunakan variabel yang sudah ada. Ekspresi sederhana dan aman boleh langsung digunakan dalam objek log; jangan membuat variabel perantara hanya demi bentuk log. Contoh:
 
 ```ts
-log.debug({ q, jumlahHasil: hasil.length });
+// Catat variabel objek/array secara utuh agar semua field dan item terlihat.
+log.debug({ apk });
+log.debug({ daftarApk });
+log.debug({ hasilPencarian });
+
+// Variabel scalar dan hasil turunan tetap dicatat dengan nama variabel aslinya.
+log.debug({ q, hasil });
 log.warn({ jumlahPercobaan, waktuTunggu });
 log.error({ pesanKesalahan: ambilPesanKesalahan(error) });
 
 // Rincian investigasi sementara:
-log.debug({ ssid, jumlahKandidat });
+log.debug({ ssid, kandidat });
 log.trace({ indeks, kandidat });
 ```
 
 Jangan mengevaluasi fungsi, getter, atau operasi yang berpotensi memiliki efek samping hanya untuk logging. Bila hasil perhitungan akan dipakai kembali oleh logika utama, hitung sekali dan gunakan hasil yang sama. Untuk error tangkapan pada proyek yang menyediakan `ambilPesanKesalahan`, gunakan helper tersebut agar pesan error tercatat dan bukan objek `Error` mentah.
+Untuk variabel bertipe objek, array, atau koleksi, utamakan object shorthand yang mencatat variabel utuh, misalnya `log.debug({ apk })` atau `log.debug({ daftarApk })`. Jangan menggantinya dengan pemilihan properti seperti `log.debug({ namaApk: apk.nama })`, hanya panjang seperti `log.debug({ jumlahApk: apk.length })`, atau beberapa field pilihan saja. `nama`, `id`, `length`, jumlah, tipe, dan status kosong boleh dicatat sebagai informasi tambahan, tetapi tidak boleh menjadi pengganti isi variabel utuh.
+
+Jika objek atau array terlalu besar sehingga logger/runtime berisiko memotong output, catat seluruh data secara bertahap dalam beberapa bagian yang saling melengkapi. Setiap bagian harus mempertahankan semua item dan field nonrahasia; jangan membuang bagian data dan jangan mengandalkan jumlah/panjang saja. Jika logger tidak menampilkan objek bersarang secara utuh, periksa kemampuan serialisasinya dan gunakan representasi aman yang mempertahankan seluruh struktur, bukan memilih properti secara sembarang.
 
 ## Pola penulisan Dart/Flutter
 
@@ -90,8 +103,8 @@ Kegagalan penerusan log tidak boleh menggagalkan fitur utama. Samarkan password,
 
 ## Keamanan dan kualitas
 
-- Jangan mencatat password, token, cookie, API key, header otorisasi, URL bertanda tangan, atau data pribadi mentah.
-- Jangan mencetak objek besar, daftar hasil penuh, payload lengkap, atau seluruh isi scope. Catat identitas aman, status, jumlah, ukuran, atau ringkasan yang diperlukan.
+- Jangan mencatat password, token, cookie, API key, header otorisasi, URL bertanda tangan, atau data pribadi sensitif secara mentah. Pada objek campuran, samarkan hanya field rahasia dan pertahankan semua field nonrahasia agar struktur serta konteks tetap terlihat.
+- Untuk objek, array, dan koleksi yang aman, catat variabel secara utuh; jangan menggantinya dengan properti pilihan, jumlah, atau `.length` saja. Jika output terlalu besar, pecah menjadi beberapa bagian tanpa menghilangkan item atau field nonrahasia. Jangan mencetak seluruh isi scope yang tidak berkaitan dengan alur target.
 - Jangan mencatat error yang sama berulang di setiap lapisan. Pilih batas penanganan yang tepat dan jangan menelan exception hanya demi log.
 - Bedakan kegagalan operasi dari keadaan normal seperti data kosong, permission belum diminta, atau modul opsional yang tidak tersedia pada platform yang memang tidak mendukungnya.
 - Pertahankan log lama. Penghapusan, pemindahan, atau perubahan log lama memerlukan persetujuan eksplisit pengguna.
@@ -127,7 +140,7 @@ Bagian ini **wajib diterapkan pada setiap perubahan perilaku kode**, bukan hanya
 8. Buat peta ringkas `sumber → pengirim → penerima → transformasi → cabang → pemakai → hasil`. Cocokkan setiap simpul dan setiap perpindahan penting dengan titik log yang benar-benar ditambahkan. Periksa peta untuk menemukan tahap tanpa bukti; pembacaan source code menentukan lokasi instrumentasi, bukan bukti bahwa jalur benar-benar dijalankan saat runtime.
 9. Inventarisasikan variabel yang benar-benar memengaruhi alur target. Catat nilai aman saat pertama tersedia, setiap kali nilainya berubah/ditransformasi, saat dipakai memilih cabang, saat diteruskan ke tahap lain, dan ketika menentukan hasil akhir. Jangan mencatat variabel di luar alur, tetapi jangan melewatkan variabel penentu yang membuat penyebab perubahan tidak dapat ditelusuri.
 10. Gunakan penanda korelasi yang sudah tersedia untuk menghubungkan catatan dari satu eksekusi atau item data. Buat penanda diagnostik baru hanya jika benar-benar diperlukan dan tidak mengubah perilaku bisnis.
-11. Untuk koleksi atau payload besar, catat representasi aman yang cukup untuk membuktikan aliran data—misalnya jumlah, ukuran, status kosong/null, identitas aman, serta elemen/properti yang benar-benar dipakai. Jangan mencetak seluruh payload atau data sensitif.
+11. Untuk objek, array, koleksi, dan payload yang menjadi bagian alur target, catat variabel aslinya secara utuh dengan object shorthand atau mekanisme logger yang setara. Jangan hanya mencatat jumlah/panjang, status kosong, tipe, atau beberapa properti pilihan. Jika data terlalu besar untuk satu keluaran log, bagi menjadi beberapa bagian yang mencakup seluruh item dan seluruh field nonrahasia; pastikan tidak ada bagian yang terpotong atau terlewat. Samarkan hanya nilai rahasia atau data pribadi sensitif, bukan seluruh objeknya.
 12. Setelah perbaikan mengubah jalur data, perbarui peta alur dan pindahkan/tambahkan log verifikasi agar jalur baru juga dapat ditelusuri dari sumber sampai pemakai akhir.
 
 ### Prioritas aturan ketika command debugging dipakai
@@ -175,7 +188,7 @@ Pekerjaan yang hanya mengubah format, komentar, atau penataan tanpa mengubah per
 
 ## Aturan wajib
 
-1. Setiap perubahan perilaku kode wajib dipetakan dan diberi log.debug (atau padanan logger proyek) pada seluruh perpindahan data, transformasi, keputusan/cabang, operasi asinkron, pemakai penting, dan hasil akhir yang relevan dari sumber sampai seluruh pemakai; jangan mengurangi cakupan menjadi hanya satu-dua log bila alurnya memiliki beberapa tahap. Logging operasional tambahan tetap selektif.
+1. Setiap perubahan perilaku kode wajib dipetakan dan diberi log.debug (atau padanan logger proyek) pada seluruh perpindahan data, transformasi, keputusan/cabang, operasi asinkron, pemakai penting, dan hasil akhir yang relevan dari sumber sampai seluruh pemakai. Untuk variabel objek, array, atau koleksi, catat variabel utuh; jangan menggantinya dengan `objek.properti`, `.length`, jumlah, atau ringkasan properti pilihan. Jika data terlalu besar, pecah menjadi bagian yang tetap mencakup seluruh item dan field nonrahasia. Jangan mengurangi cakupan alur atau isi variabel hanya untuk menghemat jumlah/panjang log. Logging operasional tambahan tetap selektif.
 2. Gunakan `log.debug` untuk bukti verifikasi sementara; `log.info` hanya boleh ditambahkan atas instruksi khusus pengguna; gunakan `warn`/`error` untuk log operasional sesuai kondisi dan `trace` untuk rincian investigasi yang lebih dalam.
 3. Visibilitas produksi dan retensi log ditentukan konfigurasi logger serta transport, bukan nama level saja.
 4. Gunakan logger proyek yang sudah tersedia dan lindungi data sensitif.
