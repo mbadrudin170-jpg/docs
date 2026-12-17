@@ -1,13 +1,14 @@
 ---
 name: panduan-log
-description: Gunakan saat mengerjakan perubahan perilaku kode yang wajib dibuktikan dengan log debug, serta saat menambah, meninjau, atau mengelola log operasional dan diagnostik lintas bahasa.
+description: >-
+  Gunakan skill ini setiap kali perubahan kode memengaruhi perilaku runtime, aliran data, state, tampilan, penyimpanan, komunikasi, atau efek samping, dan saat pengguna meminta menambah, meninjau, mengubah, atau membersihkan log. Skill ini mewajibkan pemetaan alur dari sumber hingga seluruh pemakai relevan, termasuk pemanggilan helper/service, parameter dan return value, props/event/callback, transformasi, cabang, operasi asinkron, state/store, I/O, rendering, dan jembatan TypeScript–native. Gunakan log debug pada setiap perpindahan atau perubahan nilai penting, keputusan, serta hasil yang benar-benar digunakan; uji alur dan cocokkan log aktual dengan hasil yang diharapkan. Berlaku lintas TypeScript/JavaScript, Dart/Flutter, Kotlin/Java, dan bahasa lain yang memakai logger proyek. Perubahan format, komentar, atau penataan tanpa perubahan perilaku dikecualikan; integrasi native dan command debugging tetap mengikuti prosedur khusus masing-masing.
 ---
 
 # Panduan Log
 
 ## Tujuan
 
-Mencatat kejadian operasional yang bernilai dan menyediakan bukti runtime bahwa setiap perubahan perilaku kode menghasilkan output yang dituju, tanpa membuat kode penuh boilerplate. Setiap perubahan perilaku kode wajib memiliki log debug verifikasi pada titik minimum yang relevan; ini bukan kewajiban log per fungsi. Kotlin/Java pada modul native tetap mengikuti kewajiban titik log khususnya. Error penting yang benar-benar menandakan operasi gagal wajib dicatat secara permanen pada semua bahasa.
+Mencatat kejadian operasional dan membuktikan bahwa setiap perubahan perilaku menghasilkan output yang dituju. Untuk setiap perubahan perilaku, telusuri jalur terdampak dari sumber data sampai seluruh pemakai relevan dan pasang log debug pada setiap perpindahan data, transformasi, keputusan, operasi asinkron, serta hasil yang menentukan keluaran. Jangan menganggap satu log awal dan satu log sukses cukup untuk alur bertahap: setiap titik bermakna harus dapat ditelusuri agar perubahan nilai, data yang hilang, cabang yang dipilih, dan hasil akhir dapat diketahui. Kewajiban ini bukan log per fungsi/baris yang tidak berkaitan; cakupannya adalah seluruh simpul dan perpindahan penting pada jalur yang sedang diubah. Kotlin/Java pada modul native tetap mengikuti titik log khususnya. Error penting yang benar-benar menandakan operasi gagal wajib dicatat permanen pada semua bahasa.
 
 ## Level log: permanen dan sementara
 
@@ -29,14 +30,20 @@ Level tidak menjamin log pasti terlihat di produksi atau tersimpan selamanya. Vi
 
 ## Kapan perlu menambah log TypeScript/JavaScript dan Dart/Flutter
 
-Log operasional TypeScript/JavaScript dan Dart/Flutter tetap selektif. Namun, setiap perubahan yang memengaruhi perilaku kode wajib menambahkan log.debug (atau padanan logger proyek) secukupnya untuk membuktikan hasil yang diharapkan. Letakkan log pada batas alur yang relevan—misalnya input, transformasi penting, cabang keputusan, pemanggilan pemakai, dan hasil akhir—bukan pada setiap fungsi atau baris. Selain log verifikasi wajib tersebut, tambahkan log operasional bila ada kebutuhan pemantauan atau diagnosis yang jelas, misalnya:
-- Apakah login, koneksi, penyimpanan, sinkronisasi, atau operasi penting berhasil?
-- Mengapa permintaan jaringan atau penyimpanan gagal?
-- Fallback apa yang dipakai ketika layanan atau modul tidak tersedia?
-- Cabang mana yang dijalankan dan nilai aman apa yang menyebabkan hasil berbeda selama investigasi?
-- Berapa jumlah hasil atau durasi operasi penting?
+Log operasional TypeScript/JavaScript dan Dart/Flutter tetap selektif, tetapi **log verifikasi perubahan perilaku wajib lengkap pada seluruh jalur yang terdampak**. Jangan menafsirkan "tidak setiap fungsi/baris" sebagai izin untuk menyisakan satu log awal dan satu log sukses. Jumlah log mengikuti jumlah batas data dan keputusan bermakna yang harus dibuktikan, bukan target jumlah log yang sedikit.
 
-Jangan menambahkan log pada setiap fungsi, komponen, handler, atau aksi store secara mekanis. Perubahan yang hanya berupa format, komentar, atau penataan tanpa mengubah perilaku tidak memerlukan log verifikasi baru. Untuk perubahan perilaku, pilih hanya titik yang diperlukan untuk membuktikan alur dan output target; jangan membuat log berulang yang tidak menambah bukti.
+Untuk setiap jalur yang dapat memengaruhi hasil, pasang `log.debug` (atau padanan logger proyek) pada titik berikut sesuai struktur aktual:
+- **Sumber:** nilai atau ringkasan aman saat pertama kali diterima/dibuat, seperti input pengguna, parameter, props, event, respons, data database, konfigurasi, atau state awal.
+- **Sebelum perpindahan:** nilai yang benar-benar dikirim pemanggil saat data melewati helper, service, repository, callback, event, antrean, store, operasi asinkron, atau batas bahasa/framework.
+- **Sesudah diterima:** nilai yang benar-benar diterima di sisi penerima ketika ada batas antarlapisan atau risiko nilai berubah, hilang, tertukar, atau tidak diteruskan.
+- **Transformasi/mutasi:** nilai sebelum dan sesudah pemetaan, filter, validasi, normalisasi, konversi, perhitungan, penggabungan, pemotongan, atau perubahan state yang memengaruhi hasil.
+- **Keputusan:** nilai kondisi yang aman, cabang yang dipilih, alasan fallback, serta jalur keluar dini yang dapat mengubah hasil.
+- **Operasi asinkron/I/O:** konteks sebelum operasi dan status/hasil sesudah operasi selesai, gagal, dibatalkan, atau menghasilkan data kosong.
+- **Pemakai:** nilai yang benar-benar diterima komponen, fungsi, penyimpanan, permintaan jaringan, navigasi, atau efek samping akhir, beserta hasil yang dapat diamati.
+
+Untuk pemanggilan lintas lapisan yang memengaruhi hasil, catat kedua sisi batasnya agar dapat diketahui apakah nilai berubah atau tidak sampai. Fungsi sederhana yang tidak membentuk tahap data tersendiri tidak memerlukan log tambahan yang mengulang informasi identik. Selain log verifikasi tersebut, tambahkan log operasional bila ada kebutuhan pemantauan atau diagnosis yang jelas, misalnya keberhasilan login/koneksi/penyimpanan/sinkronisasi, penyebab permintaan gagal, fallback layanan, cabang yang dipilih, jumlah hasil, atau durasi operasi penting.
+
+Perubahan yang hanya berupa format, komentar, atau penataan tanpa mengubah perilaku tidak memerlukan log verifikasi baru. Jangan mencatat fungsi, komponen, handler, atau aksi store yang tidak berada pada jalur terdampak hanya demi memenuhi hitungan; sebaliknya, jangan melewatkan batas atau transformasi penting pada jalur terdampak untuk menghemat jumlah log.
 
 ## Pola penulisan TypeScript/JavaScript
 
@@ -58,7 +65,7 @@ Jangan mengevaluasi fungsi, getter, atau operasi yang berpotensi memiliki efek s
 
 ## Pola penulisan Dart/Flutter
 
-Gunakan logger yang sudah tersedia pada proyek Dart/Flutter. Jangan membuat logger, wrapper, helper, variabel perantara, atau metadata khusus hanya untuk menambah log. Tambahkan catatan hanya pada kejadian operasional yang bernilai atau ketika bukti runtime diperlukan untuk investigasi. Untuk error penting, catat pesan dan konteks aman melalui logger proyek; jangan mencatat exception yang sama berulang pada setiap lapisan.
+Gunakan logger yang sudah tersedia pada proyek Dart/Flutter. Jangan membuat logger, wrapper, helper, variabel perantara, atau metadata khusus hanya untuk menambah log. Log operasional tambahan tetap selektif, tetapi setiap perubahan perilaku wajib mengikuti peta alur pada bagian verifikasi: catat sumber, batas perpindahan, penerimaan, transformasi, keputusan, operasi asinkron, pemakai, dan hasil akhir yang relevan. Untuk error penting, catat pesan dan konteks aman melalui logger proyek; jangan mencatat exception yang sama berulang pada setiap lapisan.
 
 ## Logging Kotlin/Java pada modul native
 
@@ -91,32 +98,34 @@ Kegagalan penerusan log tidak boleh menggagalkan fitur utama. Samarkan password,
 
 ## Verifikasi perilaku pada setiap perubahan kode
 
-Bagian ini berlaku setiap kali kode diubah sehingga perilaku runtime, hasil pemrosesan, tampilan, state, penyimpanan, komunikasi, atau efek sampingnya berubah. Ini adalah kewajiban global untuk membuktikan hasil perubahan, bukan permintaan debugging opsional.
+Bagian ini berlaku pada **setiap perubahan yang memengaruhi perilaku runtime**, termasuk hasil pemrosesan, tampilan, state, penyimpanan, komunikasi, navigasi, lifecycle, maupun efek samping. Penelusuran log adalah kewajiban saat mengedit kode, bukan mode opsional yang hanya dijalankan ketika pengguna meminta debugging atau memakai command khusus.
 
-1. Sebelum mengedit, tentukan hasil yang diharapkan dan bagaimana hasil itu dapat diamati.
-2. Telusuri jalur kode yang benar-benar menentukan hasil, dari sumber input hingga pemakai atau efek samping akhir. Jangan menganggap pembacaan source code sebagai bukti eksekusi.
-3. Tambahkan `log.debug` atau padanan logger proyek pada titik minimum yang dapat membuktikan input, transformasi/batas penting, keputusan atau cabang relevan, dan output yang benar-benar dihasilkan/dipakai. Jangan menambahkan log ke setiap fungsi atau setiap baris.
-4. Jalankan tes atau alur runtime yang relevan dan aman, lalu periksa log aktual. Cocokkan nilai/status/urutan yang tercatat dengan hasil yang diharapkan; keberadaan log saja bukan bukti bahwa hasilnya benar.
-5. Jika hasil tidak sesuai, gunakan log untuk mempersempit penyebab, perbaiki implementasi, dan perbarui titik log yang diperlukan agar perubahan dapat diuji. Ulangi siklus **log → uji → analisis → perbaiki → uji ulang** sampai hasil yang dituju terbukti.
-6. Jangan berhenti hanya karena kode berhasil dikompilasi, lint lolos, atau fungsi tidak melempar error jika output yang dituju belum terbukti.
-7. Jika lingkungan, izin, perangkat, atau layanan membuat alur runtime tidak dapat dijalankan atau log aktual tidak tersedia, laporkan bukti yang sudah ada dan bagian yang belum terbukti. Jangan mengklaim hasil benar atau pekerjaan tuntas berdasarkan dugaan.
-8. Pertahankan log verifikasi sampai pengguna meminta penghapusan/perubahan atau menyetujui pembersihannya. Jangan mengubah atau menghapus log lama tanpa persetujuan eksplisit.
+1. Sebelum mengedit, tetapkan hasil yang diharapkan, skenario yang harus menghasilkannya, dan bukti runtime yang dapat diamati.
+2. Petakan seluruh alur terdampak dari sumber hingga semua pemakai yang dapat memengaruhi hasil. Baca pemanggil dan penerima lintas file/lapisan; jangan berhenti pada fungsi yang kebetulan sedang diedit.
+3. Buat cakupan log untuk **setiap simpul dan perpindahan data yang bermakna** pada peta tersebut. Catat sumber awal; nilai yang dikirim sebelum batas pemanggilan; nilai yang diterima pada sisi penerima; nilai sebelum dan sesudah transformasi/mutasi; kondisi serta cabang yang dipilih; hasil operasi asinkron/I/O; nilai yang disimpan atau dipancarkan; nilai yang diterima pemakai; dan hasil akhir yang benar-benar digunakan. Gunakan `log.debug` atau padanan logger proyek sebagai level default bukti verifikasi.
+4. Untuk data yang melewati beberapa helper, service, repository, callback, event, state/store, antrean, atau batas native, catat setiap tahap yang mengubah, memvalidasi, memilih, meneruskan, atau memakai data. Pada batas lintas lapisan yang penting, catat sisi pengirim dan penerima; jangan menganggap log pemanggil membuktikan data sudah diterima atau log penerima membuktikan nilai yang dikirim.
+5. Telusuri setiap cabang yang dapat mengubah hasil, termasuk guard, validasi gagal, data kosong/null, fallback, retry, cancellation, early return, dan exception. Catat kondisi aman serta cabang yang benar-benar terjadi. Tambahkan atau jalankan skenario uji untuk cabang penting; cabang yang belum dijalankan tetap dinyatakan belum terbukti.
+6. Setelah perubahan, jalankan tes atau alur runtime yang relevan dan aman, lalu baca log aktual. Cocokkan nilai, urutan, jumlah, status, dan jalur yang tercatat dengan hasil yang diharapkan. Keberadaan log saja bukan bukti bahwa hasil benar.
+7. Bila log tidak menunjukkan sebuah tahap, nilai berbeda dari yang diharapkan, atau jalur berhenti sebelum pemakai akhir, tambahkan log pada batas yang belum teramati, perbaiki kode bila penyebab sudah terbukti, lalu jalankan ulang. Ulangi siklus **log → uji → baca log → analisis → perbaiki → uji ulang** sampai setiap tahap relevan dapat ditelusuri dan hasil yang dituju terbukti.
+8. Jangan berhenti hanya karena kode berhasil dikompilasi, lint lolos, fungsi tidak melempar error, atau satu log sukses muncul jika perpindahan data, cabang, atau pemakai penting masih belum dapat dibuktikan.
+9. Jika lingkungan, izin, perangkat, atau layanan membuat alur runtime tidak dapat dijalankan atau log aktual tidak tersedia, laporkan bukti yang sudah ada, tahap/cabang yang belum teramati, serta status hasil yang belum terbukti. Jangan mengklaim hasil benar atau pekerjaan tuntas berdasarkan dugaan.
+10. Pertahankan log verifikasi yang diperlukan sampai pengguna meminta penghapusan/perubahan atau menyetujui pembersihannya. Jangan mengubah atau menghapus log lama tanpa persetujuan eksplisit.
 
-Perubahan yang hanya menyentuh format, komentar, atau penataan tanpa perubahan perilaku tidak memerlukan log verifikasi baru. Tes otomatis dan pemeriksaan statis tetap digunakan sebagai pelengkap; keduanya tidak menggantikan log runtime ketika yang harus dibuktikan adalah perilaku runtime.
+Perubahan yang hanya menyentuh format, komentar, atau penataan tanpa perubahan perilaku tidak memerlukan log verifikasi baru. Tes otomatis dan pemeriksaan statis tetap menjadi pelengkap; keduanya tidak menggantikan bukti runtime ketika yang harus dibuktikan adalah perilaku runtime.
 
 ## Penelusuran diagnostik menyeluruh dari sumber hingga pemakai
 
-Gunakan bagian ini ketika pengguna meminta instrumentasi debugging menyeluruh, menjalankan command `/tambah_log`, atau secara eksplisit meminta perjalanan data dilacak dari sumber sampai pemakai. Bagian ini merupakan mode investigasi menyeluruh. Untuk perubahan kode biasa, terapkan bagian **Verifikasi perilaku pada setiap perubahan kode**; gunakan penelusuran menyeluruh ketika gejala atau alur data memerlukannya.
+Bagian ini **wajib diterapkan pada setiap perubahan perilaku kode**, bukan hanya ketika pengguna meminta debugging menyeluruh atau menjalankan command `/tambah_log`. Telusuri seluruh jalur terdampak dari sumber sampai semua pemakai yang dapat memengaruhi hasil. "Tidak setiap fungsi/baris" berarti jangan mencatat kode yang tidak berhubungan atau pengulangan yang tidak menambah bukti; itu bukan izin untuk melewatkan tahap data yang relevan. Jika pengguna meminta investigasi menyeluruh atau menjalankan command `/tambah_log`, terapkan juga ketentuan tambahan command tersebut yang lebih ketat.
 
 1. Mulai dari sumber data yang sebenarnya: parameter masuk, input pengguna, props, event, respons jaringan, database, cache, konfigurasi, state/store, atau hasil native. Catat nilai saat pertama kali diterima/dibuat.
 2. Telusuri seluruh jalur data yang relevan, bukan hanya fungsi tempat gejala terlihat. Baca pemanggil dan penerima lintas file/lapisan sampai jalur pemrosesan dan pemakai akhir diketahui.
-3. Instrumentasikan setiap batas perpindahan: nilai yang dikirim oleh pemanggil dan nilai yang benar-benar diterima penerima, termasuk parameter, argumen, return value, callback, event, state/store, antrean, operasi asinkron, dan batas TypeScript–native.
-4. Instrumentasikan setiap transformasi atau mutasi: nilai sebelum dan sesudah pemetaan, filter, validasi, normalisasi, konversi, perhitungan, penggabungan, pemotongan, atau perubahan state. Catat hasil yang benar-benar dipakai tahap berikutnya.
-5. Lanjutkan hingga semua pemakai yang relevan: kondisi/guard, perhitungan, rendering, penyimpanan, permintaan jaringan, navigasi, pemanggilan native, dan efek samping lain. Catat nilai tepat sebelum dipakai serta hasil operasi setelahnya jika tersedia.
-6. Jika data bercabang ke beberapa jalur atau pemakai yang dapat memengaruhi gejala, instrumentasikan setiap jalur tersebut. Jangan berhenti pada pemakai pertama. Pengecualian harus berdasarkan bukti bahwa jalur tidak berkaitan dengan target, bukan asumsi.
+3. Instrumentasikan setiap batas perpindahan bermakna dengan `log.debug`: catat nilai yang dikirim pemanggil tepat sebelum panggilan dan nilai yang benar-benar diterima penerima sesudah masuk, termasuk parameter, argumen, return value, callback, event, state/store, antrean, operasi asinkron, serta batas TypeScript–native. Jika pembungkus atau adapter menjadi perantara, catat nilai sebelum dan sesudah perantara itu ketika dapat mengubah atau menggugurkan data.
+4. Instrumentasikan setiap transformasi atau mutasi: catat nilai masukan sebelum pemetaan, filter, validasi, normalisasi, konversi, perhitungan, penggabungan, pemotongan, atau perubahan state, lalu catat hasil sesudahnya dan nilai yang benar-benar diteruskan ke tahap berikutnya. Jangan hanya mencatat jumlah hasil akhir bila nilai/properti yang menentukan perilaku ikut berubah.
+5. Lanjutkan hingga setiap pemakai relevan: kondisi/guard, perhitungan, selector, rendering, penyimpanan, permintaan jaringan, navigasi, pemanggilan native, notifikasi, dan efek samping lain. Catat nilai yang benar-benar diterima tepat sebelum dipakai serta hasil setelah operasi/pemakaian jika dapat diamati; jangan berhenti pada pemanggil pertama atau keberhasilan helper di tengah alur.
+6. Jika data bercabang ke beberapa jalur atau pemakai yang dapat memengaruhi hasil, instrumentasikan setiap cabang dan pemakai tersebut, termasuk jalur gagal, kosong, fallback, retry, dan keluar dini. Jangan hanya menambahkan log pada cabang sukses. Pengecualian harus berdasarkan bukti bahwa jalur tidak berkaitan dengan target, bukan asumsi.
 7. Telusuri alur balik dari hasil operasi: hasil yang dikembalikan/dipancarkan, penerima hasil, transformasi berikutnya, hingga pemakai akhir yang menentukan hasil terlihat.
-8. Buat peta ringkas `sumber → batas/perantara → transformasi → cabang → pemakai → hasil`. Cocokkan setiap simpul dan perpindahan yang relevan dengan titik log. Pembacaan source code menentukan lokasi instrumentasi, bukan bukti bahwa jalur benar-benar dijalankan saat runtime.
-9. Inventarisasikan seluruh variabel yang berada dalam alur target sesuai kebutuhan command atau instruksi investigasi. Pastikan setiap variabel relevan dapat ditelusuri saat pertama tersedia, ketika berubah, saat memengaruhi keputusan/pemakaian, dan pada batas keluar yang diperlukan. Jangan mencatat variabel di luar alur hanya demi memenuhi checklist.
+8. Buat peta ringkas `sumber → pengirim → penerima → transformasi → cabang → pemakai → hasil`. Cocokkan setiap simpul dan setiap perpindahan penting dengan titik log yang benar-benar ditambahkan. Periksa peta untuk menemukan tahap tanpa bukti; pembacaan source code menentukan lokasi instrumentasi, bukan bukti bahwa jalur benar-benar dijalankan saat runtime.
+9. Inventarisasikan variabel yang benar-benar memengaruhi alur target. Catat nilai aman saat pertama tersedia, setiap kali nilainya berubah/ditransformasi, saat dipakai memilih cabang, saat diteruskan ke tahap lain, dan ketika menentukan hasil akhir. Jangan mencatat variabel di luar alur, tetapi jangan melewatkan variabel penentu yang membuat penyebab perubahan tidak dapat ditelusuri.
 10. Gunakan penanda korelasi yang sudah tersedia untuk menghubungkan catatan dari satu eksekusi atau item data. Buat penanda diagnostik baru hanya jika benar-benar diperlukan dan tidak mengubah perilaku bisnis.
 11. Untuk koleksi atau payload besar, catat representasi aman yang cukup untuk membuktikan aliran data—misalnya jumlah, ukuran, status kosong/null, identitas aman, serta elemen/properti yang benar-benar dipakai. Jangan mencetak seluruh payload atau data sensitif.
 12. Setelah perbaikan mengubah jalur data, perbarui peta alur dan pindahkan/tambahkan log verifikasi agar jalur baru juga dapat ditelusuri dari sumber sampai pemakai akhir.
@@ -134,14 +143,15 @@ Skill ini menjelaskan prinsip logging umum. Ketika command menetapkan prosedur i
 
 ## Langkah
 
-1. Tentukan apakah pekerjaan membutuhkan log operasional permanen, log investigasi sementara, atau keduanya.
-2. Untuk TypeScript/JavaScript dan Dart/Flutter, tambahkan log hanya pada kejadian yang memang perlu dipantau atau diselidiki.
-3. Untuk setiap fungsi Kotlin/Java baru atau yang diubah pada modul native, pasang log pada seluruh titik wajib di bagian Logging Kotlin/Java.
-4. Periksa logger, konfigurasi level, transport, dan pola pencatatan proyek yang sudah ada.
-5. Gunakan level yang sesuai tujuan log; hindari log berulang yang tidak memberi informasi baru di luar titik wajib native.
-6. Pilih data minimal, izinkan ekspresi sederhana yang aman di log TypeScript/JavaScript, dan samarkan informasi sensitif.
-7. Pastikan error ditangani sesuai kontrak. Jangan menelan error atau mencatat error yang sama berulang kali pada setiap lapisan.
-8. Setelah investigasi, tinjau log sementara yang ditambahkan dan laporkan mana yang sudah tidak diperlukan. Minta persetujuan sebelum menghapus atau mengubah log.
+1. Tentukan perilaku yang berubah, hasil yang diharapkan, dan skenario yang harus membuktikannya.
+2. Petakan alur terdampak dari sumber sampai seluruh pemakai; inventarisasikan batas antarlapisan, transformasi, cabang, operasi asinkron, dan efek samping sebelum mengedit.
+3. Periksa logger, konfigurasi level, transport, dan pola pencatatan proyek yang sudah ada.
+4. Tambahkan `log.debug` pada setiap perpindahan data, transformasi, keputusan, operasi, dan pemakaian penting dalam peta alur; pastikan sisi pengirim dan penerima dapat dibandingkan pada batas yang berisiko.
+5. Untuk setiap fungsi Kotlin/Java baru atau yang diubah pada modul native, pasang log pada seluruh titik wajib di bagian Logging Kotlin/Java dan teruskan ke TypeScript bila diperlukan.
+6. Pilih ringkasan data yang cukup untuk melacak nilai dan alasan cabang, tetapi tetap aman; gunakan ekspresi sederhana yang sudah ada dan samarkan informasi sensitif.
+7. Jalankan tes atau alur runtime yang relevan, baca log aktual, dan cocokkan dengan peta alur serta hasil yang diharapkan. Tambahkan log pada tahap yang belum teramati dan ulangi siklus sampai hasil terbukti atau keterbatasannya tercatat.
+8. Pastikan error ditangani sesuai kontrak. Jangan menelan error atau mencatat error yang sama berulang kali pada setiap lapisan.
+9. Pertahankan log verifikasi selama masih diperlukan. Tinjau log sementara dan ajukan penghapusan hanya setelah pengguna menyetujui; jangan mengubah atau menghapus log lama tanpa persetujuan.
 
 ## Pemicu penggunaan
 
@@ -155,7 +165,7 @@ Pekerjaan yang hanya mengubah format, komentar, atau penataan tanpa mengubah per
 
 ## Yang tidak dilakukan
 
-- Jangan menambah log pada setiap fungsi TypeScript/JavaScript atau Dart/Flutter secara mekanis; untuk perubahan perilaku, pilih titik minimum yang membuktikan hasil.
+- Jangan menambah log pada fungsi/baris yang tidak termasuk alur terdampak secara mekanis. Namun, jangan menjadikan larangan tersebut alasan untuk hanya memasang satu atau dua log: setiap perpindahan data, transformasi, keputusan, operasi, dan pemakai penting pada jalur terdampak wajib dapat ditelusuri.
 - Jangan membuat variabel, helper, wrapper, metadata, atau namespace khusus hanya untuk memenuhi bentuk log.
 - Jangan menambahkan `log.info` tanpa instruksi khusus dari pengguna. Untuk rincian verifikasi atau investigasi, gunakan `debug` atau `trace`.
 - Jangan menggunakan `error` untuk kondisi yang sebenarnya normal atau fallback yang berhasil ditangani; gunakan `warn` bila perlu diketahui.
@@ -165,7 +175,7 @@ Pekerjaan yang hanya mengubah format, komentar, atau penataan tanpa mengubah per
 
 ## Aturan wajib
 
-1. Setiap perubahan perilaku kode wajib memiliki log.debug (atau padanan logger proyek) secukupnya untuk membuktikan alur dan output yang diharapkan; logging operasional tambahan pada TypeScript/JavaScript dan Dart/Flutter tetap selektif.
+1. Setiap perubahan perilaku kode wajib dipetakan dan diberi log.debug (atau padanan logger proyek) pada seluruh perpindahan data, transformasi, keputusan/cabang, operasi asinkron, pemakai penting, dan hasil akhir yang relevan dari sumber sampai seluruh pemakai; jangan mengurangi cakupan menjadi hanya satu-dua log bila alurnya memiliki beberapa tahap. Logging operasional tambahan tetap selektif.
 2. Gunakan `log.debug` untuk bukti verifikasi sementara; `log.info` hanya boleh ditambahkan atas instruksi khusus pengguna; gunakan `warn`/`error` untuk log operasional sesuai kondisi dan `trace` untuk rincian investigasi yang lebih dalam.
 3. Visibilitas produksi dan retensi log ditentukan konfigurasi logger serta transport, bukan nama level saja.
 4. Gunakan logger proyek yang sudah tersedia dan lindungi data sensitif.
