@@ -109,10 +109,8 @@ while [ $i -lt "${#POSITIONAL[@]}" ]; do
   # pastikan folder induk ada
   mkdir -p "$(dirname "$linkpath")"
 
-  # jadikan target absolut bila relatif
-  if [[ "$target" != /* ]]; then
-    target="$PROJECT_DIR/$target"
-  fi
+  # biarkan target relatif agar symlink portabel lintas mesin
+  # target relatif sudah benar karena linkpath berada di $PROJECT_DIR
 
   if [ "$DRY_RUN" = true ]; then
     if [ "$BACKUP" = true ] && [ -e "$linkpath" ] && [ ! -L "$linkpath" ]; then
