@@ -1,6 +1,6 @@
 ---
 name: panduan-pembuatan-skill
-description: Gunakan saat membuat, memperbarui, meninjau file SKILL.md atau memutuskan apakah pengetahuan perlu skill baru atau cukup masuk ke skill yang sudah ada.
+description: Gunakan skill ini ketika agent perlu merancang atau mengelola definisi skill berbasis SKILL.md: membuat skill baru; memperbarui, meninjau, mengaudit, memindahkan, atau menyusun ulang skill yang ada; menentukan apakah kebutuhan baru harus menjadi skill tersendiri atau menjadi bagian dari skill pemilik yang sudah ada; serta memperbaiki nama, frontmatter, struktur, pemicu, cakupan, referensi, dan pendaftaran pada indeks. Muat skill ini sebelum mengubah isi atau metadata SKILL.md, sebelum memutuskan kepemilikan topik lintas skill global dan skill teknologi, dan saat memeriksa apakah deskripsi skill cukup akurat untuk membantu agent memilih skill yang tepat. Skill ini mencakup standar kualitas deskripsi frontmatter, batas cakupan global/Flutter/React Native Expo, struktur dokumen, konsistensi indeks, dan sinkronisasi mirror. Gunakan hanya untuk pengelolaan instruksi skill; bukan untuk mengubah kode aplikasi, menulis aturan agent atau command (gunakan panduan khusus masing-masing), atau menjalankan prosedur teknis yang menjadi isi skill lain.
 ---
 
 # Panduan Pembuatan Skill
@@ -29,14 +29,57 @@ Folder `<folder>` harus salah satu: `flutter`, `global`, atau `react_expo`.
 ## Aturan nama skill
 Hanya huruf kecil `a-z`, angka `0-9`, dan tanda hubung `-` sebagai pemisah. Boleh: `skill-index`, `pencari-paket`, `setup-tabs-expo-router`. Dilarang underscore `_`, spasi, huruf besar.
 
+## Standar Deskripsi Skill
+
+Field `description` pada frontmatter bukan sekadar ringkasan judul atau kalimat pemicu yang umum. Deskripsi adalah metadata utama yang membantu agent memutuskan apakah suatu skill harus dimuat sebelum bekerja. Karena itu, **setiap skill wajib memiliki deskripsi yang sangat detail, spesifik, dan cukup mandiri untuk dipakai memilih skill tanpa harus menebak dari nama folder atau nama skill**.
+
+### Informasi yang wajib dijelaskan
+
+Setiap deskripsi harus menjelaskan unsur-unsur berikut sesuai konteks skill:
+
+1. **Fungsi dan tujuan utama:** bidang pekerjaan atau masalah spesifik yang menjadi tanggung jawab skill, bukan sekadar kategori luas seperti "pengembangan aplikasi" atau "mengelola kode".
+2. **Pemicu pemuatan:** kondisi, permintaan, gejala, atau jenis tugas konkret yang membuat agent wajib memuat skill. Sebutkan variasi pekerjaan yang relevan, seperti membuat, memperbaiki, meninjau, mendiagnosis, mengaudit, mengonfigurasi, atau memverifikasi jika memang ditangani.
+3. **Cakupan pekerjaan:** objek, artefak, lapisan sistem, konsep, teknologi, atau tahapan yang benar-benar ditangani. Cantumkan teknologi hanya jika skill memang berlaku khusus untuk teknologi tersebut.
+4. **Contoh konteks yang dapat dikenali:** istilah, fitur, masalah, operasi, atau bentuk permintaan yang mungkin digunakan pengguna ketika membutuhkan skill. Gunakan istilah teknis dan sinonim yang relevan agar pemicu tidak hanya cocok dengan satu frasa.
+5. **Peran dan hasil yang diharapkan:** jelaskan apa yang dipandu atau dipastikan oleh skill, misalnya keputusan desain, perubahan terarah, pemeriksaan, validasi, atau hasil kerja yang konsisten. Jangan mengklaim hasil yang tidak dapat dijamin oleh prosedurnya.
+6. **Batas cakupan:** jelaskan hal yang tidak ditangani atau kapan agent harus memilih skill lain jika ada potensi tumpang tindih. Sebutkan nama skill lain hanya bila perbedaannya nyata dan nama/path tersebut sudah diverifikasi.
+7. **Prasyarat atau konteks khusus:** cantumkan syarat penting untuk menggunakan skill, seperti harus membaca konfigurasi, versi dependency, struktur repository, atau sumber referensi terlebih dahulu, jika syarat tersebut menentukan penerapannya.
+
+### Tingkat perincian dan kualitas
+
+- Tulis deskripsi dalam **minimal 4 kalimat substantif** dan umumnya sekitar **60–120 kata**. Deskripsi boleh lebih panjang bila ruang lingkupnya memang kompleks; jangan menambah kalimat hanya untuk memenuhi hitungan.
+- Gunakan kalimat operasional yang menjelaskan kapan skill dimuat dan pekerjaan apa yang dicakup. Hindari deskripsi yang hanya berbentuk "Gunakan saat mengerjakan X" tanpa rincian masalah, tindakan, dan batasannya.
+- Buat deskripsi cukup spesifik untuk membedakan skill dari skill lain yang namanya mirip atau menangani tahap berdekatan. Jika dua skill memiliki cakupan beririsan, jelaskan pembeda tanggung jawabnya.
+- Sebutkan beberapa contoh tugas atau kondisi konkret yang mewakili cakupan skill, tetapi jangan mengubah deskripsi menjadi daftar panjang semua isi prosedur.
+- Jangan menyalin seluruh langkah, checklist, larangan, tutorial, atau contoh implementasi dari isi `SKILL.md` ke `description`. Metadata harus menjelaskan sinyal pemuatan dan batas tanggung jawab; prosedur lengkap tetap berada pada bagian isi skill.
+- Hindari kata kunci yang sekadar ditumpuk, klaim kemampuan yang belum diverifikasi, cakupan yang terlalu luas, dan kalimat promosi yang tidak membantu pemilihan skill.
+- Gunakan Bahasa Indonesia. Pertahankan nama API, framework, library, istilah teknis, dan nama file dalam bentuk aslinya jika diperlukan agar agent dapat mengenalinya.
+- Untuk skill `global`, jelaskan cakupan lintas framework dan jangan menjadikan API khusus satu framework sebagai kewajiban global. Untuk skill `flutter` atau `react_expo`, sebutkan teknologi dan konteks spesifik yang memang ditanganinya.
+- Jangan menetapkan batas jumlah karakter yang kaku. Utamakan kelengkapan informasi dan ketepatan pemicu daripada memperpanjang deskripsi secara artifisial.
+
+### Uji kelayakan deskripsi
+
+Sebelum menyimpan atau memperbarui deskripsi, lakukan uji berikut:
+
+1. **Uji pemilihan:** dari deskripsi saja, agent dapat mengenali beberapa contoh permintaan yang jelas mengharuskan skill dimuat.
+2. **Uji pembeda:** agent dapat membedakan setidaknya satu tugas yang mirip tetapi menjadi tanggung jawab skill lain atau berada di luar cakupan skill ini.
+3. **Uji konteks:** prasyarat penting dan cakupan teknologi tidak menimbulkan asumsi yang keliru.
+4. **Uji kemandirian:** deskripsi tetap dapat dipahami tanpa membuka nama folder, isi indeks, atau isi prosedur skill.
+5. **Uji kesesuaian:** setiap klaim di deskripsi didukung oleh isi aktual `SKILL.md`; jangan menjanjikan prosedur atau kemampuan yang tidak tersedia.
+
+Jika salah satu uji gagal, perbaiki deskripsi sebelum menyimpan skill. Setelah itu, salin deskripsi yang sama ke entri `skill_index`; jangan meringkas, mengembangkan versi berbeda, atau memangkas rincian ketika mendaftarkannya.
+
 ## Format frontmatter
 Setiap file `SKILL.md` harus diawali frontmatter YAML:
 ```yaml
 ---
 name: nama-skill
-description: Deskripsi singkat satu kalimat tentang kapan skill ini digunakan.
+description: >-
+  Deskripsi detail minimal 4 kalimat yang menjelaskan tujuan, pemicu konkret,
+  cakupan pekerjaan, hasil yang dipandu, prasyarat, dan batas penggunaan skill.
 ---
 ```
+Field `description` harus berupa string YAML yang valid. Scalar terlipat (`>-`) boleh digunakan agar deskripsi panjang mudah dibaca, selama hasil string-nya tetap satu paragraf yang utuh.
 
 ## Struktur wajib file SKILL.md
 Setiap skill harus mencakup (bahasa Indonesia):
@@ -55,7 +98,7 @@ Setiap skill baru wajib didaftarkan di `.agents/rules/skill_index/<folder>.md` s
 - Global → `global_md.md`
 - React Native Expo → `react_expo.md`
 
-Format entri: `- `nama-skill` — .agents/skills/<folder>/<nama-skill>/SKILL.md`
+Format entri: `- `nama-skill` — <deskripsi lengkap yang sama dengan frontmatter> — .agents/skills/<folder>/<nama-skill>/SKILL.md`. Deskripsi harus disalin utuh dari frontmatter, bukan diringkas atau dipersingkat.
 Untuk builtin (mis. `kilo-config`), tambahkan keterangan `builtin`.
 
 ## Aturan wajib
@@ -76,6 +119,8 @@ Untuk builtin (mis. `kilo-config`), tambahkan keterangan `builtin`.
 - Perlu meninjau apakah skill sudah konsisten dengan standar ini.
 
 ## Yang tidak dilakukan
+- Jangan membuat deskripsi frontmatter yang hanya berupa judul, slogan, satu kalimat generik, atau tumpukan kata kunci tanpa menjelaskan pemicu dan cakupan.
+- Jangan meringkas atau mengubah deskripsi ketika menyalinnya ke `skill_index`; gunakan isi yang sama dengan frontmatter.
 - Jangan gunakan underscore atau huruf besar dalam nama skill.
 - Jangan buat skill tanpa file `SKILL.md`.
 - Jangan lupa mendaftarkan skill baru ke `skill_index`.
