@@ -1,160 +1,74 @@
 ---
 name: panduan-pembuatan-aturan
-description: Gunakan saat membuat, memperbarui, meninjau, atau menata aturan AI agent di file rules atau AGENTS.md, termasuk memutuskan apakah suatu perintah layak menjadi aturan atau cukup masuk ke skill, agar aturan jelas, dapat diuji, konsisten, aman, dan sesuai cakupan global atau proyek.
+description: Gunakan saat membuat, memperbarui, meninjau, atau menata aturan AI agent di AGENTS.md atau folder rules.
 ---
 
 # Panduan Pembuatan Aturan
 
-## Tujuan
+## Tujuan dan klasifikasi
 
-Aturan AI agent harus jelas, dapat dijalankan, tidak saling bertentangan, dan ditempatkan pada cakupan yang tepat. Perintah masuk ke file aturan hanya jika wajib dibaca pada setiap pekerjaan dalam cakupannya. Perintah yang hanya perlu saat topik tertentu muncul masuk ke skill; penjelasan referensi masuk ke dokumentasi; konteks dan keputusan proyek masuk ke `MEMORI.md`. Aturan bukan ensiklopedia.
+Aturan harus jelas, dapat dijalankan, diverifikasi, tidak bertentangan, dan ditempatkan pada cakupan paling sempit yang tepat. Aturan wajib dibaca setiap pekerjaan dalam cakupannya; prosedur topik tertentu menjadi skill, penjelasan menjadi dokumentasi, dan konteks/keputusan proyek menjadi MEMORI.md.
 
-## Prinsip Dasar
+Cakupan:
+- **Global:** berlaku lintas repository/teknologi.
+- **Teknologi:** berlaku pada bahasa, framework, SDK, platform, atau tooling tertentu.
+- **Proyek:** bergantung pada struktur, arsitektur, dependency, versi, atau workflow satu repository.
 
-1. Setiap aturan harus punya tujuan dan alasan yang jelas.
-2. Aturan harus spesifik, dipahami, dan dapat dicek keapatuhan agennya.
-3. Cakupan aturan tidak lebih luas dari kebutuhan.
-4. Aturan tidak boleh bertentangan dengan instruksi pengguna, kebijakan keselamatan, atau aturan prioritas lebih tinggi.
-5. Hindari aturan berulang, multitafsir, tidak mungkin dilakukan, atau tanpa manfaat nyata.
-6. Jangan mengarang kondisi, struktur file, kemampuan tool, atau workflow yang belum diverifikasi.
-7. Utamakan instruksi singkat dan tegas. Pindahkan penjelasan panjang, contoh, dan prosedur ke skill atau dokumentasi yang dirujuk.
-8. Uji wajib dibaca setiap saat: apakah agent wajib mengetahui perintah ini pada setiap pekerjaan dalam cakupan, bahkan sebelum topik muncul? Bila tidak, jadikan skill, dokumentasi, atau `MEMORI.md` — bukan aturan. Aturan boleh punya pemicu, tetapi teks aturannya wajib dibaca sebelum pemicu dikenali.
+Jangan menggeneralisasi aturan proyek tanpa syarat penerapan yang terbukti. Uji: apakah agent wajib mengetahui perintah ini setiap saat, bahkan sebelum topiknya muncul? Jika tidak, jangan jadikan rule.
 
-## Klasifikasi Aturan
+## Prinsip penulisan
 
-Tentukan cakupan sebelum menulis:
+1. Satu kewajiban utama per aturan; gabungkan hanya urutan yang saling bergantung.
+2. Gunakan kata kerja operasional dan kriteria yang dapat diperiksa.
+3. Jelaskan pemicu/objek, tindakan, hasil yang diharapkan, dan apa yang dilaporkan jika gagal.
+4. Gunakan kata absolut hanya untuk ketentuan keras dengan cakupan jelas; sertakan pengecualian sah bila perlu.
+5. Cari aturan lama sebelum menambah; perbarui aturan yang sama dan hindari duplikasi.
+6. Jangan mengarang struktur, kemampuan tool, kondisi, atau workflow.
+7. Jangan bertentangan dengan instruksi pengguna, keselamatan, atau aturan prioritas lebih tinggi.
 
-- **Global:** berlaku lintas repository, framework, bahasa, atau kategori produk; tidak bergantung pada satu proyek.
-- **Teknologi:** berlaku pada framework, bahasa, SDK, runtime, platform, atau tooling tertentu; reusable antar proyek serupa.
-- **Proyek/repository:** bergantung pada struktur direktori, arsitektur, dependency, versi, platform, atau workflow satu repository.
+## Struktur
 
-Simpan pada lokasi paling sempit yang masih mencakup seluruh konteks aturan. Jangan naikkan aturan khusus proyek menjadi global hanya karena "mungkin berguna"; generalisasikan hanya setelah syarat penerapannya dapat dijelaskan dan dibuktikan.
+Gunakan bagian yang diperlukan saja: judul, tujuan, cakupan, aturan, pengecualian, dan verifikasi. Jangan menambah heading hanya untuk memenuhi template.
 
-## Struktur Aturan
+## Konflik dan verifikasi
 
-Gunakan struktur ringkas sesuai kebutuhan. Tidak semua bagian wajib.
+Periksa aturan induk dan aturan lebih spesifik. Jangan menyalin aturan global ke file proyek kecuali perlu memperjelas penerapan. Jika konflik setingkat tidak dapat diselesaikan berdasarkan cakupan, laporkan dan usulkan perubahan minimal; jangan memilih diam-diam. Jangan menghapus aturan mirip sebelum memastikan cakupan dan alasannya sama. Setiap rule harus punya verifikasi yang mungkin dilakukan dan tidak mewajibkan command/tool yang tidak tersedia atau dilarang. Jika verifikasi gagal, laporkan keterbatasan tanpa klaim berhasil.
 
-```markdown
-# Judul Aturan
+## Alur pembuatan/pembaruan
 
-## Tujuan
-Alasan dan hasil yang ingin dijaga.
+1. Pahami perilaku yang ingin dijaga atau dicegah.
+2. Baca README, AGENTS.md, aturan, konfigurasi, dan struktur repository.
+3. Cari aturan yang ada, duplikasi, konflik, dan pemilik topik.
+4. Terapkan uji wajib-dibaca; topik kondisional sebaiknya skill/dokumentasi/memori.
+5. Tetapkan cakupan dan lokasi yang benar-benar dibaca agent.
+6. Tulis tindakan, pemicu, batasan, pengecualian, hasil, dan verifikasi secara jelas.
+7. Tetapkan satu pemilik untuk setiap kewajiban; file lain cukup merujuk.
+8. Perbarui secara minimal; pertahankan konten lama yang masih benar.
+9. Perbarui referensi dan registrasi Kilo.
+10. Rule baru wajib didaftarkan pada AGENTS.md root repository; jangan menjadikan file baru sebagai pengganti.
+11. Sinkronkan semua mirror: .agents/rules/ ke .clinerules/rules/ (termasuk indeks); .kilo2/commands/ ke .kilo/commands/ dan .clinerules/workflows/; .agents/skills/ ke .cline/skills/. .cline hanya untuk mirror skill. Jika terminal repository tersedia, jalankan docs/script/buat_clinerules.sh untuk rules/workflows/skills, lalu sinkronkan .kilo/commands/ terpisah. Jika tidak tersedia, salin manual seluruh file sumber yang berubah ke tujuan yang sesuai. Verifikasi setiap pasangan.
+12. Baca ulang hasil, periksa format, cakupan, konflik, duplikasi, dan bukti sinkronisasi.
+13. Laporkan file, cakupan, alasan, hasil verifikasi, dan hambatan.
 
-## Cakupan
-Kapan dan di mana aturan berlaku.
+## Penempatan dan pembaruan
 
-## Aturan
-Instruksi wajib yang harus diikuti agent.
+Untuk rule baru, baca AGENTS.md, tambahkan pada bagian yang tepat, dan pastikan tercantum sekali tanpa konflik. Untuk rule lama, baca file target dan aturan terkait secara penuh; ubah hanya yang perlu, hapus hanya bila usang/duplikat/digantikan, serta perbarui referensi bila path/nama berubah. Jangan mengubah source code, konfigurasi, skill, atau memori di luar permintaan.
 
-## Pengecualian
-Kondisi yang membolehkan prosedur berbeda, jika ada.
+## Pemicu
 
-## Verifikasi
-Cara memastikan aturan sudah dipatuhi.
-```
+Gunakan saat membuat/memperbarui/meninjau aturan di AGENTS.md atau .agents/rules/, menentukan apakah instruksi sebaiknya rule atau skill, memilih cakupan, memeriksa konflik/duplikasi, atau memindahkan materi antara rules, skills, dokumentasi, dan memori.
 
-Jangan tambah heading hanya untuk memenuhi template bila tidak dibutuhkan.
+## Jangan dilakukan
 
-## Cara Menulis Aturan yang Baik
+Jangan mengubah rules tanpa memahami pemuatannya; menganggap semua proyek memiliki struktur sama; menyamakan .agents/ dengan .agents.md; membuat aturan global untuk kebutuhan satu proyek; menambah aturan tanpa bukti; menaruh tutorial panjang dalam rules; menghapus konflik tanpa audit; mengubah file di luar cakupan; atau commit/push tanpa permintaan.
 
-1. **Satu aturan, satu kewajiban utama.** Pisahkan kewajiban tidak berkaitan menjadi butir terpisah. Urutan tak terpisahkan tulis sebagai prosedur bernomor.
-2. **Gunakan kata kerja operasional.** Contoh: Baca, Periksa, Verifikasi, Bandingkan, Catat, Jalankan, Jangan ubah, Laporkan, Sinkronkan. Hindari kata kabur tanpa kriteria yang dapat diperiksa.
-3. **Jelaskan pemicu dan objek.** Sebutkan kapan aturan dijalankan bila tidak berlaku setiap saat.
-4. **Sebutkan hasil yang diharapkan.** File yang dibaca, pemeriksaan yang dilakukan, kondisi lulus/gagal, informasi yang dilaporkan jika gagal.
-5. **Hindari instruksi absolut tanpa alasan.** "Selalu"/"wajib"/"dilarang" hanya untuk ketentuan keras. Jelaskan ruang lingkup dan tambahkan pengecualian sah jika perlu.
-6. **Hindari duplikasi.** Cari aturan yang ada sebelum menambahkan. Perbarui aturan lama alih-alih menambah baru. Gunakan rujukan yang jelas, jangan salin perintah sama.
+## Aturan wajib
 
-## Prioritas dan Konflik Aturan
-
-1. Jangan bertentangkan instruksi pengguna atau kebijakan keselamatan.
-2. Hormati hierarki instruksi agent yang berlaku.
-3. Periksa aturan induk dan aturan lebih spesifik.
-4. Jangan tulis ulang aturan global dalam file proyek kecuali perlu memperjelas penerapan.
-5. Jika aturan umum dan proyek tampak berbeda, jelaskan cakupan dan kondisi; jangan buat konflik baru.
-6. Jika dua aturan tingkat sama benar-benar bertentangan, laporkan dan usulkan perubahan minimal; jangan pilih secara diam-diam.
-7. Jangan hapus aturan yang tampak berulang sebelum memastikan tidak ada perbedaan cakupan atau alasan.
-
-## Aturan yang Dapat Diuji
-
-Setiap aturan harus punya cara verifikasi, misalnya keberadaan file, hasil pencarian path/simbol, kesesuaian konfigurasi, hasil analisis statis/test, atau perbandingan isi file. Jangan mewajibkan command yang tidak tersedia atau dilarang. Jika verifikasi tidak bisa dilakukan, catat keterbatasan dan jangan klaim berhasil.
-
-## Langkah Pembuatan dan Pembaruan Aturan
-
-1. Pahami kebutuhan: perilaku yang ingin dijaga atau dicegah.
-2. Baca konteks: README, instruksi agent, rules, konfigurasi, struktur repository.
-3. Cari aturan yang ada: hindari duplikasi dan konflik.
-4. Terapkan uji wajib dibaca setiap saat: jika hanya dibutuhkan saat topik muncul, jadikan skill/dokumentasi/`MEMORI.md`, bukan aturan.
-5. Tentukan cakupan: global, teknologi, atau proyek.
-6. Tentukan lokasi: gunakan file aturan yang memang dibaca agent. Jangan buat lokasi baru tanpa memeriksa konvensi.
-7. Rancang butir aturan: tindakan, pemicu, batasan, hasil yang diharapkan.
-8. Periksa konflik dan tetapkan satu pemilik topik per kewajiban. Berkas lain merujuk ke pemilik, jangan salin perintah dengan rumusan berbeda.
-9. Perbarui secara minimal: ubah hanya bagian yang perlu, pertahankan konten yang masih valid.
-10. Perbarui referensi dan registrasi Kilo: sinkronkan tautan dan indeks.
-11. Jika aturan baru: tambahkan atau perbarui pada `AGENTS.md` di root repository aktif. Jangan buat file aturan baru sebagai tempat utama.
-12. Sinkronkan seluruh mirror sesuai jenis aset: `.agents/rules/` → `.clinerules/rules/` (termasuk `skill_index/`), `.kilo2/commands/` → `.kilo/commands/` dan `.clinerules/workflows/`, serta `.agents/skills/` → `.cline/skills/`. `.cline/` hanya untuk skill; jangan membuat mirror rules atau commands di sana. Jalankan `docs/script/buat_clinerules.sh` bila terminal lokal terhubung untuk menyelaraskan `.clinerules/rules/`, `.clinerules/workflows/`, dan `.cline/skills/`; script tidak mengelola `.kilo/commands/`, sehingga mirror itu harus disinkronkan terpisah dari `.kilo2/commands/`. Jika terminal lokal tidak tersedia, sinkronkan manual seluruh tujuan yang sesuai. Verifikasi setiap pasangan sumber-salinan.
-13. Verifikasi: baca ulang, periksa format, konflik, duplikasi, cakupan, bukti penerapan.
-14. Laporkan: aturan yang berubah, lokasi, cakupan, alasan, keterbatasan verifikasi.
-
-
-## Penempatan Aturan Baru
-
-Setiap aturan baru wajib ditambahkan atau diperbarui pada `AGENTS.md` di root repository aktif. Jangan buat file aturan baru sebagai tempat utama.
-
-1. Baca `AGENTS.md` dan temukan bagian yang relevan.
-2. Tambahkan atau perbarui dengan heading dan struktur konsisten.
-3. Pastikan tidak duplikat; perbarui aturan lama yang tujuannya sama alih-alih tambah baru.
-4. Pertahankan aturan lama yang masih valid; jangan ubah yang tidak terkait.
-5. Jika aturan dipindah atau diubah nama, perbarui referensinya di tempat lain.
-6. Verifikasi aturan baru tercantum tepat sekali tanpa bentrok.
-
-Jika `AGENTS.md` tidak tersedia atau tidak dapat diubah, laporkan hambatan dan jangan menyatakan aturan sudah didaftarkan.
-
-
-## Memperbarui Aturan yang Sudah Ada
-
-Baca seluruh file target dan aturan terkait. Pertahankan yang masih benar. Ubah hanya bagian yang perlu. Hapus aturan lama hanya jika sudah tidak berlaku, duplikat, atau digantikan secara jelas. Periksa referensi ke nama/path aturan jika file atau folder dipindah atau diubah nama. Jangan mengubah source code, konfigurasi, skill, atau memori di luar ruang lingkup permintaan. Laporkan jika perubahan membutuhkan sinkronisasi ke file lain.
-
-## Menjaga Aturan Tetap Ringkas dan Efektif
-
-Aturan adalah instruksi operasional, bukan ensiklopedia. Pindahkan materi ke skill/dokumentasi/`MEMORI.md` bila penjelasan terlalu panjang, berisi tutorial topik tertentu, banyak contoh implementasi, membutuhkan pembaruan berdasarkan versi teknologi, atau lebih cocok sebagai skill yang dimuat sesuai pemicu.
-
-- **Rules:** kewajiban dan batasan wajib dibaca setiap pekerjaan dalam cakupan.
-- **Skills:** panduan prosedural dimuat saat topik muncul.
-- **README/dokumentasi:** penjelasan sistem, arsitektur, referensi.
-- **MEMORI.md:** keputusan dan konteks proyek antar sesi.
-
-Isi lama di aturan tidak dipindahkan diam-diam tanpa memeriksa cakupan, dampak, dan referensi.
-
-## Pemicu Penggunaan
-
-Gunakan skill ini saat perlu membuat file aturan baru, menulis/perbaiki aturan pada `AGENTS.md` atau `.agents/rules/`, memutuskan apakah perintah layak jadi aturan atau cukup skill, menentukan cakupan global/teknologi/proyek, meninjau aturan bertentangan/duplikat/terlalu umum/tidak dapat diterapkan, memindahkan materi antara rules/skills/dokumentasi/memori, atau mengevaluasi kualitas aturan.
-
-## Yang Tidak Dilakukan
-
-- Jangan ubah rules tanpa memahami konteks dan lokasi pemuatannya.
-- Jangan anggap semua proyek pakai struktur direktori yang sama.
-- Jangan anggap `.agents/` dan `.agents.md` sama.
-- Jangan ubah aturan global hanya untuk kebutuhan satu proyek.
-- Jangan tambah aturan tanpa kebutuhan atau bukti yang didukung.
-- Jangan tulis tutorial panjang di rules bila lebih tepat jadi skill atau dokumentasi.
-- Jangan masukkan perintah ke rules hanya karena ingin selalu terlihat, bila hanya wajib diketahui saat topik muncul; tempatkan di skill.
-- Jangan hapus atau ganti aturan bertentangan tanpa memeriksa cakupan dan dampak.
-- Jangan ubah source code, konfigurasi, atau file lain di luar ruang lingkup pembuatan aturan.
-- Jangan commit atau push kecuali diminta pengguna.
-
-## Aturan Wajib
-
-1. Selalu gunakan bahasa Indonesia.
-2. Baca instruksi agent dan semua aturan terkait sebelum mengubah rules.
-3. Identifikasi root repository aktif dan lokasi rules yang benar.
-4. Tentukan cakupan: global, teknologi, atau khusus proyek.
-5. Setiap aturan harus punya tujuan, pemicu/kondisi, dan tindakan yang jelas.
-6. Hindari aturan ambigu, berulang, tidak realistis, atau tidak dapat diverifikasi.
-7. Periksa konflik sebelum menyimpan perubahan.
-8. Pertahankan konten lama yang masih valid; ubah sekecil mungkin.
-9. Sinkronkan referensi atau indeks yang diwajibkan.
-10. Jika aturan baru, tambahkan atau perbarui pada `AGENTS.md` di root repository aktif.
-11. Setiap kali mengubah rules (termasuk `skill_index/`), jalankan `docs/script/buat_clinerules.sh` sebelum menyelesaikan pekerjaan, lalu verifikasi salinan di `.clinerules/rules` selaras penuh dengan sumber.
-12. Tetapkan tepat satu pemilik topik per kewajiban; berkas lain merujuk ke pemilik, dilarang salin perintah sama dengan rumusan berbeda.
-13. Verifikasi hasil dan laporkan keterbatasan secara jujur.
-14. Masukkan perintah ke rules hanya bila wajib dibaca setiap saat dalam cakupan. Perintah topik tertentu jadi skill, referensi jadi dokumentasi, konteks dan keputusan proyek jadi `MEMORI.md`.
+- Gunakan Bahasa Indonesia.
+- Baca instruksi agent dan aturan terkait sebelum mengubah rules.
+- Tentukan root repository, cakupan, dan lokasi.
+- Setiap rule punya tujuan, pemicu/kondisi, tindakan, dan verifikasi.
+- Pertahankan isi lama yang masih valid; ubah seminimal mungkin.
+- Sinkronkan referensi, indeks, dan seluruh mirror yang berlaku.
+- Jangan mengklaim verifikasi yang tidak dilakukan.
+- Jangan commit/push tanpa instruksi eksplisit.
