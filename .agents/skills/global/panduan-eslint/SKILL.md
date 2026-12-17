@@ -104,7 +104,7 @@ Ketentuan:
 3. Satu rule satu tautan; jangan menggabungkan banyak rule di bawah satu tautan dokumentasi umum.
 4. Saat menambah atau mengubah konfigurasi rule, pertahankan tautan rule lain dan perbarui tautan bila rule ID atau sumber dokumentasinya berubah.
 5. Jika rule tidak memiliki halaman resmi khusus, gunakan referensi resmi terdekat yang secara langsung menjelaskan rule tersebut dan beri keterangan bahwa halaman khusus tidak tersedia. Jangan mengarang URL.
-6. **Saat diagnostic muncul, Kilo Code maupun ChatGPT wajib membuka dan membaca tautan dokumentasi untuk rule yang bersangkutan sebelum menganalisis penyebab atau memperbaiki kode.** Jika tautan belum ada, cari dan baca dokumentasi resmi rule tersebut terlebih dahulu, kemudian tambahkan tautannya pada konfigurasi bila konfigurasi itu sedang dikelola dalam pekerjaan.
+6. **Saat diagnostic muncul, Kilo Code maupun ChatGPT wajib mengambil dan membaca isi dokumentasi untuk rule yang bersangkutan sebelum menganalisis penyebab atau memperbaiki kode.** Kilo Code wajib memakai tool `webfetch` pada tautan rule yang tepat; ChatGPT memakai alat penelusuran web yang tersedia. Komentar URL, hasil pencarian, cuplikan, judul halaman, atau sekadar membuka tautan tanpa membaca isinya tidak memenuhi kewajiban ini. Jika tautan belum ada, cari dokumentasi resmi rule tersebut, ambil dan baca isinya, kemudian usulkan penambahan tautan pada konfigurasi.
 7. Membaca tautan tidak menggantikan pemeriksaan kode, konfigurasi efektif, versi plugin, dan konteks pemanggil; dokumentasi harus digunakan bersama bukti dari proyek.
 
 Tautan dokumentasi yang hanya dicantumkan pada bagian Referensi umum atau daftar plugin tidak memenuhi kewajiban tautan individual di konfigurasi.
@@ -699,12 +699,13 @@ Sebelum menganalisis atau memperbaiki error ESLint:
 
 1. Baca file konfigurasi ESLint yang berlaku pada repository aktif (`eslint.config.js` atau `.eslintrc.*`).
 2. Ambil rule ID persis dari diagnostic dan cari deklarasinya di file konfigurasi.
-3. Baca hanya tautan dokumentasi yang dipasangkan dengan rule yang sedang menyebabkan diagnostic. Jangan membuka tautan rule lain, seluruh daftar dokumentasi, atau halaman indeks.
-4. Jika beberapa rule berbeda menghasilkan diagnostic, baca tautan hanya untuk rule-rule yang muncul tersebut.
-5. Jika tautan rule yang memicu diagnostic belum ada, cari dokumentasi resmi khusus rule tersebut dan tambahkan tautannya pada deklarasi rule setelah perubahan konfigurasi disetujui.
-6. Cocokkan dokumentasi rule dengan diagnostic, konfigurasi efektif, dan kode sebelum memilih perbaikan.
+3. Baca tautan yang dipasangkan dengan rule pemicu, lalu jalankan `webfetch` Kilo Code untuk mengambil isi halaman tersebut. ChatGPT menggunakan alat penelusuran web yang tersedia. Jangan memakai komentar URL, hasil pencarian, cuplikan, atau judul halaman sebagai pengganti isi dokumentasi.
+4. Baca bagian halaman yang menjelaskan tujuan rule, kondisi pemicu, opsi, contoh, dan batasannya. Jika beberapa rule berbeda menghasilkan diagnostic, ambil dan baca dokumentasi hanya untuk rule-rule yang benar-benar muncul, masing-masing satu kali.
+5. Jika tautan rule yang memicu diagnostic belum ada, cari dokumentasi resmi khusus rule tersebut, ambil dan baca isinya, lalu usulkan penambahan tautan pada deklarasi rule setelah perubahan konfigurasi disetujui.
+6. Jika `webfetch` gagal atau tidak tersedia, coba alat pembaca halaman web resmi lain yang tersedia. Jika isi halaman tetap tidak dapat diambil, hentikan diagnosis dan perubahan untuk diagnostic tersebut; laporkan `rule ID`, URL, dan error akses yang nyata tanpa menebak perbaikan.
+7. Cocokkan dokumentasi rule dengan diagnostic, konfigurasi efektif, dan kode sebelum memilih perbaikan.
 
-Jangan mulai diagnosis ESLint dengan mengandalkan pesan error atau ingatan sebelum dokumentasi rule yang tepat dibaca.
+Jangan mulai diagnosis atau pengeditan ESLint sebelum isi dokumentasi rule yang tepat berhasil diambil dan dibaca pada sesi tersebut.
 
 ## Aturan Wajib
 

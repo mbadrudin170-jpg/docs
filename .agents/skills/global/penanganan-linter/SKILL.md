@@ -27,13 +27,14 @@ Untuk setiap diagnostic ESLint, Kilo Code dan ChatGPT wajib melakukan urutan ber
 
 1. Baca file konfigurasi ESLint yang berlaku pada repository aktif, utamanya `eslint.config.js` atau `.eslintrc.*`, untuk mengetahui rule yang aktif dan tautan dokumentasi yang dipasangkan dengannya. Jangan mengasumsikan konfigurasi repository lain berlaku.
 2. Ambil rule ID persis dari diagnostic. Cocokkan dengan deklarasi rule pada file konfigurasi tersebut.
-3. Buka dan baca **hanya tautan dokumentasi yang berada pada deklarasi rule yang sedang menghasilkan diagnostic**. Jangan membuka seluruh tautan dalam file konfigurasi, halaman indeks rules, atau dokumentasi rule lain yang tidak menyebabkan diagnostic.
-4. Jika satu proses lint menghasilkan beberapa rule ID berbeda, baca tautan untuk setiap rule ID yang benar-benar muncul, masing-masing satu kali. Abaikan semua tautan rule yang tidak muncul sebagai diagnostic.
-5. Setelah membaca halaman yang tepat, cocokkan tujuan rule, kondisi pemicu, opsi konfigurasi, contoh, dan batasannya dengan kode serta konfigurasi efektif.
-6. Jika tautan untuk rule tersebut tidak ada, cari dokumentasi resmi yang khusus membahas rule ID itu, lalu usulkan penambahan tautan ke konfigurasi. Jangan menggantinya dengan halaman indeks atau membaca semua dokumentasi sebagai jalan pintas.
-7. Jika dokumentasi khusus tidak tersedia, gunakan referensi resmi terdekat dan nyatakan keterbatasannya.
+3. Cocokkan `rule ID` dengan deklarasi rule dan ambil hanya URL yang dipasangkan dengan rule pemicu. Jangan membuka tautan rule lain, halaman indeks rules, atau dokumentasi umum.
+4. Untuk Kilo Code, jalankan tool `webfetch` menggunakan URL tersebut dan baca isi halaman yang dikembalikan. Untuk ChatGPT, gunakan alat penelusuran web yang tersedia untuk mengambil isi halaman. Membaca komentar URL, hasil `websearch`, cuplikan pencarian, judul halaman, atau sekadar membuka tautan tanpa membaca isi halaman **tidak memenuhi** langkah ini.
+5. Baca bagian dokumentasi yang menjelaskan tujuan rule, kondisi pemicu, opsi, contoh, dan batasannya. Cocokkan dengan diagnostic, konfigurasi efektif, versi plugin, serta kode. Jika satu proses lint menghasilkan beberapa `rule ID`, ambil dan baca hanya halaman untuk rule yang benar-benar muncul, masing-masing satu kali.
+6. Jika tautan untuk rule tersebut tidak ada, cari dokumentasi resmi khusus berdasarkan nama tool/plugin dan `rule ID`, lalu ambil dan baca isi halaman itu sebelum diagnosis. Usulkan penambahan tautan pada konfigurasi; jangan menggantinya dengan halaman indeks.
+7. Jika `webfetch` gagal atau tidak tersedia, coba alat pembaca halaman web resmi lain yang tersedia. Jika isi halaman tetap tidak dapat diambil, hentikan diagnosis dan perubahan untuk diagnostic tersebut, lalu laporkan `rule ID`, URL, serta error akses yang nyata. Jangan menebak penyebab atau perbaikan dari pesan diagnostic maupun ingatan.
+8. Jika halaman dokumentasi khusus tidak tersedia tetapi referensi resmi terdekat dapat diambil, baca referensi tersebut dan nyatakan keterbatasannya.
 
-Jangan menganalisis atau memperbaiki diagnostic ESLint sebelum langkah di atas selesai. Kewajiban ini berlaku hanya pada rule yang benar-benar menyebabkan diagnostic, bukan semua rule yang dikonfigurasi.
+Jangan menganalisis, memilih perbaikan, atau mengedit kode untuk diagnostic ESLint sebelum isi dokumentasi yang sesuai berhasil diambil dan dibaca pada sesi tersebut. Kewajiban ini hanya berlaku pada rule yang benar-benar menyebabkan diagnostic, bukan semua rule yang dikonfigurasi.
 
 ### 2. Perbaikan pada sumber masalah
 
