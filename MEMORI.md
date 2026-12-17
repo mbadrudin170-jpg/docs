@@ -1,4 +1,5 @@
 # Memori Global Pengguna
+
 > Diperbarui: 2026-12-17 20:12:00 WIB (Asia/Jakarta)
 
 > Memori ini hanya memuat preferensi, batasan, keputusan, dan pengetahuan lintas repository. Konteks teknis khusus proyek disimpan di `memori/repos/<nama-repository>.md`.
