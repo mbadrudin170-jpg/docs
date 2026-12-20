@@ -22,6 +22,9 @@ Mengidentifikasi, memverifikasi, dan menyimpan pengetahuan baru ke satu lokasi k
 
 Gunakan urutan keputusan berikut. Pilih lokasi paling sempit yang tetap memenuhi kebutuhan penggunaan.
 
+Sebelum memilih jenis penyimpanan, klasifikasikan cakupan pengetahuan: global lintas repository, lintas proyek dalam satu teknologi, atau khusus satu proyek. Cakupan teknologi tidak boleh otomatis dianggap sebagai cakupan proyek.
+
+
 | Lokasi | Simpan di sini jika | Contoh |
 |---|---|---|
 | **Rules** | Berupa kewajiban, larangan, batasan, atau keputusan operasional yang wajib diketahui dan dipatuhi pada setiap pekerjaan dalam cakupannya, bahkan sebelum topik terkait muncul. | Batas keamanan global, aturan persetujuan sebelum mengubah kode, atau larangan build pada jenis proyek tertentu. |
@@ -39,16 +42,28 @@ Gunakan urutan keputusan berikut. Pilih lokasi paling sempit yang tetap memenuhi
 - Jika pengguna perlu memanggil prosedur berulang secara eksplisit, pilih **command**.
 - Jangan membuat salinan pengetahuan yang sama di beberapa lokasi. Bila satu pengetahuan memiliki bagian berbeda, pecah hanya jika tiap bagian memang memiliki fungsi dan pemilik yang berbeda; hubungkan dengan referensi seperlunya.
 
-### 3. Periksa pemilik dan cakupan
+### 3. Klasifikasikan cakupan pengetahuan
 
-1. **Rules:** tentukan cakupan global, teknologi, atau proyek. Perbarui file aturan yang sudah memiliki topik tersebut. Untuk aturan baru, ikuti ketentuan repository tentang pendaftaran pada `AGENTS.md`; jangan membuat lokasi aturan baru tanpa memeriksa konvensi.
-2. **Skill:** cari skill yang sudah ada melalui seluruh indeks yang berlaku. Utamakan memperbarui skill pemilik topik daripada membuat skill baru. Buat skill baru hanya jika kebutuhan berulang, pemicunya jelas berbeda, dan belum ada skill yang memiliki tanggung jawab tersebut.
-3. **MEMORI.md:** baca file target terlebih dahulu. Perbarui bagian yang sesuai dan periksa duplikasi. Jika tidak ada, buat kategori deskriptif yang tepat.
-4. **Dokumentasi/referensi:** pilih direktori dokumentasi yang sesuai dengan struktur repository. Perbarui dokumen yang sudah ada jika topiknya sama.
+Tentukan salah satu cakupan berikut sebelum memilih file tujuan:
+
+- **Global lintas repository:** pengetahuan berlaku tanpa bergantung pada framework atau teknologi tertentu. Aturan yang wajib dipatuhi pada setiap pekerjaan masuk ke Rules global. Pengetahuan teknis yang hanya dibutuhkan saat topik tertentu muncul masuk ke Skill global.
+- **Lintas proyek dalam satu teknologi:** pengetahuan berlaku berulang pada semua atau sebagian besar repository yang menggunakan teknologi yang sama, misalnya seluruh proyek React Native Expo atau seluruh proyek Flutter. Pengetahuan teknis, pola implementasi, prosedur, dan temuan yang dapat digunakan ulang wajib dimasukkan ke Skill teknologi terkait, meskipun tidak berlaku untuk repository dengan teknologi lain. Jangan menyimpannya hanya di MEMORI.md atau dokumentasi proyek karena cakupannya melampaui satu proyek.
+- **Khusus proyek:** pengetahuan hanya berlaku pada satu repository, aplikasi, konfigurasi, atau keputusan proyek tertentu. Simpan pada dokumentasi atau MEMORI.md proyek sesuai sifat informasinya; jangan memperluasnya ke Skill global atau teknologi tanpa bukti.
+
+Jika pengetahuan berlaku untuk Expo dan Flutter, periksa apakah prinsipnya benar-benar sama. Gunakan Skill global bila konsep dan prosedurnya sama lintas teknologi. Jika API, implementasi, atau batasannya berbeda, masukkan versi yang sesuai ke Skill Expo dan Skill Flutter masing-masing. Jangan menyalin instruksi yang tidak cocok antar teknologi.
+
+Pengecualian: kewajiban atau larangan yang harus diketahui dan dipatuhi pada setiap pekerjaan dalam cakupan, tanpa menunggu topik tertentu muncul, tetap ditempatkan pada Rules sesuai cakupan global atau teknologinya. Skill digunakan untuk panduan teknis yang dimuat saat topik terkait dikerjakan.
+
+### 4. Periksa pemilik dan cakupan
+
+1. **Rules:** tentukan apakah kewajiban berlaku global atau khusus teknologi. Perbarui file aturan yang sudah memiliki topik tersebut. Untuk aturan baru, ikuti ketentuan repository tentang pendaftaran pada `AGENTS.md`; jangan membuat lokasi aturan baru tanpa memeriksa konvensi.
+2. **Skill:** untuk pengetahuan lintas proyek dalam satu teknologi, cari dan prioritaskan Skill teknologi terkait. Periksa seluruh indeks yang berlaku, lalu perbarui skill pemilik topik. Buat skill baru hanya jika kebutuhan berulang, pemicunya jelas berbeda, dan belum ada skill yang memiliki tanggung jawab tersebut.
+3. **MEMORI.md:** baca file target terlebih dahulu. Perbarui bagian yang sesuai dan periksa duplikasi. Gunakan untuk konteks, preferensi, keputusan, atau status proyek/pengguna, bukan sebagai pengganti Skill teknologi untuk pengetahuan teknis yang dapat digunakan ulang lintas proyek.
+4. **Dokumentasi/referensi:** pilih direktori dokumentasi yang sesuai dengan struktur repository. Perbarui dokumen yang sudah ada jika topiknya sama. Dokumentasi proyek bukan tempat utama untuk pengetahuan teknis yang terbukti berlaku lintas proyek dalam teknologi yang sama.
 5. **Command:** periksa command yang sudah ada dan perbarui command pemilik alur tersebut jika lebih tepat daripada membuat duplikat.
-6. Jika lokasi atau pemilik tidak dapat dipastikan dan pilihan akan mengubah cakupan atau perilaku, ajukan satu pertanyaan spesifik kepada pengguna sebelum mengubah file.
+6. Jika teknologi atau pemilik tidak dapat dipastikan dan pilihan akan mengubah cakupan atau perilaku, ajukan satu pertanyaan spesifik kepada pengguna sebelum mengubah file.
 
-### 4. Terapkan perubahan
+### 5. Terapkan perubahan
 
 1. Baca seluruh file target dan aturan/skill pemeliharaan yang relevan sebelum mengedit.
 2. Ikuti instruksi repository, skill terkait, format, konvensi penamaan, dan batas izin.
@@ -57,7 +72,7 @@ Gunakan urutan keputusan berikut. Pilih lokasi paling sempit yang tetap memenuhi
 5. Perbarui referensi silang, indeks skill, atau dokumentasi terkait jika diwajibkan oleh aturan repository.
 6. Jangan mengubah file di luar lokasi yang dipilih kecuali sinkronisasi atau referensi terkait memang diwajibkan.
 
-### 5. Verifikasi dan laporkan
+### 6. Verifikasi dan laporkan
 
 1. Baca ulang semua file yang diubah.
 2. Pastikan pengetahuan tersimpan pada lokasi yang tepat, tidak duplikat, tidak bertentangan, dan tidak memperluas cakupan tanpa bukti.
