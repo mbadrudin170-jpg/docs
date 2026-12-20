@@ -34,6 +34,10 @@ Command ini bersifat hanya-baca: jangan mengedit, memformat, membuat, menghapus,
 - Periksa penamaan, alur kontrol, nesting, kompleksitas, tanggung jawab fungsi/komponen, duplikasi, dan kejelasan tipe.
 - Sarankan perubahan terkecil yang membuat maksud kode lebih jelas dan lebih mudah dirawat.
 - Ikuti idiom bahasa, framework, dan pola proyek yang terlihat atau telah diberikan.
+- Tambahkan komentar hanya pada logika yang benar-benar kompleks, tidak langsung dipahami, atau memiliki alasan teknis yang tidak terlihat dari kode.
+- Jelaskan mengapa pendekatan tersebut digunakan, termasuk batasan, asumsi, algoritma, workaround, atau edge case; jangan sekadar mengulang apa yang dilakukan kode.
+- Utamakan satu komentar singkat sebelum blok logika terkait. Hindari komentar per baris, komentar panjang/berulang, dan komentar pada kode yang sudah jelas dari nama serta strukturnya.
+- Pertahankan komentar lama yang masih relevan dan perbarui komentar yang tidak lagi sesuai dengan implementasi.
 - Jangan mengubah nama API, simbol eksternal, atau kontrak pemanggil hanya demi konsistensi gaya.
 
 ### 3. Penyederhanaan tanpa mengubah logika
