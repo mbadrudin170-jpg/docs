@@ -94,7 +94,10 @@
       "disabled": true,
       "hidden": true
     },
-    "title": {}
+    "title": {},
+    "code": {
+      "system": "\"Sebelum tugas repository apa pun, baca AGENTS.md pada root proyek aktif dan setiap AGENTS.md yang berlaku di direktori induk atau direktori target. Patuhi semua instruksi yang relevan. Jangan mengandalkan ingatan atau menganggap file sudah dibaca; jika file tidak ditemukan atau gagal dibaca, laporkan dan hentikan pekerjaan yang bergantung padanya"
+    }
   },
   "instructions": [
     "AGENTS.md",
