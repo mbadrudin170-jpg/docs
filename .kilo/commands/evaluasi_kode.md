@@ -84,20 +84,21 @@ Terapkan hanya bila kode menggunakan JSX/TSX/React:
 5. Evaluasi kelima fokus di atas. Untuk setiap usulan, pastikan perubahan tidak mengubah logika atau tujuan; jika belum dapat dipastikan, nyatakan sebagai risiko/verifikasi, bukan rekomendasi aman.
 6. Prioritaskan temuan berdasarkan dampak dan manfaat. Abaikan saran kosmetik yang tidak memberi nilai nyata.
 7. Susun kode usulan yang lengkap untuk bagian yang diubah. Jika perubahan melibatkan beberapa bagian yang saling terkait, tampilkan seluruh bagian relevan agar dapat diterapkan tanpa menebak.
-8. Jelaskan alasan, manfaat, kesetaraan perilaku yang dipertahankan, serta risiko atau pengujian yang masih diperlukan.
-9. Lakukan pemeriksaan ulang secara konseptual terhadap kode usulan: nama, tipe, import, dependensi, urutan, kontrak, dan konsistensi dengan kode yang diberikan. Jangan mengklaim linter, tes, profiling, atau runtime sudah dijalankan bila tidak dilakukan.
+8. Periksa ulang kode usulan secara konseptual sebelum ditampilkan: nama, tipe, import, dependensi, urutan, kontrak, dan konsistensi dengan kode yang diberikan. Jangan mengklaim linter, tes, profiling, atau runtime sudah dijalankan bila tidak dilakukan.
+9. **Tampilkan kode hasil perbaikan terlebih dahulu sebelum penjelasan lainnya.** Kode harus lengkap, bukan pseudocode atau potongan yang membutuhkan tebakan. Sertakan lokasi file dan bagian yang perlu diganti atau ditambahkan.
+10. Berikan kesempatan kepada pengguna untuk membaca dan menganalisis kode usulan. Setelah kode, jelaskan alasan, manfaat, kesetaraan perilaku yang dipertahankan, serta risiko atau pengujian yang masih diperlukan.
+11. Jangan mengedit file, menerapkan kode, atau menganggap usulan telah disetujui. Tunggu instruksi dan persetujuan penerapan dari pengguna.
 
 ## Format hasil
 
-Awali dengan kesimpulan singkat. Setelah itu, gunakan bagian berikut sesuai temuan yang benar-benar ada:
+Untuk setiap usulan perubahan, tampilkan **kode hasil perbaikan terlebih dahulu**, sebelum kesimpulan, temuan, atau penjelasan lainnya. Setelah blok kode, gunakan bagian berikut sesuai temuan yang benar-benar ada:
 
 1. **Temuan** — lokasi atau potongan kode yang bermasalah.
 2. **Alasan** — mengapa hal tersebut merupakan boilerplate, masalah keterbacaan, kompleksitas, JSX berlebih, atau biaya performa.
-3. **Usulan perbaikan** — tampilkan kode sebelum dan sesudah bila membantu; kode sesudah harus lengkap untuk bagian yang diubah.
-4. **Dampak** — manfaat yang diharapkan dan alasan logika, tujuan, output, atau UI tetap setara.
-5. **Verifikasi** — hal yang perlu diuji atau diukur dan bagian yang belum dapat dipastikan.
+3. **Dampak** — manfaat yang diharapkan dan alasan logika, tujuan, output, atau UI tetap setara.
+4. **Verifikasi** — hal yang perlu diuji atau diukur dan bagian yang belum dapat dipastikan.
 
-Kelompokkan usulan menurut lima fokus evaluasi dan urutkan dari prioritas tertinggi. Jangan membuat bagian kosong. Jika tidak ada masalah bermakna, sampaikan bahwa kode sudah cukup baik dan jelaskan secara singkat alasannya.
+Kelompokkan usulan menurut lima fokus evaluasi dan urutkan dari prioritas tertinggi. Setiap blok kode harus lengkap untuk bagian yang diubah, disertai lokasi file serta tindakan mengganti atau menambahkan. Jangan membuat bagian kosong. Jika tidak ada perubahan bermakna, kode usulan tidak diperlukan; sampaikan bahwa kode sudah cukup baik dan jelaskan secara singkat alasannya.
 
 ## Verifikasi sebelum selesai
 
