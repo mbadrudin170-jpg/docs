@@ -1,5 +1,5 @@
 ---
-description: "Evaluasi kode: boilerplate, keterbacaan, penyederhanaan, JSX, performa, dan UX dengan tahap optimasi terpisah."
+description: "Evaluasi kode: optimasi teknis, UX, dan UI dengan pembahasan bertahap dan terpisah."
 agent: code
 ---
 
@@ -7,7 +7,7 @@ agent: code
 
 ## Tujuan
 
-Evaluasi hanya kode atau file yang secara eksplisit diberikan pengguna. Evaluasi enam fokus: boilerplate, keterbacaan dan pemeliharaan, penyederhanaan kode, JSX, performa, serta pengalaman pengguna (UX). Optimasi non-UX dibahas dan disiapkan terlebih dahulu. Temuan UX dicatat sejak evaluasi awal, tetapi usulan optimasinya baru dibahas setelah optimasi non-UX diterapkan. Jangan mengubah desain, UI, atau perilaku tanpa diskusi dan persetujuan eksplisit.
+Evaluasi hanya kode atau file yang secara eksplisit diberikan pengguna. Evaluasi tujuh fokus: boilerplate, keterbacaan dan pemeliharaan, penyederhanaan kode, JSX, performa, pengalaman pengguna (UX), serta tampilan antarmuka (UI). Optimasi kode non-UX dibahas terlebih dahulu. Temuan UX dan UI dicatat sejak evaluasi awal, tetapi usulan optimasinya dibahas terpisah setelah tahap optimasi kode selesai. Jangan mengubah desain, UI, atau perilaku tanpa diskusi dan persetujuan eksplisit.
 
 Command ini bersifat hanya-baca: jangan mengedit, memformat, membuat, menghapus, atau memindahkan file. Berikan temuan dan usulan kode hasil perbaikan agar pengguna dapat memutuskan penerapannya.
 
@@ -20,7 +20,7 @@ Command ini bersifat hanya-baca: jangan mengedit, memformat, membuat, menghapus,
 5. Jika kode yang diberikan terpotong atau tidak cukup untuk memastikan perilaku, nyatakan batasnya dan tanyakan bagian yang benar-benar diperlukan. Jangan mengarang bagian yang hilang.
 6. Bila pengguna memberikan beberapa kode/file, evaluasi semuanya sesuai cakupan yang disebutkan. Jangan memperluas cakupan tanpa alasan dan persetujuan.
 
-## Enam fokus evaluasi
+## Tujuh fokus evaluasi
 
 ### 1. Menghapus boilerplate yang tidak diperlukan
 
@@ -77,7 +77,7 @@ Terapkan hanya bila kode menggunakan JSX/TSX/React:
 - Utamakan perbaikan UX yang tidak mengubah tampilan maupun perilaku yang sudah ditetapkan.
 - Jika solusi membutuhkan perubahan desain, UI, navigasi, atau perilaku interaksi, jelaskan alternatif, alasan, dan dampaknya. Tunggu persetujuan eksplisit sebelum perubahan tersebut diterapkan.
 
-## Batas keselamatan
+### 7. Evaluasi UI tanpa langsung mengubah tampilan\n\n- Evaluasi konsistensi visual, hierarki visual, warna, tipografi, ikon, ukuran, jarak, tata letak, kepadatan informasi, dan responsivitas.\n- Periksa keterbacaan teks, kontras, keselarasan elemen, konsistensi komponen, dan kerapian tampilan.\n- Bedakan masalah visual yang mengganggu penggunaan dari preferensi estetika pribadi.\n- Jangan mengubah warna, tema, tipografi, ukuran, jarak, layout, ikon, komponen, atau gaya visual secara langsung.\n- Catat temuan UI sejak evaluasi awal, tetapi jangan tampilkan usulan solusi atau kode optimasinya bersama optimasi kode non-UX.\n- Setelah tahap optimasi kode selesai, evaluasi UI berdasarkan kode terbaru dan diskusikan usulannya secara terpisah dari UX.\n- Utamakan perbaikan visual yang mempertahankan identitas dan keputusan desain yang sudah ada.\n- Jika solusi membutuhkan perubahan desain atau tampilan, jelaskan alasan, alternatif, dan dampaknya. Tunggu persetujuan eksplisit sebelum perubahan diterapkan.\n\n## Batas keselamatan
 
 1. Pertahankan logika bisnis, tujuan fungsi, output, UI, navigasi, state, efek samping, validasi, error handling, logging, lifecycle, kompatibilitas, dan kontrak API.
 2. Jangan menambahkan `any`, cast paksa, non-null assertion, suppression linter, fallback palsu, atau menghapus pemeriksaan tipe demi menyederhanakan kode.
@@ -93,21 +93,21 @@ Terapkan hanya bila kode menggunakan JSX/TSX/React:
 2. Identifikasi bahasa, framework, tujuan kode, batas evaluasi, serta bagian yang tidak dapat dipastikan dari materi yang diberikan.
 3. Baca keseluruhan kode target dan konteks langsung yang diperlukan; jangan menyimpulkan hanya dari potongan yang tidak lengkap.
 4. Pahami perilaku awal: input-output, kondisi batas, validasi, error, efek samping, state, lifecycle, kontrak pemanggil, dan perilaku UI bila ada.
-5. Evaluasi seluruh enam fokus. Selesaikan analisis UX sejak tahap ini dan catat temuannya, tetapi jangan tampilkan usulan solusi atau kode optimasi UX pada tahap non-UX.
+5. Evaluasi seluruh tujuh fokus. Selesaikan analisis UX dan UI sejak tahap ini dan catat temuannya, tetapi jangan tampilkan usulan solusi atau kode optimasinya pada tahap optimasi kode.
 6. Prioritaskan temuan non-UX berdasarkan dampak dan manfaat. Abaikan saran kosmetik yang tidak memberi nilai nyata.
 7. Susun kode usulan lengkap hanya untuk optimasi non-UX. Jika perubahan melibatkan beberapa bagian yang saling terkait, tampilkan seluruh bagian relevan agar dapat diterapkan tanpa menebak.
 8. Periksa ulang kode usulan secara konseptual sebelum ditampilkan: nama, tipe, import, dependensi, urutan, kontrak, dan konsistensi dengan kode yang diberikan. Jangan mengklaim linter, tes, profiling, atau runtime sudah dijalankan bila tidak dilakukan.
 9. **Tampilkan kode hasil optimasi non-UX terlebih dahulu sebelum penjelasan lainnya.** Kode harus lengkap, bukan pseudocode atau potongan yang membutuhkan tebakan. Sertakan lokasi file dan bagian yang perlu diganti atau ditambahkan.
 10. Berikan kesempatan kepada pengguna untuk membaca dan menganalisis kode usulan. Setelah kode, jelaskan alasan, manfaat, kesetaraan perilaku yang dipertahankan, serta risiko atau pengujian yang masih diperlukan.
 11. Jangan mengedit file atau menerapkan kode. Tunggu instruksi dan persetujuan penerapan yang berlaku pada repository.
-12. Setelah pengguna menyatakan optimasi non-UX telah diterapkan, minta atau baca kembali kode terbaru sesuai input eksplisit. Jangan menganggap kode usulan pasti sudah diterapkan.
-13. Evaluasi kembali UX berdasarkan kode terbaru, lalu tampilkan temuan dan diskusikan usulan optimasinya secara terpisah.
+12. Setelah pengguna menyatakan optimasi kode non-UX telah diterapkan atau tidak diperlukan, minta atau baca kembali kode terbaru sesuai input eksplisit. Jangan menganggap kode usulan pasti sudah diterapkan.
+13. Evaluasi kembali UX dan UI berdasarkan kode terbaru. Tampilkan temuan UX terlebih dahulu, lalu diskusikan usulan optimasinya secara terpisah. Setelah pembahasan UX selesai, tampilkan diskusi UI secara terpisah.
 14. Jika usulan UX membutuhkan perubahan desain, UI, navigasi, atau perilaku interaksi, jelaskan alternatif, alasan, dan dampaknya. Jangan menampilkan perubahan sebagai keputusan final atau menerapkannya sebelum pengguna menyetujuinya secara eksplisit.
-15. Jangan melanjutkan ke tahap optimasi UX jika optimasi non-UX belum dinyatakan diterapkan oleh pengguna.
+15. Jangan melanjutkan ke tahap UX maupun UI jika tahap optimasi kode non-UX belum dinyatakan selesai atau tidak diperlukan oleh pengguna.
 
 ## Format hasil
 
-### Tahap 1 — Optimasi non-UX
+### Tahap 1 — Optimasi kode non-UX
 
 Tampilkan **kode hasil optimasi non-UX terlebih dahulu**, sebelum kesimpulan, temuan, atau penjelasan lainnya. Kelompokkan usulan menurut lima fokus non-UX: boilerplate, keterbacaan dan pemeliharaan, penyederhanaan kode, JSX, serta performa. Setelah blok kode, jelaskan sesuai kebutuhan:
 
@@ -120,7 +120,7 @@ Setiap blok kode harus lengkap untuk bagian yang diubah, disertai lokasi file se
 
 ### Tahap 2 — Diskusi optimasi UX
 
-Tahap ini hanya dimulai setelah pengguna menyatakan optimasi non-UX telah diterapkan atau tidak ada optimasi non-UX yang perlu diterapkan.
+Tahap ini hanya dimulai setelah pengguna menyatakan optimasi kode non-UX telah diterapkan atau tidak diperlukan.
 
 1. Baca kembali kode terbaru yang diberikan atau ditunjuk secara eksplisit oleh pengguna. Jangan menganggap usulan sebelumnya sudah diterapkan.
 2. Tampilkan temuan UX, dampaknya terhadap pengguna, dan alasan teknisnya.
@@ -128,15 +128,15 @@ Tahap ini hanya dimulai setelah pengguna menyatakan optimasi non-UX telah ditera
 4. Jelaskan apakah setiap usulan mempertahankan desain/UI yang ada atau membutuhkan perubahan desain, UI, navigasi, maupun perilaku interaksi.
 5. Jika membutuhkan perubahan tersebut, tampilkan alternatif dan tunggu persetujuan eksplisit. Jangan mengubah desain atau UI secara sepihak.
 
-## Verifikasi sebelum selesai
+### Tahap 3 — Diskusi optimasi UI\n\nTahap ini dimulai setelah pembahasan UX selesai.\n\n1. Evaluasi konsistensi visual, hierarki, warna, tipografi, ikon, ukuran, jarak, tata letak, kepadatan informasi, dan responsivitas berdasarkan kode terbaru.\n2. Bedakan masalah visual yang mengganggu penggunaan dari preferensi estetika.\n3. Tampilkan temuan UI, dampaknya, dan alasan teknisnya.\n4. Diskusikan usulan perubahan UI secara terpisah. Jelaskan apakah usulan mempertahankan desain yang ada atau mengubahnya.\n5. Jika usulan mengubah desain atau tampilan, jelaskan alternatif dan tunggu persetujuan eksplisit. Jangan mengubah UI secara sepihak.\n\n## Verifikasi sebelum selesai
 
 - [ ] Input kode/file berasal dari pengguna secara eksplisit; tidak ada target yang ditebak.
 - [ ] Jika input tidak tersedia, evaluasi dihentikan setelah meminta kode/file.
-- [ ] Enam fokus evaluasi sudah dipertimbangkan; fokus yang tidak relevan dijelaskan seperlunya.
+- [ ] Tujuh fokus evaluasi sudah dipertimbangkan; fokus yang tidak relevan dijelaskan seperlunya.
 - [ ] Usulan tahap non-UX mempertahankan logika, tujuan, output, dan perilaku atau diberi label perlu verifikasi.
 - [ ] JSX, bila ada, tetap mempertahankan desain, UI, dan interaksi.
 - [ ] Optimasi performa memiliki alasan teknis dan tidak diklaim terukur tanpa pengukuran.
-- [ ] Temuan UX dicatat pada evaluasi awal, tetapi usulan optimasinya dipisahkan sampai tahap kedua.
-- [ ] Tahap UX hanya dimulai setelah pengguna menyatakan optimasi non-UX diterapkan atau tidak diperlukan.
-- [ ] Tidak ada perubahan desain, UI, navigasi, atau perilaku interaksi tanpa persetujuan eksplisit.
+- [ ] Temuan UX dan UI dicatat pada evaluasi awal, tetapi usulan optimasinya dipisahkan ke tahap kedua dan ketiga.
+- [ ] Tahap UX dan UI hanya dimulai setelah pengguna menyatakan optimasi kode non-UX diterapkan atau tidak diperlukan.
+- [ ] Tidak ada perubahan desain, UI, navigasi, atau perilaku interaksi tanpa persetujuan eksplisit. Evaluasi UI tidak menjadi izin untuk mempercantik atau mengubah desain secara otomatis.
 - [ ] Tidak ada file yang diubah dan tidak ada pemeriksaan yang diklaim tanpa dijalankan.
