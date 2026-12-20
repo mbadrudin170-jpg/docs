@@ -13,12 +13,15 @@ Command ini bersifat hanya-baca: jangan mengedit, memformat, membuat, menghapus,
 
 ## Input wajib
 
-1. Periksa kode yang ditempel, file lampiran, atau path file yang disebut secara eksplisit dalam permintaan/pemanggilan command.
-2. **Jika tidak ada kode, lampiran, atau path file yang diberikan, tanyakan terlebih dahulu kode atau file yang ingin dievaluasi, lalu berhenti.** Jangan mulai evaluasi sebelum pengguna memberikannya.
-3. Jangan menebak target dari konteks percakapan, memori, riwayat pekerjaan, struktur repository, atau nama file yang dianggap mungkin relevan.
-4. Jika pengguna memberikan path, baca hanya path yang disebutkan. Jangan mencari dan memilih file lain sendiri. Baca konteks tambahan hanya jika diperlukan untuk memahami kontrak target; batasi pada referensi langsung yang relevan dan jelaskan bila konteks tidak tersedia.
-5. Jika kode yang diberikan terpotong atau tidak cukup untuk memastikan perilaku, nyatakan batasnya dan tanyakan bagian yang benar-benar diperlukan. Jangan mengarang bagian yang hilang.
-6. Bila pengguna memberikan beberapa kode/file, evaluasi semuanya sesuai cakupan yang disebutkan. Jangan memperluas cakupan tanpa alasan dan persetujuan.
+1. Kenali tiga bentuk input eksplisit: kode yang ditempel langsung dalam pesan, file/lampiran yang diberikan pengguna, dan path file yang disebutkan secara eksplisit.
+2. **Gunakan materi yang sudah diberikan sebagai sumber utama.** Jika kode ditempel, evaluasi kode tersebut. Jika file dilampirkan dan isinya dapat dibaca, evaluasi isi lampiran tersebut. Jika path disebutkan, baca hanya path itu. Path repository tidak wajib ketika lampiran sudah menyediakan kode yang dimaksud.
+3. **Jangan meminta pengguna mengirim ulang kode atau lampiran yang sudah tersedia dan dapat dibaca.** Jangan mensyaratkan path repository tambahan hanya untuk mulai mengevaluasi lampiran.
+4. Jika lampiran menyebut atau mendeskripsikan path repository tetapi file pada path itu belum diverifikasi, tetap evaluasi isi lampiran. Nyatakan bahwa lokasi/path repository belum terverifikasi; jangan menganggap lampiran identik dengan file repository atau mengklaim telah membaca file repository.
+5. Jika path yang disebut tidak cocok dengan deskripsi lampiran, jangan langsung menghentikan evaluasi. Perlakukan lampiran sebagai sumber evaluasi yang diberikan pengguna dan jelaskan ketidakcocokan path sebagai batas verifikasi. Jangan mencari file pengganti atau memilih target lain sendiri.
+6. Jika pengguna hanya memberikan path tanpa melampirkan/menempelkan kode, baca hanya path tersebut. Jangan mencari dan memilih file lain sendiri. Baca konteks tambahan hanya jika diperlukan untuk memahami kontrak target; batasi pada referensi langsung yang relevan dan jelaskan bila konteks tidak tersedia.
+7. **Jika tidak ada kode, lampiran, maupun path yang diberikan secara eksplisit, tanyakan terlebih dahulu kode atau file yang ingin dievaluasi, lalu berhenti.** Jangan menebak target dari konteks percakapan, memori, riwayat pekerjaan, struktur repository, atau nama file yang dianggap mungkin relevan.
+8. Jika kode/lampiran terpotong, gagal dibaca, atau tidak cukup untuk memastikan perilaku, sebutkan bagian dan keterbatasannya secara spesifik. Minta hanya materi tambahan yang benar-benar diperlukan; jangan meminta ulang bagian yang sudah tersedia dan jangan mengarang bagian yang hilang.
+9. Bila pengguna memberikan beberapa kode/file, evaluasi semuanya sesuai cakupan yang disebutkan. Jangan memperluas cakupan tanpa alasan dan persetujuan.
 
 ## Tujuh fokus evaluasi
 
