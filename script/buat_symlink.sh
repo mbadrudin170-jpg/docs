@@ -71,11 +71,18 @@ is_code_ext() {
 
 if [ "${#POSITIONAL[@]}" -eq 0 ]; then
   POSITIONAL=(
-    "docs/.vscode" ".vscode"
     "docs/AGENTS.md" "AGENTS.md"
     "docs/MEMORI.md" "MEMORI.md"
     "docs/react_expo/eslint.config.js" "eslint.config.js"
   )
+fi
+
+# Buat folder .vscode asli di root (bukan symlink)
+if [ -L .vscode ]; then
+  rm -f .vscode
+fi
+mkdir -p .vscode
+echo "Folder dibuat: .vscode"
 
   case "$FRAMEWORK" in
     flutter)
