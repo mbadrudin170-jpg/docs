@@ -46,7 +46,7 @@ Periksa aturan induk dan aturan lebih spesifik. Jangan menyalin aturan global ke
 8. Perbarui secara minimal; pertahankan konten lama yang masih benar.
 9. Perbarui referensi dan registrasi Kilo.
 10. Rule baru wajib didaftarkan pada AGENTS.md root repository; jangan menjadikan file baru sebagai pengganti.
-11. Ikuti `.agents/rules/sinkronisasi_instruksi.md` untuk seluruh mirror. Gunakan script yang ditetapkan jika terminal repository tersedia; jika tidak, berikan perintah kepada pengguna. Jika script tidak ditemukan atau gagal, laporkan kendala dan jangan melakukan penyalinan manual. Verifikasi mirror sebelum menyatakan sinkronisasi selesai.
+""
 12. Baca ulang hasil, periksa format, cakupan, konflik, duplikasi, dan bukti sinkronisasi.
 13. Laporkan file, cakupan, alasan, hasil verifikasi, dan hambatan.
 

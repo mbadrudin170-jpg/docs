@@ -28,7 +28,7 @@ Jika pemuat skill gagal, baca langsung file `SKILL.md` sesuai aturan `.agents/ru
 | `.kilo2/commands/` | Command Kilo Code yang dipanggil pengguna. |
 | `.kilo2/kilo2.json` | Konfigurasi Kilo Code generasi kedua. |
 | `.kilo/prompts/`, `.kilo/kilo.jsonc` | Prompt dan konfigurasi Kilo Code. |
-| `.clinerules/`, `.cline/` | Salinan aturan, workflow, dan skill untuk Cline. |
+""
 | `plugins/khusus/` | Sumber skill dan manifest sinkronisasi plugin ChatGPT Khusus. |
 | `script/` | Skrip pembantu dan sinkronisasi. |
 | `flutter/`, `react_expo/` | Konfigurasi analisis dan referensi teknis. |
@@ -64,9 +64,6 @@ Periksa `.gitmodules`, status submodule, dan symlink pada repository proyek. Jan
 
 ## Pemeliharaan dan sinkronisasi
 
-- Ubah sumber kanonik pada `.agents/rules/`, `.agents/skills/`, dan `.kilo2/commands/`; jangan mengedit salinan hasil sinkronisasi secara langsung.
-- Pemetaan mirror: `.agents/rules/` → `.clinerules/rules/` (termasuk `skill_index/`); `.kilo2/commands/` → `.kilo/commands/` dan `.clinerules/workflows/`; `.agents/skills/` → `.cline/skills/`. **`.cline/` hanya berisi mirror skill**, bukan rules atau commands.
-- Setelah mengubah rules, skill, atau command, ikuti `.agents/rules/sinkronisasi_instruksi.md`: gunakan `script/buat_clinerules.sh` dari root workspace yang terhubung ke repository ini. Jika terminal lokal tidak tersedia, berikan perintah kepada pengguna untuk dijalankan. Jika script tidak ditemukan atau gagal, laporkan kendalanya; dilarang menggantinya dengan penyalinan manual. Jangan menyatakan mirror sinkron sebelum seluruh pasangan diverifikasi.
 - Perbarui indeks ketika skill ditambah, dihapus, dipindahkan, atau metadata-nya berubah.
 - Kelola skill plugin Khusus melalui `plugins/khusus/` dan manifest sinkronisasinya; folder ini terpisah dari skill Kilo Code.
 - Pastikan path dan tautan benar, hindari duplikasi, dan jangan menyimpan secret atau keputusan khusus satu aplikasi ke aturan global.

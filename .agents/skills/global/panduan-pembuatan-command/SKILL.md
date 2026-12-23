@@ -8,7 +8,7 @@ description: >-
   serta sinkronisasi mirror. Muat juga ketika command tidak muncul, gagal
   diparse, memilih agent/model yang keliru, atau perilakunya tidak sesuai.
   Skill ini membedakan sumber kanonik repository dari direktori runtime Kilo
-  dan mirror Cline; bukan panduan pembuatan skill, rules, custom agent, atau
+  dan mirror; bukan panduan pembuatan skill, rules, custom agent, atau
   konfigurasi umum.
 metadata:
   scope: global
@@ -113,11 +113,6 @@ Jika command perlu menerima input pengguna, tulis instruksi agar agent memeriksa
 Untuk command pada repository `mbadrudin170-jpg/docs`, sumber kanonik berada di `.kilo2/commands/`. Pemetaan mirror:
 
 - `.kilo2/commands/` → `.kilo/commands/` untuk runtime Kilo.
-- `.kilo2/commands/` → `.clinerules/workflows/` untuk kompatibilitas Cline.
-- `.agents/skills/` → `.cline/skills/` untuk mirror skill; folder kategori sumber diratakan sesuai script sinkronisasi.
-- `.agents/rules/` termasuk `skill_index/` → `.clinerules/rules/`.
-
-Setelah mengubah command, ikuti prosedur pada `.agents/rules/sinkronisasi_instruksi.md`. Gunakan script sinkronisasi yang ditetapkan jika terminal repository tersedia; jika terminal tidak tersedia, berikan perintah kepada pengguna untuk dijalankan. Jika script tidak ditemukan atau gagal, laporkan kendalanya dan jangan menggantinya dengan penyalinan manual. Jangan mengedit mirror sebagai sumber utama atau mengklaim sinkronisasi selesai sebelum diverifikasi.
 
 ## Diagnosis kegagalan
 

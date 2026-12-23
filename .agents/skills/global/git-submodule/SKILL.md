@@ -28,11 +28,11 @@ Menjaga .gitmodules, metadata, working tree, dan pointer commit parent tetap kon
 
 ## Folder materialisasi di dalam submodule
 
-Salinan hasil generate seperti .cline/skills dan .clinerules/rules disimpan sebagai folder nyata di dalam submodule docs; root proyek hanya memiliki symlink menuju folder tersebut. Tujuan diatur oleh TUJUAN_CLINE_INDUK dan TUJUAN_INDUK pada docs/script/buat_clinerules.sh; symlink root dibuat oleh docs/script/buat_symlink.sh.
+Salinan hasil generate disimpan sebagai folder nyata di dalam submodule docs; root proyek hanya memiliki symlink menuju folder tersebut. Symlink root dibuat oleh docs/script/buat_symlink.sh.
 
 - Script penyalin harus menulis ke folder nyata dalam submodule. Pertahankan penjaga symlink yang memeriksa folder tujuan nyata dan berhenti jika tujuan masih berupa symlink; jangan menulis menembus symlink root.
 - Git mencatat symlink dengan mode 120000 dan pointer submodule dengan mode 160000; periksa melalui git ls-files -s.
-- Jangan stage file satu per satu melalui symlink: git add pada .cline/skills/... dapat gagal dengan pesan beyond a symbolic link dan membatalkan seluruh perintah. Stage symlink/folder induknya, misalnya git add -A -- .cline .clinerules docs.
+- Jangan stage file satu per satu melalui symlink: git add pada folder symlink dapat gagal dengan pesan beyond a symbolic link dan membatalkan seluruh perintah. Stage symlink/folder induknya, misalnya git add -A -- docs.
 - Jangan sertakan path yang sudah hilang dan staged deletion; Git dapat gagal dengan did not match any files.
 - Sebelum stage, file lama dapat tampil D dan symlink ??; sesudah stage, symlink A dan pointer submodule M. git submodule status tanpa tanda + berarti checkout sama dengan pointer.
 - Hitung file melalui symlink induk dengan find -L. Buktikan kesamaan isi menggunakan diff -rq antara sumber dan folder nyata tujuan, bukan hitungan glob.
