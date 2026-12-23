@@ -1,6 +1,6 @@
 # Memori Repository: docs
 
-> Diperbarui: 2026-12-17 16:45:15 WIB (Asia/Jakarta)
+> Diperbarui: 2026-12-23 17:45:00 WIB (Asia/Jakarta)
 
 
 
@@ -10,6 +10,10 @@
 #### Pemindahan Prosedur Rules ke Skill
 
 Sebagian prosedur panjang pada rules kini dipindahkan ke skill global agar rules hanya berisi kewajiban yang wajib dibaca setiap pekerjaan sesuai uji pada skill `panduan-pembuatan-aturan`: prosedur pemeriksaan folder `referensi_github/` dipindah dari `.agents/rules/lainnya.md` ke skill baru `pemeriksaan-referensi-repo` di `.agents/skills/global/pemeriksaan-referensi-repo/SKILL.md` dengan kewajiban inti pemeriksaan referensi dan aturan referensi file dan nomor baris tetap berada di `.agents/rules/lainnya.md`, sedangkan prosedur diagnosis diagnostic, audit diff, penanganan suppression lama, dan format laporan dipindah dari `.agents/rules/integritas_linter.md` ke skill baru `penanganan-linter` di `.agents/skills/global/penanganan-linter/SKILL.md` tanpa menggantikan skill khusus tool `panduan-eslint`, dengan larangan membungkam diagnostic, syarat persetujuan eksplisit pengguna untuk pengecualian, dan kewajiban audit sebelum pekerjaan dinyatakan selesai tetap berada di `.agents/rules/integritas_linter.md`. Bagian Integritas Linter pada `AGENTS.md` diringkas menjadi rujukan ke pemilik normatif tersebut agar tidak ada salinan penuh yang mudah tidak sinkron, dan kedua skill baru didaftarkan pada `.agents/rules/skill_index/global_md.md` lalu diselaraskan ke salinan datar melalui `docs/script/buat_clinerules.sh` dengan verifikasi diff kosong antara sumber dan salinan rules maupun commands.
+
+#### Metadata Skill Khusus Repo
+
+Skill di `.agents/skills/khusus-repo/` kini memakai `metadata.scope: khusus-repo` (bukan `global`) pada frontmatter; `category` disesuaikan per skill (mis. `video-production`, `audio-production`, `research`, `automation`). Ini membedakan skill domain khusus repo dari skill global/global-code/teknologi.
 
 #### Referensi
 

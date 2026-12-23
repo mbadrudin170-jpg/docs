@@ -290,12 +290,6 @@ fi
 mkdir -p .kilo2/commands
 echo "Folder dibuat: .kilo2/commands"
 
-# kilo2.json selalu disalin sebagai file biasa (bukan symlink) baik mode code maupun non-code
-if [ -e ".kilo2/kilo2.json" ] || [ -L ".kilo2/kilo2.json" ]; then
-  rm -rf -- ".kilo2/kilo2.json"
-fi
-cp "$PROJECT_DIR/docs/.kilo2/kilo2.json" ".kilo2/kilo2.json"
-echo "File disalin: .kilo2/kilo2.json <- docs/.kilo2/kilo2.json"
 
 # Semua file di docs/.kilo2/commands/code/ jadi symlink ke .kilo2/commands/ (hanya file, bukan folder)
 if [ -d "docs/.kilo2/commands/code" ]; then
