@@ -1,1 +1,0 @@
-docs/.agents/rules/skill_index/global_md.md

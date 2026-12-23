@@ -149,7 +149,7 @@ while [ $i -lt "${#POSITIONAL[@]}" ]; do
   fi
 
   if [ "$DRY_RUN" = true ]; then
-    echo "[dry-run] ln -s $target $linkname"
+    echo "[dry-run] ln -s $PROJECT_DIR/$target $linkname"
     continue
   fi
 
@@ -157,7 +157,7 @@ while [ $i -lt "${#POSITIONAL[@]}" ]; do
   if [ -e "$linkname" ] || [ -L "$linkname" ]; then
     rm -rf -- "$linkname"
   fi
-  ln -s "$target" "$linkname"
+  ln -s "$PROJECT_DIR/$target" "$linkname"
   echo "Symlink dibuat: $linkname -> $target"
 done
 
@@ -172,7 +172,7 @@ echo "Folder dibuat: .kilo2/commands"
 if [ -e ".kilo2/kilo2.json" ] || [ -L ".kilo2/kilo2.json" ]; then
   rm -rf -- ".kilo2/kilo2.json"
 fi
-ln -s "docs/.kilo2/kilo2.json" ".kilo2/kilo2.json"
+ln -s "$PROJECT_DIR/docs/.kilo2/kilo2.json" ".kilo2/kilo2.json"
 echo "Symlink dibuat: .kilo2/kilo2.json -> docs/.kilo2/kilo2.json"
 
 # Semua file di docs/.kilo2/commands/code/ jadi symlink ke .kilo2/commands/ (hanya file, bukan folder)
@@ -183,7 +183,7 @@ if [ -d "docs/.kilo2/commands/code" ]; then
       if [ -e ".kilo2/commands/$namafile" ] || [ -L ".kilo2/commands/$namafile" ]; then
         rm -rf -- ".kilo2/commands/$namafile"
       fi
-      ln -s "$f" ".kilo2/commands/$namafile"
+      ln -s "$PROJECT_DIR/$f" ".kilo2/commands/$namafile"
       echo "Symlink dibuat: .kilo2/commands/$namafile -> $f"
     fi
   done
@@ -197,7 +197,7 @@ if [ -d "docs/.kilo2/commands/global" ]; then
       if [ -e ".kilo2/commands/$namafile" ] || [ -L ".kilo2/commands/$namafile" ]; then
         rm -rf -- ".kilo2/commands/$namafile"
       fi
-      ln -s "$f" ".kilo2/commands/$namafile"
+      ln -s "$PROJECT_DIR/$f" ".kilo2/commands/$namafile"
       echo "Symlink dibuat: .kilo2/commands/$namafile -> $f"
     fi
   done
@@ -207,21 +207,14 @@ fi
 if [ -e ".vscode/settings.json" ] || [ -L ".vscode/settings.json" ]; then
   rm -rf -- ".vscode/settings.json"
 fi
-ln -s "docs/.vscode/settings.json" ".vscode/settings.json"
+ln -s "$PROJECT_DIR/docs/.vscode/settings.json" ".vscode/settings.json"
 echo "Symlink dibuat: .vscode/settings.json -> docs/.vscode/settings.json"
-
-# global_md.md selalu dibuat baik mode code maupun non-code
-if [ -e ".agents/rules/skill_index/global_md.md" ] || [ -L ".agents/rules/skill_index/global_md.md" ]; then
-  rm -rf -- ".agents/rules/skill_index/global_md.md"
-fi
-ln -s "docs/.agents/rules/skill_index/global_md.md" ".agents/rules/skill_index/global_md.md"
-echo "Symlink dibuat: .agents/rules/skill_index/global_md.md -> docs/.agents/rules/skill_index/global_md.md"
 
 # File aturan selalu dibuat baik mode code maupun non-code
 for f in lainnya nama_sesi pemuatan_skill; do
   if [ -e ".agents/rules/$f.md" ] || [ -L ".agents/rules/$f.md" ]; then
     rm -rf -- ".agents/rules/$f.md"
   fi
-  ln -s "docs/.agents/rules/$f.md" ".agents/rules/$f.md"
+  ln -s "$PROJECT_DIR/docs/.agents/rules/$f.md" ".agents/rules/$f.md"
   echo "Symlink dibuat: .agents/rules/$f.md -> docs/.agents/rules/$f.md"
 done
