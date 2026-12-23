@@ -178,6 +178,15 @@ if [ "$FRAMEWORK" = "expo" ]; then
   echo "Symlink dibuat: .agents/rules/skill_index/react_expo.md -> docs/.agents/rules/skill_index/react_expo.md"
 fi
 
+# docs/code/react_expo/eslint.config.js dibuat sebagai symlink di root hanya saat framework expo
+if [ "$FRAMEWORK" = "expo" ]; then
+  if [ -e "eslint.config.js" ] || [ -L "eslint.config.js" ]; then
+    rm -rf -- "eslint.config.js"
+  fi
+  ln -s "$PROJECT_DIR/docs/code/react_expo/eslint.config.js" "eslint.config.js"
+  echo "Symlink dibuat: eslint.config.js -> docs/code/react_expo/eslint.config.js"
+fi
+
 i=0
 while [ $i -lt "${#POSITIONAL[@]}" ]; do
   target="${POSITIONAL[$i]}"
