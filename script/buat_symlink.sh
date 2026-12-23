@@ -232,6 +232,48 @@ if [ -d "docs/.agents/skills/global" ]; then
   done
 fi
 
+# Semua folder di docs/.agents/skills/code/flutter/ jadi symlink ke .agents/skills/ hanya saat framework flutter
+if [ "$FRAMEWORK" = "flutter" ] && [ -d "docs/.agents/skills/code/flutter" ]; then
+  for d in docs/.agents/skills/code/flutter/*/; do
+    if [ -d "$d" ]; then
+      namafolder="$(basename "$d")"
+      if [ -e ".agents/skills/$namafolder" ] || [ -L ".agents/skills/$namafolder" ]; then
+        rm -rf -- ".agents/skills/$namafolder"
+      fi
+      ln -s "$PROJECT_DIR/$d" ".agents/skills/$namafolder"
+      echo "Symlink dibuat: .agents/skills/$namafolder -> $d"
+    fi
+  done
+fi
+
+# Semua folder di docs/.agents/skills/code/react_expo/ jadi symlink ke .agents/skills/ hanya saat framework expo
+if [ "$FRAMEWORK" = "expo" ] && [ -d "docs/.agents/skills/code/react_expo" ]; then
+  for d in docs/.agents/skills/code/react_expo/*/; do
+    if [ -d "$d" ]; then
+      namafolder="$(basename "$d")"
+      if [ -e ".agents/skills/$namafolder" ] || [ -L ".agents/skills/$namafolder" ]; then
+        rm -rf -- ".agents/skills/$namafolder"
+      fi
+      ln -s "$PROJECT_DIR/$d" ".agents/skills/$namafolder"
+      echo "Symlink dibuat: .agents/skills/$namafolder -> $d"
+    fi
+  done
+fi
+
+# Semua folder di docs/.agents/skills/code/global-code/ jadi symlink ke .agents/skills/ hanya saat mode code
+if [ "$MODE" = "code" ] && [ -d "docs/.agents/skills/code/global-code" ]; then
+  for d in docs/.agents/skills/code/global-code/*/; do
+    if [ -d "$d" ]; then
+      namafolder="$(basename "$d")"
+      if [ -e ".agents/skills/$namafolder" ] || [ -L ".agents/skills/$namafolder" ]; then
+        rm -rf -- ".agents/skills/$namafolder"
+      fi
+      ln -s "$PROJECT_DIR/$d" ".agents/skills/$namafolder"
+      echo "Symlink dibuat: .agents/skills/$namafolder -> $d"
+    fi
+  done
+fi
+
 # .kilo2/commands dibuat sebagai folder (bukan symlink)
 if [ -L .kilo2/commands ]; then
   rm -f .kilo2/commands
