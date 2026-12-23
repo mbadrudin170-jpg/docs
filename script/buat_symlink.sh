@@ -36,6 +36,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 cd "$PROJECT_DIR"
 
+FRAMEWORK=""
+
 if [ "$MODE" = "all" ]; then
   echo "Pilih jenis file:"
   echo "  0 = code"
@@ -44,6 +46,18 @@ if [ "$MODE" = "all" ]; then
   case "$pilih" in
     0) MODE="code" ;;
     1) MODE="noncode" ;;
+    *) echo "Pilihan tidak valid. Gunakan 0 atau 1." >&2; exit 1 ;;
+  esac
+fi
+
+if [ "$MODE" = "code" ] && [ -z "$FRAMEWORK" ]; then
+  echo "Pilih framework:"
+  echo "  0 = flutter"
+  echo "  1 = expo"
+  read -rp "Masukkan pilihan (0/1): " fw
+  case "$fw" in
+    0) FRAMEWORK="flutter" ;;
+    1) FRAMEWORK="expo" ;;
     *) echo "Pilihan tidak valid. Gunakan 0 atau 1." >&2; exit 1 ;;
   esac
 fi
@@ -62,6 +76,21 @@ if [ "${#POSITIONAL[@]}" -eq 0 ]; then
     "docs/MEMORI.md" "MEMORI.md"
     "docs/react_expo/eslint.config.js" "eslint.config.js"
   )
+
+  case "$FRAMEWORK" in
+    flutter)
+      POSITIONAL+=(
+        "../../skills/flutter" "docs/.agents/skills/flutter"
+        "../snippets/flutter.code-snippets" "docs/.vscode/flutter.code-snippets"
+      )
+      ;;
+    expo)
+      POSITIONAL+=(
+        "../../skills/react_expo" "docs/.agents/skills/react_expo"
+        "../snippets/react-expo.code-snippets" "docs/.vscode/react-expo.code-snippets"
+      )
+      ;;
+  esac
 fi
 
 i=0
