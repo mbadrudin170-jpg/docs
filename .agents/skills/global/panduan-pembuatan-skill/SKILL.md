@@ -1,6 +1,6 @@
 ---
 name: panduan-pembuatan-skill
-description: Gunakan skill ini ketika agent perlu merancang atau mengelola definisi skill berbasis SKILL.md: membuat skill baru; memperbarui, meninjau, mengaudit, memindahkan, atau menyusun ulang skill yang ada; menentukan apakah kebutuhan baru harus menjadi skill tersendiri atau menjadi bagian dari skill pemilik yang sudah ada; serta memperbaiki nama, frontmatter, struktur, pemicu, cakupan, referensi, dan pendaftaran pada indeks. Muat skill ini sebelum mengubah isi atau metadata SKILL.md, sebelum memutuskan kepemilikan topik lintas skill global dan skill teknologi, dan saat memeriksa apakah deskripsi skill cukup akurat untuk membantu agent memilih skill yang tepat. Skill ini mencakup standar kualitas deskripsi frontmatter, batas cakupan global/Flutter/React Native Expo, struktur dokumen, konsistensi indeks, dan sinkronisasi mirror. Gunakan hanya untuk pengelolaan instruksi skill; bukan untuk mengubah kode aplikasi, menulis aturan agent atau command (gunakan panduan khusus masing-masing), atau menjalankan prosedur teknis yang menjadi isi skill lain.
+description: Gunakan skill ini ketika agent perlu merancang atau mengelola definisi skill berbasis SKILL.md: membuat skill baru; memperbarui, meninjau, mengaudit, memindahkan, atau menyusun ulang skill yang ada; menentukan apakah kebutuhan baru harus menjadi skill tersendiri atau menjadi bagian dari skill pemilik yang sudah ada; serta memperbaiki nama, frontmatter, struktur, pemicu, cakupan, referensi, dan pendaftaran pada indeks. Muat skill ini sebelum mengubah isi atau metadata SKILL.md, sebelum memutuskan kepemilikan topik lintas skill global dan skill teknologi, dan saat memeriksa apakah deskripsi skill cukup akurat untuk membantu agent memilih skill yang tepat. Skill ini mencakup standar kualitas deskripsi frontmatter, batas cakupan global/global-code/Flutter/React Native Expo, struktur dokumen, konsistensi indeks, dan sinkronisasi mirror. Gunakan hanya untuk pengelolaan instruksi skill; bukan untuk mengubah kode aplikasi, menulis aturan agent atau command (gunakan panduan khusus masing-masing), atau menjalankan prosedur teknis yang menjadi isi skill lain.
 metadata:
   scope: global
   category: skill-management
@@ -13,15 +13,19 @@ Menjamin skill memiliki format, nama, dan struktur konsisten agar mudah ditemuka
 
 ## Lokasi file skill
 Setiap skill ditempatkan di `.agents/skills/<folder>/<nama-skill>/SKILL.md`.
-Folder `<folder>` harus salah satu: `flutter`, `global`, atau `react_expo`.
+Folder `<folder>` mengikuti nilai `metadata.scope`. Scope inti yang tersedia: `global`, `global-code`, `flutter`, dan `react_expo`.
 
 ## Cakupan Skill
-Cakupan skill ditentukan oleh `metadata.scope` dan harus konsisten dengan folder sumber:
-- `global`: semua tipe repository dan lintas framework. Jangan menjadikan API atau komponen khusus framework sebagai norma.
-- `flutter`: seluruh repository Flutter.
-- `react_expo`: seluruh repository React Native Expo.
 
-Nilai `scope` wajib salah satu dari `global`, `flutter`, atau `react_expo`. Jangan menggunakan nama bidang keahlian seperti `coding` atau `video-production` sebagai `scope`; nilai tersebut termasuk `category`. Skill tidak boleh dibatasi untuk satu repository tertentu. Nama repository, path, basis data, atau konfigurasi proyek hanya boleh digunakan sebagai contoh terpasang yang diberi label jelas, disertai pola umum tanpa nilai repository.
+Cakupan skill ditentukan oleh `metadata.scope` dan harus konsisten dengan folder sumber serta indeksnya:
+
+- `global`: berlaku lintas aktivitas, repository, bahasa, dan framework. Skill tetap dimuat hanya jika isi dan pemicunya relevan dengan unit pekerjaan.
+- `global-code`: berlaku untuk pekerjaan pemrograman lintas bahasa dan framework, misalnya analisis, penulisan, debugging, pengujian, dan pemeliharaan kode. Tidak digunakan untuk pekerjaan non-koding.
+- `flutter`: khusus pekerjaan yang menggunakan atau menyentuh Flutter.
+- `react_expo`: khusus pekerjaan yang menggunakan atau menyentuh React Native Expo.
+- Scope domain/teknologi lain boleh ditambahkan bila diperlukan, tetapi harus memiliki folder sumber dan file indeks yang sesuai. Contoh `video-production` hanya berlaku setelah struktur tersebut benar-benar dibuat.
+
+Nilai `scope` bukan kategori keahlian. `metadata.category` mengelompokkan fungsi skill, misalnya `coding`, `debugging`, `documentation`, atau `video-production`; karena itu `coding` tidak boleh digunakan sebagai scope. Skill tidak boleh dibatasi untuk satu repository tertentu. Nama repository, path, basis data, atau konfigurasi proyek hanya boleh digunakan sebagai contoh terpasang yang diberi label jelas, disertai pola umum tanpa nilai repository.
 
 ## Kapan membuat skill baru dan kapan memperbarui yang ada
 1. Periksa seluruh indeks dan description frontmatter skill relevan (global + teknologi pendamping + skill area pendukung).
@@ -90,10 +94,10 @@ metadata:
 ```
 
 Field identitas:
-- `metadata.scope`: cakupan penerapan skill. Nilai yang diizinkan: `global`, `flutter`, atau `react_expo`, sesuai folder sumber skill.
+- `metadata.scope`: cakupan penerapan skill. Nilai inti: `global`, `global-code`, `flutter`, atau `react_expo`; scope tambahan hanya boleh digunakan jika folder sumber dan indeksnya tersedia.
 - `metadata.category`: bidang keahlian skill, misalnya `coding`, `debugging`, `architecture`, `testing`, `video-production`, `audio-production`, `documentation`, `skill-management`, `research`, `automation`, `workflow`, `security`, atau `data`. Gunakan kategori paling spesifik yang masih dapat dipakai konsisten. Jika belum ada kategori yang sesuai, pilih istilah baru yang singkat, deskriptif, huruf kecil, dan menggunakan tanda hubung.
 
-`scope` dan `category` wajib ditulis di dalam `metadata`, bukan sebagai field terpisah di tingkat teratas. Keduanya adalah metadata klasifikasi; jangan menganggapnya otomatis membatasi pemanggilan skill kecuali mekanisme pemuatan agent memang menerapkan pembatasan tersebut. `scope` menjelaskan di mana skill berlaku, sedangkan `category` menjelaskan bidang keahliannya. Contohnya, skill coding lintas framework menggunakan `scope: global` dan `category: coding`; skill khusus Flutter menggunakan `scope: flutter` dan `category: coding`.
+`scope` dan `category` wajib ditulis di dalam `metadata`, bukan sebagai field terpisah di tingkat teratas. Keduanya adalah metadata klasifikasi; jangan menganggapnya otomatis membatasi pemanggilan skill kecuali mekanisme pemuatan agent memang menerapkan pembatasan tersebut. `scope` menjelaskan di mana skill berlaku, sedangkan `category` menjelaskan bidang keahliannya. Contohnya, skill coding lintas framework menggunakan `scope: global-code` dan `category: coding`; skill lintas aktivitas menggunakan `scope: global`; skill khusus Flutter menggunakan `scope: flutter` dan `category: coding`.
 
 Jangan gunakan `project-specific` sebagai nilai `scope` dalam repository ini karena standar repository melarang skill yang hanya berlaku untuk satu repository. Jangan menambahkan field metadata lain tanpa kebutuhan yang jelas dan tanpa memastikan kompatibilitasnya dengan runtime yang digunakan.
 
@@ -112,9 +116,11 @@ Setiap skill harus mencakup (bahasa Indonesia):
 
 ## Pendaftaran ke skill_index
 Setiap skill baru wajib didaftarkan di `.agents/rules/skill_index/<folder>.md` sesuai folder:
-- Flutter → `flutter.md`
 - Global → `global.md`
+- Global Code → `global-code.md`
+- Flutter → `flutter.md`
 - React Native Expo → `react_expo.md`
+- Scope domain/teknologi lain → `<scope>.md` setelah indeksnya dibuat
 
 Format entri: `- `nama-skill` — <deskripsi lengkap yang sama dengan frontmatter> — .agents/skills/<folder>/<nama-skill>/SKILL.md`. Deskripsi harus disalin utuh dari frontmatter, bukan diringkas atau dipersingkat.
 Untuk builtin (mis. `kilo-config`), tambahkan keterangan `builtin`.
@@ -122,12 +128,12 @@ Untuk builtin (mis. `kilo-config`), tambahkan keterangan `builtin`.
 ## Aturan wajib
 1. Selalu gunakan bahasa Indonesia.
 2. Nama skill hanya boleh huruf kecil, angka, tanda hubung (tanpa underscore).
-3. Setiap skill wajib punya file `SKILL.md` dengan frontmatter `name`, `description`, dan `metadata.scope` serta `metadata.category`. `scope` harus sesuai folder sumber (`global`, `flutter`, atau `react_expo`); `category` harus menjelaskan bidang keahlian. Keduanya berada di dalam objek `metadata`, bukan sebagai field tingkat teratas.
+3. Setiap skill wajib punya file `SKILL.md` dengan frontmatter `name`, `description`, `metadata.scope`, dan `metadata.category`. `scope` harus sesuai folder sumber dan indeks (`global`, `global-code`, `flutter`, `react_expo`, atau scope khusus yang sudah memiliki folder dan indeks); `category` menjelaskan bidang keahlian. Keduanya berada di dalam objek `metadata`, bukan sebagai field tingkat teratas.
 4. Setiap skill baru wajib terdaftar di `.agents/rules/skill_index` sesuai folder.
 5. Setiap kali menggunakan skill, wajib memuat/membaca file `SKILL.md`-nya terlebih dahulu.
 6. Jangan membuat file kustom di luar `.agents/rules/skill_index/`.
 7. Setiap kali membuat, memperbarui, menghapus, memindahkan, mengganti nama, atau mengubah metadata skill (termasuk sinkronisasi `skill_index`), wajib menjalankan `script/buat_clinerules.sh` sebelum pekerjaan selesai agar salinan datar `.cline/skills` dan `.clinerules/rules` selaras penuh dengan sumber kanoniknya, lalu verifikasi hasilnya (jumlah file dan isi salinan sama dengan sumber). Jangan edit salinan di `.cline/skills/` sebagai sumber utama.
-8. Cakupan skill mengikuti folder: `global` untuk semua tipe repo lintas framework, `flutter` untuk semua repo Flutter, `react_expo` untuk semua repo React Native Expo. Skill dilarang dikhususkan untuk satu repo; nilai repo hanya boleh contoh terpasang dilabeli jelas, didampingi pola umum tanpa nilai repo.
+8. Cakupan skill mengikuti `metadata.scope`: `global` untuk semua aktivitas lintas framework, `global-code` untuk pekerjaan pemrograman lintas teknologi, `flutter` untuk pekerjaan Flutter, dan `react_expo` untuk pekerjaan React Native Expo. Scope domain/teknologi lain hanya boleh ditambahkan bersama folder dan indeksnya. Skill dilarang dikhususkan untuk satu repo; nilai repo hanya boleh contoh terpasang yang dilabeli jelas dan didampingi pola umum.
 9. Sebelum membuat skill baru, periksa kepemilikan topik pada seluruh indeks dan frontmatter skill relevan (termasuk pasangan global dan teknologi pendamping, skill area pendukung). Bila topik sudah ada pemiliknya, perbarui pemiliknya dan jangan buat skill baru yang menumpang tindih.
 
 ## Pemicu penggunaan

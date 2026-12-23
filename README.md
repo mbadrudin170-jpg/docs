@@ -23,7 +23,7 @@ Jika pemuat skill gagal, baca langsung file `SKILL.md` sesuai aturan `.agents/ru
 | `memori/repos/` | Memori khusus setiap repository; baca hanya untuk proyek yang aktif. |
 | `memori/repos/TEMPLATE.md` | Kerangka untuk membuat memori repository baru. |
 | `.agents/rules/` | Aturan kerja; termasuk indeks pada `skill_index/`. |
-| `.agents/skills/` | Skill global dan tautan ke skill teknologi. |
+| `.agents/skills/` | Skill global, global-code, dan skill teknologi/domain khusus. |
 | `skills/flutter/`, `skills/react_expo/` | Sumber skill Flutter dan React Native Expo. |
 | `.kilo2/commands/` | Command Kilo Code yang dipanggil pengguna. |
 | `.kilo2/kilo2.json` | Konfigurasi Kilo Code generasi kedua. |
@@ -36,7 +36,7 @@ Jika pemuat skill gagal, baca langsung file `SKILL.md` sesuai aturan `.agents/ru
 
 ## Indeks skill dan command
 
-Indeks skill tersedia untuk [Global](.agents/rules/skill_index/global_md.md), [Flutter](.agents/rules/skill_index/flutter.md), dan [React Native Expo](.agents/rules/skill_index/react_expo.md). Evaluasi semua entri pada indeks yang berlaku; jangan memuat semua skill tanpa alasan atau berhenti pada kecocokan pertama.
+Indeks skill tersedia untuk [Global](.agents/rules/skill_index/global.md), [Global Code](.agents/rules/skill_index/global-code.md), [Flutter](.agents/rules/skill_index/flutter.md), dan [React Native Expo](.agents/rules/skill_index/react_expo.md). Untuk memilih indeks berdasarkan jenis pekerjaan, ikuti `.agents/rules/pemuatan_skill.md`. Evaluasi semua entri pada indeks yang berlaku; jangan memuat semua skill tanpa alasan atau berhenti pada kecocokan pertama.
 
 Command berada di `.kilo2/commands/`. Baca isi command sebelum digunakan. Jangan menganggap command, skill, atau tool tersedia jika file atau konfigurasinya tidak ditemukan.
 
