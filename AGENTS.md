@@ -163,11 +163,11 @@ Jika pengguna belum menyetujui pengecualian, jangan menerapkannya. Laporkan diag
 
 Perubahan konfigurasi linter hanya boleh dilakukan jika pengguna secara eksplisit memintanya atau menyetujui usulan yang disertai bukti teknis, mengikuti syarat pada `.agents/rules/integritas_linter.md`. Izin untuk memperbaiki kode tidak otomatis berarti izin untuk mengubah standar linter.
 
-Setelah perbaikan, jalankan pemeriksaan yang relevan, pastikan diagnostic awal ditangani pada sumbernya tanpa pelemahan rule, severity, ignore/exclude, atau perintah pemeriksaan, dan audit seluruh diff mengikuti skill `.agents/skills/global/penanganan-linter/SKILL.md`. Sertakan referensi path file dan nomor baris sebagai teks biasa (bukan tautan Markdown) sesuai bagian **Standar Referensi File dan Nomor Baris** di bawah. Laporan minimal mengikuti format pada skill tersebut, termasuk diagnostic yang belum terselesaikan beserta alasannya.
+Setelah perbaikan, jalankan pemeriksaan yang relevan, pastikan diagnostic awal ditangani pada sumbernya tanpa pelemahan rule, severity, ignore/exclude, atau perintah pemeriksaan, dan audit seluruh diff mengikuti skill `.agents/skills/global/penanganan-linter/SKILL.md`. Sertakan referensi path file dan nomor baris sesuai bagian **Standar Referensi File dan Nomor Baris** di bawah; dalam chat Kilo gunakan code span utuh dan jangan gunakan tautan Markdown. Laporan minimal mengikuti format pada skill tersebut, termasuk diagnostic yang belum terselesaikan beserta alasannya.
 
 ## Standar Referensi File dan Nomor Baris
 
-Setiap kali memberikan penjelasan yang berkaitan dengan source code, AI wajib menyebutkan path file dan nomor baris yang tepat sebagai teks biasa (bukan tautan Markdown yang dapat diklik), agar pengguna dapat menemukan lokasi kode tanpa bergantung pada resolusi tautan yang tidak andal di lingkungan cloudshell/preview editor.
+Setiap kali memberikan penjelasan yang berkaitan dengan source code, AI wajib menyebutkan path file dan nomor baris yang tepat. Dalam chat Kilo, tulis referensi sebagai code span utuh `path/file.ext:nomor_baris` pada baris tersendiri, tanpa teks atau tanda baca tambahan di dalamnya, agar Kilo membuka file langsung di baris tersebut; di klien lain yang mendukung penautan teks biasa, gunakan teks biasa `path/file.ext:nomor_baris`. Jangan hanya menulis nama file atau nomor baris tanpa path.
 
 ### 1. Format Referensi Wajib
 
@@ -185,23 +185,24 @@ Contoh sintaks generik:
 
 `contoh/file.tsx:50`
 
-Teks yang terlihat boleh berupa nama file dan nomor baris, nama fungsi, atau deskripsi singkat. Wajib menyertakan path file yang benar diikuti tanda titik dua dan nomor baris.
+Teks yang terlihat boleh menambahkan nama fungsi atau deskripsi singkat, tetapi wajib memuat path file dan nomor baris.
 
-Dilarang menggunakan tautan Markdown `[label](path/file:baris)` untuk referensi lokasi source code, karena resolusi tautan di cloudshell/preview editor tidak andal dan dapat mengarah ke path yang salah.
+Dilarang menggunakan tautan Markdown `[label](path/file:baris)` untuk referensi lokasi source code, karena resolusi tautan di chat Kilo tidak andal dan dapat membuka UI Kilo tanpa membuka baris yang benar. Dalam chat Kilo, gunakan code span utuh `path/file.ext:nomor_baris` pada baris tersendiri; jangan menggantinya dengan Markdown link, teks biasa yang menyatu, atau code span yang disisipi teks/tanda baca.
 
 ### 2. Aturan Wajib
 
-1. Tampilkan path dan nomor baris sebagai teks biasa (boleh dalam inline code) untuk setiap referensi lokasi source code.
-2. Jangan gunakan tautan Markdown yang dapat diklik untuk referensi lokasi source code.
-3. Gunakan path relatif terhadap root repository atau direktori kerja sesi Kilo yang benar-benar menjadi konteks pekerjaan.
-4. Ambil nomor baris dari isi file aktual menggunakan pembacaan file atau alat yang menampilkan nomor baris. Jangan menebak atau mengandalkan ingatan.
-5. Pastikan referensi mengikuti pola `path/file.ext:nomor_baris`, bukan hanya nama file.
-6. Tampilkan referensi tepat di dekat temuan atau penjelasan yang didukungnya.
-7. Jika pembahasan melibatkan beberapa file, buat referensi terpisah untuk setiap file dan jelaskan peran masing-masing.
-8. Jika file berubah setelah dianalisis, baca ulang atau periksa ulang nomor baris sebelum mengirim jawaban.
-9. Jika nomor baris tidak dapat diverifikasi, jangan membuat referensi dengan nomor perkiraan. Sebutkan path yang diketahui dan jelaskan bahwa nomor baris belum dapat dipastikan.
-10. Jangan membuat referensi dari path tebakan. Pastikan file benar-benar ada di repository/workspace yang sedang dianalisis.
-11. Untuk file dengan path yang mengandung spasi atau karakter khusus, pastikan format tidak merusak referensi. Bila tidak yakin, gunakan referensi path yang dapat diresolusikan dan jelaskan keterbatasannya.
+1. Dalam chat Kilo, tulis path dan nomor baris sebagai code span utuh pada baris tersendiri, tanpa teks atau tanda baca tambahan di dalamnya, dan pastikan format `path/file.ext:nomor_baris` membuka baris itu di editor/UI yang sesuai.
+2. Jangan gunakan tautan Markdown yang dapat diklik, teks biasa yang menyatu, atau code span yang disisipi teks/tanda baca untuk referensi lokasi source code; gunakan code span utuh `path/file.ext:nomor_baris` pada baris tersendiri.
+3. Untuk klien lain yang mendukung penautan teks biasa, gunakan teks biasa `path/file.ext:nomor_baris`; bila tidak ada klien yang mendukung penautan, tulis path dan nomor baris pada baris tersendiri.
+4. Gunakan path relatif terhadap root repository atau direktori kerja sesi Kilo yang benar-benar menjadi konteks pekerjaan.
+5. Ambil nomor baris dari isi file aktual menggunakan pembacaan file atau alat yang menampilkan nomor baris. Jangan menebak atau mengandalkan ingatan.
+6. Pastikan referensi mengikuti pola `path/file.ext:nomor_baris`, bukan hanya nama file.
+7. Tampilkan referensi tepat di dekat temuan atau penjelasan yang didukungnya.
+8. Jika pembahasan melibatkan beberapa file, buat referensi terpisah untuk setiap file dan jelaskan peran masing-masing.
+9. Jika file berubah setelah dianalisis, baca ulang atau periksa ulang nomor baris sebelum mengirim jawaban.
+10. Jika nomor baris tidak dapat diverifikasi, jangan membuat referensi dengan nomor perkiraan. Sebutkan path yang diketahui dan jelaskan bahwa nomor baris belum dapat dipastikan.
+11. Jangan membuat referensi dari path tebakan. Pastikan file benar-benar ada di repository/workspace yang sedang dianalisis.
+12. Untuk file dengan path yang mengandung spasi atau karakter khusus, pastikan format tidak merusak referensi. Bila tidak yakin, gunakan referensi path yang dapat diresolusikan dan jelaskan keterbatasannya.
 
 ### 3. Penelusuran Alur Antarfile
 
