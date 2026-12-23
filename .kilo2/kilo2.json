@@ -139,6 +139,5 @@
       "effect": "deny"
     }
   ],
-  "subagent_delegation": "only_when_asked",
-  "instructions": []
+  "subagent_delegation": "only_when_asked"
 }
