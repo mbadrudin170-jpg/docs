@@ -81,12 +81,18 @@ if [ "${#POSITIONAL[@]}" -eq 0 ]; then
       POSITIONAL+=(
         "../../skills/flutter" "docs/.agents/skills/flutter"
         "../snippets/flutter.code-snippets" "docs/.vscode/flutter.code-snippets"
+        "docs/.vscode/code/flutter/extensions.json" ".vscode/code/flutter/extensions.json"
+        "docs/.vscode/code/flutter/flutter.code-snippets" ".vscode/code/flutter/flutter.code-snippets"
+        "docs/.agents/rules/skill_index/flutter.md" ".agents/rules/skill_index/flutter.md"
       )
       ;;
     expo)
       POSITIONAL+=(
         "../../skills/react_expo" "docs/.agents/skills/react_expo"
         "../snippets/react-expo.code-snippets" "docs/.vscode/react-expo.code-snippets"
+        "docs/.vscode/code/react-expo/extensions.json" ".vscode/code/react-expo/extensions.json"
+        "docs/.vscode/code/react-expo/react-expo.code-snippets" ".vscode/code/react-expo/react-expo.code-snippets"
+        "docs/.agents/rules/skill_index/react_expo.md" ".agents/rules/skill_index/react_expo.md"
       )
       ;;
   esac
@@ -96,6 +102,7 @@ if [ "${#POSITIONAL[@]}" -eq 0 ]; then
       "docs/.vscode/code/custom.code-snippets" ".vscode/code/custom.code-snippets"
       "docs/.vscode/code/launch.json" ".vscode/code/launch.json"
       "docs/.vscode/code/tasks.json" ".vscode/code/tasks.json"
+      "docs/.agents/rules/code" ".agents/rules/code"
     )
   fi
 
@@ -113,6 +120,15 @@ if [ -L .vscode ]; then
 fi
 mkdir -p .vscode
 echo "Folder dibuat: .vscode"
+
+# Buat folder .agents/skills, .agents/rules, dan .agents/rules/skill_index sebagai folder biasa (bukan symlink)
+for d in .agents/skills .agents/rules .agents/rules/skill_index; do
+  if [ -L "$d" ]; then
+    rm -f "$d"
+  fi
+  mkdir -p "$d"
+  echo "Folder dibuat: $d"
+done
 
 i=0
 while [ $i -lt "${#POSITIONAL[@]}" ]; do
@@ -151,3 +167,19 @@ if [ -e ".vscode/settings.json" ] || [ -L ".vscode/settings.json" ]; then
 fi
 ln -s "docs/.vscode/settings.json" ".vscode/settings.json"
 echo "Symlink dibuat: .vscode/settings.json -> docs/.vscode/settings.json"
+
+# global_md.md selalu dibuat baik mode code maupun non-code
+if [ -e ".agents/rules/skill_index/global_md.md" ] || [ -L ".agents/rules/skill_index/global_md.md" ]; then
+  rm -rf -- ".agents/rules/skill_index/global_md.md"
+fi
+ln -s "docs/.agents/rules/skill_index/global_md.md" ".agents/rules/skill_index/global_md.md"
+echo "Symlink dibuat: .agents/rules/skill_index/global_md.md -> docs/.agents/rules/skill_index/global_md.md"
+
+# File aturan selalu dibuat baik mode code maupun non-code
+for f in lainnya nama_sesi pemuatan_skill; do
+  if [ -e ".agents/rules/$f.md" ] || [ -L ".agents/rules/$f.md" ]; then
+    rm -rf -- ".agents/rules/$f.md"
+  fi
+  ln -s "docs/.agents/rules/$f.md" ".agents/rules/$f.md"
+  echo "Symlink dibuat: .agents/rules/$f.md -> docs/.agents/rules/$f.md"
+done
