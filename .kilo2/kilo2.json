@@ -99,18 +99,6 @@
       "system": "\"Sebelum tugas repository apa pun, baca AGENTS.md pada root proyek aktif dan setiap AGENTS.md yang berlaku di direktori induk atau direktori target. Patuhi semua instruksi yang relevan. Jangan mengandalkan ingatan atau menganggap file sudah dibaca; jika file tidak ditemukan atau gagal dibaca, laporkan dan hentikan pekerjaan yang bergantung padanya"
     }
   },
-  "instructions": [
-    "AGENTS.md",
-    ".agents/rules/pemuatan_skill.md",
-    ".agents/rules/build_hanya_github_actions.md",
-    ".agents/rules/integritas_linter.md",
-    ".agents/rules/lainnya.md",
-    ".agents/rules/nama_sesi.md",
-    ".agents/rules/nama_variabel.md",
-    ".agents/rules/skill_index/flutter.md",
-    ".agents/rules/skill_index/global_md.md",
-    ".agents/rules/skill_index/react_expo.md"
-  ],
   "commit_message": {
     "prompt": "Buatlah satu pesan commit dalam Bahasa Indonesia yang baik dan benar berdasarkan perubahan yang diberikan. Keluarkan hanya pesan commitnya saja dalam satu baris yang singkat dan jelas, tanpa pilihan lain, tanpa penjelasan, tanpa analisis perubahan, dan tanpa tanda kutip."
   },
@@ -151,5 +139,17 @@
       "effect": "deny"
     }
   ],
-  "subagent_delegation": "only_when_asked"
+  "subagent_delegation": "only_when_asked",
+  "instructions": [
+    "AGENTS.md",
+    ".agents/rules/pemuatan_skill.md",
+    ".agents/rules/build_hanya_github_actions.md",
+    ".agents/rules/integritas_linter.md",
+    ".agents/rules/lainnya.md",
+    ".agents/rules/nama_sesi.md",
+    ".agents/rules/nama_variabel.md",
+    ".agents/rules/skill_index/flutter.md",
+    ".agents/rules/skill_index/global_md.md",
+    ".agents/rules/skill_index/react_expo.md"
+  ]
 }
