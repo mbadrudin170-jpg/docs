@@ -75,14 +75,6 @@ if [ "${#POSITIONAL[@]}" -eq 0 ]; then
     "docs/MEMORI.md" "MEMORI.md"
     "docs/react_expo/eslint.config.js" "eslint.config.js"
   )
-fi
-
-# Buat folder .vscode asli di root (bukan symlink)
-if [ -L .vscode ]; then
-  rm -f .vscode
-fi
-mkdir -p .vscode
-echo "Folder dibuat: .vscode"
 
   case "$FRAMEWORK" in
     flutter)
@@ -99,6 +91,13 @@ echo "Folder dibuat: .vscode"
       ;;
   esac
 fi
+
+# Buat folder .vscode asli di root (bukan symlink)
+if [ -L .vscode ]; then
+  rm -f .vscode
+fi
+mkdir -p .vscode
+echo "Folder dibuat: .vscode"
 
 i=0
 while [ $i -lt "${#POSITIONAL[@]}" ]; do
@@ -130,3 +129,10 @@ while [ $i -lt "${#POSITIONAL[@]}" ]; do
   ln -s "$target" "$linkname"
   echo "Symlink dibuat: $linkname -> $target"
 done
+
+# settings.json selalu dibuat baik mode code maupun non-code
+if [ -e ".vscode/settings.json" ] || [ -L ".vscode/settings.json" ]; then
+  rm -rf -- ".vscode/settings.json"
+fi
+ln -s "docs/.vscode/settings.json" ".vscode/settings.json"
+echo "Symlink dibuat: .vscode/settings.json -> docs/.vscode/settings.json"
