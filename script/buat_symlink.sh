@@ -291,8 +291,8 @@ mkdir -p .kilo2/commands
 echo "Folder dibuat: .kilo2/commands"
 
 
-# Semua file di docs/.kilo2/commands/code/ jadi symlink ke .kilo2/commands/ (hanya file, bukan folder)
-if [ -d "docs/.kilo2/commands/code" ]; then
+# Semua file di docs/.kilo2/commands/code/ jadi symlink ke .kilo2/commands/ (hanya file, bukan folder), hanya saat mode code
+if [ "$MODE" = "code" ] && [ -d "docs/.kilo2/commands/code" ]; then
   for f in docs/.kilo2/commands/code/*; do
     if [ -f "$f" ]; then
       namafile="$(basename "$f")"
