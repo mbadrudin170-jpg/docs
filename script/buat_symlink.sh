@@ -130,6 +130,20 @@ for d in .kilo .agents/skills .agents/rules .agents/rules/skill_index; do
   echo "Folder dibuat: $d"
 done
 
+# Semua file langsung di docs/.agents/rules/ jadi symlink ke .agents/rules/ (hanya file, bukan subfolder)
+if [ -d "docs/.agents/rules" ]; then
+  for f in docs/.agents/rules/*; do
+    if [ -f "$f" ]; then
+      namafile="$(basename "$f")"
+      if [ -e ".agents/rules/$namafile" ] || [ -L ".agents/rules/$namafile" ]; then
+        rm -rf -- ".agents/rules/$namafile"
+      fi
+      ln -s "$PROJECT_DIR/$f" ".agents/rules/$namafile"
+      echo "Symlink dibuat: .agents/rules/$namafile -> $f"
+    fi
+  done
+fi
+
 i=0
 while [ $i -lt "${#POSITIONAL[@]}" ]; do
   target="${POSITIONAL[$i]}"
