@@ -117,9 +117,7 @@ Untuk command pada repository `mbadrudin170-jpg/docs`, sumber kanonik berada di 
 - `.agents/skills/` → `.cline/skills/` untuk mirror skill; folder kategori sumber diratakan sesuai script sinkronisasi.
 - `.agents/rules/` termasuk `skill_index/` → `.clinerules/rules/`.
 
-Setelah mengubah command, jalankan `script/buat_clinerules.sh` dari workspace yang mengintegrasikan repository ini bila terminal yang terhubung tersedia. Script menyelaraskan rules, workflows, dan skills, tetapi tidak mengelola `.kilo/commands/`; sinkronkan mirror Kilo tersebut secara terpisah dari sumber `.kilo2/commands/`. Script melakukan sinkronisasi penuh dan menghapus file tujuan yang tidak ada di sumber, sehingga periksa target dan symlink sebelum menjalankannya.
-
-Jika terminal lokal yang benar-benar terhubung ke workspace tidak tersedia, salin manual setiap file yang berubah ke mirror tujuan yang sesuai. Untuk skill, mirror datar menggunakan bentuk `.cline/skills/<nama-skill>/SKILL.md`. Untuk indeks global, mirror menggunakan `.clinerules/rules/skill_index/global.md`. Verifikasi isi sumber dan mirror identik. Jangan mengklaim script dijalankan bila hanya melakukan sinkronisasi manual.
+Setelah mengubah command, ikuti prosedur pada `.agents/rules/sinkronisasi_instruksi.md`. Gunakan script sinkronisasi yang ditetapkan jika terminal repository tersedia; jika terminal tidak tersedia, berikan perintah kepada pengguna untuk dijalankan. Jika script tidak ditemukan atau gagal, laporkan kendalanya dan jangan menggantinya dengan penyalinan manual. Jangan mengedit mirror sebagai sumber utama atau mengklaim sinkronisasi selesai sebelum diverifikasi.
 
 ## Diagnosis kegagalan
 
