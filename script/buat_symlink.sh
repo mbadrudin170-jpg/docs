@@ -90,6 +90,21 @@ if [ "${#POSITIONAL[@]}" -eq 0 ]; then
       )
       ;;
   esac
+
+  if [ "$MODE" = "code" ]; then
+    POSITIONAL+=(
+      "docs/.vscode/code/custom.code-snippets" ".vscode/code/custom.code-snippets"
+      "docs/.vscode/code/launch.json" ".vscode/code/launch.json"
+      "docs/.vscode/code/tasks.json" ".vscode/code/tasks.json"
+    )
+  fi
+
+  if [ "$MODE" = "noncode" ]; then
+    POSITIONAL+=(
+      "docs/.vscode/non-code/extensions.json" ".vscode/non-code/extensions.json"
+      "docs/.vscode/non-code/tasks.json" ".vscode/non-code/tasks.json"
+    )
+  fi
 fi
 
 # Buat folder .vscode asli di root (bukan symlink)
