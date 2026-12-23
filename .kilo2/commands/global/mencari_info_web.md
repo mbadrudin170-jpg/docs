@@ -1,6 +1,7 @@
 ---
 description: Cari dan verifikasi informasi web sebelum menjawab; laporkan jika websearch tidak tersedia.
 agent: code
+category: web
 ---
 
 # Mencari Informasi Web

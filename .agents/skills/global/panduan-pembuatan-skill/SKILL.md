@@ -1,6 +1,7 @@
 ---
 name: panduan-pembuatan-skill
 description: Gunakan skill ini ketika agent perlu merancang atau mengelola definisi skill berbasis SKILL.md: membuat skill baru; memperbarui, meninjau, mengaudit, memindahkan, atau menyusun ulang skill yang ada; menentukan apakah kebutuhan baru harus menjadi skill tersendiri atau menjadi bagian dari skill pemilik yang sudah ada; serta memperbaiki nama, frontmatter, struktur, pemicu, cakupan, referensi, dan pendaftaran pada indeks. Muat skill ini sebelum mengubah isi atau metadata SKILL.md, sebelum memutuskan kepemilikan topik lintas skill global dan skill teknologi, dan saat memeriksa apakah deskripsi skill cukup akurat untuk membantu agent memilih skill yang tepat. Skill ini mencakup standar kualitas deskripsi frontmatter, batas cakupan global/Flutter/React Native Expo, struktur dokumen, konsistensi indeks, dan sinkronisasi mirror. Gunakan hanya untuk pengelolaan instruksi skill; bukan untuk mengubah kode aplikasi, menulis aturan agent atau command (gunakan panduan khusus masing-masing), atau menjalankan prosedur teknis yang menjadi isi skill lain.
+category: panduan
 ---
 
 # Panduan Pembuatan Skill
@@ -77,9 +78,10 @@ name: nama-skill
 description: >-
   Deskripsi detail minimal 4 kalimat yang menjelaskan tujuan, pemicu konkret,
   cakupan pekerjaan, hasil yang dipandu, prasyarat, dan batas penggunaan skill.
+# category: kategori-skill
 ---
 ```
-Field `description` harus berupa string YAML yang valid. Scalar terlipat (`>-`) boleh digunakan agar deskripsi panjang mudah dibaca, selama hasil string-nya tetap satu paragraf yang utuh.
+Field `name` dan `description` wajib diisi. Field `description` harus berupa string YAML yang valid. Scalar terlipat (`>-`) boleh digunakan agar deskripsi panjang mudah dibaca, selama hasil string-nya tetap satu paragraf yang utuh. Field metadata tambahan opsional `category` boleh ditambahkan setelah `description` dalam format YAML yang valid, misalnya `category: kategori-skill`. Jika ditambahkan, pastikan nama field konsisten di seluruh skill yang sama dan tidak bertabrakan dengan field wajib.
 
 ## Struktur wajib file SKILL.md
 Setiap skill harus mencakup (bahasa Indonesia):
@@ -104,7 +106,7 @@ Untuk builtin (mis. `kilo-config`), tambahkan keterangan `builtin`.
 ## Aturan wajib
 1. Selalu gunakan bahasa Indonesia.
 2. Nama skill hanya boleh huruf kecil, angka, tanda hubung (tanpa underscore).
-3. Setiap skill wajib punya file `SKILL.md` dengan frontmatter `name` dan `description`.
+3. Setiap skill wajib punya file `SKILL.md` dengan frontmatter `name` dan `description` yang wajib diisi. Field metadata tambahan opsional boleh ditambahkan setelah `description`.
 4. Setiap skill baru wajib terdaftar di `.agents/rules/skill_index` sesuai folder.
 5. Setiap kali menggunakan skill, wajib memuat/membaca file `SKILL.md`-nya terlebih dahulu.
 6. Jangan membuat file kustom di luar `.agents/rules/skill_index/`.
