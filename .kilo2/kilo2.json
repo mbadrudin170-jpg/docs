@@ -140,16 +140,5 @@
     }
   ],
   "subagent_delegation": "only_when_asked",
-  "instructions": [
-    "AGENTS.md",
-    ".agents/rules/pemuatan_skill.md",
-    ".agents/rules/build_hanya_github_actions.md",
-    ".agents/rules/integritas_linter.md",
-    ".agents/rules/lainnya.md",
-    ".agents/rules/nama_sesi.md",
-    ".agents/rules/nama_variabel.md",
-    ".agents/rules/skill_index/flutter.md",
-    ".agents/rules/skill_index/global_md.md",
-    ".agents/rules/skill_index/react_expo.md"
-  ]
+  "instructions": []
 }
