@@ -108,8 +108,8 @@ if [ "${#POSITIONAL[@]}" -eq 0 ]; then
 
   if [ "$MODE" = "noncode" ]; then
     POSITIONAL+=(
-      "docs/.vscode/non-code/extensions.json" ".vscode/non-code/extensions.json"
-      "docs/.vscode/non-code/tasks.json" ".vscode/non-code/tasks.json"
+      "docs/.vscode/non-code/extensions.json" ".vscode/extensions.json"
+      "docs/.vscode/non-code/tasks.json" ".vscode/tasks.json"
     )
   fi
 fi
@@ -121,8 +121,8 @@ fi
 mkdir -p .vscode
 echo "Folder dibuat: .vscode"
 
-# Buat folder .agents/skills, .agents/rules, dan .agents/rules/skill_index sebagai folder biasa (bukan symlink)
-for d in .agents/skills .agents/rules .agents/rules/skill_index; do
+# Buat folder .kilo, .agents/skills, .agents/rules, dan .agents/rules/skill_index sebagai folder biasa (bukan symlink)
+for d in .kilo .agents/skills .agents/rules .agents/rules/skill_index; do
   if [ -L "$d" ]; then
     rm -f "$d"
   fi
@@ -160,6 +160,34 @@ while [ $i -lt "${#POSITIONAL[@]}" ]; do
   ln -s "$target" "$linkname"
   echo "Symlink dibuat: $linkname -> $target"
 done
+
+# .kilo2/commands dibuat sebagai folder (bukan symlink)
+if [ -L .kilo2/commands ]; then
+  rm -f .kilo2/commands
+fi
+mkdir -p .kilo2/commands
+echo "Folder dibuat: .kilo2/commands"
+
+# kilo2.json selalu dibuat sebagai symlink baik mode code maupun non-code
+if [ -e ".kilo2/kilo2.json" ] || [ -L ".kilo2/kilo2.json" ]; then
+  rm -rf -- ".kilo2/kilo2.json"
+fi
+ln -s "docs/.kilo2/kilo2.json" ".kilo2/kilo2.json"
+echo "Symlink dibuat: .kilo2/kilo2.json -> docs/.kilo2/kilo2.json"
+
+# Semua file di docs/.kilo2/commands/code/ jadi symlink ke .kilo2/commands/ (hanya file, bukan folder)
+if [ -d "docs/.kilo2/commands/code" ]; then
+  for f in docs/.kilo2/commands/code/*; do
+    if [ -f "$f" ]; then
+      namafile="$(basename "$f")"
+      if [ -e ".kilo2/commands/$namafile" ] || [ -L ".kilo2/commands/$namafile" ]; then
+        rm -rf -- ".kilo2/commands/$namafile"
+      fi
+      ln -s "$f" ".kilo2/commands/$namafile"
+      echo "Symlink dibuat: .kilo2/commands/$namafile -> $f"
+    fi
+  done
+fi
 
 # settings.json selalu dibuat baik mode code maupun non-code
 if [ -e ".vscode/settings.json" ] || [ -L ".vscode/settings.json" ]; then
