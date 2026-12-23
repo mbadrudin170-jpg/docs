@@ -1,5 +1,5 @@
 ---
-description: Simpan pengetahuan baru ke lokasi yang paling tepat: rules, skill, dokumentasi, atau command. Command ini tidak menulis ke MEMORI.md.
+description: 'Simpan pengetahuan baru ke lokasi yang paling tepat: rules, skill, dokumentasi, atau command. Command ini tidak menulis ke MEMORI.md.'
 ---
 
 # Tambah Pengetahuan
