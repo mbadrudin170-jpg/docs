@@ -189,6 +189,20 @@ if [ -d "docs/.kilo2/commands/code" ]; then
   done
 fi
 
+# Semua file di docs/.kilo2/commands/global/ jadi symlink ke .kilo2/commands/ (hanya file, bukan folder)
+if [ -d "docs/.kilo2/commands/global" ]; then
+  for f in docs/.kilo2/commands/global/*; do
+    if [ -f "$f" ]; then
+      namafile="$(basename "$f")"
+      if [ -e ".kilo2/commands/$namafile" ] || [ -L ".kilo2/commands/$namafile" ]; then
+        rm -rf -- ".kilo2/commands/$namafile"
+      fi
+      ln -s "$f" ".kilo2/commands/$namafile"
+      echo "Symlink dibuat: .kilo2/commands/$namafile -> $f"
+    fi
+  done
+fi
+
 # settings.json selalu dibuat baik mode code maupun non-code
 if [ -e ".vscode/settings.json" ] || [ -L ".vscode/settings.json" ]; then
   rm -rf -- ".vscode/settings.json"
