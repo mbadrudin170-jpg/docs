@@ -280,3 +280,10 @@ if [ -e ".vscode/settings.json" ] || [ -L ".vscode/settings.json" ]; then
 fi
 ln -s "$PROJECT_DIR/docs/.vscode/settings.json" ".vscode/settings.json"
 echo "Symlink dibuat: .vscode/settings.json -> docs/.vscode/settings.json"
+
+# docs/.prettierrc selalu dibuat sebagai symlink di root baik mode code maupun non-code
+if [ -e ".prettierrc" ] || [ -L ".prettierrc" ]; then
+  rm -rf -- ".prettierrc"
+fi
+ln -s "$PROJECT_DIR/docs/.prettierrc" ".prettierrc"
+echo "Symlink dibuat: .prettierrc -> docs/.prettierrc"
