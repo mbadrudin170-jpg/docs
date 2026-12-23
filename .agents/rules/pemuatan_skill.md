@@ -1,1 +1,0 @@
-docs/.agents/rules/pemuatan_skill.md

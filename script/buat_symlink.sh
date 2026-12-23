@@ -209,12 +209,3 @@ if [ -e ".vscode/settings.json" ] || [ -L ".vscode/settings.json" ]; then
 fi
 ln -s "$PROJECT_DIR/docs/.vscode/settings.json" ".vscode/settings.json"
 echo "Symlink dibuat: .vscode/settings.json -> docs/.vscode/settings.json"
-
-# File aturan selalu dibuat baik mode code maupun non-code
-for f in lainnya nama_sesi pemuatan_skill; do
-  if [ -e ".agents/rules/$f.md" ] || [ -L ".agents/rules/$f.md" ]; then
-    rm -rf -- ".agents/rules/$f.md"
-  fi
-  ln -s "$PROJECT_DIR/docs/.agents/rules/$f.md" ".agents/rules/$f.md"
-  echo "Symlink dibuat: .agents/rules/$f.md -> docs/.agents/rules/$f.md"
-done

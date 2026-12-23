@@ -1,1 +1,0 @@
-docs/.agents/rules/lainnya.md
