@@ -1,6 +1,0 @@
-# Indeks Skill — Flutter
-
-Evaluasi setiap entri untuk permintaan yang menggunakan Flutter; muat semua skill yang relevan, termasuk pendukung, bukan semua skill tanpa alasan.
-
-- `data-dummy` — Gunakan saat membuat, memperbarui, atau memeriksa data dummy/mock untuk model aplikasi Flutter. Skill ini menetapkan lokasi lib/dummy/, pola nama file per model, class penyimpan data, ID unik, List bertipe, constructor model, serta kesesuaian dengan model Freezed. Muat saat menyiapkan data contoh untuk screen/provider, bukan untuk membuat model atau logika bisnis. Skill ini berlaku untuk proyek Flutter dan tidak mengatur data produksi. — `.agents/skills/flutter/data-dummy/SKILL.md`
-- `urutan-metode-siklus-hidup` — Gunakan saat menentukan atau meninjau urutan method lifecycle pada kelas State Flutter, khususnya penempatan initState dan dispose sebelum build. Skill ini menetapkan urutan konsisten, cara memeriksa kelas State, dan verifikasi setelah pemindahan method. Muat ketika pengguna meminta merapikan urutan lifecycle atau saat review menemukan urutan berbeda. Skill ini hanya mengatur susunan method, bukan perubahan logika lifecycle atau arsitektur widget. — `.agents/skills/flutter/urutan-metode-siklus-hidup/SKILL.md`
