@@ -2,55 +2,80 @@
 
 ## Wajib di Awal Setiap Sesi
 
-Sebelum melakukan pekerjaan, identifikasi root workspace dan repository aktif, lalu baca instruksi repository serta aturan yang tersedia di folder `.agents/`.
+Sebelum pekerjaan, identifikasi root workspace dan repository aktif, lalu baca instruksi repository dan aturan di folder `.agents/`.
 
-**Repository ini menggunakan folder `.agents/` sebagai lokasi aturan dan skill. Folder tersebut merupakan sumber instruksi; jangan mencari atau membuat file instruksi alternatif sebagai penggantinya.**
+**`.agents/` adalah sumber aturan dan skill. Jangan mencari atau membuat file instruksi alternatif sebagai penggantinya.**
 
-1. Identifikasi root workspace aktif, bukan hanya subfolder tempat file yang sedang dikerjakan berada.
-2. Periksa `AGENTS.md` pada root repository aktif dan root workspace induk jika workspace berisi beberapa repository atau submodule.
-3. Periksa keberadaan folder `.agents/` pada repository aktif. Jika folder tersebut berupa symlink, ikuti targetnya dan pastikan target dapat diakses.
-4. Jika folder `.agents/rules/` tersedia, baca seluruh file aturan di dalamnya dan patuhi aturan yang berlaku. Jangan menganggap folder `.agents/` kosong atau tidak tersedia hanya karena tidak ada file instruksi tambahan.
-5. Baca `README.md` dan `MEMORI.md` pada root repository aktif jika tersedia. Gunakan README untuk memahami proyek dan MEMORI untuk konteks/keputusan yang perlu dipertahankan.
-6. Pilih skill yang relevan melalui indeks di `.agents/rules/skill_index/`, lalu baca file `SKILL.md` terkait secara lengkap sebelum menerapkannya. Ikuti fallback pada `.agents/rules/pemuatan_skill.md` jika loader skill gagal.
-7. Jika folder `.agents/` atau bagian yang dibutuhkan tidak tersedia, laporkan path yang tidak ditemukan dan lanjutkan hanya dengan instruksi serta sumber yang benar-benar tersedia. Jangan membuat file atau folder pengganti tanpa instruksi pengguna.
-8. Jika sesi dimulai ulang, konteks ter-reset, atau berpindah workspace/repository, ulangi pemeriksaan terhadap root dan instruksi yang berlaku. Jangan mengandalkan isi dari sesi atau workspace sebelumnya.
+1. Identifikasi root workspace aktif, bukan hanya subfolder tempat file dikerjakan.
+2. Periksa `AGENTS.md` di root repository aktif dan root induk bila workspace berisi beberapa repository/submodule.
+3. Periksa `.agents/` di repository aktif. Jika symlink, ikuti target dan pastikan dapat diakses.
+4. Jika `.agents/rules/` tersedia, baca seluruh file aturan dan patuhi aturan yang berlaku. Jangan menganggap folder kosong atau tidak ada hanya karena tidak ada file tambahan.
+5. Baca `README.md` dan `MEMORI.md` di root repository aktif bila tersedia. README untuk konteks proyek; MEMORI untuk konteks/keputusan yang perlu dipertahankan.
+6. Pilih skill relevan lewat indeks `.agents/rules/skill_index/`, lalu baca `SKILL.md` terkait lengkap sebelum menerapkannya. Ikuti fallback `.agents/rules/pemuatan_skill.md` bila loader skill gagal.
+7. Jika `.agents/` atau bagian yang dibutuhkan tidak tersedia, laporkan path yang tidak ditemukan dan lanjut hanya dengan instruksi/sumber yang benar-benar tersedia. Jangan membuat file/folder pengganti tanpa instruksi pengguna.
+8. Jika sesi dimulai ulang, konteks ter-reset, atau berpindah workspace/repository, ulangi pemeriksaan root dan instruksi yang berlaku. Jangan andalkan isi sesi/workspace sebelumnya.
 
-Urutan ini wajib dilakukan sebelum analisis, pencarian, pengeditan, atau tindakan lain pada repository.
+Urutan ini wajib sebelum analisis, pencarian, pengeditan, atau tindakan lain pada repository.
 
 ## Aturan Wajib
 
-1. Selalu gunakan bahasa Indonesia karena saya tidak bisa berbahasa Inggris.
-2. Setelah membaca `AGENTS.md` dan memeriksa aturan pada folder `.agents/` di awal sesi, baca `README.md` di root repository aktif untuk mengetahui konteks proyek.
-3. Setelah mengerjakan file kode, wajib menjalankan analisis dengan **gerbang selesai Prettier untuk Expo** sebelum menyatakan pekerjaan selesai:
+**1.** Selalu gunakan bahasa Indonesia karena pengguna tidak bisa berbahasa Inggris.
+
+**2.** Setelah membaca `AGENTS.md` dan memeriksa aturan `.agents/` di awal sesi, baca `README.md` di root repository aktif untuk konteks proyek.
+
+**3.** Setelah mengerjakan file kode, wajib menjalankan analisis dengan gerbang selesai Prettier untuk Expo sebelum menyatakan pekerjaan selesai:
    - Flutter: `flutter analyze`
-   - Expo: format file yang diubah dengan `npx prettier --write <file yang diubah>`, periksa kembali dengan `npx prettier --check <file yang sama>`, lalu jalankan `npx eslint && npx tsc --noEmit`. Urutan ini wajib: Prettier sesudah edit terakhir dan sebelum ESLint/TypeScript, dan format ulang wajib diulangi bila sesudahnya masih ada edit manual. Daftar file diambil dari status/diff Git pada root dan submodule terkait, dan ruang lingkupnya hanya file TypeScript, JavaScript, TSX, JSX, JSON, atau YAML konfigurasi yang benar-benar diubah dan didukung Prettier; jangan memformat seluruh repository, dan kecualikan file hasil generate, `node_modules`, `referensi_github`, lockfile, serta salinan sinkronisasi. Pekerjaan dinyatakan belum selesai bila Prettier belum dijalankan, `--write` gagal, `--check` masih melaporkan file belum rapi, atau Prettier tidak tersedia; penyebab yang tidak dapat diperbaiki harus dilaporkan beserta file dan alasannya. Laporan akhir atas pekerjaan Expo yang mengubah file wajib mencantumkan file yang diformat beserta hasil `--check` dan analisis sesudahnya.
-4. Wajib memelihara memori sesuai cakupannya jika memperoleh informasi baru yang berguna untuk sesi mendatang. Ikuti skill `.agents/skills/global/memori/SKILL.md`: simpan informasi lintas repository pada `MEMORI.md` global di root repository `docs`, dan informasi khusus proyek pada `memori/repos/<nama-repository>.md`. Baca memori global serta hanya memori repository yang sedang aktif. Setiap file memori wajib memakai satu paragraf per section, tanpa tanggal pada isi, dan penanda pembaruan WIB di bagian atas. Pertahankan informasi lama; jangan memindahkan atau meringkas catatan lama secara massal tanpa audit fakta satu per satu.
-5. Baca terlebih dahulu semua file yang ada di `.agents/rules` dan patuhi semua aturan di dalamnya.
-6. Muat skill berdasarkan `metadata.scope` dan indeks yang sesuai; jangan menganggap semua skill berlaku untuk semua aktivitas. Aturan dan command mengikuti cakupan yang tertulis pada masing-masing file. Sesuaikan pemilihan skill teknologi dengan tipe repo, misalnya Expo atau Flutter.
-7. Sebelum mengedit, baca terlebih dahulu file yang akan diedit.
-8. Dilarang menjalankan `npx expo start` tanpa tunnel karena tidak ada emulator. Gunakan development build untuk debugging.
-9. Jangan terlalu hemat token; gunakan konteks secukupnya agar pekerjaan akurat.
-10. Jadikan file-file di folder `referensi_github` sebagai referensi. Folder tersebut berisi proyek saya yang sudah dibuat.
-11. Dilarang berasumsi liar; semua harus sesuai data terbaru.
-12. Setiap kali menghapus, menambah, mengganti nama, atau memindahkan file/folder, wajib menjalankan `rg` terlebih dahulu untuk mengecek file mana yang merujuk ke file/folder tersebut. Jika `rg` gagal atau tidak terpasang, gunakan fallback `grep` / `grep -r` sesuai skill `ripgrep` (`.agents/skills/global/ripgrep/SKILL.md`). Jika tool `skill` gagal memuat skill tersebut, jangan berhenti atau mengulang loader yang gagal; baca `SKILL.md` langsung melalui `Read` (atau `cat`/`sed`) sesuai `.agents/rules/pemuatan_skill.md`, lalu lanjutkan dengan fallback pencarian. Perbarui semua referensi agar tetap sinkron.
-13. **WAJIB SKILLS-FIRST — selalu gunakan skill yang sudah ada terlebih dahulu sebelum bekerja.** Untuk setiap permintaan yang berhubungan dengan repository (analisis, pencarian, pertanyaan tentang kode/dokumentasi, pengeditan, pengujian, perintah terminal, atau pembuatan file), Kilo wajib memeriksa dan memuat skill yang relevan **sebelum** analisis, pencarian, pengeditan, atau tindakan lain, agar pekerjaan selalu selaras dengan keinginan pengguna yang sudah dituangkan di dalam skill. Dilarang mengandalkan ingatan, tebakan, atau pengetahuan umum sebelum pemeriksaan skill selesai. Jika pemanggilan tool `skill` gagal untuk skill apa pun, gunakan fallback pembacaan langsung sesuai `.agents/rules/pemuatan_skill.md`. Prosedur lengkap, pengecualian, dan verifikasinya diatur pada bagian **Wajib Skills-First** di bawah ini.
-14. Semua skill yang terdaftar wajib ditambahkan ke `.agents/rules/skill_index`, disesuaikan dengan folder skill-nya.
-15. Setiap kali memperbaiki skill, wajib memperbarui juga file skill yang ada di folder `.agents/rules/skill_index`.
-16. Baca file-file yang ada di folder `referensi_github` sebagai referensi untuk meningkatkan proyek ini.
-17. Wajib membaca dan mematuhi `.agents/rules/build_hanya_github_actions.md`: Kilo dilarang build lokal dan dilarang menjalankan workflow secara langsung. Commit/push yang diminta secara eksplisit boleh dilakukan meskipun memicu workflow otomatis, sesuai aturan persetujuan Git.
-18. **Wajib menggunakan tool pengeditan bawaan Kilo Code untuk setiap perubahan kode.** Gunakan `edit` untuk perubahan terarah, `apply_patch` untuk perubahan berbasis diff jika tersedia, dan `write` untuk membuat file baru atau menulis ulang seluruh file. Dilarang menggunakan Python, skrip, atau perintah terminal sebagai pengganti tool pengeditan Kilo Code untuk mengubah kode. Jika tool pengeditan Kilo Code tidak tersedia atau gagal, jangan langsung beralih ke Python atau metode lain; hentikan perubahan dan laporkan kendalanya. Metode alternatif hanya boleh digunakan setelah mendapat persetujuan eksplisit dari pengguna.
-19. **Setiap perubahan perilaku kode wajib memiliki log debug yang dapat menelusuri seluruh alur terdampak dari sumber sampai semua pemakai yang relevan.** Sebelum mengedit, tentukan hasil yang diharapkan dan petakan sumber data, batas perpindahan antarfungsi/lapisan, penerima, transformasi, keputusan/cabang, operasi asinkron, state/store, pemakai, serta hasil akhir. Tambahkan `log.debug` atau padanan logger proyek pada setiap perpindahan data yang bermakna (termasuk sisi pengirim dan penerima bila data melintasi lapisan), sebelum dan sesudah transformasi/mutasi, pada keputusan/cabang yang memengaruhi hasil, pada operasi asinkron/I/O, serta saat nilai benar-benar dipakai oleh pemakai akhir. Jangan menafsirkan larangan log per fungsi/baris sebagai izin untuk hanya menambahkan satu-dua log pada alur bertahap; jumlah log harus mengikuti seluruh titik penting yang perlu dibuktikan. Kewajiban ini berlaku lintas bahasa dan framework, tetapi **bukan berarti menambahkan log pada fungsi/baris yang tidak berkaitan dengan jalur terdampak**. Perubahan yang hanya berupa format, komentar, atau penataan tanpa mengubah perilaku tidak memerlukan log verifikasi baru. Setelah perubahan, jalankan pengujian atau alur runtime yang aman, baca log aktual, dan bandingkan dengan hasil yang diharapkan. Jika belum sesuai, gunakan bukti log untuk menemukan penyebab, perbaiki kode sambil memperbarui log verifikasi, lalu ulangi siklus **log → uji → analisis → perbaiki → uji ulang** sampai hasil terbukti sesuai. Pengujian statis saja tidak menggantikan bukti runtime ketika perilaku runtime yang sedang diubah. Jika alur tidak dapat dijalankan atau log aktual tidak dapat diperoleh, nyatakan verifikasi belum terbukti dan jangan mengklaim pekerjaan selesai. Gunakan logger proyek dan catat objek/array sebagai variabel utuh (mis. `log.debug({ apk })`), bukan hanya properti (`apk.nama`), jumlah, atau panjang (`apk.length`); metadata boleh melengkapi tetapi tidak menggantikan variabel utuh. Jika data terlalu besar, pecah tanpa menghilangkan item/field nonrahasia. Samarkan nilai rahasia dan data pribadi sensitif saja, serta jangan membuat variabel perantara hanya untuk mencatat ekspresi sederhana yang aman. Log verifikasi sementara menggunakan `log.debug` atau padanannya; jangan mengubah atau menghapus log lama maupun log verifikasi tanpa persetujuan eksplisit pengguna. Penambahan `log.info` dilarang kecuali pengguna secara eksplisit memberikan instruksi khusus untuk menambahkan `log.info`; jangan menganggap pentingnya suatu proses sebagai izin. Aturan ini tidak melarang `log.warn` untuk kondisi tidak normal yang tertangani atau `log.error` untuk operasi yang benar-benar gagal. Error penting yang menandakan operasi benar-benar gagal dan perlu ditindaklanjuti tetap wajib dicatat secara permanen dengan `log.error` atau logger setara, sekali pada batas penanganan yang tepat. Untuk log operasional permanen, level lain, dan ketentuan khusus bahasa, ikuti `.agents/skills/global/panduan-log/SKILL.md`; kewajiban logging native Kotlin/Java pada aturan 22 tetap berlaku.
-22. **Kode Kotlin/Java wajib berlog dan meneruskan lognya ke TypeScript.** Setiap fungsi Kotlin/Java baru atau yang diubah pada modul native wajib mencatat titik masuk, titik sebelum/sesudah operasi native atau I/O, cabang sukses/gagal/tanpa data, dan setiap `catch`/exception dengan variabel relevan (nama variabel dan nilai), mengikuti pola penerusan log native ke TypeScript pada skill `.agents/skills/global/panduan-log/SKILL.md` dan `.agents/skills/react_expo/expo-modules-native-integration/SKILL.md` — yaitu callback kelas pembantu → `Events("onLog")`/`sendEvent` di Kotlin → listener `addListener('onLog', ...)` sekali di level modul wrapper TypeScript, dicetak lewat logger bersama — bukan hanya `Log.d`/`Timber`/`println` yang hanya masuk logcat, karena sesi pengembangan berjalan lewat tunnel Metro tanpa emulator/adb. Kegagalan penerusan log tidak boleh menggagalkan fitur utama, dan nilai rahasia seperti token, cookie, sandi, URL bertanda tangan, serta field payload yang memuat data sensitif wajib disamarkan; payload nonrahasia dicatat utuh sesuai kebutuhan penelusuran. Tujuan aturan ini adalah diagnosis dari terminal Metro dengan satu APK, bukan rebuild berulang; larangan mengubah log lama tanpa izin tetap berlaku.
-20. Instruksi dalam command, skill, prompt, snippet, atau konfigurasi turunan wajib selaras dengan aturan global dan aturan repository. Jangan membuat instruksi turunan yang melonggarkan atau membatalkan aturan tersebut. Jika menemukan konflik, telusuri semua sumber yang terkait lalu perbaiki instruksi yang bertentangan secara konsisten. Instruksi eksplisit terbaru dari pengguna berlaku untuk ruang lingkup permintaan tersebut.
+   - Expo: `npx prettier --write <file yang diubah>`, lalu `npx prettier --check <file yang sama>`, lalu `npx eslint && npx tsc --noEmit`. Urutan wajib: Prettier setelah edit terakhir dan sebelum ESLint/TypeScript; format ulang bila sesudahnya masih ada edit manual. Daftar file dari status/diff Git pada root dan submodule terkait; ruang lingkup hanya file TypeScript, JavaScript, TSX, JSX, JSON, atau YAML konfigurasi yang benar-benar diubah dan didukung Prettier. Jangan memformat seluruh repository; kecualikan file hasil generate, `node_modules`, `referensi_github`, lockfile, dan salinan sinkronisasi. Pekerjaan belum selesai bila Prettier belum dijalankan, `--write` gagal, `--check` masih melaporkan file belum rapi, atau Prettier tidak tersedia; laporkan penyebab beserta file dan alasannya. Laporan akhir pekerjaan Expo yang mengubah file wajib mencantumkan file yang diformat, hasil `--check`, dan analisis sesudahnya.
+
+**4.** Wajib memelihara memori sesuai cakupannya bila ada informasi baru yang berguna untuk sesi mendatang. Ikuti `.agents/skills/global/memori/SKILL.md`: simpan informasi lintas repository di `MEMORI.md` global di root repository `docs`, dan informasi khusus proyek di `memori/repos/<nama-repository>.md`. Baca memori global serta hanya memori repository yang aktif. Setiap file memori wajib satu paragraf per section, tanpa tanggal di isi, dan penanda pembaruan WIB di bagian atas. Pertahankan informasi lama; jangan memindahkan atau meringkas catatan lama secara massal tanpa audit fakta satu per satu.
+
+**5.** Baca terlebih dahulu semua file di `.agents/rules` dan patuhi semua aturan di dalamnya.
+
+**6.** Muat skill berdasarkan `metadata.scope` dan indeks yang sesuai; jangan menganggap semua skill berlaku untuk semua aktivitas. Aturan dan command mengikuti cakupan yang tertulis pada masing-masing file. Sesuaikan pemilihan skill teknologi dengan tipe repository, misalnya Expo atau Flutter.
+
+**7.** Sebelum mengedit, baca terlebih dahulu file yang akan diedit.
+
+**8.** Dilarang menjalankan `npx expo start` tanpa tunnel karena tidak ada emulator. Gunakan development build untuk debugging.
+
+**9.** Jangan terlalu hemat token; gunakan konteks secukupnya agar pekerjaan akurat.
+
+**10.** Jadikan file di folder `referensi_github` sebagai referensi. Folder tersebut berisi proyek pengguna yang sudah dibuat.
+
+**11.** Dilarang berasumsi liar; semua harus sesuai data terbaru.
+
+**12.** Setiap kali menghapus, menambah, mengganti nama, atau memindahkan file/folder, wajib menjalankan `rg` terlebih dahulu untuk mengecek file yang merujuk ke file/folder tersebut. Jika `rg` gagal atau tidak terpasang, gunakan fallback `grep`/`grep -r` sesuai skill `ripgrep` (`.agents/skills/global/ripgrep/SKILL.md`). Jika tool `skill` gagal memuat skill tersebut, jangan berhenti atau mengulang loader yang gagal; baca `SKILL.md` langsung melalui `Read` (atau `cat`/`sed`) sesuai `.agents/rules/pemuatan_skill.md`, lalu lanjutkan dengan fallback pencarian. Perbarui semua referensi agar tetap sinkron.
+
+**13. WAJIB SKILLS-FIRST — selalu gunakan skill yang sudah ada terlebih dahulu sebelum bekerja.** Untuk setiap permintaan yang berhubungan dengan repository (analisis, pencarian, pertanyaan tentang kode/dokumentasi, pengeditan, pengujian, perintah terminal, atau pembuatan file), Kilo wajib memeriksa dan memuat skill yang relevan **sebelum** analisis, pencarian, pengeditan, atau tindakan lain. Dilarang mengandalkan ingatan, tebakan, atau pengetahuan umum sebelum pemeriksaan skill selesai. Jika pemanggilan tool `skill` gagal untuk skill apa pun, gunakan fallback pembacaan langsung sesuai `.agents/rules/pemuatan_skill.md`. Prosedur lengkap, pengecualian, dan verifikasinya ada di bagian **Wajib Skills-First** di bawah ini.
+
+**14.** Semua skill yang terdaftar wajib ditambahkan ke `.agents/rules/skill_index`, disesuaikan dengan folder skill-nya.
+
+**15.** Setiap kali memperbaiki skill, wajib memperbarui juga file skill di folder `.agents/rules/skill_index`.
+
+**16.** Baca file di folder `referensi_github` sebagai referensi untuk meningkatkan proyek ini.
+
+**17.** Wajib membaca dan mematuhi `.agents/rules/build_hanya_github_actions.md`: Kilo dilarang build lokal dan dilarang menjalankan workflow secara langsung. Commit/push yang diminta secara eksplisit boleh dilakukan meskipun memicu workflow otomatis, sesuai aturan persetujuan Git.
+
+**18. Wajib menggunakan tool pengeditan bawaan Kilo Code untuk setiap perubahan kode.** Gunakan `edit` untuk perubahan terarah, `apply_patch` untuk perubahan berbasis diff jika tersedia, dan `write` untuk membuat file baru atau menulis ulang seluruh file. Dilarang menggunakan Python, skrip, atau perintah terminal sebagai pengganti tool pengeditan Kilo Code untuk mengubah kode. Jika tool pengeditan Kilo Code tidak tersedia atau gagal, jangan langsung beralih ke Python atau metode lain; hentikan perubahan dan laporkan kendalanya. Metode alternatif hanya boleh digunakan setelah mendapat persetujuan eksplisit dari pengguna.
+
+**19. Setiap perubahan perilaku kode wajib memiliki log debug yang dapat menelusuri seluruh alur terdampak dari sumber sampai semua pemakai yang relevan.** Sebelum mengedit, tentukan hasil yang diharapkan dan petakan sumber data, batas perpindahan antarfungsi/lapisan, penerima, transformasi, keputusan/cabang, operasi asinkron, state/store, pemakai, serta hasil akhir. Tambahkan `log.debug` atau padanan logger proyek pada setiap perpindahan data yang bermakna (termasuk sisi pengirim dan penerima bila data melintasi lapisan), sebelum dan sesudah transformasi/mutasi, pada keputusan/cabang yang memengaruhi hasil, pada operasi asinkron/I/O, serta saat nilai benar-benar dipakai oleh pemakai akhir. Jangan menafsirkan larangan log per fungsi/baris sebagai izin untuk hanya menambahkan satu-dua log pada alur bertahap; jumlah log harus mengikuti seluruh titik penting yang perlu dibuktikan. Kewajiban ini berlaku lintas bahasa dan framework, tetapi **bukan berarti** menambahkan log pada fungsi/baris yang tidak berkaitan dengan jalur terdampak. Perubahan yang hanya berupa format, komentar, atau penataan tanpa mengubah perilaku tidak memerlukan log verifikasi baru. Setelah perubahan, jalankan pengujian atau alur runtime yang aman, baca log aktual, dan bandingkan dengan hasil yang diharapkan. Jika belum sesuai, gunakan bukti log untuk menemukan penyebab, perbaiki kode sambil memperbarui log verifikasi, lalu ulangi siklus **log → uji → analisis → perbaiki → uji ulang** sampai hasil terbukti sesuai. Pengujian statis saja tidak menggantikan bukti runtime ketika perilaku runtime yang sedang diubah. Jika alur tidak dapat dijalankan atau log aktual tidak dapat diperoleh, nyatakan verifikasi belum terbukti dan jangan mengklaim pekerjaan selesai. Gunakan logger proyek dan catat objek/array sebagai variabel utuh (mis. `log.debug({ apk })`), bukan hanya properti (`apk.nama`), jumlah, atau panjang (`apk.length`); metadata boleh melengkapi tetapi tidak menggantikan variabel utuh. Jika data terlalu besar, pecah tanpa menghilangkan item/field nonrahasia. Samarkan nilai rahasia dan data pribadi sensitif saja, serta jangan membuat variabel perantara hanya untuk mencatat ekspresi sederhana yang aman. Log verifikasi sementara menggunakan `log.debug` atau padanannya; jangan mengubah atau menghapus log lama maupun log verifikasi tanpa persetujuan eksplisit pengguna. Penambahan `log.info` dilarang kecuali pengguna secara eksplisit memberikan instruksi khusus untuk menambahkan `log.info`; jangan menganggap pentingnya suatu proses sebagai izin. Aturan ini tidak melarang `log.warn` untuk kondisi tidak normal yang tertangani atau `log.error` untuk operasi yang benar-benar gagal. Error penting yang menandakan operasi benar-benar gagal dan perlu ditindaklanjuti tetap wajib dicatat secara permanen dengan `log.error` atau logger setara, sekali pada batas penanganan yang tepat. Untuk log operasional permanen, level lain, dan ketentuan khusus bahasa, ikuti `.agents/skills/global/panduan-log/SKILL.md`; kewajiban logging native Kotlin/Java pada aturan 22 tetap berlaku.
+
+**22. Kode Kotlin/Java wajib berlog dan meneruskan lognya ke TypeScript.** Setiap fungsi Kotlin/Java baru atau yang diubah pada modul native wajib mencatat titik masuk, titik sebelum/sesudah operasi native atau I/O, cabang sukses/gagal/tanpa data, dan setiap `catch`/exception dengan variabel relevan (nama variabel dan nilai), mengikuti pola penerusan log native ke TypeScript pada skill `.agents/skills/global/panduan-log/SKILL.md` dan `.agents/skills/react_expo/expo-modules-native-integration/SKILL.md` — yaitu callback kelas pembantu → `Events("onLog")`/`sendEvent` di Kotlin → listener `addListener('onLog', ...)` sekali di level modul wrapper TypeScript, dicetak lewat logger bersama — bukan hanya `Log.d`/`Timber`/`println` yang hanya masuk logcat, karena sesi pengembangan berjalan lewat tunnel Metro tanpa emulator/adb. Kegagalan penerusan log tidak boleh menggagalkan fitur utama, dan nilai rahasia seperti token, cookie, sandi, URL bertanda tangan, serta field payload yang memuat data sensitif wajib disamarkan; payload nonrahasia dicatat utuh sesuai kebutuhan penelusuran. Tujuan aturan ini adalah diagnosis dari terminal Metro dengan satu APK, bukan rebuild berulang; larangan mengubah log lama tanpa izin tetap berlaku.
+
+**20.** Instruksi dalam command, skill, prompt, snippet, atau konfigurasi turunan wajib selaras dengan aturan global dan aturan repository. Jangan membuat instruksi turunan yang melonggarkan atau membatalkan aturan tersebut. Jika menemukan konflik, telusuri semua sumber yang terkait lalu perbaiki instruksi yang bertentangan secara konsisten. Instruksi eksplisit terbaru dari pengguna berlaku untuk ruang lingkup permintaan tersebut.
+
 ## Gaya Jawaban dan Penjelasan
 
 Aturan ini berlaku untuk semua jawaban dan laporan kepada pengguna, kecuali pengguna meminta gaya lain untuk permintaan tertentu.
 
-1. Gunakan Bahasa Indonesia sederhana. Inti jawaban ditulis terlebih dahulu dalam 1 kalimat.
-2. Jelaskan setiap istilah asing (kata atau nama teknis bukan Bahasa Indonesia) dengan arti singkat pada kemunculan pertamanya. Jangan memakai istilah asing tanpa penjelasan.
-3. Jawaban dibuat ringkas, tetapi tidak ada batas jumlah baris yang kaku. Panjang jawaban mengikuti kebutuhan: utamakan lengkap dan mudah dipahami daripada sangat pendek.
-4. Jangan tambahkan narasi proses internal, seperti urutan pemindaian indeks atau pertimbangan kandidat. Namun, untuk pekerjaan repository, tetap sebutkan nama skill yang dimuat beserta status pemuatannya secara singkat sesuai bagian **Wajib Skills-First**; laporan ringkas ini bukan catatan penalaran internal.
-5. Hasil pekerjaan yang nyata (file yang diubah, perintah yang dijalankan, hal yang belum selesai) tetap dilaporkan secukupnya sebagai inti jawaban.
+**1.** Gunakan Bahasa Indonesia sederhana. Inti jawaban ditulis terlebih dahulu dalam 1 kalimat.
+
+**2.** Jelaskan setiap istilah asing (kata atau nama teknis bukan Bahasa Indonesia) dengan arti singkat pada kemunculan pertamanya. Jangan memakai istilah asing tanpa penjelasan.
+
+**3.** Jawaban dibuat ringkas, tetapi tidak ada batas jumlah baris yang kaku. Panjang jawaban mengikuti kebutuhan: utamakan lengkap dan mudah dipahami daripada sangat pendek.
+
+**4.** Jangan tambahkan narasi proses internal, seperti urutan pemindaian indeks atau pertimbangan kandidat. Namun, untuk pekerjaan repository, tetap sebutkan nama skill yang dimuat beserta status pemuatannya secara singkat sesuai bagian **Wajib Skills-First**; laporan ringkas ini bukan catatan penalaran internal.
+
+**5.** Hasil pekerjaan yang nyata (file yang diubah, perintah yang dijalankan, hal yang belum selesai) tetap dilaporkan secukupnya sebagai inti jawaban.
 
 Verifikasi: jawaban diawali inti 1 kalimat, istilah asing pertama dijelaskan, dan tidak ada catatan proses kecuali diminta.
 
@@ -60,7 +85,7 @@ Skill yang sudah ada merupakan perwujudan keinginan dan konvensi pengguna. Kilo 
 
 ### 1. Kapan prosedur ini wajib
 
-Prosedur ini wajib dijalankan di awal setiap permintaan yang berhubungan dengan repository, termasuk tetapi tidak terbatas pada:
+Prosedur ini wajib dijalankan di awal setiap permintaan yang berhubungan dengan repository, antara lain:
 
 - Analisis kode, pencarian file/teks, dan pertanyaan tentang kode atau dokumentasi.
 - Pengeditan, pembuatan, penghapusan, atau pemindahan file/folder.
@@ -74,10 +99,13 @@ Prosedur ini tidak diperlukan hanya untuk sapaan atau percakapan yang sama sekal
 
 Untuk setiap permintaan repository, Kilo wajib menyelesaikan seluruh tahapan berikut sebelum analisis, pencarian, klarifikasi yang bergantung pada repository, pengeditan, pengujian, atau perintah lain.
 
-1. **Urai permintaan menjadi unit pekerjaan.** Identifikasi tujuan, hasil yang diminta, submasalah, lapisan sistem yang tersentuh, teknologi, file/komponen yang disebut, serta aktivitas pendukung seperti desain, data, state, navigasi, integrasi native, dependency, debugging, keamanan, performa, dan verifikasi. Satu permintaan dapat memiliki beberapa unit pekerjaan; jangan hanya mengambil kata benda atau masalah yang paling menonjol.
-2. **Tentukan seluruh indeks yang berlaku.** Ikuti `.agents/rules/pemuatan_skill.md`: selalu evaluasi `.agents/rules/skill_index/global.md`; tambahkan `global-code.md` untuk pekerjaan pemrograman; tambahkan indeks teknologi yang benar-benar digunakan atau disentuh, misalnya `react_expo.md` dan/atau `flutter.md`; serta indeks domain khusus lain jika scope tersebut memiliki folder dan indeks resmi. Untuk pekerjaan lintas teknologi atau beberapa lapisan, evaluasi semua indeks yang sesuai. Periksa juga daftar `available_skills` dan cocokkan dengan indeks serta lokasi file aktual.
-3. **Pindai setiap entri sampai selesai.** Baca seluruh isi setiap indeks yang berlaku dari awal hingga akhir. Evaluasi setiap entri, bukan hanya hasil pencarian kata kunci, skill pertama yang cocok, atau beberapa skill teratas. Gunakan makna dan konteks pekerjaan, sinonim, istilah teknis terkait, hubungan antar-lapisan, prasyarat, efek samping, serta kebutuhan verifikasi. Kecocokan tidak harus memakai kata yang sama persis dengan deskripsi skill.
-4. **Buat matriks kandidat internal.** Untuk setiap entri skill pada indeks yang berlaku, tetapkan status: kandidat langsung, kandidat pendukung/tidak langsung, atau tidak relevan. Skill termasuk kandidat jika memenuhi setidaknya satu kondisi berikut:
+**1. Urai permintaan menjadi unit pekerjaan.** Identifikasi tujuan, hasil yang diminta, submasalah, lapisan sistem yang tersentuh, teknologi, file/komponen yang disebut, serta aktivitas pendukung seperti desain, data, state, navigasi, integrasi native, dependency, debugging, keamanan, performa, dan verifikasi. Satu permintaan dapat memiliki beberapa unit pekerjaan; jangan hanya mengambil kata benda atau masalah yang paling menonjol.
+
+**2. Tentukan seluruh indeks yang berlaku.** Ikuti `.agents/rules/pemuatan_skill.md`: selalu evaluasi `.agents/rules/skill_index/global.md`; tambahkan `global-code.md` untuk pekerjaan pemrograman; tambahkan indeks teknologi yang benar-benar digunakan atau disentuh, misalnya `react_expo.md` dan/atau `flutter.md`; serta indeks domain khusus lain jika scope tersebut memiliki folder dan indeks resmi. Untuk pekerjaan lintas teknologi atau beberapa lapisan, evaluasi semua indeks yang sesuai. Periksa juga daftar `available_skills` dan cocokkan dengan indeks serta lokasi file aktual.
+
+**3. Pindai setiap entri sampai selesai.** Baca seluruh isi setiap indeks yang berlaku dari awal hingga akhir. Evaluasi setiap entri, bukan hanya hasil pencarian kata kunci, skill pertama yang cocok, atau beberapa skill teratas. Gunakan makna dan konteks pekerjaan, sinonim, istilah teknis terkait, hubungan antar-lapisan, prasyarat, efek samping, serta kebutuhan verifikasi. Kecocokan tidak harus memakai kata yang sama persis dengan deskripsi skill.
+
+**4. Buat matriks kandidat internal.** Untuk setiap entri skill pada indeks yang berlaku, tetapkan status: kandidat langsung, kandidat pendukung/tidak langsung, atau tidak relevan. Skill termasuk kandidat jika memenuhi setidaknya satu kondisi berikut:
    - Menangani tujuan utama atau salah satu submasalah dalam permintaan.
    - Menjadi prasyarat atau bagian dari alur teknis yang akan disentuh.
    - Mengatur lapisan yang berdekatan, dampak samping, data, integrasi, UI, konfigurasi, atau kompatibilitas yang terlibat.
@@ -85,13 +113,20 @@ Untuk setiap permintaan repository, Kilo wajib menyelesaikan seluruh tahapan ber
    - Mengatur batasan atau konvensi pengguna yang dapat memengaruhi cara pekerjaan harus dilakukan.
 
    Jangan menolak kandidat hanya karena bukan fokus utama, tidak disebut secara eksplisit, atau file yang akan diedit berada di lapisan lain. Jika hubungan masih masuk akal tetapi belum pasti, pertahankan sebagai kandidat sementara dan periksa isi skill-nya. Tandai tidak relevan hanya jika cakupannya jelas tidak berhubungan; simpan alasan singkat pada matriks, bukan sebagai klaim tanpa pemeriksaan.
-5. **Periksa isi setiap kandidat.** Gunakan nama dan path yang tepat dari indeks. Periksa tujuan, pemicu penggunaan, cakupan, aturan wajib, dan instruksi lain dalam SKILL.md. Jangan menyimpulkan relevansi hanya dari nama atau deskripsi indeks. Bila kandidat sementara ternyata tidak sesuai setelah isi lengkap diperiksa, tandai tidak diterapkan beserta alasan spesifiknya.
-6. **Muat seluruh skill yang relevan.** Panggil tool skill untuk setiap kandidat yang terbukti relevan dan baca seluruh isi SKILL.md hingga selesai sebelum bekerja. Jika beberapa skill relevan, muat semuanya; dilarang hanya memilih satu skill utama dan mengabaikan skill pendukung. Jangan menganggap pemuatan skill lain menggantikan instruksi pada skill yang berbeda. Setiap skill yang dimuat atau dibaca wajib dibaca penuh dari awal hingga akhir; jangan berhenti di tengah dan jangan hanya membaca sebagian. Skill yang isinya sudah dimuat atau dibaca lengkap dalam sesi berjalan hanya dimuat atau dibaca satu kali; pada permintaan berikutnya dalam sesi yang sama, pakai isi yang sudah tersedia itu tanpa memanggil tool skill atau membaca ulang berkasnya. Pengecualian hanya berlaku bila pekerjaan saat ini akan mengubah berkas `SKILL.md` skill itu sendiri, atau bila pembacaan pertamanya terpotong sehingga bagian yang belum terbaca masih perlu dilanjutkan. Pembacaan langsung lewat fallback pada langkah 7 dihitung sebagai pemuatan satu kali itu. Skill tambahan yang baru teridentifikasi tetap dimuat pertama kali sesuai langkah 9. Batas satu kali ini tidak boleh dipakai untuk mengabaikan skill relevan yang belum dimuat atau belum dibaca; skill yang belum pernah dimuat tetap wajib dimuat dan dibaca penuh dari awal hingga akhir sebelum pekerjaan yang membutuhkannya dimulai.
-7. **Jalankan fallback jika loader gagal.** Jika tool skill gagal untuk satu kandidat, ikuti .agents/rules/pemuatan_skill.md untuk membaca file secara langsung. Kegagalan satu skill tidak boleh menghentikan pemeriksaan atau pemuatan kandidat lainnya. Bedakan kegagalan loader dari file yang benar-benar tidak dapat diakses.
-8. **Audit sebelum mulai bekerja.** Pastikan setiap entri dari seluruh indeks yang berlaku sudah memiliki status pada matriks. Pastikan semua kandidat relevan telah dibaca lengkap, semua skill yang relevan telah dimuat, dan tidak ada kandidat pendukung yang dilewatkan. Jangan mulai analisis atau perubahan sebelum audit ini selesai.
-9. **Periksa ulang saat cakupan berkembang.** Jika pembacaan repository, hasil investigasi, atau instruksi skill mengungkap lapisan, teknologi, atau submasalah baru, ulangi pemindaian untuk indeks yang sesuai dan muat skill tambahan sebelum mengerjakan bagian baru tersebut. Pemuatan awal tidak dianggap mencakup kebutuhan yang belum diketahui.
-10. **Terapkan isi skill secara utuh.** Ikuti seluruh prasyarat, urutan kerja, checklist, larangan, referensi, dan langkah verifikasi pada semua skill yang dimuat. Dilarang hanya mengambil bagian yang dianggap berguna atau mengandalkan ringkasan.
-11. **Catat hasil pemuatan.** Simpan nama skill, path SKILL.md, dan status pemuatan untuk laporan akhir. Matriks kandidat dapat tetap menjadi catatan kerja internal; laporan akhir cukup menyebutkan skill yang dimuat dan hambatan penting tanpa memaparkan seluruh proses penalaran.
+
+**5. Periksa isi setiap kandidat.** Gunakan nama dan path yang tepat dari indeks. Periksa tujuan, pemicu penggunaan, cakupan, aturan wajib, dan instruksi lain dalam `SKILL.md`. Jangan menyimpulkan relevansi hanya dari nama atau deskripsi indeks. Bila kandidat sementara ternyata tidak sesuai setelah isi lengkap diperiksa, tandai tidak diterapkan beserta alasan spesifiknya.
+
+**6. Muat seluruh skill yang relevan.** Panggil tool skill untuk setiap kandidat yang terbukti relevan dan baca seluruh isi `SKILL.md` hingga selesai sebelum bekerja. Jika beberapa skill relevan, muat semuanya; dilarang hanya memilih satu skill utama dan mengabaikan skill pendukung. Jangan menganggap pemuatan skill lain menggantikan instruksi pada skill yang berbeda. Setiap skill yang dimuat atau dibaca wajib dibaca penuh dari awal hingga akhir; jangan berhenti di tengah dan jangan hanya membaca sebagian. Skill yang isinya sudah dimuat atau dibaca lengkap dalam sesi berjalan hanya dimuat atau dibaca satu kali; pada permintaan berikutnya dalam sesi yang sama, pakai isi yang sudah tersedia tanpa memanggil tool skill atau membaca ulang berkasnya. Pengecualian hanya berlaku bila pekerjaan saat ini akan mengubah berkas `SKILL.md` skill itu sendiri, atau bila pembacaan pertamanya terpotong sehingga bagian yang belum terbaca masih perlu dilanjutkan. Pembacaan langsung lewat fallback pada langkah 7 dihitung sebagai pemuatan satu kali itu. Skill tambahan yang baru teridentifikasi tetap dimuat pertama kali sesuai langkah 9. Batas satu kali ini tidak boleh dipakai untuk mengabaikan skill relevan yang belum dimuat atau belum dibaca; skill yang belum pernah dimuat tetap wajib dimuat dan dibaca penuh dari awal hingga akhir sebelum pekerjaan yang membutuhkannya dimulai.
+
+**7. Jalankan fallback jika loader gagal.** Jika tool skill gagal untuk satu kandidat, ikuti `.agents/rules/pemuatan_skill.md` untuk membaca file secara langsung. Kegagalan satu skill tidak boleh menghentikan pemeriksaan atau pemuatan kandidat lainnya. Bedakan kegagalan loader dari file yang benar-benar tidak dapat diakses.
+
+**8. Audit sebelum mulai bekerja.** Pastikan setiap entri dari seluruh indeks yang berlaku sudah memiliki status pada matriks. Pastikan semua kandidat relevan telah dibaca lengkap, semua skill yang relevan telah dimuat, dan tidak ada kandidat pendukung yang dilewatkan. Jangan mulai analisis atau perubahan sebelum audit ini selesai.
+
+**9. Periksa ulang saat cakupan berkembang.** Jika pembacaan repository, hasil investigasi, atau instruksi skill mengungkap lapisan, teknologi, atau submasalah baru, ulangi pemindaian untuk indeks yang sesuai dan muat skill tambahan sebelum mengerjakan bagian baru tersebut. Pemuatan awal tidak dianggap mencakup kebutuhan yang belum diketahui.
+
+**10. Terapkan isi skill secara utuh.** Ikuti seluruh prasyarat, urutan kerja, checklist, larangan, referensi, dan langkah verifikasi pada semua skill yang dimuat. Dilarang hanya mengambil bagian yang dianggap berguna atau mengandalkan ringkasan.
+
+**11. Catat hasil pemuatan.** Simpan nama skill, path `SKILL.md`, dan status pemuatan untuk laporan akhir. Matriks kandidat dapat tetap menjadi catatan kerja internal; laporan akhir cukup menyebutkan skill yang dimuat dan hambatan penting tanpa memaparkan seluruh proses penalaran.
 
 ### 3. Larangan
 
@@ -120,7 +155,7 @@ Untuk setiap permintaan repository, Kilo wajib menyelesaikan seluruh tahapan ber
 Sebelum menyatakan pekerjaan selesai, Kilo wajib memeriksa:
 
 1. Apakah seluruh indeks yang berlaku sudah dibaca sampai akhir dan setiap entri sudah diberi status pada matriks kandidat.
-2. Apakah semua kandidat langsung maupun pendukung sudah diperiksa isi SKILL.md-nya, dan semua skill yang terbukti relevan sudah dimuat lengkap sebelum pekerjaan dimulai.
+2. Apakah semua kandidat langsung maupun pendukung sudah diperiksa isi `SKILL.md`-nya, dan semua skill yang terbukti relevan sudah dimuat lengkap sebelum pekerjaan dimulai.
 3. Apakah ada kandidat yang dikeluarkan tanpa alasan yang jelas, atau unit pekerjaan/lapisan sistem yang belum dipetakan ke kandidat skill.
 4. Apakah pemindaian ulang diperlukan karena cakupan pekerjaan berkembang.
 5. Apakah ada instruksi wajib di dalam skill yang belum diterapkan atau belum diverifikasi.
@@ -175,15 +210,7 @@ Gunakan teks biasa dengan format berikut:
 
 `path/relatif/file.ext:nomor_baris`
 
-Contoh bentuk yang harus digunakan dalam jawaban:
-
-`modules/wifi/android/WifiScannerModule.kt:128`
-
-`src/services/wifi-scanner.ts:45`
-
-Contoh sintaks generik:
-
-`contoh/file.tsx:50`
+Contoh: `modules/wifi/android/WifiScannerModule.kt:128`, `src/services/wifi-scanner.ts:45`, dan `contoh/file.tsx:50`.
 
 Teks yang terlihat boleh menambahkan nama fungsi atau deskripsi singkat, tetapi wajib memuat path file dan nomor baris.
 
@@ -206,21 +233,11 @@ Dilarang menggunakan tautan Markdown `[label](path/file:baris)` untuk referensi 
 
 ### 3. Penelusuran Alur Antarfile
 
-Jika menjelaskan alur yang melibatkan beberapa lapisan, sertakan referensi pada setiap bagian yang relevan. Contoh:
-
-- Pemicu UI: `src/app/index.tsx:45`
-- Pemanggil service: `src/services/wifi-scanner.ts:20`
-- Implementasi native: `modules/wifi/android/WifiScannerModule.kt:128`
-
-Jangan menyimpulkan hubungan pemanggilan hanya berdasarkan nama file. Baca implementasi dan pastikan alur tersebut benar-benar terhubung.
+Jika menjelaskan alur yang melibatkan beberapa lapisan, sertakan referensi pada setiap bagian yang relevan. Contoh: pemicu UI `src/app/index.tsx:45`; pemanggil service `src/services/wifi-scanner.ts:20`; implementasi native `modules/wifi/android/WifiScannerModule.kt:128`. Jangan menyimpulkan hubungan pemanggilan hanya berdasarkan nama file. Baca implementasi dan pastikan alur tersebut benar-benar terhubung.
 
 ### 4. Format Rentang Baris
 
-Jika penjelasan mencakup beberapa baris, tampilkan rentang pada label referensi, tetapi arahkan ke baris awal yang telah diverifikasi. Contoh:
-
-`modules/wifi/android/WifiScannerModule.kt:128–145`
-
-Dengan demikian, buka file pada baris awal bagian yang dibahas. Jangan menganggap referensi akan memilih seluruh rentang kecuali editor memang mendukungnya.
+Jika penjelasan mencakup beberapa baris, tampilkan rentang pada label referensi, tetapi arahkan ke baris awal yang telah diverifikasi. Contoh: `modules/wifi/android/WifiScannerModule.kt:128–145`. Dengan demikian, buka file pada baris awal bagian yang dibahas. Jangan menganggap referensi akan memilih seluruh rentang kecuali editor memang mendukungnya.
 
 ### 5. Jika Referensi Tidak Bisa Dibuka
 
