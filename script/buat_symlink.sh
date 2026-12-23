@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MODE="all"
+DRY_RUN=false
+POSITIONAL=()
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --tipe)
+      shift
+      case "${1:-}" in
+        0) MODE="code" ;;
+        1) MODE="noncode" ;;
+        *) echo "Argumen --tipe harus 0 atau 1" >&2; exit 1 ;;
+      esac
+      ;;
+    --tipe=0) MODE="code" ;;
+    --tipe=1) MODE="noncode" ;;
+    --dry-run|-n) DRY_RUN=true ;;
+    --help|-h)
+      cat <<USAGE
+Penggunaan: $0 [--tipe 0|--tipe 1] [--dry-run]
+  --tipe 0   Buat symlink hanya untuk file code
+  --tipe 1   Buat symlink hanya untuk file non-code
+  --dry-run  Tampilkan tanpa membuat
+USAGE
+      exit 0
+      ;;
+    *) POSITIONAL+=("$1") ;;
+  esac
+  shift
+done
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+cd "$PROJECT_DIR"
+
+if [ "$MODE" = "all" ]; then
+  echo "Pilih jenis file:"
+  echo "  0 = code"
+  echo "  1 = non-code"
+  read -rp "Masukkan pilihan (0/1): " pilih
+  case "$pilih" in
+    0) MODE="code" ;;
+    1) MODE="noncode" ;;
+    *) echo "Pilihan tidak valid. Gunakan 0 atau 1." >&2; exit 1 ;;
+  esac
+fi
+
+is_code_ext() {
+  case "$1" in
+    ts|tsx|js|jsx|kt|dart|sh|py) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+if [ "${#POSITIONAL[@]}" -eq 0 ]; then
+  POSITIONAL=(
+    "docs/.vscode" ".vscode"
+    "docs/AGENTS.md" "AGENTS.md"
+    "docs/MEMORI.md" "MEMORI.md"
+    "docs/react_expo/eslint.config.js" "eslint.config.js"
+  )
+fi
+
+i=0
+while [ $i -lt "${#POSITIONAL[@]}" ]; do
+  target="${POSITIONAL[$i]}"
+  linkname="${POSITIONAL[$((i+1))]}"
+  i=$((i+2))
+
+  ext="${linkname##*.}"
+  if [ "$linkname" = "$ext" ]; then
+    ext="" # folder/tanpa ekstensi
+  fi
+
+  if [ "$MODE" = "code" ] && ! is_code_ext "$ext"; then
+    continue
+  fi
+  if [ "$MODE" = "noncode" ] && is_code_ext "$ext"; then
+    continue
+  fi
+
+  if [ "$DRY_RUN" = true ]; then
+    echo "[dry-run] ln -s $target $linkname"
+    continue
+  fi
+
+  mkdir -p "$(dirname "$linkname")"
+  if [ -e "$linkname" ] || [ -L "$linkname" ]; then
+    rm -rf -- "$linkname"
+  fi
+  ln -s "$target" "$linkname"
+  echo "Symlink dibuat: $linkname -> $target"
+done
