@@ -1,6 +1,10 @@
 ---
 name: panduan-pembuatan-skill
-description: Gunakan skill ini ketika agent perlu merancang atau mengelola definisi skill berbasis SKILL.md: membuat skill baru; memperbarui, meninjau, mengaudit, memindahkan, atau menyusun ulang skill yang ada; menentukan apakah kebutuhan baru harus menjadi skill tersendiri atau menjadi bagian dari skill pemilik yang sudah ada; serta memperbaiki nama, frontmatter, struktur, pemicu, cakupan, referensi, dan pendaftaran pada indeks. Muat skill ini sebelum mengubah isi atau metadata SKILL.md, sebelum memutuskan kepemilikan topik lintas skill global dan skill teknologi, dan saat memeriksa apakah deskripsi skill cukup akurat untuk membantu agent memilih skill yang tepat. Skill ini mencakup standar kualitas deskripsi frontmatter, batas cakupan global/global-code/Flutter/React Native Expo, struktur dokumen, konsistensi indeks, dan sinkronisasi mirror. Gunakan hanya untuk pengelolaan instruksi skill; bukan untuk mengubah kode aplikasi, menulis aturan agent atau command (gunakan panduan khusus masing-masing), atau menjalankan prosedur teknis yang menjadi isi skill lain.
+description: >-
+  Gunakan skill ini saat merancang, membuat, memperbarui, memindahkan, atau mengaudit skill berbasis `SKILL.md`, termasuk ketika menentukan apakah pengetahuan baru perlu menjadi skill tersendiri atau digabung ke skill yang sudah ada.
+  Skill ini memandu penamaan, frontmatter, metadata `scope` dan `category`, struktur isi, pemicu pemuatan, pendaftaran indeks, serta sinkronisasi mirror.
+  Cakupannya meliputi pemisahan skill `global`, `global-code`, dan skill teknologi seperti Flutter serta React Native Expo, termasuk penentuan indeks yang tepat.
+  Gunakan untuk pengelolaan instruksi skill, bukan untuk menulis kode aplikasi, aturan agent, atau command.
 metadata:
   scope: global
   category: skill-management
