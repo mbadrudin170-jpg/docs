@@ -30,6 +30,7 @@ Memilih indeks skill berdasarkan cakupan pekerjaan agar panduan umum, panduan pe
 - Setiap scope harus memiliki indeks `.agents/rules/skill_index/<scope>.md`.
 - Nilai scope, nama folder sumber, path pada indeks, dan mirror harus konsisten.
 - Scope baru hanya boleh ditambahkan jika folder sumber dan indeksnya dibuat bersamaan.
+- Setiap penambahan, penggantian nama, atau perubahan deskripsi skill wajib memperbarui entri yang sesuai pada `.agents/rules/skill_index/<scope>.md` (dan mirror terkait) agar indeks tetap sinkron.
 - Jangan memindahkan semua skill lama secara massal hanya karena indeks baru tersedia. Saat skill lama diperbarui, periksa apakah scope-nya masih tepat; pemindahan harus memperbarui path, indeks, dan seluruh mirror terkait.
 
 ## Fallback dan verifikasi
