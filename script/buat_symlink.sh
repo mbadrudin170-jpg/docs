@@ -161,6 +161,20 @@ while [ $i -lt "${#POSITIONAL[@]}" ]; do
   echo "Symlink dibuat: $linkname -> $target"
 done
 
+# Semua folder di docs/.agents/skills/global/ jadi symlink ke .agents/skills/ (hanya folder, bukan file)
+if [ -d "docs/.agents/skills/global" ]; then
+  for d in docs/.agents/skills/global/*/; do
+    if [ -d "$d" ]; then
+      namafolder="$(basename "$d")"
+      if [ -e ".agents/skills/$namafolder" ] || [ -L ".agents/skills/$namafolder" ]; then
+        rm -rf -- ".agents/skills/$namafolder"
+      fi
+      ln -s "$PROJECT_DIR/$d" ".agents/skills/$namafolder"
+      echo "Symlink dibuat: .agents/skills/$namafolder -> $d"
+    fi
+  done
+fi
+
 # .kilo2/commands dibuat sebagai folder (bukan symlink)
 if [ -L .kilo2/commands ]; then
   rm -f .kilo2/commands
