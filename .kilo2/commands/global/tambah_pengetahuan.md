@@ -109,7 +109,9 @@ Lakukan pemeriksaan ini sebelum memutuskan bahwa pengetahuan cukup disimpan di R
 - Jangan melakukan perubahan tanpa izin yang diwajibkan. Jangan commit atau push kecuali pengguna memintanya secara eksplisit.
 - Jika lokasi penyimpanan tetap ambigu, berhenti pada bagian yang bergantung pada keputusan pengguna dan tanyakan secara spesifik.
 
-## Keluaran
+## Penegasan Saat Tidak Ada Penambahan Baru
+
+Jika pemanggilan command ini tidak menghasilkan Skill atau Rule baru, AI wajib mempertegas Skill atau aturan yang sudah ada sesuai topik yang dikerjakan: sebutkan Skill/Rule yang relevan, status pemuatannya, dan bagian yang sudah berlaku. Jangan mengklaim penambahan baru bila tidak ada perubahan file."
 
 Sampaikan:
 - Klasifikasi pengetahuan dan bukti/verifikasinya.
