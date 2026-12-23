@@ -144,6 +144,40 @@ if [ -d "docs/.agents/rules" ]; then
   done
 fi
 
+# docs/.agents/rules/skill_index/global.md selalu dibuat sebagai symlink ke .agents/rules/skill_index/
+if [ -e ".agents/rules/skill_index/global.md" ] || [ -L ".agents/rules/skill_index/global.md" ]; then
+  rm -rf -- ".agents/rules/skill_index/global.md"
+fi
+ln -s "$PROJECT_DIR/docs/.agents/rules/skill_index/global.md" ".agents/rules/skill_index/global.md"
+echo "Symlink dibuat: .agents/rules/skill_index/global.md -> docs/.agents/rules/skill_index/global.md"
+
+# docs/.agents/rules/skill_index/global-code.md dibuat sebagai symlink hanya saat mode code
+if [ "$MODE" = "code" ]; then
+  if [ -e ".agents/rules/skill_index/global-code.md" ] || [ -L ".agents/rules/skill_index/global-code.md" ]; then
+    rm -rf -- ".agents/rules/skill_index/global-code.md"
+  fi
+  ln -s "$PROJECT_DIR/docs/.agents/rules/skill_index/global-code.md" ".agents/rules/skill_index/global-code.md"
+  echo "Symlink dibuat: .agents/rules/skill_index/global-code.md -> docs/.agents/rules/skill_index/global-code.md"
+fi
+
+# docs/.agents/rules/skill_index/flutter.md dibuat sebagai symlink hanya saat framework flutter
+if [ "$FRAMEWORK" = "flutter" ]; then
+  if [ -e ".agents/rules/skill_index/flutter.md" ] || [ -L ".agents/rules/skill_index/flutter.md" ]; then
+    rm -rf -- ".agents/rules/skill_index/flutter.md"
+  fi
+  ln -s "$PROJECT_DIR/docs/.agents/rules/skill_index/flutter.md" ".agents/rules/skill_index/flutter.md"
+  echo "Symlink dibuat: .agents/rules/skill_index/flutter.md -> docs/.agents/rules/skill_index/flutter.md"
+fi
+
+# docs/.agents/rules/skill_index/react_expo.md dibuat sebagai symlink hanya saat framework expo
+if [ "$FRAMEWORK" = "expo" ]; then
+  if [ -e ".agents/rules/skill_index/react_expo.md" ] || [ -L ".agents/rules/skill_index/react_expo.md" ]; then
+    rm -rf -- ".agents/rules/skill_index/react_expo.md"
+  fi
+  ln -s "$PROJECT_DIR/docs/.agents/rules/skill_index/react_expo.md" ".agents/rules/skill_index/react_expo.md"
+  echo "Symlink dibuat: .agents/rules/skill_index/react_expo.md -> docs/.agents/rules/skill_index/react_expo.md"
+fi
+
 i=0
 while [ $i -lt "${#POSITIONAL[@]}" ]; do
   target="${POSITIONAL[$i]}"
