@@ -8,7 +8,7 @@ category: web
 
 Gunakan command ini untuk riset informasi terbaru, dokumentasi, referensi teknis, perbandingan, dan troubleshooting.
 
-
+Cari informasi di web agar jawaban bisa lebih akurat, wajib mencari nya di web agar tidak salah data.
 ## Argumen command dan konteks percakapan (wajib digunakan)
 
 Command ini menerima argumen setelah nama slash command. Gunakan placeholder **`$ARGUMENTS`** untuk membaca seluruh teks yang diberikan pengguna setelah `/mencari_info_web`.
