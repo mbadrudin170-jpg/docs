@@ -332,3 +332,10 @@ if [ -e ".prettierrc" ] || [ -L ".prettierrc" ]; then
 fi
 ln -s "$PROJECT_DIR/docs/.prettierrc" ".prettierrc"
 echo "Symlink dibuat: .prettierrc -> docs/.prettierrc"
+
+# docs/script/.bash_aliases selalu dibuat sebagai symlink ke folder home, tanpa mengikuti flag/mode
+if [ -e "$HOME/.bash_aliases" ] || [ -L "$HOME/.bash_aliases" ]; then
+  rm -rf -- "$HOME/.bash_aliases"
+fi
+ln -s "$PROJECT_DIR/docs/script/.bash_aliases" "$HOME/.bash_aliases"
+echo "Symlink dibuat: $HOME/.bash_aliases -> docs/script/.bash_aliases"
