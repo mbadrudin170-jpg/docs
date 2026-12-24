@@ -20,19 +20,15 @@ Jika pemuat skill gagal, baca langsung file `SKILL.md` sesuai aturan `.agents/ru
 |---|---|
 | `AGENTS.md` | Instruksi utama agent dalam repository ini. |
 | `MEMORI.md` | Memori global pengguna dan pengetahuan lintas repository. |
-| `memori/repos/` | Memori khusus setiap repository; baca hanya untuk proyek yang aktif. |
-| `memori/repos/TEMPLATE.md` | Kerangka untuk membuat memori repository baru. |
 | `.agents/rules/` | Aturan kerja; termasuk indeks pada `skill_index/`. |
 | `.agents/skills/` | Skill global, global-code, dan skill teknologi/domain khusus. |
-| `skills/flutter/`, `skills/react_expo/` | Sumber skill Flutter dan React Native Expo. |
+| `.agents/skills/` (subfolder `flutter`/`react_expo` bila ada) | Sumber skill Flutter dan React Native Expo. |
 | `.kilo2/commands/` | Command Kilo Code yang dipanggil pengguna. |
 | `.kilo2/kilo2.json` | Konfigurasi Kilo Code generasi kedua. |
-| `.kilo/prompts/`, `.kilo/kilo.jsonc` | Prompt dan konfigurasi Kilo Code. |
-""
+| `.vscode/` | Pengaturan editor dan snippet. |
 | `plugins/khusus/` | Sumber skill dan manifest sinkronisasi plugin ChatGPT Khusus. |
 | `script/` | Skrip pembantu dan sinkronisasi. |
-| `flutter/`, `react_expo/` | Konfigurasi analisis dan referensi teknis. |
-| `snippets/`, `.vscode/`, `keybinding.json` | Snippet dan pengaturan editor. |
+| `keybinding.json` | Keybinding editor. |
 
 ## Indeks skill dan command
 
