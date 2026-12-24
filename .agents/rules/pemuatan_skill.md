@@ -2,6 +2,8 @@
 
 ## Tujuan
 
+Sebelum menerapkan skill, baca metadata-nya (scope, category, dan deskripsi) untuk memastikan kesesuaian dengan cakupan pekerjaan.
+
 Memilih indeks skill berdasarkan cakupan pekerjaan agar panduan umum, panduan pemrograman, dan panduan teknologi tidak tercampur.
 
 ## Arti scope
