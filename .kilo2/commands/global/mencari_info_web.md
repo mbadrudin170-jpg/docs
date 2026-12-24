@@ -6,75 +6,68 @@ category: web
 
 # Mencari Informasi Web
 
-Gunakan command ini untuk riset informasi terbaru, dokumentasi, referensi teknis, perbandingan, dan troubleshooting.
+Gunakan command ini untuk riset informasi terbaru, dokumentasi, referensi teknis, perbandingan, dan troubleshooting. Wajib cari di web agar data akurat.
 
-Cari informasi di web agar jawaban bisa lebih akurat, wajib mencari nya di web agar tidak salah data.
-## Argumen command dan konteks percakapan (wajib digunakan)
+## Argumen command dan konteks percakapan
 
-Command ini menerima argumen setelah nama slash command. Gunakan placeholder **`$ARGUMENTS`** untuk membaca seluruh teks yang diberikan pengguna setelah `/mencari_info_web`.
+Command menerima argumen setelah nama slash command; gunakan `$ARGUMENTS` untuk seluruh teks setelah `/mencari_info_web`.
 
-Contoh pemanggilan:
+Contoh:
 - `/mencari_info_web ProGuard R8 Android`
 - `/mencari_info_web "Expo SDK 58" consumerProguardFiles`
 - `/mencari_info_web WifiNetworkSpecifier Android 16 --fokus kompatibilitas dan permission`
 - `/mencari_info_web error: SecurityException saat scan Wi-Fi; cari penyebab dan solusi`
 
 Aturan menentukan topik riset:
-1. **Jika `$ARGUMENTS` berisi teks, gunakan seluruh teks tersebut sebagai permintaan/topik utama riset.** Pertahankan nama API, pesan error, versi, nama package, platform, batasan, dan fokus yang disebutkan pengguna.
-2. **Jika `$ARGUMENTS` kosong, jangan langsung bertanya kepada pengguna. Baca dan gunakan konteks percakapan sebelumnya.** Perintah ini sering dipanggil setelah pengguna dan Kilo Code berdiskusi tentang masalah, file, penyebab, atau solusi; diskusi tersebut adalah sumber topik riset.
-3. Identifikasi masalah atau keputusan teknis yang paling baru dibahas sebelum command dipanggil. Ambil konteks yang relevan, termasuk:
-   - file, potongan kode, konfigurasi, package, API, versi, platform, dan pesan error yang telah disebutkan;
-   - gejala atau perilaku yang sedang dipermasalahkan;
-   - dugaan penyebab yang sedang diperiksa;
-   - solusi/perubahan yang telah diusulkan atau sedang dipertimbangkan;
-   - pertanyaan teknis yang belum terjawab atau klaim yang perlu diverifikasi.
-4. Ubah konteks tersebut menjadi pertanyaan riset yang eksplisit. Contoh: jika percakapan membahas kegagalan pemisahan APK debug dan release serta solusi `applicationIdSuffix`, risetlah apakah pendekatan itu sesuai dokumentasi Android/Expo dan bagaimana konfigurasi yang benar. **Jangan bertanya "apa yang ingin dicari?" atau meminta pengguna mengulangi masalah dan solusi yang sudah dibahas.**
-5. Jika percakapan memuat beberapa topik, prioritaskan topik teknis paling baru yang masih aktif. Jangan kembali ke topik lama jika sudah jelas ada masalah baru yang sedang dibahas.
-6. Jika konteks memuat file/repository tertentu, gunakan nama file dan konteks implementasinya sebagai batas riset. Jika perlu, baca file terkait sebelum menyusun query agar pencarian tidak terlalu umum.
-7. Jika argumen berisi beberapa aspek atau opsi, pecah menjadi beberapa query pencarian yang saling melengkapi; jangan menghilangkan aspek apa pun.
-8. Ajukan satu pertanyaan klarifikasi **hanya jika** argumen kosong dan riwayat percakapan benar-benar tidak menyediakan topik, masalah, file, atau keputusan teknis yang dapat diidentifikasi. Jangan meminta klarifikasi hanya karena pengguna tidak mengulang konteks di argumen command.
-9. Sebelum memulai pencarian, tampilkan secara singkat topik yang berhasil disimpulkan dari argumen atau percakapan. Lanjutkan riset langsung tanpa menunggu persetujuan pengguna, kecuali tool meminta persetujuan melalui Permission Dock.
-
+1. Jika `$ARGUMENTS` berisi teks, gunakan seluruhnya sebagai permintaan/topik utama; pertahankan nama API, pesan error, versi, package, platform, batasan, dan fokus.
+2. Jika `$ARGUMENTS` kosong, jangan langsung bertanya; gunakan konteks percakapan sebelumnya.
+3. Identifikasi masalah/keputusan teknis terbaru sebelum command dipanggil, termasuk file, kode, konfigurasi, package, API, versi, platform, error, gejala, dugaan penyebab, solusi usulan, dan pertanyaan belum terjawab.
+4. Ubah konteks menjadi pertanyaan riset eksplisit. Jangan bertanya "apa yang ingin dicari?" jika sudah dibahas.
+5. Jika ada beberapa topik, prioritaskan topik teknis terbaru yang masih aktif.
+6. Jika konteks memuat file/repository, gunakan nama file dan implementasinya sebagai batas riset; baca file terkait bila perlu.
+7. Jika argumen memuat beberapa aspek/opsi, pecah menjadi query saling melengkapi; jangan hilangkan aspek apa pun.
+8. Ajukan satu klarifikasi hanya jika argumen kosong dan riwayat tidak menyediakan topik/masalah/file/keputusan teknis. Jangan meminta klarifikasi hanya karena pengguna tidak mengulang konteks.
+9. Sebelum pencarian, tampilkan singkat topik yang disimpulkan dari argumen/percakapan; lanjutkan tanpa menunggu persetujuan, kecuali tool meminta izin via Permission Dock.
 
 ## Tujuan dan prinsip
 
-Lakukan pencarian web nyata, baca sumbernya, lalu cocokkan dengan konteks proyek. Jangan menyatakan "sudah riset web" tanpa hasil tool call yang berhasil.
+Lakukan pencarian web nyata, baca sumbernya, lalu cocokkan dengan konteks proyek. Jangan klaim "sudah riset web" tanpa hasil tool call yang berhasil.
 
 Tool yang diharapkan:
 - `websearch` untuk menemukan halaman/sumber.
 - `webfetch` untuk membaca URL dan kontennya.
 
-## 1. Pemeriksaan ketersediaan tool (wajib sebelum riset)
+## 1. Pemeriksaan ketersediaan tool
 
-1. Periksa tool yang tersedia pada sesi/agent yang sedang menjalankan command.
-2. Pastikan `websearch` dan `webfetch` benar-benar tersedia dan boleh digunakan pada agent `code`.
-3. Jika keduanya tersedia, lanjutkan ke bagian 2.
-4. Jika hanya `webfetch` tersedia tetapi `websearch` tidak tersedia, jangan berpura-pura dapat melakukan pencarian. Periksa apakah ada MCP search tool yang sudah terhubung dan diizinkan. Gunakan hanya jika deskripsi tool memang menyatakan fungsi pencarian web.
-5. Jika tidak ada tool pencarian web, berhenti dan laporkan: `Riset web belum dilakukan: tool websearch tidak tersedia pada konteks workflow ini.` Jelaskan konfigurasi atau alternatif yang perlu diperiksa. Jangan mengganti pencarian dengan ingatan model, URL tebakan, atau snippet dari sumber lama.
+1. Periksa tool tersedia pada sesi/agent yang menjalankan command.
+2. Pastikan `websearch` dan `webfetch` tersedia dan boleh digunakan pada agent `code`.
+3. Jika keduanya tersedia, lanjut ke bagian 2.
+4. Jika hanya `webfetch` tersedia, jangan berpura-pura dapat mencari; periksa MCP search tool yang terhubung dan diizinkan; gunakan hanya jika deskripsi tool menyatakan fungsi pencarian web.
+5. Jika tidak ada tool pencarian web, berhenti dan laporkan: `Riset web belum dilakukan: tool websearch tidak tersedia pada konteks workflow ini.` Jelaskan konfigurasi/alternatif. Jangan ganti pencarian dengan ingatan model, URL tebakan, atau snippet sumber lama.
 
-**Penting: dokumentasi Kilo saat ini tidak sepenuhnya konsisten tentang dukungan `websearch` pada workflow.** Halaman Tool Use Overview mencantumkan `websearch` dan `webfetch` sebagai Web Tools, sedangkan daftar Workflow Capabilities secara eksplisit mencantumkan `webfetch` dan MCP tools tetapi tidak menyebut `websearch`. Karena itu, ketersediaan aktual di sesi workflow harus diperiksa; jangan menganggap tool tersedia hanya karena tersedia pada Kilo secara umum.
+**Penting:** dokumentasi Kilo belum konsisten tentang dukungan `websearch` pada workflow. Tool Use Overview mencantumkan `websearch` dan `webfetch`, sedangkan Workflow Capabilities mencantumkan `webfetch` dan MCP tools tanpa `websearch`. Ketersediaan aktual di sesi workflow harus diperiksa; jangan anggap tersedia hanya karena tersedia pada Kilo secara umum.
 
 ## 2. Jalankan pencarian dan baca sumber
 
 1. Ambil topik dari argumen command. Jika kosong, gunakan topik pada pesan pengguna terakhir yang relevan.
 2. Buat query spesifik. Untuk error, sertakan teks error persis, nama teknologi/API, versi, dan platform jika diketahui.
-3. Panggil `websearch`; untuk troubleshooting atau riset teknis gunakan 2–4 query yang saling melengkapi.
-4. Pilih hasil yang paling relevan **dan paling baru** berdasarkan tanggal publikasi atau pembaruan yang terlihat. Utamakan dokumentasi resmi, spesifikasi, repository resmi, changelog, release notes, dan issue/PR maintainer yang terbaru.
-5. **Baca hanya tautan terbaru yang relevan.** Panggil `webfetch` pada URL terbaru yang paling kuat sebagai sumber. Jangan membuka semua hasil pencarian, tautan lama, salinan artikel, halaman arsip, atau versi dokumentasi terdahulu jika sudah ada sumber terbaru yang mencakup informasi yang sama.
-6. Jika beberapa tautan terbaru membahas aspek berbeda yang memang diperlukan, baca hanya tautan-tautan tersebut. Prioritaskan sumber primer terbaru; sumber komunitas hanya dibaca jika memberi informasi baru yang belum dijelaskan sumber primer.
-7. Jika tool meminta persetujuan, tunggu dan minta pengguna menyetujui melalui Permission Dock. Jangan menganggap permintaan izin sebagai kegagalan tool.
+3. Panggil `websearch`; untuk troubleshooting/riset teknis gunakan 2–4 query saling melengkapi.
+4. Pilih hasil paling relevan dan paling baru berdasarkan tanggal publikasi/pembaruan. Utamakan dokumentasi resmi, spesifikasi, repository resmi, changelog, release notes, dan issue/PR maintainer terbaru.
+5. Baca hanya tautan terbaru yang relevan dengan `webfetch`. Jangan buka semua hasil, tautan lama, salinan artikel, arsip, atau dokumentasi terdahulu jika sudah ada sumber terbaru yang mencakup informasi sama.
+6. Jika beberapa tautan terbaru membahas aspek berbeda yang diperlukan, baca hanya tautan-tautan tersebut. Prioritaskan sumber primer terbaru; sumber komunitas hanya jika memberi informasi baru.
+7. Jika tool meminta persetujuan, tunggu dan minta pengguna menyetujui via Permission Dock. Jangan anggap permintaan izin sebagai kegagalan tool.
 8. Jika pencarian/fetch gagal, laporkan error sebenarnya. Jangan mengaku sudah membaca halaman yang hanya menampilkan judul, metadata, atau snippet.
-9. Setelah menerima hasil pencarian dan konten hasil fetch, baru susun kesimpulan.
+9. Setelah menerima hasil pencarian dan konten fetch, baru susun kesimpulan.
 
 Bukti riset yang sah:
 - Hasil tool call `websearch` yang benar-benar dieksekusi.
 - Konten sumber yang benar-benar dikembalikan oleh `webfetch`.
 
-Menyebut nama tool, menuliskan query, mencantumkan URL, atau mengulang snippet bukan bukti bahwa riset dilakukan.
+Menyebut nama tool, menuliskan query, mencantumkan URL, atau mengulang snippet bukan bukti riset dilakukan.
 
 ## 3. Konfigurasi Web Search Kilo
 
-Periksa dokumentasi resmi dan konfigurasi aktual; jangan mengubah konfigurasi secara otomatis.
+Periksa dokumentasi resmi dan konfigurasi aktual; jangan ubah konfigurasi otomatis.
 
 - `websearch` tersedia otomatis ketika menggunakan Kilo provider.
 - Untuk model/provider lain, aktifkan Web Search melalui Settings → Web Tools → Web Search → Enable for All Providers atau properti `"web_search": true` di `kilo.jsonc`.
@@ -83,8 +76,8 @@ Periksa dokumentasi resmi dan konfigurasi aktual; jangan mengubah konfigurasi se
   - `exa`: menggunakan Exa; ketika login Kilo, permintaan dapat melalui Kilo proxy.
   - `parallel`: menggunakan Parallel.
   - `kilo-exa`: selalu melalui Kilo proxy dan memerlukan login Kilo.
-- `EXA_API_KEY` menggunakan API key Exa milik pengguna. Jangan meminta, menampilkan, menulis, atau mengirim nilainya ke laporan atau repository.
-- Permission default `websearch` dan `webfetch` adalah `ask`. Pengguna harus menyetujui melalui Permission Dock. `allow` mengizinkan tanpa persetujuan berulang; `deny` memblokir tool.
+- `EXA_API_KEY` menggunakan API key Exa milik pengguna. Jangan meminta, menampilkan, menulis, atau mengirim nilainya ke laporan/repository.
+- Permission default `websearch` dan `webfetch` adalah `ask`. Pengguna harus menyetujui via Permission Dock. `allow` mengizinkan tanpa persetujuan berulang; `deny` memblokir tool.
 - Custom model/provider harus mendukung tool/function calling. Periksa dukungan model dan konfigurasi agent, bukan hanya nama provider.
 
 Contoh konfigurasi project/global (gabungkan dengan konfigurasi yang ada; jangan menimpa seluruh file):
@@ -99,8 +92,8 @@ Contoh konfigurasi project/global (gabungkan dengan konfigurasi yang ada; jangan
 }
 ```
 
-Untuk debugging:
-1. Pastikan konfigurasi yang diedit adalah konfigurasi yang benar: global `~/.config/kilo/kilo.jsonc`, project `kilo.jsonc`, atau `.kilo/kilo.jsonc`. Konfigurasi `.kilo/kilo.jsonc` mengambil prioritas atas project `kilo.jsonc`.
+Debugging:
+1. Pastikan konfigurasi yang diedit benar: global `~/.config/kilo/kilo.jsonc`, project `kilo.jsonc`, atau `.kilo/kilo.jsonc`. `.kilo/kilo.jsonc` prioritas atas project `kilo.jsonc`.
 2. Periksa apakah agent/mode yang menjalankan command membatasi tool web.
 3. Pastikan model mendukung function calling/tool calling.
 4. Jika command directory adalah symlink ke luar project, periksa izin global `permission.markdown_source` untuk path sumber yang tepat. Project config tidak dapat memberikan izin `markdown_source` untuk sumber eksternal.
@@ -110,18 +103,18 @@ Jika model menjawab langsung tanpa tool call, periksa ketersediaan tool pada run
 
 ## 4. Riset informasi terbaru
 
-- **Gunakan tautan/sumber paling baru saja** untuk menjelaskan kondisi saat ini. Periksa tanggal publikasi atau pembaruan pada hasil pencarian dan halaman sumber sebelum memutuskan tautan yang akan dibaca.
-- Pilih satu atau beberapa tautan terbaru yang benar-benar relevan dan mencakup aspek riset. Jangan fetch tautan lama hanya untuk menambah jumlah referensi atau mengulang informasi yang sudah tersedia pada sumber terbaru.
-- Jika hasil pencarian menampilkan sumber yang lebih baru untuk topik yang sama, prioritaskan sumber tersebut dan abaikan tautan yang lebih lama.
-- Untuk dokumentasi teknis, pilih dokumentasi resmi terbaru **yang sesuai dengan versi SDK/package proyek**. Jangan memakai dokumentasi versi terbaru yang tidak cocok dengan versi proyek hanya karena tanggalnya lebih baru.
-- Baca changelog, release notes, atau dokumentasi versi sebelumnya hanya jika diperlukan untuk menjelaskan perubahan, regresi, atau perilaku pada versi proyek. Beri alasan jelas ketika pengecualian ini diperlukan.
-- Bedakan tanggal publikasi/pembaruan halaman dari tanggal rilis atau kejadian yang dibahas; artikel baru belum tentu membahas kejadian terbaru.
-- Jika tanggal sumber tidak tersedia atau kebaruan tidak dapat dipastikan, nyatakan keterbatasan tersebut dan jangan mengklaim sumber itu paling baru.
+- Gunakan tautan/sumber paling baru untuk menjelaskan kondisi saat ini. Periksa tanggal publikasi/pembaruan sebelum memutuskan tautan yang dibaca.
+- Pilih satu atau beberapa tautan terbaru yang benar-benar relevan dan mencakup aspek riset. Jangan fetch tautan lama hanya untuk menambah referensi atau mengulang informasi sumber terbaru.
+- Jika hasil pencarian menampilkan sumber lebih baru untuk topik sama, prioritaskan sumber tersebut dan abaikan tautan lebih lama.
+- Untuk dokumentasi teknis, pilih dokumentasi resmi terbaru yang sesuai dengan versi SDK/package proyek. Jangan memakai dokumentasi versi terbaru yang tidak cocok dengan versi proyek hanya karena tanggalnya lebih baru.
+- Baca changelog, release notes, atau dokumentasi versi sebelumnya hanya jika diperlukan untuk menjelaskan perubahan, regresi, atau perilaku pada versi proyek; beri alasan jelas.
+- Bedakan tanggal publikasi/pembaruan halaman dari tanggal rilis/kejadian yang dibahas; artikel baru belum tentu membahas kejadian terbaru.
+- Jika tanggal sumber tidak tersedia atau kebaruan tidak dapat dipastikan, nyatakan keterbatasan dan jangan klaim sumber itu paling baru.
 
 ## 5. Jika terkait repository
 
 - Identifikasi root repository dan branch aktif. Jika tidak ada branch `master`, gunakan `main`.
-- Baca aturan proyek serta file implementasi yang relevan.
+- Baca aturan proyek serta file implementasi relevan.
 - Pastikan versi SDK/package dari manifest dan lockfile.
 - Untuk submodule, ikuti SHA yang dipatok repository induk, bukan HEAD branch submodule.
 - Cocokkan informasi web dengan source code, konfigurasi, permission, log, dan perilaku aktual.
