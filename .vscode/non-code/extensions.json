@@ -1,8 +1,8 @@
 {
   "recommendations": [
     // React expo
-    "expo.vscode-expo-tools",
-    "dbaeumer.vscode-eslint",
+    // "expo.vscode-expo-tools",
+    // "dbaeumer.vscode-eslint",
 
     // flutter
     // "dart-code.dart-code",
