@@ -80,9 +80,28 @@ Contoh prinsip:
 - Gaya naskah: “Setelah dipercaya memegang jabatan itu, ia mulai mengurus pemerintahan di wilayah tersebut.”
 - Perubahan kata diperbolehkan karena maknanya tetap. Jangan mengubahnya menjadi “Ia menjadi penguasa wilayah itu” jika sumber hanya menyebut jabatan administratif.
 
+#### Naskah utama dan naskah TTS adalah dua berkas berbeda
+
+- **Naskah utama (master script)** adalah versi acuan untuk isi cerita. Gunakan ejaan baku, nama dan istilah yang tepat, kalimat natural, serta seluruh fakta, konteks, kronologi, dan tingkat kepastian yang sudah diverifikasi. Semua keputusan editorial tentang makna harus merujuk ke berkas ini.
+- **Naskah TTS (audio script)** wajib dibuat dengan mengambil naskah utama sebagai sumber, bukan ditulis ulang dari riset secara terpisah atau dibuat sebagai cerita baru. Tujuannya mengadaptasi teks agar terdengar seperti tuturan manusia dan dibaca TTS dengan pelafalan, jeda, intonasi, serta ritme yang tepat.
+- Dalam naskah TTS, kata, susunan kalimat, ejaan tertentu, tanda baca, dan pemenggalan kalimat boleh disesuaikan. Tidak semua bentuk harus mengikuti ejaan baku apabila TTS akan salah melafalkannya; misalnya, ejaan pada naskah utama dapat dipertahankan secara baku, sedangkan naskah TTS memakai bentuk yang lebih mudah dilafalkan oleh mesin.
+- Penyesuaian harus tetap mempertahankan identitas nama, tempat, istilah, angka, pelaku, objek, waktu, hubungan antarperistiwa, maksud, dan tingkat kepastian. Ejaan fonetis hanya boleh dipakai untuk membantu pelafalan, bukan mengganti identitas kata atau menciptakan istilah yang berbeda.
+- Ubah kalimat tertulis yang kaku menjadi tuturan yang wajar. Gunakan jeda dan tanda baca untuk mengarahkan pembacaan, tetapi jangan menambahkan kata pengisi, pengulangan, dramatisasi, atau informasi yang menggeser makna.
+- Jika pelafalan nama atau istilah tidak pasti, verifikasi pengucapannya terlebih dahulu. Jangan menebak atau mengubah ejaan hanya berdasarkan perkiraan. Bila perlu, buat catatan pelafalan khusus yang konsisten untuk seluruh naskah.
+- Setiap bagian naskah TTS harus dapat ditelusuri ke bagian naskah utama yang menjadi asalnya. Naskah TTS bukan sumber kebenaran baru dan tidak boleh mengubah keputusan faktual secara diam-diam. Jika adaptasi mengungkap bahwa kalimat utama ambigu atau keliru, perbaiki naskah utama terlebih dahulu, validasi ulang, lalu sesuaikan naskah TTS.
+- Setelah adaptasi, lakukan **uji kesetiaan**: bandingkan isi kedua berkas per bagian dan periksa kesimpulan yang mungkin diterima pendengar hanya dari audio. Jika tafsirnya berbeda, revisi naskah TTS sampai maknanya kembali selaras dengan naskah utama.
+- Lakukan **uji audio** dengan menghasilkan atau mendengarkan sampel TTS. Periksa pelafalan nama/tempat/istilah, kelancaran tuturan, jeda, intonasi, angka/tahun, serta apakah audio terdengar alami. Perbaiki teks TTS berdasarkan hasil dengar, bukan dengan mengubah fakta pada naskah utama.
+
+Contoh:
+
+- Naskah utama: “Pada tahun 1325, Ibnu Battuta memulai perjalanan menuju Makkah untuk menunaikan ibadah haji.”
+- Naskah TTS: “Tahun 1325, Ibnu Battuta memulai perjalanan menuju Mekah untuk menunaikan ibadah haji.”
+- Perubahan bentuk kata atau susunan tersebut hanya untuk membantu tuturan dan pelafalan. Tahun, tokoh, tujuan, maksud perjalanan, dan makna kalimat harus tetap sama.
+
 ### 6. Validasi naskah terhadap riset
 
-- Cocokkan setiap klaim faktual dalam naskah dengan catatan riset dan sumber pendukung.
+- Cocokkan setiap klaim faktual dalam naskah utama dengan catatan riset dan sumber pendukung.
+- Setelah naskah utama tervalidasi, periksa naskah TTS dengan membandingkannya langsung terhadap naskah utama; pastikan setiap adaptasi kata, ejaan, susunan, dan tanda baca tidak mengubah fakta atau tafsir pendengar.
 - Periksa bukan hanya kecocokan kata, tetapi juga kesetiaan makna: apakah penonton akan memahami peristiwa, alasan, urutan, dan dampaknya sebagaimana didukung sumber.
 - Periksa kronologi, nama, lokasi, angka, hubungan sebab-akibat, kutipan, istilah, konteks, dan tingkat kepastian.
 - Tandai klaim tanpa dukungan, klaim yang terlalu pasti, penghilangan konteks, penyederhanaan yang mengubah makna, rujukan yang ambigu, implikasi yang tidak didukung, serta dramatisasi yang berpotensi menyesatkan.
@@ -95,7 +114,10 @@ Contoh prinsip:
 - Jaga konsistensi karakter, pakaian, lokasi, waktu, arah gerak, dan properti antaradegan.
 - Pilih teknik berdasarkan kemampuan alat: animasi 2D/2.5D/3D, rekaman, motion graphics, atau generasi video AI.
 - Uji satu adegan representatif sebelum memproduksi seluruh video bila kualitas alat atau workflow belum terbukti.
-- Periksa sinkronisasi dialog, pelafalan bahasa Indonesia, kesinambungan visual, hak penggunaan aset, keterbacaan teks, dan kualitas audio.
+- Gunakan naskah TTS sebagai masukan untuk generator suara; jangan langsung menggunakan naskah utama jika ada penyesuaian pelafalan yang diperlukan.
+- Periksa hasil audio dengan mendengarkan: pelafalan nama/tempat/istilah, angka dan tahun, jeda, intonasi, kelancaran, serta kewajaran seperti orang berbicara.
+- Jika audio salah melafalkan kata, perbaiki naskah TTS dan uji ulang. Jangan mengorbankan fakta atau makna demi memudahkan mesin.
+- Periksa sinkronisasi dialog, kesinambungan visual, hak penggunaan aset, keterbacaan teks, dan kualitas audio.
 
 ### 8. Evaluasi dan iterasi
 
@@ -127,14 +149,15 @@ Contoh prinsip:
 
 1. Untuk konten faktual, urutan standar adalah: tujuan/format → pertanyaan → riset/verifikasi → kerangka → naskah → validasi naskah → produksi → evaluasi.
 2. Riset menentukan fakta; kerangka menentukan susunan; naskah menentukan cara penyampaian. Jangan membalik urutan tersebut.
-3. Naskah harus menyampaikan fakta dengan kata-kata natural dan mudah dipahami, bukan menyalin gaya bahasa sumber riset.
-4. Pertahankan fakta, inti pesan, konteks, hubungan sebab-akibat, dan tingkat kepastian. Ubah cara penyampaian, bukan kebenaran atau maknanya.
-5. Ukur ketepatan dari tafsir yang kemungkinan diterima pendengar, bukan hanya dari apakah kalimat bisa dibela secara harfiah. Jangan biarkan kalimat mengarahkan pendengar pada kesimpulan yang tidak didukung sumber.
-6. Hindari ambiguitas pelaku, objek, kata ganti, waktu, tempat, status, motif, dan sebab-akibat. Jika ada risiko salah tafsir, pertegas konteks atau gunakan istilah yang lebih tepat.
-7. Semua klaim faktual penting harus dapat ditelusuri ke sumber.
-8. Bedakan fakta, ketidakpastian, interpretasi, dan dramatisasi.
-9. Jika perubahan riset memengaruhi alur atau makna, perbarui kerangka sebelum naskah.
-10. Uji naskah dengan membacanya keras-keras; revisi bagian yang terdengar kaku, sulit diucapkan, atau tidak wajar.
-11. Lakukan uji tafsir dari sudut pandang pendengar dan perbaiki kalimat yang berpotensi disalahpahami.
-12. Jangan lanjut ke produksi final bila fakta utama, kesetiaan makna, kemungkinan tafsir keliru, kronologi, atau audio/visual penting belum tervalidasi.
-13. Gunakan Bahasa Indonesia kecuali pengguna meminta bahasa lain.
+3. Naskah utama harus menyampaikan fakta dengan kata-kata natural dan mudah dipahami, bukan menyalin gaya bahasa sumber riset.
+4. Naskah TTS harus diturunkan dari naskah utama sebagai adaptasi tuturan dan pelafalan; naskah utama tetap menjadi satu-satunya acuan kebenaran isi.
+5. Pertahankan fakta, inti pesan, konteks, hubungan sebab-akibat, dan tingkat kepastian pada kedua berkas. Naskah TTS boleh menyesuaikan kata, ejaan, susunan, dan tanda baca untuk suara, tetapi tidak boleh mengubah kebenaran atau makna.
+6. Ukur ketepatan dari tafsir yang kemungkinan diterima pendengar, bukan hanya dari apakah kalimat bisa dibela secara harfiah. Jangan biarkan kalimat mengarahkan pendengar pada kesimpulan yang tidak didukung sumber.
+7. Hindari ambiguitas pelaku, objek, kata ganti, waktu, tempat, status, motif, dan sebab-akibat. Jika ada risiko salah tafsir, pertegas konteks atau gunakan istilah yang lebih tepat.
+8. Semua klaim faktual penting harus dapat ditelusuri ke sumber.
+9. Bedakan fakta, ketidakpastian, interpretasi, dan dramatisasi.
+10. Jika perubahan riset memengaruhi alur atau makna, perbarui kerangka sebelum naskah.
+11. Uji naskah utama dengan membacanya keras-keras; revisi bagian yang terdengar kaku, sulit diucapkan, atau tidak wajar. dengan membacanya keras-keras; revisi bagian yang terdengar kaku, sulit diucapkan, atau tidak wajar.
+12. Lakukan uji tafsir dari sudut pandang pendengar dan perbaiki kalimat yang berpotensi disalahpahami.
+13. Jangan lanjut ke produksi final bila fakta utama, kesetiaan makna, kemungkinan tafsir keliru, kronologi, atau audio/visual penting belum tervalidasi.
+14. Gunakan Bahasa Indonesia kecuali pengguna meminta bahasa lain.
