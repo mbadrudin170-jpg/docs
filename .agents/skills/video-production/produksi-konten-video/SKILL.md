@@ -50,7 +50,12 @@ Memandu proses produksi video dari penentuan pertanyaan sampai evaluasi performa
 - Perlakukan riset sebagai dasar kebenaran, bukan sebagai kalimat yang harus dipindahkan mentah-mentah ke naskah. Sampaikan kembali isinya dengan bahasa sendiri yang terasa seperti seseorang sedang bercerita atau menjelaskan langsung kepada penonton.
 - Sebelum menulis setiap bagian, pahami dua hal: fakta apa yang wajib disampaikan dan makna apa yang harus tetap diterima penonton. Setelah itu, pilih kata dan susunan kalimat yang paling alami untuk menyampaikannya.
 - Gunakan Bahasa Indonesia sehari-hari yang jelas dan wajar. Pilih kata umum jika maknanya setara; jika istilah khusus penting, pertahankan lalu jelaskan secara singkat dengan bahasa sederhana.
-- Pertahankan seluruh inti informasi: siapa melakukan apa, kapan dan di mana, alasan yang memang diketahui, hubungan sebab-akibat, dampak, serta batas kepastian sumber. Penyederhanaan boleh mengubah cara penyampaian, tetapi tidak boleh menghilangkan konteks yang membuat fakta memiliki makna berbeda.
+- Pertahankan seluruh inti informasi: siapa melakukan apa, kepada siapa, kapan dan di mana, alasan yang memang diketahui, hubungan sebab-akibat, dampak, serta batas kepastian sumber. Penyederhanaan boleh mengubah cara penyampaian, tetapi tidak boleh menghilangkan konteks yang membuat fakta memiliki makna berbeda.
+- Jadikan pemahaman pendengar sebagai ukuran utama: tanyakan, “Jika orang hanya mendengar kalimat ini sekali, kesimpulan apa yang mungkin mereka ambil?” Pastikan kesimpulan yang wajar tetap sesuai dengan sumber, bukan sekadar memastikan kalimatnya secara teknis tidak salah.
+- Hindari kata ganti, istilah, kiasan, atau kalimat yang rujukannya bisa ditafsirkan lebih dari satu cara. Sebutkan kembali nama, peran, tempat, atau peristiwa bila itu diperlukan agar pendengar tidak salah menghubungkan informasi.
+- Jangan menyiratkan hubungan sebab-akibat, motif, persetujuan, status, kepemilikan, hubungan keluarga, atau kepastian yang tidak dinyatakan atau tidak didukung oleh riset.
+- Jika penyederhanaan berisiko menimbulkan tafsir yang keliru, gunakan istilah yang lebih tepat dan tambahkan penjelasan singkat. Jangan memaksakan bahasa yang lebih sederhana dengan mengorbankan ketepatan.
+- Jika sumber atau konteks tidak cukup untuk memastikan maksud suatu fakta, jangan menebak. Pertahankan batas ketidakpastian atau tandai untuk verifikasi lebih lanjut.
 - Jangan membuat kalimat menjadi kaku hanya demi terdengar ilmiah. Hindari istilah akademis, frasa birokratis, kalimat pasif bertumpuk, pengulangan nama/jabatan, dan detail yang tidak membantu penonton memahami cerita.
 - Gunakan transisi yang menghubungkan gagasan secara lisan. Variasikan kalimat pendek dan panjang agar ritmenya enak didengar; jangan membuat semua kalimat pendek secara mekanis.
 - Bangun rasa ingin tahu melalui urutan informasi, pertanyaan, kontras, atau konsekuensi yang benar-benar didukung fakta. Jangan menambahkan sensasi, konflik, emosi, atau plot twist yang tidak didukung riset.
@@ -67,6 +72,8 @@ Untuk setiap bagian naskah, pastikan:
 3. Tingkat kepastian tidak berubah; dugaan tidak boleh ditulis sebagai kepastian.
 4. Konteks penting tidak hilang hanya karena kalimat dipersingkat.
 5. Kalimat terdengar alami ketika diucapkan dan mudah dipahami oleh penonton umum.
+6. Pendengar tidak diarahkan pada kesimpulan yang berbeda, lebih luas, atau lebih pasti daripada yang didukung sumber.
+7. Rujukan kata ganti, pelaku, objek, waktu, tempat, dan hubungan antarperistiwa jelas tanpa harus melihat teks atau gambar.
 
 Contoh prinsip:
 - Gaya riset: “Setelah memperoleh penunjukan sebagai pejabat, ia menjalankan tanggung jawab administratif di wilayah tersebut.”
@@ -78,7 +85,7 @@ Contoh prinsip:
 - Cocokkan setiap klaim faktual dalam naskah dengan catatan riset dan sumber pendukung.
 - Periksa bukan hanya kecocokan kata, tetapi juga kesetiaan makna: apakah penonton akan memahami peristiwa, alasan, urutan, dan dampaknya sebagaimana didukung sumber.
 - Periksa kronologi, nama, lokasi, angka, hubungan sebab-akibat, kutipan, istilah, konteks, dan tingkat kepastian.
-- Tandai klaim tanpa dukungan, klaim yang terlalu pasti, penghilangan konteks, penyederhanaan yang mengubah makna, serta dramatisasi yang berpotensi menyesatkan.
+- Tandai klaim tanpa dukungan, klaim yang terlalu pasti, penghilangan konteks, penyederhanaan yang mengubah makna, rujukan yang ambigu, implikasi yang tidak didukung, serta dramatisasi yang berpotensi menyesatkan.
 - Jika ada fakta baru atau perubahan besar, perbarui catatan riset dan kerangka terlebih dahulu, lalu revisi naskah.
 - Jangan menyatakan naskah siap produksi jika pemeriksaan fakta atau kesetiaan makna penting masih terbuka.
 
@@ -122,9 +129,12 @@ Contoh prinsip:
 2. Riset menentukan fakta; kerangka menentukan susunan; naskah menentukan cara penyampaian. Jangan membalik urutan tersebut.
 3. Naskah harus menyampaikan fakta dengan kata-kata natural dan mudah dipahami, bukan menyalin gaya bahasa sumber riset.
 4. Pertahankan fakta, inti pesan, konteks, hubungan sebab-akibat, dan tingkat kepastian. Ubah cara penyampaian, bukan kebenaran atau maknanya.
-5. Semua klaim faktual penting harus dapat ditelusuri ke sumber.
-6. Bedakan fakta, ketidakpastian, interpretasi, dan dramatisasi.
-7. Jika perubahan riset memengaruhi alur atau makna, perbarui kerangka sebelum naskah.
-8. Uji naskah dengan membacanya keras-keras; revisi bagian yang terdengar kaku, sulit diucapkan, atau tidak wajar.
-9. Jangan lanjut ke produksi final bila fakta utama, kesetiaan makna, kronologi, atau audio/visual penting belum tervalidasi.
-10. Gunakan Bahasa Indonesia kecuali pengguna meminta bahasa lain.
+5. Ukur ketepatan dari tafsir yang kemungkinan diterima pendengar, bukan hanya dari apakah kalimat bisa dibela secara harfiah. Jangan biarkan kalimat mengarahkan pendengar pada kesimpulan yang tidak didukung sumber.
+6. Hindari ambiguitas pelaku, objek, kata ganti, waktu, tempat, status, motif, dan sebab-akibat. Jika ada risiko salah tafsir, pertegas konteks atau gunakan istilah yang lebih tepat.
+7. Semua klaim faktual penting harus dapat ditelusuri ke sumber.
+8. Bedakan fakta, ketidakpastian, interpretasi, dan dramatisasi.
+9. Jika perubahan riset memengaruhi alur atau makna, perbarui kerangka sebelum naskah.
+10. Uji naskah dengan membacanya keras-keras; revisi bagian yang terdengar kaku, sulit diucapkan, atau tidak wajar.
+11. Lakukan uji tafsir dari sudut pandang pendengar dan perbaiki kalimat yang berpotensi disalahpahami.
+12. Jangan lanjut ke produksi final bila fakta utama, kesetiaan makna, kemungkinan tafsir keliru, kronologi, atau audio/visual penting belum tervalidasi.
+13. Gunakan Bahasa Indonesia kecuali pengguna meminta bahasa lain.
