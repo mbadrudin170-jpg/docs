@@ -24,6 +24,7 @@ Memandu proses produksi video dari penentuan pertanyaan sampai evaluasi performa
 ### 2. Susun pertanyaan sebelum riset
 
 - Buat pertanyaan yang membentuk cakupan: identitas/latar, kronologi, motivasi yang terdokumentasi, konflik, keputusan, dampak, kehidupan pribadi yang relevan, dan akhir kisah.
+- Setiap pertanyaan ditulis dalam file tersendiri agar hasil jawaban dan temanya dapat ditelusuri kembali ke sumber pertanyaan.
 - Urutkan pertanyaan dari konteks dasar ke pertanyaan mendalam dan pertanyaan yang berpotensi menghasilkan sudut cerita.
 - Hindari pertanyaan menggiring yang mengasumsikan sesuatu belum terbukti.
 - Periksa apakah ada celah penting atau pertanyaan berulang sebelum riset dimulai.
@@ -32,6 +33,7 @@ Memandu proses produksi video dari penentuan pertanyaan sampai evaluasi performa
 
 - Cari sumber primer bila tersedia, lalu gunakan sumber sekunder tepercaya seperti karya akademik, lembaga pendidikan, museum, arsip, dan ensiklopedia bereputasi.
 - Catat jawaban, sumber spesifik, tanggal/periode, kutipan atau bagian pendukung, tingkat kepastian, serta perbedaan pendapat.
+- Setiap jawaban per file pertanyaan menjadi pondasi head yang menjadi dasar susunan kerangka dan naskah.
 - Bedakan fakta kuat, perkiraan, tradisi/legenda, interpretasi, dan klaim yang diperdebatkan.
 - Jangan mengubah ketiadaan bukti menjadi kepastian. Jika sumber bertentangan, jelaskan perbedaannya dan jangan memilih klaim hanya karena lebih dramatis.
 - Selesaikan pertanyaan inti dan tandai pertanyaan yang belum terjawab sebelum menyusun kerangka.
@@ -39,6 +41,7 @@ Memandu proses produksi video dari penentuan pertanyaan sampai evaluasi performa
 ### 4. Susun kerangka cerita dari hasil riset
 
 - Pilih fakta yang relevan dengan tujuan video; tidak semua hasil riset harus masuk.
+- Tema (temaskan) diambil dari hasil file pertanyaan riset yang sudah diverifikasi, bukan dari asumsi.
 - Susun kronologi bila urutan waktu penting. Untuk cerita nonkronologis, pastikan perpindahan waktu/lokasi jelas.
 - Bangun alur: hook yang akurat, konteks minimum, perkembangan, konflik atau pertanyaan utama, klimaks/pengungkapan, lalu penutup bermakna.
 - Setiap bagian harus memiliki fungsi dan didukung hasil riset.
