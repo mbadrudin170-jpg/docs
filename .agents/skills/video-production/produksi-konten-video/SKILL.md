@@ -11,7 +11,7 @@ metadata:
 
 ## Tujuan
 
-Memandu proses produksi video dari penentuan pertanyaan sampai evaluasi performa. Untuk konten faktual, pisahkan fakta terverifikasi, interpretasi, dan dramatisasi agar cerita menarik tanpa mengubah kebenaran.
+Memandu proses produksi video dari penentuan pertanyaan sampai evaluasi performa. Untuk konten faktual, sampaikan fakta dan makna hasil riset melalui cerita yang natural, sederhana, dan mudah dipahami tanpa mengubah atau mengurangi kebenaran isinya.
 
 ## Langkah
 
@@ -44,22 +44,43 @@ Memandu proses produksi video dari penentuan pertanyaan sampai evaluasi performa
 - Setiap bagian harus memiliki fungsi dan didukung hasil riset.
 - Untuk cerita faktual, jangan menciptakan dialog, pikiran, emosi, atau adegan pribadi seolah-olah fakta jika tidak terdokumentasi. Dramatisasi harus tetap berada dalam batas bukti.
 
-### 5. Tulis naskah
+### 5. Tulis naskah yang natural dan setia pada makna
 
-- Mulai menulis setelah riset inti selesai dan kerangka disusun.
-- Tulis untuk didengar, bukan seperti artikel: kalimat luwes, transisi jelas, variasi panjang kalimat, dan tanda baca yang membantu intonasi TTS/voice-over.
-- Gunakan bahasa yang mudah dipahami tanpa menyederhanakan fakta secara keliru.
-- Pertahankan nama, istilah, tanggal, tempat, angka, dan tingkat kepastian sesuai sumber.
-- Untuk Shorts, cepat masuk ke inti, jaga rasa ingin tahu, hindari pengulangan, dan berikan payoff yang sepadan dengan pembukaan.
+- Mulai menulis setelah riset inti selesai dan kerangka disusun. Jangan menyalin susunan kalimat riset atau menulis seperti laporan, artikel ensiklopedia, maupun makalah.
+- Perlakukan riset sebagai dasar kebenaran, bukan sebagai kalimat yang harus dipindahkan mentah-mentah ke naskah. Sampaikan kembali isinya dengan bahasa sendiri yang terasa seperti seseorang sedang bercerita atau menjelaskan langsung kepada penonton.
+- Sebelum menulis setiap bagian, pahami dua hal: fakta apa yang wajib disampaikan dan makna apa yang harus tetap diterima penonton. Setelah itu, pilih kata dan susunan kalimat yang paling alami untuk menyampaikannya.
+- Gunakan Bahasa Indonesia sehari-hari yang jelas dan wajar. Pilih kata umum jika maknanya setara; jika istilah khusus penting, pertahankan lalu jelaskan secara singkat dengan bahasa sederhana.
+- Pertahankan seluruh inti informasi: siapa melakukan apa, kapan dan di mana, alasan yang memang diketahui, hubungan sebab-akibat, dampak, serta batas kepastian sumber. Penyederhanaan boleh mengubah cara penyampaian, tetapi tidak boleh menghilangkan konteks yang membuat fakta memiliki makna berbeda.
+- Jangan membuat kalimat menjadi kaku hanya demi terdengar ilmiah. Hindari istilah akademis, frasa birokratis, kalimat pasif bertumpuk, pengulangan nama/jabatan, dan detail yang tidak membantu penonton memahami cerita.
+- Gunakan transisi yang menghubungkan gagasan secara lisan. Variasikan kalimat pendek dan panjang agar ritmenya enak didengar; jangan membuat semua kalimat pendek secara mekanis.
+- Bangun rasa ingin tahu melalui urutan informasi, pertanyaan, kontras, atau konsekuensi yang benar-benar didukung fakta. Jangan menambahkan sensasi, konflik, emosi, atau plot twist yang tidak didukung riset.
+- Tulis untuk didengar, bukan dibaca: uji dengan membacanya keras-keras. Jika terdengar seperti teks tertulis, sulit diucapkan, terlalu padat, atau tidak wajar dalam percakapan, tulis ulang.
+- Gunakan tanda baca secara ekspresif dan terarah untuk membantu jeda, intonasi, penekanan, dan emosi voice-over/TTS. Jangan menumpuk tanda baca tanpa fungsi.
+- Untuk Shorts, cepat masuk ke inti, jaga alur tetap mudah diikuti, hindari pengulangan, dan berikan payoff yang sepadan dengan pembukaan. Jangan mengorbankan kejelasan atau makna hanya demi mengejar durasi.
 - Ajakan like, komentar, atau subscribe harus relevan dan alami; jangan mengganggu penyelesaian cerita atau menjanjikan bahwa interaksi otomatis menaikkan distribusi.
+
+#### Pemeriksaan makna saat menulis ulang
+
+Untuk setiap bagian naskah, pastikan:
+1. Fakta utama yang ada dalam riset tetap tersampaikan.
+2. Hubungan waktu, sebab-akibat, pelaku, dan dampaknya tidak berubah.
+3. Tingkat kepastian tidak berubah; dugaan tidak boleh ditulis sebagai kepastian.
+4. Konteks penting tidak hilang hanya karena kalimat dipersingkat.
+5. Kalimat terdengar alami ketika diucapkan dan mudah dipahami oleh penonton umum.
+
+Contoh prinsip:
+- Gaya riset: “Setelah memperoleh penunjukan sebagai pejabat, ia menjalankan tanggung jawab administratif di wilayah tersebut.”
+- Gaya naskah: “Setelah dipercaya memegang jabatan itu, ia mulai mengurus pemerintahan di wilayah tersebut.”
+- Perubahan kata diperbolehkan karena maknanya tetap. Jangan mengubahnya menjadi “Ia menjadi penguasa wilayah itu” jika sumber hanya menyebut jabatan administratif.
 
 ### 6. Validasi naskah terhadap riset
 
 - Cocokkan setiap klaim faktual dalam naskah dengan catatan riset dan sumber pendukung.
-- Periksa kronologi, nama, lokasi, angka, hubungan sebab-akibat, kutipan, dan istilah.
-- Tandai klaim tanpa dukungan, klaim yang terlalu pasti, penghilangan konteks, dan dramatisasi yang berpotensi menyesatkan.
+- Periksa bukan hanya kecocokan kata, tetapi juga kesetiaan makna: apakah penonton akan memahami peristiwa, alasan, urutan, dan dampaknya sebagaimana didukung sumber.
+- Periksa kronologi, nama, lokasi, angka, hubungan sebab-akibat, kutipan, istilah, konteks, dan tingkat kepastian.
+- Tandai klaim tanpa dukungan, klaim yang terlalu pasti, penghilangan konteks, penyederhanaan yang mengubah makna, serta dramatisasi yang berpotensi menyesatkan.
 - Jika ada fakta baru atau perubahan besar, perbarui catatan riset dan kerangka terlebih dahulu, lalu revisi naskah.
-- Jangan menyatakan naskah siap produksi jika pemeriksaan fakta penting masih terbuka.
+- Jangan menyatakan naskah siap produksi jika pemeriksaan fakta atau kesetiaan makna penting masih terbuka.
 
 ### 7. Rencanakan dan produksi visual/audio
 
@@ -88,6 +109,8 @@ Memandu proses produksi video dari penentuan pertanyaan sampai evaluasi performa
 
 - Jangan menulis naskah faktual sebelum pertanyaan dan riset inti selesai.
 - Jangan menjadikan naskah atau kerangka sebagai sumber kebenaran; sumber riset yang diverifikasi menjadi dasar.
+- Jangan menyalin gaya bahasa riset mentah-mentah sehingga naskah terdengar seperti laporan atau artikel.
+- Jangan menyederhanakan sampai fakta, konteks, nuansa, atau makna penting hilang atau berubah.
 - Jangan mengarang fakta, kutipan, motif, dialog, atau emosi tokoh nyata.
 - Jangan mengubah fakta agar plot twist lebih dramatis.
 - Jangan menjamin performa viral atau menyederhanakan algoritma menjadi ambang like/komentar/subscribe tertentu.
@@ -97,8 +120,11 @@ Memandu proses produksi video dari penentuan pertanyaan sampai evaluasi performa
 
 1. Untuk konten faktual, urutan standar adalah: tujuan/format → pertanyaan → riset/verifikasi → kerangka → naskah → validasi naskah → produksi → evaluasi.
 2. Riset menentukan fakta; kerangka menentukan susunan; naskah menentukan cara penyampaian. Jangan membalik urutan tersebut.
-3. Semua klaim faktual penting harus dapat ditelusuri ke sumber.
-4. Bedakan fakta, ketidakpastian, interpretasi, dan dramatisasi.
-5. Jika perubahan riset memengaruhi alur, perbarui kerangka sebelum naskah.
-6. Jangan lanjut ke produksi final bila fakta utama, kronologi, atau audio/visual penting belum tervalidasi.
-7. Gunakan Bahasa Indonesia kecuali pengguna meminta bahasa lain.
+3. Naskah harus menyampaikan fakta dengan kata-kata natural dan mudah dipahami, bukan menyalin gaya bahasa sumber riset.
+4. Pertahankan fakta, inti pesan, konteks, hubungan sebab-akibat, dan tingkat kepastian. Ubah cara penyampaian, bukan kebenaran atau maknanya.
+5. Semua klaim faktual penting harus dapat ditelusuri ke sumber.
+6. Bedakan fakta, ketidakpastian, interpretasi, dan dramatisasi.
+7. Jika perubahan riset memengaruhi alur atau makna, perbarui kerangka sebelum naskah.
+8. Uji naskah dengan membacanya keras-keras; revisi bagian yang terdengar kaku, sulit diucapkan, atau tidak wajar.
+9. Jangan lanjut ke produksi final bila fakta utama, kesetiaan makna, kronologi, atau audio/visual penting belum tervalidasi.
+10. Gunakan Bahasa Indonesia kecuali pengguna meminta bahasa lain.
