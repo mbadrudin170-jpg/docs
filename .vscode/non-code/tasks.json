@@ -9,11 +9,5 @@
       "command": "npx prettier --write .",
       "problemMatcher": []
     },
-    {
-      "label": "prettier: check file",
-      "type": "shell",
-      "command": "npx prettier --check .",
-      "problemMatcher": []
-    }
   ]
 }
