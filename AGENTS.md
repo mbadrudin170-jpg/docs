@@ -9,7 +9,7 @@ Sebelum pekerjaan, identifikasi root workspace dan repository aktif, lalu baca i
 3. Periksa `.agents/` di repository aktif; ikuti symlink ke target.
 4. Baca seluruh file di `.agents/rules/` dan patuhi aturan yang berlaku.
 5. Baca `README.md` dan `MEMORI.md` di root repository aktif (konteks proyek dan keputusan).
-6. Pilih skill lewat `.agents/rules/skill_index/`, baca `SKILL.md` lengkap, terapkan. Loader gagal → baca `SKILL.md` langsung via `.agents/rules/pemuatan_skill.md`.
+6. Pilih skill lewat `.agents/rules/skill_index/`, baca `SKILL.md` lengkap, terapkan; loader gagal → baca `SKILL.md` langsung via `.agents/rules/pemuatan_skill.md`.
 7. Jika `.agents/` atau bagian yang dibutuhkan tidak tersedia, laporkan path; lanjut hanya dengan sumber tersedia; jangan buat pengganti.
 8. Sesi ulang, konteks reset, atau pindah workspace/repository → ulangi pemeriksaan root dan instruksi.
 
@@ -21,10 +21,7 @@ Urutan wajib sebelum analisis, pencarian, pengeditan, atau tindakan lain.
 
 **2.** Setelah `AGENTS.md` dan aturan `.agents/`, baca `README.md` untuk konteks proyek.
 
-**3.** Setelah mengerjakan file kode, jalankan gerbang selesai Prettier untuk Expo:
-   - Flutter: `flutter analyze`.
-   - Expo: `npx prettier --write <file>` → `npx prettier --check <file>` → `npx eslint && npx tsc --noEmit`. Prettier setelah edit terakhir dan sebelum ESLint/TypeScript; format ulang bila ada edit manual.
-   Cakupan: hanya file TS/JS/TSX/JSX/JSON/YAML konfigurasi yang benar-benar diubah dan didukung Prettier (dari status/diff Git root + submodule). Kecualikan generate, `node_modules`, `referensi_github`, lockfile, salinan sinkronisasi. Jangan format seluruh repo. Belum selesai bila Prettier gagal, `--check` melaporkan file belum rapi, atau Prettier tidak tersedia; laporkan penyebab + file. Laporan akhir Expo wajib: file diformat, hasil `--check`, analisis.
+**3.** Setelah mengerjakan file kode, jalankan gerbang selesai: Flutter `flutter analyze`; Expo `npx prettier --write <file>` → `npx prettier --check <file>` → `npx eslint && npx tsc --noEmit` (Prettier setelah edit terakhir dan sebelum ESLint/TypeScript). Cakupan: hanya file TS/JS/TSX/JSX/JSON/YAML konfigurasi yang benar-benar diubah dan didukung Prettier (dari status/diff Git root + submodule); kecualikan generate, `node_modules`, `referensi_github`, lockfile, salinan sinkronisasi; jangan format seluruh repo. Belum selesai bila Prettier gagal, `--check` melaporkan file belum rapi, atau Prettier tidak tersedia; laporkan penyebab + file. Laporan akhir Expo wajib: file diformat, hasil `--check`, analisis.
 
 **4.** Pelihara memori sesuai cakupan (`.agents/skills/global/memori/SKILL.md`): lintas repo di `MEMORI.md` root `docs`; spesifik proyek di `memori/repos/<nama-repo>.md`. Satu paragraf per section, tanpa tanggal di isi, penanda WIB di atas. Pertahankan informasi lama; jangan pindahkan/ringkas massal tanpa audit fakta.
 
@@ -103,7 +100,7 @@ Jika tidak ada skill relevan:
 
 Konflik skill/aturan: ikuti skill paling spesifik untuk topik, laporkan konflik. Instruksi eksplisit terbaru pengguna berlaku ruang lingkup permintaan, tapi konflik tetap dilaporkan. Jangan longgorkan aturan global/proyek dengan alasan skill.
 
-Verifikasi sebelum selesai: semua indeks dibaca sampai akhir dan setiap entri diberi status matriks; semua kandidat langsung/pendukung diperiksa isi `SKILL.md` dan skill relevan dimuat lengkap sebelum bekerja; tidak ada kandidat yang dikeluarkan tanpa alasan jelas atau unit pekerjaan yang tidak dipetakan; pemindaian ulang bila cakupan berkembang; instruksi wajib skill diterapkan dan diverifikasi; indeks `skill_index` diperbarui bila inventaris/metadata berubah; log debug verifikasi lengkap untuk setiap perpindahan data/transformasi/cabang/operasi asinkron/pemakai/hasil akhir (objek/array dicetak utuh, rahasia disamarkan, data besar dibagi); log aktual diperiksa dan tahap/cabang yang belum dijalankan dilaporkan belum terbukti; tidak ada log ditambahkan pada kode tidak terkait atau log lama diubah/dihapus tanpa izin; tidak ada skill dimuat/dibaca ulang yang sudah lengkap tersedia di sesi (kecuali mengubah file itu sendiri atau melanjutkan bagian terpotong), dan tidak ada skill relevan yang terlewat.
+Verifikasi sebelum selesai: indeks dibaca lengkap dengan status matriks; kandidat diperiksa dan skill relevan dimuat; pemindaian ulang bila cakupan berkembang; instruksi skill diterapkan; `skill_index` diperbarui bila inventaris/metadata berubah; log debug verifikasi lengkap (objek/array dicetak utuh, rahasia disamarkan, data besar dibagi) dan tahap/cabang belum dijalankan dilaporkan belum terbukti; tidak ada log pada kode tidak terkait atau log lama diubah/dihapus tanpa izin; tidak ada skill relevan yang terlewat.
 
 Laporan akhir wajib menyebutkan skill yang dimuat dan diterapkan (atau tidak ada skill relevan), beserta hasil verifikasi. Jika pemeriksaan/pemuatan skill gagal, laporkan hambatan secara jujur, jangan klaim sudah sesuai skill.
 
@@ -136,18 +133,14 @@ Setelah perbaikan: jalankan pemeriksaan, pastikan diagnostic awal ditangani di s
 Setiap penjelasan source code wajib sebutkan path file dan nomor baris tepat. Format chat Kilo: code span utuh `path/file.ext:nomor_baris` pada baris tersendiri, tanpa teks/tanda baca di dalam. Contoh: `modules/wifi/android/WifiScannerModule.kt:128`. Dilarang tautan Markdown `[label](path)`.
 
 Aturan wajib:
-1. Code span utuh baris tersendiri.
-2. Dilarang tautan Markdown/teks menyatu/code span disisipi teks.
-3. Klien lain pakai teks biasa `path/file.ext:nomor_baris`.
-4. Path relatif terhadap root repo/direktori sesi.
-5. Ambil nomor baris dari file aktual, jangan tebak.
-6. Pola `path/file.ext:nomor_baris`.
-7. Tampilkan referensi di dekat temuan.
-8. Beberapa file → referensi terpisah per file.
-9. File berubah → baca ulang/cek ulang nomor baris.
-10. Nomor tidak dapat diverifikasi → jangan buat referensi perkiraan, sebutkan path dan jelaskan.
-11. Jangan referensi dari path tebakan, pastikan file ada.
-12. Path spasi/khusus → pastikan format tidak rusak.
+1. Code span utuh baris tersendiri; dilarang tautan Markdown/teks menyatu/code span disisipi teks.
+2. Klien lain pakai teks biasa `path/file.ext:nomor_baris`; pola `path/file.ext:nomor_baris`.
+3. Path relatif terhadap root repo/direktori sesi; ambil nomor baris dari file aktual, jangan tebak.
+4. Tampilkan referensi di dekat temuan; beberapa file → referensi terpisah per file.
+5. File berubah → baca ulang/cek ulang nomor baris.
+6. Nomor tidak dapat diverifikasi → jangan buat referensi perkiraan, sebutkan path dan jelaskan.
+7. Jangan referensi dari path tebakan, pastikan file ada.
+8. Path spasi/khusus → pastikan format tidak rusak.
 
 Penelusuran alur antarfile: sertakan referensi setiap bagian relevan (pemicu UI, pemanggil service, implementasi native). Jangan menyimpulkan hubungan hanya dari nama file; baca implementasi.
 
