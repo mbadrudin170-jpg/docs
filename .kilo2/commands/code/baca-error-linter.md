@@ -53,6 +53,7 @@ Untuk setiap job, jelaskan apakah pemeriksaan selesai, gagal, atau tidak sempat 
 ## 5. Format laporan
 
 ### Informasi Run
+
 - Repository dan workflow:
 - Run ID dan URL:
 - Branch:
@@ -60,10 +61,13 @@ Untuk setiap job, jelaskan apakah pemeriksaan selesai, gagal, atau tidak sempat 
 - Status keseluruhan:
 
 ### Ringkasan Job
+
 Tampilkan setiap job, status, langkah gagal, dan pemeriksaan yang dilewati.
 
 ### Detail Diagnostic
+
 Untuk setiap diagnostic, tuliskan:
+
 - Tool dan rule ID:
 - File dan nomor baris:
 - Pesan asli dari log:
@@ -75,6 +79,7 @@ Untuk setiap diagnostic, tuliskan:
 Kelompokkan diagnostic yang memiliki akar masalah sama, tetapi tetap catat seluruh lokasi yang dilaporkan.
 
 ### Kesimpulan dan Prioritas
+
 Urutkan penyebab berdasarkan dampak dan ketergantungan. Bedakan masalah kode dari masalah workflow atau infrastruktur.
 
 ## 6. Batasan tindakan

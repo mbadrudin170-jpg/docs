@@ -30,10 +30,9 @@ Gunakan urutan keputusan berikut. Pilih lokasi paling sempit yang tetap memenuhi
 
 Sebelum memilih jenis penyimpanan, klasifikasikan cakupan pengetahuan: global lintas repository, lintas proyek dalam satu teknologi, lintas pelaksanaan dalam satu topik/keahlian, atau khusus satu proyek. Jangan menyamakan cakupan topik dengan cakupan repository: pengetahuan yang hanya berkaitan dengan produksi video, voice-over, provider tertentu, atau jenis artefak tertentu tetap dapat menjadi pengetahuan Skill yang dapat digunakan ulang setiap kali topik itu dikerjakan.
 
-
-| Lokasi | Simpan di sini jika | Contoh |
-|---|---|---|
-| **Rules** | Berupa kewajiban, larangan, batasan, atau keputusan operasional yang wajib diketahui dan dipatuhi pada setiap pekerjaan dalam cakupannya, bahkan sebelum topik terkait muncul. | Batas keamanan global, aturan persetujuan sebelum mengubah kode, atau larangan build pada jenis proyek tertentu. |
+| Lokasi    | Simpan di sini jika                                                                                                                                                                                                                                                                | Contoh                                                                                                               |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Rules** | Berupa kewajiban, larangan, batasan, atau keputusan operasional yang wajib diketahui dan dipatuhi pada setiap pekerjaan dalam cakupannya, bahkan sebelum topik terkait muncul.                                                                                                     | Batas keamanan global, aturan persetujuan sebelum mengubah kode, atau larangan build pada jenis proyek tertentu.     |
 | **Skill** | Berupa pengetahuan, metode, prosedur, standar keluaran, atau panduan yang diperlukan ketika topik/keahlian tertentu dikerjakan dan dapat digunakan kembali pada pelaksanaan berikutnya. Cakupannya boleh lintas repository, lintas proyek, satu domain khusus, atau satu provider. | Prosedur integrasi Expo Modules, debugging SQLite, standar tag TTS untuk arahan voice, atau pola implementasi fitur. |
 
 **Larangan lokasi:** Command ini hanya boleh menulis ke Rules atau Skill. Command ini tidak boleh menulis ke `MEMORI.md` global maupun memori proyek, dan tidak boleh memakai Dokumentasi/referensi atau Command sebagai lokasi akhir untuk pengetahuan apa pun.
@@ -114,6 +113,7 @@ Lakukan pemeriksaan ini sebelum memutuskan bahwa pengetahuan cukup disimpan di R
 Jika pemanggilan command ini tidak menghasilkan Skill atau Rule baru, AI wajib mempertegas Skill atau aturan yang sudah ada sesuai topik yang dikerjakan: sebutkan Skill/Rule yang relevan, status pemuatannya, dan bagian yang sudah berlaku, agar setiap AI tidak mengulang kesalahan yang sama. Jangan mengklaim penambahan baru bila tidak ada perubahan file."
 
 Sampaikan:
+
 - Klasifikasi pengetahuan dan bukti/verifikasinya.
 - Lokasi yang dipilih (Rules atau Skill) beserta alasan singkat.
 - Skill yang diperiksa, diperbarui, atau tidak diubah beserta alasannya.

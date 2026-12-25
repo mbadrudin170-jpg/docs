@@ -11,17 +11,17 @@ Menerapkan prinsip `ux-engineering` lapis global pada semua repository React Nat
 
 ## Pemetaan prinsip global ke pola Expo
 
-| Prinsip global | Penerapan Expo pada semua repository |
-| --- | --- |
-| Hierarki dan satu aksi utama | Teks memakai komponen teks bertema repository dengan tipe sesuai peran (mis. judul, subjudul, isi, kecil); jangan menambah skala huruf baru di layar. Contoh pola terpasang: `ThemedText` dengan tipe `title`, `subtitle`, `default`, `small`, `smallBold` di `shared_react_native/src/componen/themed-text.tsx:7`. |
-| Warna konsisten | Warna teks dan permukaan berasal dari hook tema repository atau prop warna tema pada komponen teks repository; awalan hex baru di layar hanya untuk warna khusus yang beralasan tertulis. Contoh pola terpasang: `useTheme()` di `shared_react_native/src/tema/use-theme.ts:12` dan prop `themeColor` pada `ThemedText`. |
-| Jarak konsisten | `gap`, `padding`, dan `margin` memakai token jarak yang sudah disediakan repository. Ukuran ikon, ketebalan batas, dan rasio aspek bukan jarak dan tetap boleh memakai angka langsung. Contoh pola terpasang: token `Spacing` di `shared_react_native/src/tema/theme.ts:52`. |
-| Area sentuh minimum 44 | Tinggi atau lebar efektif tombol minimal 44 unit layar melalui isi tombol atau `hitSlop`. Tambahan `hitSlop` sebesar token jarak terkecil saja tidak memenuhi untuk tombol ikon kecil; tambahkan isi area sentuh atau `hitSlop` yang cukup. |
-| Nama aksesibilitas kontrol ikon | Dilarang menambahkan properti aksesibilitas baru ke kode, termasuk `accessibilityLabel`, `accessibilityRole`, `accessibilityState`, dan `accessibilityElementsHidden`, pada komponen mana pun. Kode baru memakai teks dan ikon yang terlihat apa adanya; properti aksesibilitas yang sudah terpasang sebelum norma ini tidak diubah hanya demi norma ini, dan penghapusannya mengikuti permintaan eksplisit pengguna pada titik tersebut. Contoh kode terpasang lama yang masih memasang properti aksesibilitas bukan pola untuk ditiru pada kode baru. |
-| Formulir berlabel | Kolom memakai komponen input repository yang mendukung label; untuk kolom penting label wajib terisi, tetap terlihat, dan terhubung ke elemen input asli. Placeholder bukan pengganti label, dan pesan galat ditempatkan dekat kolomnya. Prop penautan aksesibilitas seperti `accessibilityLabelledBy` tidak ditambahkan pada kode baru sesuai larangan pada baris Nama aksesibilitas kontrol ikon di atas; label visual yang terlihat tetap dipasang apa adanya. Contoh pola terpasang: `InputTeks` dari `shared_react_native/src/componen/input-text/input-teks.tsx:29` dengan `label` opsional pada `shared_react_native/src/componen/input-text/input-teks.tsx:21` dan sisa prop diteruskan ke `TextInput` pada `shared_react_native/src/componen/input-text/input-teks.tsx:71`. |
-| Umpan balik proses | Proses memakai indikator proses bersama repository bila sudah tersedia; jangan membuat spinner lokal baru bila komponen bersama sudah ada. Contoh pola terpasang: komponen `Loading` dengan peran aksesibilitas `progressbar` pada `shared_react_native/src/componen/loading/loading.tsx:51`. |
-| Aksi berisiko | Aksi destruktif melewati dialog konfirmasi bersama repository bila tersedia, dengan peran destruktif yang dapat dibedakan dari batal dan baik, termasuk cara menutup dialog dan tombol kembali Android. Contoh pola terpasang: `DialogKonfirmasi` dengan peran `destructive` pada `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:14` dan penanganan tombol kembali pada `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:128`. |
-| Tahan teks membesar | Hindari tinggi tetap dan `numberOfLines` yang memotong isi penting; komponen tidak boleh mengunci tinggi teks secara kaku. |
+| Prinsip global                  | Penerapan Expo pada semua repository                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Hierarki dan satu aksi utama    | Teks memakai komponen teks bertema repository dengan tipe sesuai peran (mis. judul, subjudul, isi, kecil); jangan menambah skala huruf baru di layar. Contoh pola terpasang: `ThemedText` dengan tipe `title`, `subtitle`, `default`, `small`, `smallBold` di `shared_react_native/src/componen/themed-text.tsx:7`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Warna konsisten                 | Warna teks dan permukaan berasal dari hook tema repository atau prop warna tema pada komponen teks repository; awalan hex baru di layar hanya untuk warna khusus yang beralasan tertulis. Contoh pola terpasang: `useTheme()` di `shared_react_native/src/tema/use-theme.ts:12` dan prop `themeColor` pada `ThemedText`.                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Jarak konsisten                 | `gap`, `padding`, dan `margin` memakai token jarak yang sudah disediakan repository. Ukuran ikon, ketebalan batas, dan rasio aspek bukan jarak dan tetap boleh memakai angka langsung. Contoh pola terpasang: token `Spacing` di `shared_react_native/src/tema/theme.ts:52`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Area sentuh minimum 44          | Tinggi atau lebar efektif tombol minimal 44 unit layar melalui isi tombol atau `hitSlop`. Tambahan `hitSlop` sebesar token jarak terkecil saja tidak memenuhi untuk tombol ikon kecil; tambahkan isi area sentuh atau `hitSlop` yang cukup.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Nama aksesibilitas kontrol ikon | Dilarang menambahkan properti aksesibilitas baru ke kode, termasuk `accessibilityLabel`, `accessibilityRole`, `accessibilityState`, dan `accessibilityElementsHidden`, pada komponen mana pun. Kode baru memakai teks dan ikon yang terlihat apa adanya; properti aksesibilitas yang sudah terpasang sebelum norma ini tidak diubah hanya demi norma ini, dan penghapusannya mengikuti permintaan eksplisit pengguna pada titik tersebut. Contoh kode terpasang lama yang masih memasang properti aksesibilitas bukan pola untuk ditiru pada kode baru.                                                                                                                                                                                                                              |
+| Formulir berlabel               | Kolom memakai komponen input repository yang mendukung label; untuk kolom penting label wajib terisi, tetap terlihat, dan terhubung ke elemen input asli. Placeholder bukan pengganti label, dan pesan galat ditempatkan dekat kolomnya. Prop penautan aksesibilitas seperti `accessibilityLabelledBy` tidak ditambahkan pada kode baru sesuai larangan pada baris Nama aksesibilitas kontrol ikon di atas; label visual yang terlihat tetap dipasang apa adanya. Contoh pola terpasang: `InputTeks` dari `shared_react_native/src/componen/input-text/input-teks.tsx:29` dengan `label` opsional pada `shared_react_native/src/componen/input-text/input-teks.tsx:21` dan sisa prop diteruskan ke `TextInput` pada `shared_react_native/src/componen/input-text/input-teks.tsx:71`. |
+| Umpan balik proses              | Proses memakai indikator proses bersama repository bila sudah tersedia; jangan membuat spinner lokal baru bila komponen bersama sudah ada. Contoh pola terpasang: komponen `Loading` dengan peran aksesibilitas `progressbar` pada `shared_react_native/src/componen/loading/loading.tsx:51`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Aksi berisiko                   | Aksi destruktif melewati dialog konfirmasi bersama repository bila tersedia, dengan peran destruktif yang dapat dibedakan dari batal dan baik, termasuk cara menutup dialog dan tombol kembali Android. Contoh pola terpasang: `DialogKonfirmasi` dengan peran `destructive` pada `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:14` dan penanganan tombol kembali pada `shared_react_native/src/componen/modal/dialog-konfirmasi.tsx:128`.                                                                                                                                                                                                                                                                                                                           |
+| Tahan teks membesar             | Hindari tinggi tetap dan `numberOfLines` yang memotong isi penting; komponen tidak boleh mengunci tinggi teks secara kaku.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 ## Memilih sebaran jarak anak pada baris statistik
 
@@ -37,13 +37,13 @@ Pola umumnya: tetapkan `gap` dari token jarak repository sebagai minimum, gunaka
 
 Deskripsi bentuk ikon dalam bahasa Indonesia sering ambigu karena beberapa glyph Ionicons sama-sama bisa disebut segitiga. Bila pengguna hanya menyebut bentuknya (misalnya segitiga kanan atau segitiga tidak penuh) tanpa nama glyph, jangan menebak satu nama: konfirmasi dulu bentuk persisnya di antara dua garis membentuk sudut, segitiga kecil terisi, segitiga kecil garis tepi, atau segitiga besar garis tepi. Tabel padanan berikut berlaku untuk repository Expo yang memakai Ionicons dari `@expo/vector-icons` versi terpasangnya; periksa ulang nama pada definisi tipe paket bila versinya berubah.
 
-| Kata bentuk yang dipakai pengguna | Nama glyph Ionicons | Bentuk | Pemakaian yang tepat |
-| --- | --- | --- | --- |
-| cuma dua garis menghadap kanan, tanda sudut kanan | `chevron-forward` | Dua garis membentuk sudut menghadap kanan | Penanda lanjut pada baris navigasi di dalam aplikasi, misalnya baris profil dan pengaturan |
-| segitiga kanan terisi penuh | `caret-forward` | Segitiga kecil terisi penuh menghadap kanan | Penanda pemuaian kecil; hindari untuk baris navigasi biasa karena mudah terbaca sebagai tombol putar |
-| segitiga kanan tidak penuh, segitiga garis kecil | `caret-forward-outline` | Segitiga kecil hanya garis tepinya menghadap kanan | Penanda pemuaian kecil bergaya garis |
-| segitiga putar garis besar | `play-outline` | Segitiga besar hanya garis tepinya menghadap kanan | Kontrol putar atau media, bukan penanda lanjut baris |
-| panah serong keluar dari kotak | `arrow-up-right-box` | Panah ke kanan atas keluar dari kotak | Membuka tujuan di luar aplikasi atau tautan eksternal; jangan dipakai untuk navigasi di dalam aplikasi |
+| Kata bentuk yang dipakai pengguna                 | Nama glyph Ionicons     | Bentuk                                             | Pemakaian yang tepat                                                                                   |
+| ------------------------------------------------- | ----------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| cuma dua garis menghadap kanan, tanda sudut kanan | `chevron-forward`       | Dua garis membentuk sudut menghadap kanan          | Penanda lanjut pada baris navigasi di dalam aplikasi, misalnya baris profil dan pengaturan             |
+| segitiga kanan terisi penuh                       | `caret-forward`         | Segitiga kecil terisi penuh menghadap kanan        | Penanda pemuaian kecil; hindari untuk baris navigasi biasa karena mudah terbaca sebagai tombol putar   |
+| segitiga kanan tidak penuh, segitiga garis kecil  | `caret-forward-outline` | Segitiga kecil hanya garis tepinya menghadap kanan | Penanda pemuaian kecil bergaya garis                                                                   |
+| segitiga putar garis besar                        | `play-outline`          | Segitiga besar hanya garis tepinya menghadap kanan | Kontrol putar atau media, bukan penanda lanjut baris                                                   |
+| panah serong keluar dari kotak                    | `arrow-up-right-box`    | Panah ke kanan atas keluar dari kotak              | Membuka tujuan di luar aplikasi atau tautan eksternal; jangan dipakai untuk navigasi di dalam aplikasi |
 
 Aturan ringkasnya: baris yang membawa pengguna ke halaman lain di dalam aplikasi memakai `chevron-forward` sebagai penanda lanjut, sedangkan `arrow-up-right-box` dicadangkan untuk makna keluar aplikasi. Ikon penanda lanjut tetap dekoratif: tidak ada properti aksesibilitas baru yang ditambahkan padanya maupun pada kontrol induknya sesuai larangan pada baris Nama aksesibilitas kontrol ikon di atas, dan area sentuhnya mengikuti kontrol induk tersebut.
 
@@ -159,7 +159,11 @@ Pada rendernya, latar tombol memakai warna dari datanya dengan token permukaan t
     pressed ? gaya.tombolDitekan : undefined,
   ]}
 >
-  <ThemedText style={tombol.warnaLatar !== undefined ? { color: WARNA_TEKS_TERANG } : undefined}>
+  <ThemedText
+    style={
+      tombol.warnaLatar !== undefined ? { color: WARNA_TEKS_TERANG } : undefined
+    }
+  >
     {tombol.teks}
   </ThemedText>
 </Pressable>
@@ -180,18 +184,20 @@ Bila beberapa tombol digambar dari satu daftar data yang sama dan semuanya mener
 Bentuk penerusannya pada komponen daftar:
 
 ```tsx
-{daftarTombol.map((tombol) => {
-  const teks = tombol.teks;
-  const tanganiTekanTombol = () => {
-    log.info({ teks, punyaOnPress });
-    onPress?.(teks);
-  };
-  return (
-    <Pressable onPress={tanganiTekanTombol}>
-      <ThemedText>{teks}</ThemedText>
-    </Pressable>
-  );
-})}
+{
+  daftarTombol.map((tombol) => {
+    const teks = tombol.teks;
+    const tanganiTekanTombol = () => {
+      log.info({ teks, punyaOnPress });
+      onPress?.(teks);
+    };
+    return (
+      <Pressable onPress={tanganiTekanTombol}>
+        <ThemedText>{teks}</ThemedText>
+      </Pressable>
+    );
+  });
+}
 ```
 
 Bentuk cabang pemanggilnya menurunkan satu variabel pembeda untuk tiap aksi sebelum titik pencatatannya, sesuai aturan pemilik log:
@@ -269,4 +275,3 @@ Contoh terpasang sebagai bukti, bukan syarat bagi repository lain: prop handlern
 11. Tombol yang digambar dari daftar data bersama satu handler induk wajib meneruskan identitas tombol yang ditekan menurut bagian Membedakan handler tombol yang digambar dari daftar data; handler induk yang sama tanpa identitas tidak boleh dipakai bila pemanggil harus membedakan aksi tiap tombol, dan identitas stabil terpisah wajib dipakai bila teks terlihat dapat berubah atau dilokalisasi.
 12. Penghapusan `accessibilityState` hanya boleh dilakukan atas permintaan eksplisit pengguna menurut bagian Penghapusan `accessibilityState` atas permintaan eksplisit pengguna, dengan `disabled`, peran, penangan tekan, dan gaya visual keadaan dipertahankan; tes keadaan wajib memakai `props.disabled`, gaya visual nyata, dan teks anak yang terlihat tepat, bukan mencari `accessibilityState` atau label aksesibilitas yang memang tidak dipasang.
 13. Penggantian galat inline menjadi toast hanya boleh dilakukan atas permintaan eksplisit pengguna atau konvensi toast bersama repository target menurut bagian Mengganti galat inline di formulir menjadi toast, dengan teks pesan, log lama, dan urutan keluar lebih awal dipertahankan; konfliknya dengan prinsip menempatkan galat dekat kolomnya wajib dilaporkan.
-

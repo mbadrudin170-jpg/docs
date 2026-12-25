@@ -7,9 +7,9 @@
       "  ${2:  // logika}",
       "  return ${3:Placeholder()};",
       "}",
-      "$0"
+      "$0",
     ],
-    "description": "deskripsi snippet"
+    "description": "deskripsi snippet",
   },
   "Widget Card": {
     "scope": "dart",
@@ -22,9 +22,9 @@
       "    trailing: const Icon(Icons.${4:chevron_right}),",
       "  )},",
       ")",
-      "$0"
+      "$0",
     ],
-    "description": "Widget Card dengan ListTile (judul, subjudul, ikon trailing)"
+    "description": "Widget Card dengan ListTile (judul, subjudul, ikon trailing)",
   },
   "Widget Column": {
     "scope": "dart",
@@ -37,9 +37,9 @@
       "    ${3:const Text('Judul')},",
       "    $0",
       "  ],",
-      ")"
+      ")",
     ],
-    "description": "Widget Column dengan mainAxisAlignment, crossAxisAlignment, dan children"
+    "description": "Widget Column dengan mainAxisAlignment, crossAxisAlignment, dan children",
   },
   "Widget Row": {
     "scope": "dart",
@@ -52,9 +52,9 @@
       "    ${3:const Text('Judul')},",
       "    $0",
       "  ],",
-      ")"
+      ")",
     ],
-    "description": "Widget Row dengan mainAxisAlignment, crossAxisAlignment, dan children"
+    "description": "Widget Row dengan mainAxisAlignment, crossAxisAlignment, dan children",
   },
   "Widget ListTile": {
     "scope": "dart",
@@ -67,9 +67,9 @@
       "${7:  trailing: ${8:const Icon(Icons.chevron_right)},}",
       "${9:  onTap: null,}",
       ")",
-      "$0"
+      "$0",
     ],
-    "description": "Widget ListTile dengan leading, title, subtitle, trailing, dan onTap"
+    "description": "Widget ListTile dengan leading, title, subtitle, trailing, dan onTap",
   },
   "Widget ListView.builder": {
     "scope": "dart",
@@ -84,9 +84,9 @@
       "    )};",
       "  },",
       ")",
-      "$0"
+      "$0",
     ],
-    "description": "Widget ListView.builder dengan itemCount dan itemBuilder"
+    "description": "Widget ListView.builder dengan itemCount dan itemBuilder",
   },
   "Fungsi Dart": {
     "scope": "dart",
@@ -94,9 +94,9 @@
     "body": [
       "${1:void} ${2:namaFungsi}(${3:String? parameter}) {",
       "  $0",
-      "}"
+      "}",
     ],
-    "description": "Fungsi Dart dengan tipe return, nama, parameter, dan isi"
+    "description": "Fungsi Dart dengan tipe return, nama, parameter, dan isi",
   },
   "Widget ListView.separated": {
     "scope": "dart",
@@ -112,9 +112,9 @@
       "  },",
       "  separatorBuilder: (context, index) => const ${4:Divider()},",
       ")",
-      "$0"
+      "$0",
     ],
-    "description": "Widget ListView.separated dengan itemCount, itemBuilder, dan separatorBuilder"
+    "description": "Widget ListView.separated dengan itemCount, itemBuilder, dan separatorBuilder",
   },
   "Widget AppBar": {
     "scope": "dart",
@@ -130,9 +130,9 @@
       "    ),}",
       "  ],",
       ")",
-      "$0"
+      "$0",
     ],
-    "description": "Widget AppBar dengan title dan actions (IconButton)"
+    "description": "Widget AppBar dengan title dan actions (IconButton)",
   },
   "TextEditingController": {
     "scope": "dart",
@@ -140,9 +140,9 @@
     "body": [
       "final _${1:nama}Controller = TextEditingController();",
       "final _${1:nama}FocusNode = FocusNode();",
-      "$0"
+      "$0",
     ],
-    "description": "Deklarasi TextEditingController dan FocusNode (nama sama)"
+    "description": "Deklarasi TextEditingController dan FocusNode (nama sama)",
   },
   "Freezed Model (Supabase + Sqflite) Minimal": {
     "prefix": "/freezed_model",
@@ -161,9 +161,9 @@
       "     ${1:// tambahkan field lain di sini}",
       "  }) = _${TM_FILENAME_BASE/(?:^|_)([a-z])/${1:/upcase}/g};",
       "",
-      "}"
+      "}",
     ],
-    "description": "Freezed model with Supabase & Sqflite, using ParserUtil and NamaKolom constants"
+    "description": "Freezed model with Supabase & Sqflite, using ParserUtil and NamaKolom constants",
   },
   "Freezed State (List Default)": {
     "scope": "dart",
@@ -181,9 +181,9 @@
       "  const factory ${TM_FILENAME_BASE/(?:^|_)([a-z])/${1:/upcase}/g}({",
       "    @Default([]) List<${TM_FILENAME_BASE/^(.*?)_state$/${1:/capitalize}/g}Model> list${TM_FILENAME_BASE/^(.*?)_state$/${1:/capitalize}/g},",
       "  }) = _${TM_FILENAME_BASE/(?:^|_)([a-z])/${1:/upcase}/g};",
-      "}"
+      "}",
     ],
-    "description": "Membuat Freezed state dengan list default kosong, nama file sebagai  name"
+    "description": "Membuat Freezed state dengan list default kosong, nama file sebagai  name",
   },
   "ConsumerWidget": {
     "prefix": "/ConsumerWidget",
@@ -202,9 +202,9 @@
       "      body: Center(child: Text('$1')),",
       "    );",
       "  }",
-      "}"
+      "}",
     ],
-    "description": "Buat ConsumerWidget baru"
+    "description": "Buat ConsumerWidget baru",
   },
   "ConsumerStatefulWidget": {
     "prefix": "/ConsumerStatefulWidget",
@@ -239,60 +239,46 @@
       "    );",
       "  }",
       "",
-      "}"
+      "}",
     ],
     "description": "Buat ConsumerStatefulWidget baru",
-    "scope": "dart"
+    "scope": "dart",
   },
   "final v = ref.watch(provider)": {
     "prefix": "/RefWatchFinal",
-    "body": [
-      "final ${1:variableName} = ref.watch($2Provider);"
-    ],
+    "body": ["final ${1:variableName} = ref.watch($2Provider);"],
     "description": "Buat variabel final dan memantau provider",
-    "scope": "dart"
+    "scope": "dart",
   },
   "final v = ref.watch(provider).value": {
     "scope": "dart",
     "prefix": "/refwatchValue",
-    "body": [
-      "final $1 = ref.watch($2Provider).value;$0"
-    ],
-    "description": "final ref watch value"
+    "body": ["final $1 = ref.watch($2Provider).value;$0"],
+    "description": "final ref watch value",
   },
   "final async=ref.watch(provider)": {
     "scope": "dart",
     "prefix": "/async value",
-    "body": [
-      "final $1Async=ref.watch($2Provider)"
-    ],
-    "description": ""
+    "body": ["final $1Async=ref.watch($2Provider)"],
+    "description": "",
   },
   "AwaitRefReadNotifier": {
     "scope": "dart",
     "prefix": "/refreadNotifier",
-    "body": [
-      "final $1 =await ref.read($2Provider.notifier).$3;$0"
-    ],
-    "description": "AwaitRefReadNotifier"
+    "body": ["final $1 =await ref.read($2Provider.notifier).$3;$0"],
+    "description": "AwaitRefReadNotifier",
   },
   "AwaitRefReadFuture": {
     "scope": "dart",
     "prefix": "/refReadFuture",
-    "body": [
-      "final $1 =await ref.read($2Provider.future);$0"
-    ],
-    "description": ""
+    "body": ["final $1 =await ref.read($2Provider.future);$0"],
+    "description": "",
   },
   "RefListen": {
     "prefix": "/RefListen",
-    "body": [
-      "ref.listen(${1:provider}, (previous, next) {",
-      "\t$0",
-      "});"
-    ],
+    "body": ["ref.listen(${1:provider}, (previous, next) {", "\t$0", "});"],
     "description": "Mendengarkan provider",
-    "scope": "dart"
+    "scope": "dart",
   },
   "Riverpod notifier class autoDispose": {
     "prefix": "/riverpod_notifier",
@@ -307,9 +293,9 @@
       "  ${2:String} build() {",
       "    return ${3:\"\"};",
       "  }",
-      "}"
+      "}",
     ],
-    "description": "Buat Notifier class dengan riverpod generator"
+    "description": "Buat Notifier class dengan riverpod generator",
   },
   "Riverpod provider family keepAlive": {
     "scope": "dart",
@@ -322,9 +308,9 @@
       "@Riverpod(keepAlive: true)",
       "${1:String} ${2:namaProvider}(Ref ref, ${3:String} ${4:parameter}) {",
       "  return ${5:\"\"};",
-      "}"
+      "}",
     ],
-    "description": "Buat provider family keepAlive dengan riverpod generator"
+    "description": "Buat provider family keepAlive dengan riverpod generator",
   },
   "Riverpod provider family autodispose": {
     "scope": "dart",
@@ -337,8 +323,8 @@
       "@riverpod",
       "${1:String} ${2:namaProvider}(Ref ref, ${3:String} ${4:parameter}) {",
       "  return ${5:\"\"};",
-      "}"
+      "}",
     ],
-    "description": "Buat provider family autoDispose (default) dengan riverpod generator"
-  }
+    "description": "Buat provider family autoDispose (default) dengan riverpod generator",
+  },
 }

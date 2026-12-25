@@ -10,6 +10,7 @@ description: Gunakan saat menangani cover album pada pemutar musik React Native 
 Gunakan skill ini saat membuat, meninjau, atau memperbaiki tampilan cover album pada aplikasi pemutar musik React Native Expo, terutama untuk file audio lokal Android.
 
 Cakupan:
+
 - Membaca daftar audio dari perangkat menggunakan `expo-media-library`.
 - Mengekstrak gambar sampul yang tertanam di metadata file audio.
 - Menghubungkan Kotlin Android ke TypeScript melalui Expo Modules API.
@@ -44,6 +45,7 @@ const artworkUri = `content://media/external/audio/albumart/${albumId}`;
 ```
 
 Penjelasan:
+
 - `Asset.getAlbums()` memberikan informasi album/folder yang menaungi aset pada Media Library; API ini bukan fungsi untuk mengekstrak byte gambar sampul.
 - Pada implementasi Android Expo MediaLibrary yang menggunakan query album berbasis `MediaStore.BUCKET_ID`, ID tersebut adalah identitas bucket/folder. Jangan menganggapnya sama dengan `MediaStore.Audio.Albums.ALBUM_ID`.
 - Jangan membangun URI legacy `content://media/external/audio/albumart/<id>` dari ID hasil `getAlbums()`. URI tersebut dapat menunjuk ke album yang tidak ada dan menghasilkan kegagalan seperti `FileNotFoundException`.
@@ -56,6 +58,7 @@ Periksa implementasi dan dokumentasi versi `expo-media-library` yang benar-benar
 Android menyediakan `MediaMetadataRetriever.getEmbeddedPicture()` untuk mengambil gambar opsional yang terkait dengan sumber media setelah `setDataSource()` dipanggil. Hasilnya adalah byte gambar atau `null` jika gambar tidak ditemukan.
 
 Perbedaan hasil:
+
 - **Berhasil:** embedded picture ditemukan, divalidasi, disimpan ke cache, dan URI file lokal dikembalikan.
 - **Tidak ada cover:** kembalikan `null`; ini kondisi normal, bukan exception.
 - **Gagal membaca atau menyimpan:** lempar error native agar TypeScript dapat mencatat penyebabnya. Jangan mengubah semua error menjadi `null`.
@@ -95,6 +98,7 @@ modules/
 ```
 
 Ketentuan:
+
 - Nama pada `Name("Artwork")` harus sama dengan nama modul yang diminta wrapper JavaScript.
 - `expo-module.config.json` harus mendaftarkan platform Android dan nama kelas Kotlin lengkap (package + class).
 - Contoh bentuk konfigurasi Android-only; sesuaikan nama kelas dengan hasil generator:
@@ -191,6 +195,7 @@ class AlbumArtModule : Module() {
 Kerangka tersebut menjelaskan alur, bukan implementasi siap tempel. Sesuaikan import, tipe context, exception Expo, dan signature dengan template serta versi Expo Modules API proyek.
 
 Aturan native:
+
 - Untuk skema `content://`, gunakan `contentResolver.openAssetFileDescriptor(uri, "r")` lalu `retriever.setDataSource(deskriptorAset.fileDescriptor, deskriptorAset.startOffset, panjangDeklarasi)` dengan `panjangDeklarasi = deskriptorAset.declaredLength`; bila nilainya negatif (`UNKNOWN_LENGTH`), pakai overload satu argumen `setDataSource(deskriptorAset.fileDescriptor)`. `startOffset` dan panjang adalah anggota `AssetFileDescriptor`, bukan `ParcelFileDescriptor` — hasil `openFileDescriptor()` tidak memiliki `startOffset`/`size` dan selalu gagal kompilasi Kotlin (`Unresolved reference`). Jangan pakai `retriever.setDataSource(context, uri)` langsung karena gagal pada beberapa content URI dengan kode error `0xFFFFFFEA` / `0x80000000`. Jaga descriptor tetap terbuka (misalnya di dalam blok `use`) sampai `embeddedPicture` selesai dibaca; `MediaMetadataRetriever` tidak menduplikasi fd yang diberikan, menutupnya lebih awal membuat fd dapat dipakai ulang pekerjaan lain dan memicu kegagalan yang sama.
 - Untuk skema `file://`, validasi `uri.path`, keberadaan berkas, dan ukuran > 0 terlebih dahulu. `Asset.getUri()` expo-media-library Android mengembalikan `file://` dari kolom DATA MediaStore, jadi kegagalan jalur file tidak melewati cabang `content://` sama sekali. Baca lewat `FileInputStream(berkas).use { retriever.setDataSource(aliran.fd); retriever.embeddedPicture }` dengan aliran tetap terbuka sampai gambar selesai dibaca; bila gagal (mis. `setDataSource failed: status = 0xFFFFFFEA` / `0x80000000` atau akses path mentah ditolak scoped storage), fallback khusus jalur file memakai retriever baru melalui URI konten MediaStore yang dicari dari path (`setDataSource(context, uriKonten)`). Fallback ini hanya untuk jalur file, bukan pengganti jalur utama `content://` di atas.
 - Tolak skema lain dengan error yang jelas. Jangan membuka URL jaringan sebagai file lokal.
@@ -206,6 +211,7 @@ Aturan native:
 Simpan artwork di cache privat aplikasi, misalnya `context.cacheDir`, bukan di folder publik atau Media Library pengguna.
 
 Ketentuan:
+
 - Gunakan SHA-256 untuk nama file cache. Jangan memakai `String.hashCode()` sebagai identitas file karena dapat mengalami collision.
 - Bentuk identitas cache dari Asset ID yang stabil dan informasi perubahan aset jika tersedia, misalnya modification time. Jangan hanya memakai nama lagu karena judul dapat sama.
 - Periksa cache sebelum mengekstrak ulang. Pastikan file ada, tidak kosong, dan masih valid sebagai gambar.
@@ -223,12 +229,13 @@ Buat satu wrapper untuk menyembunyikan detail native dari store. Gunakan tipe ek
 type ArtworkModuleType = {
   getEmbeddedArtwork(
     sourceUri: string,
-    cacheIdentity: string,
+    cacheIdentity: string
   ): Promise<string | null>;
 };
 ```
 
 Untuk modul yang hanya tersedia di Android:
+
 - Gunakan mekanisme optional native module dari paket `expo` (misalnya `requireOptionalNativeModule`) atau pola ekspor yang dibuat generator dan sesuai versi proyek.
 - Pastikan pemanggilan di Web/iOS mengembalikan `null` secara aman, bukan menyebabkan aplikasi gagal saat modul diimpor.
 - Pastikan nama modul yang diminta wrapper sama persis dengan `Name("Artwork")` di Kotlin.
@@ -254,10 +261,9 @@ Contoh penanganan per aset:
 let artwork: string | undefined;
 
 try {
-  artwork =
-    (await getEmbeddedArtwork(audioUri, cacheIdentity)) ?? undefined;
+  artwork = (await getEmbeddedArtwork(audioUri, cacheIdentity)) ?? undefined;
 } catch (error) {
-  console.warn("[artwork] ekstraksi gagal", assetId, error);
+  console.warn('[artwork] ekstraksi gagal', assetId, error);
   artwork = undefined;
 }
 ```
@@ -299,6 +305,7 @@ Gunakan perilaku yang sama pada daftar lagu dan halaman pemutar musik.
 ### Pengujian TypeScript/unit
 
 Uji setidaknya:
+
 - Native module mengembalikan URI file ketika cover ditemukan.
 - Native module mengembalikan `null` ketika file tidak mempunyai cover.
 - Native module tidak tersedia pada platform non-Android dan wrapper mengembalikan `null`.
@@ -314,6 +321,7 @@ Mock native module dan `expo-image` boleh digunakan untuk unit test logika JavaS
 ### Verifikasi Android nyata
 
 Uji pada APK/perangkat Android dengan beberapa file:
+
 - File audio dengan embedded cover.
 - File audio tanpa embedded cover.
 - URI sumber `content://`.
@@ -338,6 +346,7 @@ Jangan menyatakan ekstraksi native berhasil hanya berdasarkan unit test yang mem
 ## Format laporan
 
 Setelah menganalisis atau mengimplementasikan, laporkan:
+
 1. Akar masalah dan bukti file/baris.
 2. Versi Expo/paket dan API yang benar-benar diperiksa.
 3. File yang diubah serta alasan tiap perubahan.

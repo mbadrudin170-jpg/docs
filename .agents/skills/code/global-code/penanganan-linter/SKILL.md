@@ -19,8 +19,6 @@ Untuk setiap diagnostic, baca pesan lengkap, nama tool, rule ID, file, nomor bar
 
 Periksa dokumentasi resmi rule atau tool bila penyebab maupun perbaikannya bergantung pada perilaku teknis tertentu. Identifikasi akar masalah dan bedakan bug implementasi, tipe yang tidak akurat, validasi yang kurang, konfigurasi yang keliru, keterbatasan tool, dan kemungkinan false positive. Jangan menebak penyebab hanya dari nama rule atau satu baris pesan error.
 
-
-
 ### Wajib Membaca Hanya Dokumentasi Rule yang Menghasilkan Diagnostic
 
 Untuk setiap diagnostic ESLint, Kilo Code dan ChatGPT wajib melakukan urutan berikut sebelum menganalisis akar masalah atau memilih perbaikan:

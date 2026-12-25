@@ -10,6 +10,7 @@ agent: code
 Tambahkan log diagnostik yang membantu menemukan masalah tanpa membuat error, diagnostic, bug, efek samping, atau perubahan perilaku baru.
 
 Prinsip wajib:
+
 1. Kestabilan kode lebih penting daripada jumlah atau kelengkapan log.
 2. Tambahkan hanya log yang diperlukan untuk menguji hipotesis atau menelusuri jalur masalah.
 3. Penambahan log tidak boleh mengubah logika bisnis, urutan operasi, nilai return, state, lifecycle, timing yang bermakna, maupun efek samping.
@@ -118,6 +119,7 @@ Setelah pengguna mengirim log runtime:
 ## 10. Kriteria selesai
 
 Masalah hanya boleh dinyatakan selesai jika:
+
 1. Log runtime terbaru menunjukkan hasil yang diharapkan.
 2. Pengguna menjalankan versi perubahan terbaru pada skenario yang relevan.
 3. Pengguna mengonfirmasi perilaku atau hasil yang terlihat sudah sesuai.
@@ -128,6 +130,7 @@ Pemeriksaan statis yang lulus, tidak munculnya exception, atau satu log sukses s
 ## 11. Laporan setiap iterasi
 
 Laporkan secara ringkas:
+
 1. Target yang sedang diuji.
 2. File dan titik alur yang diberi log atau diperbaiki.
 3. Alasan pemilihan log dan titik yang sengaja tidak diinstrumentasikan beserta alasannya.

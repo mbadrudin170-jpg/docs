@@ -42,6 +42,7 @@ Menstandarkan cara mencari paket npm dan menilai kelayakannya (keamanan, popular
    - Lisensi MIT/Apache-2.0.
 5. Verifikasi kompatibilitas dengan `npm view <pkg> peerDependencies` dan cek Expo SDK.
 6. Catat keputusan di docs/MEMORI.md (skill memori) bila paket diadopsi, dengan menyertakan link Socket.dev, npm, dan docs (bila relevan) untuk setiap paket yang dirujuk.
+
 ## Contoh pencarian lirik
 
 Kandidat terbaik: `broken-lyrics` (zero deps, LRC sync, no API key, Node 18+).
@@ -50,13 +51,15 @@ Alternatif: `@agntn/lyrics` (multi provider, tapi butuh Node 26).
 ## Contoh pencarian koneksi perangkat (network)
 
 Kandidat terbaik untuk Expo: `expo-network` (first-party Expo SDK, update 27 Nov 2026).
+
 - Socket.dev: https://socket.dev/npm/package/expo-network
 - npm: https://www.npmjs.com/package/expo-network
 - Docs: https://docs.expo.dev/versions/latest/sdk/network/
-Alternatif untuk RN umum: `@react-native-community/netinfo` (update 14 Feb 2026).
+  Alternatif untuk RN umum: `@react-native-community/netinfo` (update 14 Feb 2026).
 - Socket.dev: https://socket.dev/npm/package/@react-native-community/netinfo
 - npm: https://www.npmjs.com/package/@react-native-community/netinfo
-Catatan kompatibilitas: `expo-network` peerDependencies `expo`/`react`; `netinfo` peerDependencies `react`/`react-native`.
+  Catatan kompatibilitas: `expo-network` peerDependencies `expo`/`react`; `netinfo` peerDependencies `react`/`react-native`.
+
 ## Catatan
 
 - Jangan gunakan curl; gunakan `websearch` dan `webfetch` karena curl dibatasi oleh API.

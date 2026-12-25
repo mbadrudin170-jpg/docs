@@ -72,6 +72,7 @@ Skill adalah perwujudan keinginan dan konvensi pengguna; dilarang bekerja carany
 Wajib di awal setiap permintaan repository (analisis, pencarian, pengeditan, pembuatan/ubah konfigurasi/command/rule/skill/workflow/script/dokumentasi, pengujian, analisis statis, perintah terminal, dependensi, debugging, perencanaan fitur, refactor, peninjauan). Tidak perlu untuk sapaan/percakapan non-repository.
 
 Tahap wajib sebelum bekerja:
+
 1. Urai permintaan jadi unit pekerjaan (tujuan, hasil, submasalah, lapisan, teknologi, file, aktivitas pendukung).
 2. Evaluasi indeks yang berlaku: selalu `global.md`; `global-code.md` untuk pemrograman; indeks teknologi (`react_expo.md`/`flutter.md`) jika menyentuh teknologi; gabungkan semua yang relevan. Cocokkan dengan `available_skills` dan path aktual.
 3. Baca seluruh isi setiap indeks sampai selesai; evaluasi setiap entri (bukan hanya kata kunci/skill pertama).
@@ -85,6 +86,7 @@ Tahap wajib sebelum bekerja:
 11. Catat hasil pemuatan (nama skill, path `SKILL.md`, status) untuk laporan akhir.
 
 Larangan:
+
 - Analisis/pencarian/pengeditan/pengujian/perintah sebelum pemeriksaan skill selesai.
 - Melewatkan pemeriksaan skill alasan tugas kecil/sederhana/terburu-buru/sudah pernah dikerjakan.
 - Mengandalkan ingatan sesi/tebakan/pengetahuan umum sebagai pengganti indeks + `SKILL.md`.
@@ -94,6 +96,7 @@ Larangan:
 - Muat/baca ulang `SKILL.md` yang sudah lengkap dalam sesi hanya karena permintaan baru (kecuali mengubah file itu sendiri atau melanjutkan bagian terpotong).
 
 Jika tidak ada skill relevan:
+
 1. Nyatakan di laporan akhir semua entri indeks + `available_skills` dievaluasi, matriks diaudit, tidak ada skill cocok.
 2. Lanjutkan hanya berdasarkan `AGENTS.md`, aturan `.agents/rules/`, `README.md`, `MEMORI.md`, kondisi file aktual.
 3. Jangan buat skill baru kecuali diminta pengguna.
@@ -111,6 +114,7 @@ Normatif: `.agents/rules/integritas_linter.md`; prosedur/laporan: skill `.agents
 Linter/analyzer/formatter/type checker menjaga kualitas, konsistensi, keselamatan kode. Tujuan: perbaiki kode agar memenuhi aturan, jangan ubah/matikan aturan agar pemeriksaan terlihat berhasil.
 
 Prinsip wajib:
+
 1. Pertahankan aturan, severity, cakupan file yang ditetapkan.
 2. Setiap diagnostic = petunjuk masalah; identifikasi tool, rule ID, pesan, lokasi, penyebab sebelum ubah.
 3. Perbaiki sumber masalah dengan pendekatan sesuai bahasa/framework/API/arsitektur.
@@ -133,6 +137,7 @@ Setelah perbaikan: jalankan pemeriksaan, pastikan diagnostic awal ditangani di s
 Setiap penjelasan source code wajib sebutkan path file dan nomor baris tepat. Format chat Kilo: code span utuh `path/file.ext:nomor_baris` pada baris tersendiri, tanpa teks/tanda baca di dalam. Contoh: `modules/wifi/android/WifiScannerModule.kt:128`. Dilarang tautan Markdown `[label](path)`.
 
 Aturan wajib:
+
 1. Code span utuh baris tersendiri; dilarang tautan Markdown/teks menyatu/code span disisipi teks.
 2. Klien lain pakai teks biasa `path/file.ext:nomor_baris`; pola `path/file.ext:nomor_baris`.
 3. Path relatif terhadap root repo/direktori sesi; ambil nomor baris dari file aktual, jangan tebak.

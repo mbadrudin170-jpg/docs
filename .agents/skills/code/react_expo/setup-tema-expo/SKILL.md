@@ -10,6 +10,7 @@ description: Gunakan saat perlu menyiapkan/mengkonfigurasi tema mode (Terang/Gel
 Gunakan skill ini saat membuat, meninjau, atau memperbaiki sistem tema (Terang/Gelap/Otomatis) di aplikasi React Native Expo yang tema bersamanya berada di submodule `shared_react_native`, termasuk store mode tema, hook `useTheme`, label/ikon opsi tema, sinkronisasi NavigationBar dan StatusBar Android, dan UI pemilih tema di halaman pengaturan.
 
 Pemicu:
+
 - Membuat atau memperbaiki store mode tema (`useTemaStore`) dan `loadMode`/`setMode`
 - Membuat atau memakai hook `useTheme` untuk mendapatkan token warna efektif
 - Menambah opsi tema baru pada pemilih tema (label dan ikon dari `Mode.getLabel`/`Mode.getIcon`)
@@ -66,17 +67,23 @@ const STORAGE_KEY = 'openspot_theme_mode_v1';
 export class Mode {
   static getLabel(mode: ThemeMode): string {
     switch (mode) {
-      case 'light': return 'Terang';
-      case 'dark': return 'Gelap';
-      case 'auto': return 'Otomatis';
+      case 'light':
+        return 'Terang';
+      case 'dark':
+        return 'Gelap';
+      case 'auto':
+        return 'Otomatis';
     }
   }
 
   static getIcon(mode: ThemeMode): 'sunny' | 'moon' | 'refresh-outline' {
     switch (mode) {
-      case 'light': return 'sunny';
-      case 'dark': return 'moon';
-      case 'auto': return 'refresh-outline';
+      case 'light':
+        return 'sunny';
+      case 'dark':
+        return 'moon';
+      case 'auto':
+        return 'refresh-outline';
     }
   }
 }
@@ -135,12 +142,17 @@ import { useTemaStore } from '../../shared_react_native/src/tema/tema-store';
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const { mode, loadMode } = useTemaStore();
-  const temaEfektifGelap = mode === 'dark' || (mode === 'auto' && colorScheme === 'dark');
-
-  useEffect(() => { void loadMode(); }, [loadMode]);
+  const temaEfektifGelap =
+    mode === 'dark' || (mode === 'auto' && colorScheme === 'dark');
 
   useEffect(() => {
-    void SystemUI.setBackgroundColorAsync(temaEfektifGelap ? '#000000' : '#ffffff');
+    void loadMode();
+  }, [loadMode]);
+
+  useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(
+      temaEfektifGelap ? '#000000' : '#ffffff'
+    );
   }, [temaEfektifGelap]);
 
   return <NavigationBar style={temaEfektifGelap ? 'light' : 'dark'} />;
@@ -154,7 +166,11 @@ export default function RootLayout() {
 ```tsx
 import { Ionicons } from '@expo/vector-icons';
 
-import { Mode, useTemaStore, type ThemeMode } from '../../../shared_react_native/src/tema/tema-store';
+import {
+  Mode,
+  useTemaStore,
+  type ThemeMode,
+} from '../../../shared_react_native/src/tema/tema-store';
 import { useTheme } from '../../../shared_react_native/src/tema/use-theme';
 
 type ThemeOption = {
@@ -167,7 +183,11 @@ export default function SettingsScreen() {
   const { mode, setMode } = useTemaStore();
   const tema = useTheme();
   const options: ThemeOption[] = [
-    { value: 'light', label: Mode.getLabel('light'), icon: Mode.getIcon('light') },
+    {
+      value: 'light',
+      label: Mode.getLabel('light'),
+      icon: Mode.getIcon('light'),
+    },
     { value: 'dark', label: Mode.getLabel('dark'), icon: Mode.getIcon('dark') },
     { value: 'auto', label: Mode.getLabel('auto'), icon: Mode.getIcon('auto') },
   ];

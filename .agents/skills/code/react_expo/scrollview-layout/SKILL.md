@@ -12,6 +12,7 @@ Menstandarkan cara menangani layout dan debugging `ScrollView` pada React Native
 ## Pemicu Penggunaan
 
 Gunakan skill ini saat:
+
 - `ScrollView` memiliki ruang vertikal yang terlalu tinggi.
 - `contentContainerStyle` tidak mengubah tinggi `ScrollView`.
 - Style debugging diperlukan untuk menemukan sumber spacing.
@@ -39,10 +40,18 @@ Gunakan skill ini saat:
   horizontal
   showsHorizontalScrollIndicator={false}
   style={{ flexGrow: 0, paddingVertical: 0 }}
-  contentContainerStyle={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 0 }}
+  contentContainerStyle={{
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingVertical: 0,
+  }}
 >
   {items.map((item) => (
-    <TouchableOpacity key={item} style={{ paddingVertical: 4, paddingHorizontal: 16 }}>
+    <TouchableOpacity
+      key={item}
+      style={{ paddingVertical: 4, paddingHorizontal: 16 }}
+    >
       <Text>{item}</Text>
     </TouchableOpacity>
   ))}
@@ -119,15 +128,25 @@ Contoh pola panel (disederhanakan dari Explore terpasang):
   <View
     pointerEvents={tabAktif === 'satu' ? 'auto' : 'none'}
     accessibilityElementsHidden={tabAktif !== 'satu'}
-    importantForAccessibility={tabAktif === 'satu' ? 'auto' : 'no-hide-descendants'}
+    importantForAccessibility={
+      tabAktif === 'satu' ? 'auto' : 'no-hide-descendants'
+    }
     style={[gaya.panel, tabAktif !== 'satu' ? gaya.panelNonaktif : undefined]}
   >
-    <LegendList style={gaya.daftarIsiPanel} data={daftarSatu} keyExtractor={(t) => t.id} recycleItems renderItem={renderSatu} />
+    <LegendList
+      style={gaya.daftarIsiPanel}
+      data={daftarSatu}
+      keyExtractor={(t) => t.id}
+      recycleItems
+      renderItem={renderSatu}
+    />
   </View>
   <View
     pointerEvents={tabAktif === 'dua' ? 'auto' : 'none'}
     accessibilityElementsHidden={tabAktif !== 'dua'}
-    importantForAccessibility={tabAktif === 'dua' ? 'auto' : 'no-hide-descendants'}
+    importantForAccessibility={
+      tabAktif === 'dua' ? 'auto' : 'no-hide-descendants'
+    }
     style={[gaya.panel, tabAktif !== 'dua' ? gaya.panelNonaktif : undefined]}
   >
     <LegendList

@@ -12,6 +12,7 @@ Gunakan command ini untuk membantu pengguna memahami kode sekaligus menerapkan p
 Gunakan seluruh teks setelah command melalui `$ARGUMENTS` sebagai topik atau pertanyaan utama.
 
 Contoh:
+
 - `/jelaskan-kode Kenapa useEffect berjalan dua kali?`
 - `/jelaskan-kode Jelaskan alur state Zustand pada pemutar musik ini`
 - `/jelaskan-kode Apa penyebab error TS2322 pada komponen ini?`
@@ -25,6 +26,7 @@ Jika argumen kosong, gunakan pertanyaan pengguna terakhir yang relevan. Jangan m
 Gunakan mode ini jika pengguna meminta penjelasan, analisis, contoh, perbandingan, atau rekomendasi tanpa secara jelas meminta perubahan diterapkan.
 
 Dalam mode ini:
+
 - Hanya membaca, menelusuri, menganalisis, dan menjelaskan.
 - Jangan mengubah, membuat, menghapus, memindahkan, atau mengganti nama file/folder.
 - Jangan menjalankan formatter, fixer, generator, migrasi, installer, build, bundling, packaging, deployment, atau perintah lain yang mengubah workspace atau menghasilkan artefak.
@@ -37,6 +39,7 @@ Dalam mode ini:
 Aktifkan mode ini jika pengguna dengan jelas meminta perubahan diterapkan, misalnya meminta memperbaiki file, menerapkan solusi, mengubah implementasi, atau menambahkan fitur.
 
 Dalam mode ini:
+
 1. Baca aturan proyek, instruksi repository, memori/sesi yang diwajibkan, dan skill relevan sebelum mengubah apa pun.
 2. Periksa kode terkait dan cari contoh implementasi serupa yang sudah ada. Gunakan pola lokal yang benar dan konsisten sebagai panduan; jangan menyalin pola yang bermasalah.
 3. Jelaskan singkat rencana perubahan dan file yang terdampak sebelum melakukan perubahan jika ruang lingkupnya luas, berisiko, atau belum jelas. Untuk perubahan kecil dan jelas, lanjutkan tanpa meminta konfirmasi berulang.
@@ -51,7 +54,6 @@ Dalam mode ini:
 - Jika maksud pengguna tidak jelas apakah ingin penjelasan atau perubahan diterapkan, tetap gunakan Mode Belajar dan berikan solusi yang dapat diterapkan. Tanyakan satu klarifikasi hanya jika pilihan mode benar-benar menghalangi pekerjaan.
 - Permintaan implementasi yang eksplisit adalah izin untuk mengubah file dalam ruang lingkup permintaan, bukan izin untuk mengabaikan aturan repository atau melakukan tindakan Git/deployment.
 - Jika suatu tindakan dilarang oleh aturan proyek atau tidak dapat dilakukan dengan aman, jangan lakukan. Jelaskan batasannya dan berikan alternatif yang sesuai.
-
 
 ## 2. Pahami konteks sebelum menjelaskan
 
@@ -95,6 +97,7 @@ Sebelum menyusun contoh atau merekomendasikan pola implementasi, telusuri kode y
 - Jangan mengarang seolah-olah suatu pola sudah digunakan proyek. Bedakan dengan tegas antara contoh yang ditemukan di repository dan contoh usulan.
 
 Ketentuan:
+
 1. Tampilkan contoh yang benar dan cukup lengkap untuk dipahami dalam konteksnya; jangan hanya memberi potongan yang kehilangan deklarasi atau tipe penting.
 2. Jika sedang membahas kesalahan, tampilkan pola yang salah (bila aman dan berguna), lalu contoh yang benar dan jelaskan perbedaannya.
 3. Cocokkan API dan sintaks dengan versi framework/package yang benar-benar digunakan proyek. Jika versi tidak diketahui atau dokumentasi berubah, verifikasi terlebih dahulu atau nyatakan asumsi.
@@ -119,24 +122,31 @@ Ketentuan:
 Gunakan bagian yang benar-benar diperlukan. Jawaban ringkas adalah default; jangan memaksakan semua bagian atau heading.
 
 ### Kondisi saat ini
+
 Jelaskan perilaku kode atau gejala error berdasarkan file/log yang dibaca.
 
 ### Mengapa demikian?
+
 Jelaskan konsep dan akar penyebabnya dengan bahasa yang mudah dipahami.
 
 ### Alur eksekusi
+
 Uraikan langkah demi langkah jika ada alur antarfungsi, komponen, state, service, atau native module.
 
 ### Contoh kode
+
 Tampilkan contoh yang benar dan, bila relevan, contoh pola yang salah. Beri label jelas bahwa kode hanya contoh.
 
 ### Penjelasan kode
+
 Jelaskan bagian penting, alasan pemilihan pendekatan, serta hubungan dengan konsep yang sedang dipelajari.
 
 ### Perbandingan dan rekomendasi
+
 Sertakan hanya jika ada beberapa pendekatan yang layak dibandingkan.
 
 ### Kesimpulan
+
 Ringkas hal utama yang perlu dipahami dan apa yang dapat dipelajari dari kasus tersebut.
 
 ## 7. Referensi lokasi kode — wajib bisa dibuka langsung
@@ -149,14 +159,16 @@ src/path/file.tsx:25
 src/path/file.tsx:25-32
 
 Ketentuan wajib:
+
 - **Tulis referensi path sebagai teks polos tanpa format Markdown apa pun.** Jangan membungkus path dengan backtick/inline code, bold, italic, tautan Markdown, atau format lain. Jangan letakkan path di dalam judul yang dicetak tebal.
 - **Untuk memastikan path mudah dikenali dan dapat diklik, letakkan referensi pada baris tersendiri**, tanpa bullet, heading, tanda kutip, atau karakter dekoratif yang menempel pada path. Contoh:
-  
+
   Pola saat ini (melanggar ESLint):
-  
+
   src/db/wifi-repo.ts:14-31
-  
+
   Bagian tersebut menggunakan pola yang melanggar aturan ESLint karena ...
+
 - Jangan menulis format seperti `**Pola saat ini — \`src/db/wifi-repo.ts:14-31\`**` karena path berada di dalam format tebal dan inline code sehingga editor/Kilo Code mungkin tidak mengenalinya sebagai referensi file yang dapat diklik.
 - **Gabungkan path dan rentang baris dalam satu referensi.** Contoh: src/store/sandi-store.ts:6-9.
 - Letakkan referensi pada baris tersendiri sebagai teks polos, lalu jelaskan kode pada baris berikutnya. Jika format satu baris diperlukan, path tetap harus berupa teks polos tanpa backtick atau bold.
@@ -198,4 +210,3 @@ Jangan membuat delapan bagian terpisah untuk setiap masalah. Bahas dampak, risik
 - Dalam Mode Implementasi, terapkan solusi pada file yang relevan sesuai batasan pada bagian 1. Jangan berhenti pada contoh kode atau menyuruh pengguna memakai command lain jika permintaan implementasinya sudah jelas.
 
 **Prinsip: Tidak mengubah kode bukan berarti tidak memberikan solusi. Pengguna ingin memahami masalah sekaligus belajar cara memperbaikinya.**
-

@@ -10,6 +10,7 @@ description: Gunakan saat membuat, memperbarui, meninjau, atau menata aturan AI 
 Aturan harus jelas, dapat dijalankan, diverifikasi, tidak bertentangan, dan ditempatkan pada cakupan paling sempit yang tepat. Aturan wajib dibaca setiap pekerjaan dalam cakupannya; prosedur topik tertentu menjadi skill, penjelasan menjadi dokumentasi, dan konteks/keputusan proyek menjadi MEMORI.md.
 
 Cakupan:
+
 - **Global:** berlaku lintas repository/teknologi.
 - **Teknologi:** berlaku pada bahasa, framework, SDK, platform, atau tooling tertentu.
 - **Proyek:** bergantung pada struktur, arsitektur, dependency, versi, atau workflow satu repository.
@@ -46,9 +47,9 @@ Periksa aturan induk dan aturan lebih spesifik. Jangan menyalin aturan global ke
 8. Perbarui secara minimal; pertahankan konten lama yang masih benar.
 9. Perbarui referensi dan registrasi Kilo.
 10. Rule baru wajib didaftarkan pada AGENTS.md root repository; jangan menjadikan file baru sebagai pengganti.
-""
-12. Baca ulang hasil, periksa format, cakupan, konflik, duplikasi, dan bukti sinkronisasi.
-13. Laporkan file, cakupan, alasan, hasil verifikasi, dan hambatan.
+    ""
+11. Baca ulang hasil, periksa format, cakupan, konflik, duplikasi, dan bukti sinkronisasi.
+12. Laporkan file, cakupan, alasan, hasil verifikasi, dan hambatan.
 
 ## Penempatan dan pembaruan
 

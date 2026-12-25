@@ -65,7 +65,7 @@ Sebelum mengambil riwayat run, tampilkan satu menu pilihan jamak. Pengguna harus
    - `Batal` — menghentikan command tanpa mengambil riwayat run atau menghapus apa pun. Opsi ini juga harus dipilih sendirian.
 7. Panggil tool `question` dengan satu pertanyaan dan properti `multiple: true`. Gunakan bentuk input berikut; ganti contoh opsi dengan seluruh daftar workflow hasil GitHub:
 
-   ~~~json
+   ```json
    {
      "questions": [
        {
@@ -93,7 +93,7 @@ Sebelum mengambil riwayat run, tampilkan satu menu pilihan jamak. Pengguna harus
        }
      ]
    }
-   ~~~
+   ```
 
 8. Tool `question` mengembalikan pilihan dalam `answers`, berupa array label. Baca seluruh label dari jawaban pertanyaan pertama, lalu cocokkan setiap label secara persis dengan opsi yang dikirim. Jangan mengandalkan urutan opsi atau menebak ID dari teks jawaban.
 9. Perlakukan hasil pilihan sebagai berikut:
@@ -111,7 +111,7 @@ Setelah pengguna selesai memilih workflow dan jawaban pertama berhasil dipetakan
 
 1. Tampilkan satu pertanyaan pilihan jamak dengan empat opsi berikut:
 
-   ~~~json
+   ```json
    {
      "questions": [
        {
@@ -139,7 +139,7 @@ Setelah pengguna selesai memilih workflow dan jawaban pertama berhasil dipetakan
        }
      ]
    }
-   ~~~
+   ```
 
 2. Properti `multiple: true` wajib digunakan agar pengguna dapat memilih satu atau beberapa jenis hasil yang berlaku untuk seluruh workflow terpilih.
 3. Tool `question` mengembalikan jawaban dalam `answers`; ambil seluruh label pada array jawaban pertanyaan pertama dari pemanggilan kedua. Pastikan minimal satu label dipilih, setiap label berbeda, dan seluruh label sama persis dengan opsi di atas.
@@ -179,8 +179,8 @@ Setelah pengguna selesai memilih workflow dan jawaban pertama berhasil dipetakan
 2. Jangan masukkan run yang statusnya tidak diketahui atau berubah ketika diperiksa ulang.
 3. Tampilkan tabel berisi:
 
-   | ID | Workflow | Workflow ID | Judul run | Status | Kesimpulan | Dibuat | Branch | Tautan |
-   |---:|---|---:|---|---|---|---|---|---|
+   |  ID | Workflow | Workflow ID | Judul run | Status | Kesimpulan | Dibuat | Branch | Tautan |
+   | --: | -------- | ----------: | --------- | ------ | ---------- | ------ | ------ | ------ |
 
 4. Tampilkan repository target, seluruh workflow yang dipilih (nama, path, dan ID), seluruh jenis hasil yang dipilih pada pertanyaan kedua, filter tanggal/riwayat yang diterapkan, jumlah kandidat per workflow dan total, jumlah run yang dilewati, serta alasan run dilewati.
 5. Jika tidak ada kandidat, berhenti. Jangan memanggil endpoint penghapusan.

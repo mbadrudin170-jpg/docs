@@ -13,12 +13,14 @@ Gunakan command ini untuk riset informasi terbaru, dokumentasi, referensi teknis
 Command menerima argumen setelah nama slash command; gunakan `$ARGUMENTS` untuk seluruh teks setelah `/mencari_info_web`.
 
 Contoh:
+
 - `/mencari_info_web ProGuard R8 Android`
 - `/mencari_info_web "Expo SDK 58" consumerProguardFiles`
 - `/mencari_info_web WifiNetworkSpecifier Android 16 --fokus kompatibilitas dan permission`
 - `/mencari_info_web error: SecurityException saat scan Wi-Fi; cari penyebab dan solusi`
 
 Aturan menentukan topik riset:
+
 1. Jika `$ARGUMENTS` berisi teks, gunakan seluruhnya sebagai permintaan/topik utama; pertahankan nama API, pesan error, versi, package, platform, batasan, dan fokus.
 2. Jika `$ARGUMENTS` kosong, jangan langsung bertanya; gunakan konteks percakapan sebelumnya.
 3. Identifikasi masalah/keputusan teknis terbaru sebelum command dipanggil, termasuk file, kode, konfigurasi, package, API, versi, platform, error, gejala, dugaan penyebab, solusi usulan, dan pertanyaan belum terjawab.
@@ -34,6 +36,7 @@ Aturan menentukan topik riset:
 Lakukan pencarian web nyata, baca sumbernya, lalu cocokkan dengan konteks proyek. Jangan klaim "sudah riset web" tanpa hasil tool call yang berhasil.
 
 Tool yang diharapkan:
+
 - `websearch` untuk menemukan halaman/sumber.
 - `webfetch` untuk membaca URL dan kontennya.
 
@@ -60,6 +63,7 @@ Tool yang diharapkan:
 9. Setelah menerima hasil pencarian dan konten fetch, baru susun kesimpulan.
 
 Bukti riset yang sah:
+
 - Hasil tool call `websearch` yang benar-benar dieksekusi.
 - Konten sumber yang benar-benar dikembalikan oleh `webfetch`.
 
@@ -87,12 +91,13 @@ Contoh konfigurasi project/global (gabungkan dengan konfigurasi yang ada; jangan
   "web_search": true,
   "permission": {
     "websearch": "ask",
-    "webfetch": "ask"
-  }
+    "webfetch": "ask",
+  },
 }
 ```
 
 Debugging:
+
 1. Pastikan konfigurasi yang diedit benar: global `~/.config/kilo/kilo.jsonc`, project `kilo.jsonc`, atau `.kilo/kilo.jsonc`. `.kilo/kilo.jsonc` prioritas atas project `kilo.jsonc`.
 2. Periksa apakah agent/mode yang menjalankan command membatasi tool web.
 3. Pastikan model mendukung function calling/tool calling.
@@ -141,6 +146,7 @@ Jangan menganggap kode benar hanya karena mirip contoh dokumentasi. Periksa targ
 ## 7. Format laporan
 
 Mulai dari jawaban utama. Sertakan:
+
 - Fakta yang didukung hasil webfetch.
 - Versi, tanggal, API level, dan status bila relevan.
 - Perbandingan dokumentasi dengan implementasi proyek.
@@ -157,6 +163,7 @@ Setelah itu jelaskan langkah konfigurasi atau alternatif yang perlu diperiksa. J
 ## 8. Batas tindakan
 
 Command ini hanya untuk pencarian, pembacaan sumber, analisis, dan rekomendasi.
+
 - Jangan mengubah source code, dependency, konfigurasi, rules, skills, command, atau memori.
 - Jangan commit, push, merge, deploy, atau memicu GitHub Actions.
 - Jangan menjalankan build lokal.

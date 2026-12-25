@@ -16,6 +16,7 @@ Skill ini khusus untuk plugin ChatGPT Khusus. Ini bukan skill Kilo Code dan tida
 Gunakan `plugins/khusus/manifest-sinkronisasi.json` sebagai daftar resmi pemetaan sumber ke tujuan. Manifest menetapkan repository, branch, identitas plugin, path sumber, path tujuan plugin, dan strategi sinkronisasi.
 
 Sumber default yang terdaftar saat ini:
+
 - Repository: `mbadrudin170-jpg/docs`.
 - Branch: `main`.
 - Plugin: `khusus`, dengan ID backend yang tercantum pada manifest.
@@ -104,6 +105,7 @@ Hanya pada mode Sinkronisasi:
 ## Format laporan
 
 Laporan analisis atau sinkronisasi harus memuat:
+
 - Repository, branch, commit SHA, plugin, versi, dan release ID yang diperiksa.
 - Tabel singkat nama skill, status perbandingan, dan tindakan.
 - Skill sumber yang belum dipetakan serta skill plugin-native yang dipertahankan.

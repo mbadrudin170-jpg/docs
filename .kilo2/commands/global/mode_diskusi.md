@@ -96,7 +96,6 @@ Ketentuan tambahan:
 - Kode yang ditampilkan adalah bahan diskusi/rekomendasi, bukan izin untuk mengubah repository. Implementasi tetap menunggu pemanggilan `/terapkan`.
 - Analisis teknis tetap harus mendalam sesuai bukti; yang diringkas adalah penyajiannya, bukan pemeriksaan, pengujian hipotesis, atau penilaian risikonya.
 
-
 ### Kewajiban Menampilkan Kode Aktual
 
 1. Jika pembahasan menyangkut implementasi, perubahan kode, konfigurasi, atau debugging, tampilkan kode aktual yang relevan sebelum memberikan usulan.

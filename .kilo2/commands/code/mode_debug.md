@@ -12,6 +12,7 @@ Command ini menjalankan investigasi bug secara bertahap. Pengguna menjelaskan ma
 **Mode ini hanya untuk investigasi dan instrumentasi. Jangan memperbaiki bug atau mengubah perilaku aplikasi.** Jangan mengubah logika bisnis, kondisi, state, query, urutan operasi, nilai return, navigasi, struktur, dependency, konfigurasi, maupun implementasi fitur. Perubahan yang diizinkan hanyalah penambahan log diagnostik pada file yang relevan. Jangan menghapus atau mengubah log yang sudah ada.
 
 Akar masalah tidak boleh ditebak. Setiap kesimpulan harus dibedakan menjadi:
+
 - **Terbukti:** didukung hasil log runtime dan/atau bukti kode yang langsung menunjukkan titik kegagalan.
 - **Indikasi kuat:** bukti mengarah ke satu titik, tetapi belum mengisolasi penyebab secara pasti.
 - **Belum diketahui:** bukti belum cukup atau beberapa kemungkinan masih terbuka.
@@ -122,6 +123,7 @@ Laporkan secara ringkas:
 6. **Kesimpulan sementara:** fakta, interpretasi, dan hal yang belum terbukti dipisahkan dengan jelas.
 
 Jika akar masalah ditemukan, tambahkan:
+
 - **Titik akar masalah:** lokasi/fungsi dan kondisi yang menyebabkan perilaku.
 - **Bukti:** urutan log dan bukti kode yang mengonfirmasi.
 - **Dampak:** mengapa gejala yang dilaporkan terjadi.

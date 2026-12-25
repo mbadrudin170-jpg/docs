@@ -157,8 +157,8 @@ Sebelum menyimpulkan:
 
 Simpan daftar verifikasi selama menjalankan command dengan format. Pada mode target eksplisit, catatan berisi file yang disebut pengguna. Pada mode file dalam topik pembicaraan, catatan berisi hanya file yang sedang menjadi subjek topik aktif. Jangan menambahkan dependensi yang tidak diminta:
 
-| File            | Alasan dibaca                                             | Cakupan                                 | Status                      |
-| --------------- | --------------------------------------------------------- | --------------------------------------- | --------------------------- |
+| File            | Alasan dibaca                                               | Cakupan                                 | Status                      |
+| --------------- | ----------------------------------------------------------- | --------------------------------------- | --------------------------- |
 | `path/file.ext` | File yang disebut/lampiran aktif atau subjek topik saat ini | Seluruh file atau rentang baris lengkap | Terbaca / Terpotong / Gagal |
 
 Setiap file yang dibaca harus memiliki bukti pembacaan. Jangan menggabungkan beberapa file ke dalam satu entri yang membuat status masing-masing tidak jelas.

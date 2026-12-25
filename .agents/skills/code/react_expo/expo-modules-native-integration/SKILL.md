@@ -10,6 +10,7 @@ description: Gunakan saat mengintegrasikan native module Expo Modules API (Kotli
 Gunakan skill saat membuat, meninjau, atau memperbaiki integrasi antara native module yang dibangun dengan Expo Modules API (Kotlin, `Module()` / `ModuleDefinition`) dan wrapper TypeScript di aplikasi React Native Expo.
 
 Pemicu penggunaan:
+
 - TypeScript memanggil native module melalui `NativeModules.NamaModul` sementara native menggunakan Expo Modules API (`Name("NamaModul")`).
 - Perlu komunikasi event dua arah antara Kotlin dan TypeScript (`Events`, `sendEvent`, `addListener`).
 - Perlu menerima hasil broadcast sistem Android (mis. `SCAN_RESULTS_AVAILABLE_ACTION`) dan mengirimkannya ke JavaScript.
@@ -34,38 +35,43 @@ Pisahkan tanggung jawab berikut:
 ## Pola TypeScript (Expo Modules API)
 
 ```ts
-import { requireOptionalNativeModule } from 'expo'
-import { Platform } from 'react-native'
+import { requireOptionalNativeModule } from 'expo';
+import { Platform } from 'react-native';
 
-import { log } from '<jalur-relatif-ke-root-proyek>/shared_react_native/src/log/logger'
+import { log } from '<jalur-relatif-ke-root-proyek>/shared_react_native/src/log/logger';
 
 interface NamaModulNative {
-  fungsiContoh(param: string): Promise<void>
-  addListener(eventName: string, listener: (data: any) => void): { remove(): void }
-  removeListeners(eventName?: string): void
+  fungsiContoh(param: string): Promise<void>;
+  addListener(
+    eventName: string,
+    listener: (data: any) => void
+  ): { remove(): void };
+  removeListeners(eventName?: string): void;
 }
 
-const NamaModul = requireOptionalNativeModule<NamaModulNative>('NamaModul')
+const NamaModul = requireOptionalNativeModule<NamaModulNative>('NamaModul');
 
 function requireNative(): NamaModulNative {
   if (!NamaModul) {
-    const pesanKesalahan = 'Native module NamaModul tidak ditemukan dalam binary Android.'
-    log.error({ pesanKesalahan })
-    throw new Error(pesanKesalahan)
+    const pesanKesalahan =
+      'Native module NamaModul tidak ditemukan dalam binary Android.';
+    log.error({ pesanKesalahan });
+    throw new Error(pesanKesalahan);
   }
-  return NamaModul
+  return NamaModul;
 }
 
 export function fungsiContoh(param: string): Promise<void> {
   if (Platform.OS !== 'android') {
-    return Promise.resolve()
+    return Promise.resolve();
   }
-  const native = requireNative()
-  return native.fungsiContoh(param)
+  const native = requireNative();
+  return native.fungsiContoh(param);
 }
 ```
 
 Aturan:
+
 - Setiap pemanggilan native harus melalui hasil `requireNative()`, bukan memanggil `NamaModul` secara langsung di luar fungsi pemeriksa null.
 - Event diakses via `native.addListener('namaEvent', listener)` alih-alih `new NativeEventEmitter()`.
 - Simpan subscription dalam map dan panggil `remove()` saat cleanup (mis. `stopScan`, `useEffect` cleanup).
@@ -127,6 +133,7 @@ class NamaModul : Module() {
 ```
 
 Aturan:
+
 - Daftarkan event di `ModuleDefinition` dengan `Events("namaEvent1", "namaEvent2")`.
 - Kirim event ke JavaScript via `sendEvent("namaEvent", mapOf("kunci" to nilai))`.
 - Nama event dan struktur payload harus sama persis di Kotlin dan TypeScript.
@@ -154,6 +161,7 @@ Pola ini **wajib** untuk setiap fungsi Kotlin/Java baru atau yang diubah pada mo
    ```
 
    Default `{ _, _ -> }` adalah no-op: bila kelas ini dibangun tanpa callback, log hilang diam-diam. Pastikan titik konstruksi satu-satunya meneruskan callback modul.
+
 2. **Kotlin `Module()` meneruskan callback ke `sendEvent`.** Daftarkan event log di `ModuleDefinition` dengan `Events("onLog")` (wajib; tanpa pendaftaran ini `sendEvent` tidak sampai ke JavaScript), sediakan method penerus yang kegagalannya tidak menggagalkan fitur utama, lalu teruskan method itu saat kelas pembantu dibuat:
 
    ```kotlin
@@ -204,7 +212,9 @@ Tidak semua modul wajib ada di setiap binary: binary lama (sebelum rebuild), pla
 ```ts
 const nativeModule = requireOptionalNativeModule<NewPipeYtModule>('NewPipeYt');
 
-export async function cariLaguNewPipe(query: string): Promise<HasilCariNewPipe[]> {
+export async function cariLaguNewPipe(
+  query: string
+): Promise<HasilCariNewPipe[]> {
   const modulTersedia = Platform.OS === 'android' && nativeModule !== null;
   if (!modulTersedia) return [];
   try {
@@ -225,8 +235,8 @@ Contoh terpasang: `cariLaguNewPipe` di `modules/newpipe-yt/index.ts:24` dan `amb
    - Pastikan `package.json` di root Expo memiliki `expo.autolinking.nativeModulesDir` yang mengarah ke direktori modul native (mis. `"./modules"`).
    - Pastikan `expo-module.config.json` di dalam direktori modul mendaftarkan platform Android dan nama kelas Kotlin lengkap.
    - Pastikan file `META-INF/services/expo.modules.kotlin.modules.Module` mencantumkan nama kelas Kotlin.
-    - **Pastikan direktori Android modul memiliki `build.gradle`** dengan `apply plugin: 'com.android.library'` dan `apply plugin: 'expo-module-gradle-plugin'`. Tanpa file ini, modul tidak akan dikompilasi oleh Gradle dan tidak akan terdaftar di binary Android.
-    - Bila library Java yang dipakai modul memanggil API Java baru yang belum ada di Android API rendah (mis. `URLEncoder.encode(String, Charset)`) sehingga runtime melempar `NoSuchMethodError` pada API < 33, perbaikan persistennya adalah core library desugaring di level aplikasi — ikuti bagian desugaring pada skill `proguard-r8-android`, bukan patch kelas library di dalam modul.
+   - **Pastikan direktori Android modul memiliki `build.gradle`** dengan `apply plugin: 'com.android.library'` dan `apply plugin: 'expo-module-gradle-plugin'`. Tanpa file ini, modul tidak akan dikompilasi oleh Gradle dan tidak akan terdaftar di binary Android.
+   - Bila library Java yang dipakai modul memanggil API Java baru yang belum ada di Android API rendah (mis. `URLEncoder.encode(String, Charset)`) sehingga runtime melempar `NoSuchMethodError` pada API < 33, perbaikan persistennya adalah core library desugaring di level aplikasi — ikuti bagian desugaring pada skill `proguard-r8-android`, bukan patch kelas library di dalam modul.
 
 2. **Verifikasi kecocokan nama modul**
    - `Name("NamaModul")` di Kotlin harus sama dengan string yang dikirim ke `requireOptionalNativeModule('NamaModul')` di TypeScript.
@@ -242,8 +252,8 @@ Contoh terpasang: `cariLaguNewPipe` di `modules/newpipe-yt/index.ts:24` dan `amb
 4. **Implementasi TypeScript**
    - Ganti `NativeModules.NamaModul` dengan `requireOptionalNativeModule<...>('NamaModul')`.
    - Ganti `new NativeEventEmitter()` dengan `native.addListener('namaEvent', listener)`.
-    - Setiap fungsi publik memanggil `requireNative()` sebelum mengakses native module — kecuali modul opsional berpola fallback (bagian "Pola fallback wrapper bila modul tidak tersedia"), yang memeriksa `nativeModule !== null` dan platform lalu mengembalikan nilai aman kosong.
-    - Simpan dan hapus subscription event dengan benar.
+   - Setiap fungsi publik memanggil `requireNative()` sebelum mengakses native module — kecuali modul opsional berpola fallback (bagian "Pola fallback wrapper bila modul tidak tersedia"), yang memeriksa `nativeModule !== null` dan platform lalu mengembalikan nilai aman kosong.
+   - Simpan dan hapus subscription event dengan benar.
 
 5. **Verifikasi**
    - Pastikan tidak ada sisa `NativeModules` atau `NativeEventEmitter` yang merujuk ke modul Expo Modules API.
@@ -311,7 +321,7 @@ export const WifiColumn = {
 
 export const SandiColumn = {
   ID: 'id',
-  ID_SSID: 'id_ssid',    // snake_case di DB, camelCase di TS (idSsid)
+  ID_SSID: 'id_ssid', // snake_case di DB, camelCase di TS (idSsid)
   SANDI: 'sandi',
   STATUS: 'status',
 } as const;
@@ -325,7 +335,12 @@ Gunakan helper `selectColumns`, `insertColumns`, `deleteWhere`, `deleteAll` dari
 // src/db/wifi-repo.ts
 import { WIFI_TABLE, WifiColumn, selectColumns, insertColumns } from './schema';
 
-const WIFI_COLUMNS = [WifiColumn.ID, WifiColumn.SSID, WifiColumn.BSSID, WifiColumn.SANDI] as const;
+const WIFI_COLUMNS = [
+  WifiColumn.ID,
+  WifiColumn.SSID,
+  WifiColumn.BSSID,
+  WifiColumn.SANDI,
+] as const;
 
 const sql = selectColumns(WIFI_TABLE, WIFI_COLUMNS) + ' ORDER BY ssid';
 // → "SELECT id, ssid, bssid, sandi FROM wifi_networks ORDER BY ssid"
@@ -336,7 +351,7 @@ const sql = selectColumns(WIFI_TABLE, WIFI_COLUMNS) + ' ORDER BY ssid';
 Di type guard (`rowToWifiModel`, `rowToSandiModel`), akses kolom via `WifiColumn.ID` dll agar konsisten:
 
 ```typescript
-WifiColumn.SANDI in row && typeof row[WifiColumn.SANDI] === 'string'
+WifiColumn.SANDI in row && typeof row[WifiColumn.SANDI] === 'string';
 ```
 
 ### Keuntungan

@@ -55,27 +55,28 @@ Sebelum mencari:
 
 Hasil tahap ini adalah profil proyek yang menjadi dasar seluruh pencarian.
 
-
 ## 2. Inventaris Referensi yang Sudah Ada
 
 Periksa sumber referensi lama hanya untuk mengenali repository yang sudah dimiliki dan mencegah duplikasi. Jangan gunakan sumber ini untuk membuat query pencarian baru.
 
 ### link_repo_referensi.md
+
 - Jika tersedia di root proyek, baca seluruh URL repository yang tercantum.
 - Gunakan hanya sebagai daftar pengecualian/referensi yang sudah dimiliki.
 - Jangan mengubah, menambahkan hasil, atau membuat file ini jika belum tersedia.
 
 ### referensi_github/
+
 - Jika tersedia, inventarisasi nama dan URL repository yang sudah tersimpan.
 - Gunakan sebagai daftar pengecualian agar kandidat lama tidak ditampilkan sebagai referensi baru.
 - Jangan mengubah atau mengunduh ulang isinya.
 
 ### link_penncarian_github.md
+
 - File ini merupakan **satu-satunya sumber link pencarian GitHub** untuk command ini.
 - Cara membaca dan menggunakan link di dalamnya diatur pada bagian 3 dan 4.
 - Jangan mengganti nama file, memperbaiki ejaan nama file, atau membuat file pengganti.
 - Jangan membuat query pencarian sendiri jika file tidak tersedia atau tidak berisi link yang valid.
-
 
 ## 3. Baca Link Pencarian dari File Pengguna
 
@@ -98,7 +99,6 @@ Sebelum membuka GitHub:
 - Jangan mengubah file sumber, menambah URL, atau mengoreksi query milik pengguna secara otomatis.
 
 **Batas utama:** tugas command adalah menggunakan link pencarian yang sudah disediakan pengguna, bukan merancang atau memperluas daftar query baru.
-
 
 ## 4. Buat Halaman Pencarian 1–10 untuk Setiap Link
 
@@ -190,17 +190,17 @@ Gabungkan hasil dari seluruh URL pencarian sumber dan seluruh halaman `p=1` samp
 
 Untuk setiap kandidat, catat minimal:
 
-| Data | Isi |
-|---|---|
-| Repository | Nama lengkap `owner/repo` |
-| URL canonical | URL halaman repository GitHub yang diperoleh dari hasil/tool resmi atau metadata repository terverifikasi |
-| Status URL | Terverifikasi / Belum terverifikasi |
-| Link sumber | URL pencarian asli, URL halaman hasil (`p=N`), dan nomor halaman yang menemukan repository |
-| Deskripsi awal | Deskripsi dari hasil pencarian |
-| Stars | Jumlah stars saat ditemukan, jika tersedia |
-| Bahasa | Informasi awal jika tersedia |
-| Update | Tanggal update jika tersedia |
-| Status | Belum diverifikasi |
+| Data           | Isi                                                                                                       |
+| -------------- | --------------------------------------------------------------------------------------------------------- |
+| Repository     | Nama lengkap `owner/repo`                                                                                 |
+| URL canonical  | URL halaman repository GitHub yang diperoleh dari hasil/tool resmi atau metadata repository terverifikasi |
+| Status URL     | Terverifikasi / Belum terverifikasi                                                                       |
+| Link sumber    | URL pencarian asli, URL halaman hasil (`p=N`), dan nomor halaman yang menemukan repository                |
+| Deskripsi awal | Deskripsi dari hasil pencarian                                                                            |
+| Stars          | Jumlah stars saat ditemukan, jika tersedia                                                                |
+| Bahasa         | Informasi awal jika tersedia                                                                              |
+| Update         | Tanggal update jika tersedia                                                                              |
+| Status         | Belum diverifikasi                                                                                        |
 
 **Wajib:** simpan URL canonical sebagai field terpisah untuk setiap kandidat. Jangan mengandalkan teks `owner/repo` sebagai pengganti URL. Kandidat yang belum memiliki URL GitHub valid harus tetap berada di kumpulan kerja untuk ditelusuri, tetapi tidak boleh ditampilkan sebagai rekomendasi repository final sampai URL-nya berhasil diverifikasi.
 
@@ -252,6 +252,7 @@ Verifikasi framework melalui manifest, konfigurasi, dependency, dan source code.
 ### D. Aktivitas dan status pemeliharaan
 
 Gunakan metadata GitHub untuk memeriksa:
+
 - Updated at.
 - Archived atau tidak.
 - Source code dapat diakses.
@@ -260,6 +261,7 @@ Gunakan metadata GitHub untuk memeriksa:
 **Tanggal update bukan filter pencarian awal dan bukan alasan otomatis membuang referensi yang relevan.**
 
 Kelompokkan status pemeliharaan:
+
 - Aktif: diperbarui dalam 6 bulan terakhir.
 - Cukup baru: diperbarui lebih dari 6 bulan sampai 1 tahun.
 - Lama/tidak aktif: lebih dari 1 tahun.
@@ -282,6 +284,7 @@ Stars, forks, dokumentasi, contoh penggunaan, issue, dan aktivitas dapat dipakai
 Verifikasi kandidat yang masuk kategori sangat relevan, relevan, referensi fitur, atau referensi teknis.
 
 Periksa:
+
 - Nama lengkap repository (`owner/repo`) dan identitas pemiliknya.
 - URL canonical langsung ke halaman utama repository GitHub.
 - Kesesuaian antara identitas repository dan tujuan URL.
@@ -299,6 +302,7 @@ Periksa:
 ### Pemeriksaan khusus repository Kotlin/Java Android
 
 Untuk kandidat Android Native atau repository yang memiliki modul Android, periksa:
+
 - Bahasa dan lokasi source aktual (`.kt`, `.java`), bukan hanya label bahasa GitHub.
 - Struktur Gradle (`build.gradle`, `build.gradle.kts`, version catalog, dan konfigurasi plugin) serta versi Android Gradle Plugin/Kotlin jika tersedia.
 - `AndroidManifest.xml`, permission, service, receiver, provider, dan deklarasi komponen yang berkaitan dengan fitur.
@@ -309,6 +313,7 @@ Untuk kandidat Android Native atau repository yang memiliki modul Android, perik
 ### Penilaian adaptasi ke proyek Expo/React Native
 
 Jika proyek aktif menggunakan Expo/React Native, klasifikasikan cara pemanfaatan repository Kotlin/Java:
+
 1. **Konsep/algoritma dapat dipindahkan:** logika dapat ditulis ulang dalam TypeScript/JavaScript tanpa bergantung pada Android API.
 2. **Perlu native module:** implementasi memakai Android SDK atau API Kotlin/Java yang tidak tersedia di JavaScript; evaluasi pembungkusan melalui Expo Modules API/local Expo Module atau integrasi native yang kompatibel.
 3. **Perlu adaptasi konfigurasi:** permission, AndroidManifest, Gradle, config plugin, atau native project setup perlu disesuaikan dengan Expo.
@@ -338,8 +343,8 @@ Urutan penyajian harus mengutamakan:
 3. Kesesuaian teknologi/framework sebagai faktor pengelompokan.
 4. Kesesuaian implementasi native dengan platform dan API proyek; untuk target Android, repository Kotlin/Java yang membuktikan implementasi fitur dapat menjadi referensi teknis utama meskipun framework berbeda.
 5. Status pemeliharaan: aktif lebih dahulu.
-5. Kualitas dokumentasi dan implementasi.
-6. Stars/forks sebagai indikator popularitas, bukan penentu relevansi utama.
+6. Kualitas dokumentasi dan implementasi.
+7. Stars/forks sebagai indikator popularitas, bukan penentu relevansi utama.
 
 Urutkan stars tertinggi ke terendah hanya di dalam kelompok dengan tingkat relevansi dan status yang sebanding.
 
@@ -350,6 +355,7 @@ Tampilkan semua kandidat yang lolos kategori relevan. Jangan membatasi jumlah re
 ## 11. Format Hasil
 
 Awali dengan profil singkat proyek:
+
 - Kategori dan fungsi utama.
 - Framework, bahasa, SDK, dan platform.
 - Fitur utama yang dijadikan dasar pencarian.
@@ -373,6 +379,7 @@ Setelah itu tampilkan jumlah kandidat pada setiap tahap:
 10. Total kandidat tertunda karena URL belum berhasil diverifikasi.
 
 Sajikan repository dalam kelompok yang terpisah berdasarkan framework, bahasa, platform, dan jenis relevansi. Jika pencarian Android Native dilakukan, buat kelompok terpisah minimal untuk:
+
 - React Native/Expo atau framework aktif proyek.
 - Android Native Kotlin.
 - Android Native Java.
@@ -385,9 +392,9 @@ Untuk setiap kandidat Kotlin/Java yang direkomendasikan kepada proyek Expo, jela
 
 Gunakan kolom berikut. Pada kolom **Repository**, nama setiap repository harus ditulis sebagai tautan Markdown yang bisa diklik dan mengarah langsung ke halaman utama repository GitHub yang sudah diverifikasi.
 
-| No. | Repository | Stars | Bahasa | Framework/SDK | Updated | Status | Alasan relevansi |
-|---|---|---:|---|---|---|---|---|
-| 1 | [nama repository](URL canonical GitHub terverifikasi) | Nilai | Bahasa | Framework/SDK | Tanggal | Status | Alasan kecocokan |
+| No. | Repository                                            | Stars | Bahasa | Framework/SDK | Updated | Status | Alasan relevansi |
+| --- | ----------------------------------------------------- | ----: | ------ | ------------- | ------- | ------ | ---------------- |
+| 1   | [nama repository](URL canonical GitHub terverifikasi) | Nilai | Bahasa | Framework/SDK | Tanggal | Status | Alasan kecocokan |
 
 Baris di atas hanya pola struktur, bukan data hasil. Ganti seluruh teks contoh dengan nilai nyata. Jangan pernah mengirim placeholder seperti `nama repository`, `owner/repo`, atau `URL canonical GitHub terverifikasi` sebagai hasil pencarian.
 
@@ -403,6 +410,7 @@ Baris di atas hanya pola struktur, bukan data hasil. Ganti seluruh teks contoh d
 8. Tautan pencarian GitHub untuk kelompok kata kunci boleh ditampilkan sebagai tautan pencarian terpisah, tetapi tidak menggantikan tautan halaman repository masing-masing.
 
 Di bagian akhir, sertakan:
+
 - Repository yang paling mirip dengan proyek aktif, masing-masing sebagai tautan langsung.
 - Repository yang paling berguna sebagai referensi fitur, masing-masing sebagai tautan langsung.
 - Repository yang berguna untuk arsitektur/implementasi teknis, masing-masing sebagai tautan langsung.
@@ -427,6 +435,7 @@ Jika masih ada satu nama repository yang tidak memiliki tautan langsung dan terv
 Command ini hanya melakukan pencarian, pengumpulan kandidat, verifikasi, klasifikasi, penyortiran, dan pelaporan repository.
 
 DILARANG:
+
 - Membuat query pencarian baru atau URL pencarian dengan kata kunci/filter baru yang tidak tercantum di `link_penncarian_github.md`. Pengecualian: membuat varian pagination `p=2` sampai `p=10` untuk setiap URL GitHub Repository Search yang tercantum.
 - Mengubah isi `link_penncarian_github.md` atau file sumber referensi lainnya.
 - Mengubah source code atau konfigurasi proyek.

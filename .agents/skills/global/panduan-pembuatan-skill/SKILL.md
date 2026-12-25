@@ -13,9 +13,11 @@ metadata:
 # Panduan Pembuatan Skill
 
 ## Tujuan
+
 Menjamin skill memiliki format, nama, dan struktur konsisten agar mudah ditemukan, dimuat, dan digunakan sesuai topik.
 
 ## Lokasi file skill
+
 Setiap skill ditempatkan di `.agents/skills/<folder>/<nama-skill>/SKILL.md`.
 Folder `<folder>` mengikuti nilai `metadata.scope`. Scope inti yang tersedia: `global`, `global-code`, `flutter`, dan `react_expo`.
 
@@ -32,6 +34,7 @@ Cakupan skill ditentukan oleh `metadata.scope` dan harus konsisten dengan folder
 Nilai `scope` bukan kategori keahlian. `metadata.category` mengelompokkan fungsi skill, misalnya `coding`, `debugging`, `documentation`, atau `video-production`; karena itu `coding` tidak boleh digunakan sebagai scope. Skill tidak boleh dibatasi untuk satu repository tertentu. Nama repository, path, basis data, atau konfigurasi proyek hanya boleh digunakan sebagai contoh terpasang yang diberi label jelas, disertai pola umum tanpa nilai repository.
 
 ## Kapan membuat skill baru dan kapan memperbarui yang ada
+
 1. Periksa seluruh indeks dan description frontmatter skill relevan (global + teknologi pendamping + skill area pendukung).
 2. Jika skill ada, perbarui skill tersebut. Jangan mengulang kewajiban atau memindahkan kepemilikan topik tanpa update indeks rujukan.
 3. Jika pengetahuan tersebar fragment per skill area, perbaiki di skill area pemilik. Bukan alasan buat skill umum mengulang isi area.
@@ -40,6 +43,7 @@ Nilai `scope` bukan kategori keahlian. `metadata.category` mengelompokkan fungsi
 6. Ikuti uji wajib tiap saat di skill panduan-pembuatan-aturan; jangan menyalin teks kewajibannya ke skill ini.
 
 ## Aturan nama skill
+
 Hanya huruf kecil `a-z`, angka `0-9`, dan tanda hubung `-` sebagai pemisah. Boleh: `skill-index`, `pencari-paket`, `setup-tabs-expo-router`. Dilarang underscore `_`, spasi, huruf besar.
 
 ## Standar Deskripsi Skill
@@ -83,6 +87,7 @@ Sebelum menyimpan atau memperbarui deskripsi, lakukan uji berikut:
 Jika salah satu uji gagal, perbaiki deskripsi sebelum menyimpan skill. Setelah itu, salin deskripsi yang sama ke entri `skill_index`; jangan meringkas, mengembangkan versi berbeda, atau memangkas rincian ketika mendaftarkannya.
 
 ## Identitas dan format frontmatter
+
 Setiap file `SKILL.md` harus diawali frontmatter YAML yang valid. `name` dan `description` wajib diisi; identitas cakupan dan bidang keahlian diletakkan di dalam `metadata`.
 
 ```yaml
@@ -98,6 +103,7 @@ metadata:
 ```
 
 Field identitas:
+
 - `metadata.scope`: cakupan penerapan skill. Nilai inti: `global`, `global-code`, `flutter`, atau `react_expo`; scope tambahan hanya boleh digunakan jika folder sumber dan indeksnya tersedia.
 - `metadata.category`: bidang keahlian skill, misalnya `coding`, `debugging`, `architecture`, `testing`, `video-production`, `audio-production`, `documentation`, `skill-management`, `research`, `automation`, `workflow`, `security`, atau `data`. Gunakan kategori paling spesifik yang masih dapat dipakai konsisten. Jika belum ada kategori yang sesuai, pilih istilah baru yang singkat, deskriptif, huruf kecil, dan menggunakan tanda hubung.
 
@@ -108,7 +114,9 @@ Jangan gunakan `project-specific` sebagai nilai `scope` dalam repository ini kar
 Field `description` harus berupa string YAML yang valid. Scalar terlipat (`>-`) boleh digunakan agar deskripsi panjang mudah dibaca, selama hasil string-nya tetap satu paragraf yang utuh.
 
 ## Struktur wajib file SKILL.md
+
 Setiap skill harus mencakup (bahasa Indonesia):
+
 1. `# <Judul Skill>` — judul sesuai nama skill
 2. `## Tujuan` — tujuan singkat penggunaan skill
 3. `## Format yang dipakai` (opsional) — format file atau pola hasil
@@ -119,7 +127,9 @@ Setiap skill harus mencakup (bahasa Indonesia):
 8. `## Aturan wajib` — aturan keras harus dipatuhi
 
 ## Pendaftaran ke skill_index
+
 Setiap skill baru wajib didaftarkan di `.agents/rules/skill_index/<folder>.md` sesuai folder:
+
 - Global → `global.md`
 - Global Code → `global-code.md`
 - Flutter → `flutter.md`
@@ -130,6 +140,7 @@ Format entri: `- `nama-skill` — <deskripsi lengkap yang sama dengan frontmatte
 Untuk builtin (mis. `kilo-config`), tambahkan keterangan `builtin`.
 
 ## Aturan wajib
+
 1. Selalu gunakan bahasa Indonesia.
 2. Nama skill hanya boleh huruf kecil, angka, tanda hubung (tanpa underscore).
 3. Setiap skill wajib punya file `SKILL.md` dengan frontmatter `name`, `description`, `metadata.scope`, dan `metadata.category`. `scope` harus sesuai folder sumber dan indeks (`global`, `global-code`, `flutter`, `react_expo`, atau scope khusus yang sudah memiliki folder dan indeks); `category` menjelaskan bidang keahlian. Keduanya berada di dalam objek `metadata`, bukan sebagai field tingkat teratas.
@@ -141,12 +152,14 @@ Untuk builtin (mis. `kilo-config`), tambahkan keterangan `builtin`.
 9. Sebelum membuat skill baru, periksa kepemilikan topik pada seluruh indeks dan frontmatter skill relevan (termasuk pasangan global dan teknologi pendamping, skill area pendukung). Bila topik sudah ada pemiliknya, perbarui pemiliknya dan jangan buat skill baru yang menumpang tindih.
 
 ## Pemicu penggunaan
+
 - Pengguna ingin membuat skill baru.
 - Pengguna ingin memperbarui skill yang sudah ada.
 - Perlu memutuskan apakah pengetahuan baru memerlukan skill baru atau cukup masuk ke skill yang sudah ada.
 - Perlu meninjau apakah skill sudah konsisten dengan standar ini.
 
 ## Yang tidak dilakukan
+
 - Jangan membuat deskripsi frontmatter yang hanya berupa judul, slogan, satu kalimat generik, atau tumpukan kata kunci tanpa menjelaskan pemicu dan cakupan.
 - Jangan meringkas atau mengubah deskripsi ketika menyalinnya ke `skill_index`; gunakan isi yang sama dengan frontmatter.
 - Jangan gunakan underscore atau huruf besar dalam nama skill.

@@ -28,17 +28,17 @@ Gunakan skill ini saat:
 
 Jangan menganggap semua nilai yang terlihat kosong memiliki arti yang sama.
 
-| Kondisi | Makna | Penanganan umum |
-| --- | --- | --- |
-| `null` | Nilai secara eksplisit dinyatakan tidak ada. | Tangani sesuai kontrak data. |
-| `undefined` | Nilai belum ditetapkan, properti tidak diberikan, atau hasil pencarian tidak ditemukan. | Periksa apakah nilai opsional atau data belum tersedia. |
-| Properti tidak ada | Respons tidak menyertakan field tersebut. | Periksa kontrak API dan kebutuhan kompatibilitas. |
-| `""` | String tersedia tetapi kosong. | Tentukan apakah kosong diperbolehkan atau harus divalidasi. |
-| `[]` | Daftar tersedia tetapi tidak memiliki item. | Tampilkan kondisi kosong, bukan kondisi loading. |
-| `0` | Angka nol yang valid. | Jangan tertukar dengan data yang hilang. |
-| `false` | Nilai boolean yang valid. | Jangan menggantinya dengan nilai default hanya karena falsy. |
-| Data tidak valid | Nilai tersedia, tetapi bentuk atau isinya tidak sesuai kontrak. | Validasi dan tangani sebagai kesalahan data. |
-| Belum selesai dimuat | Data belum memiliki hasil karena proses asynchronous masih berjalan. | Tampilkan status loading/hydration yang sesuai. |
+| Kondisi              | Makna                                                                                   | Penanganan umum                                              |
+| -------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `null`               | Nilai secara eksplisit dinyatakan tidak ada.                                            | Tangani sesuai kontrak data.                                 |
+| `undefined`          | Nilai belum ditetapkan, properti tidak diberikan, atau hasil pencarian tidak ditemukan. | Periksa apakah nilai opsional atau data belum tersedia.      |
+| Properti tidak ada   | Respons tidak menyertakan field tersebut.                                               | Periksa kontrak API dan kebutuhan kompatibilitas.            |
+| `""`                 | String tersedia tetapi kosong.                                                          | Tentukan apakah kosong diperbolehkan atau harus divalidasi.  |
+| `[]`                 | Daftar tersedia tetapi tidak memiliki item.                                             | Tampilkan kondisi kosong, bukan kondisi loading.             |
+| `0`                  | Angka nol yang valid.                                                                   | Jangan tertukar dengan data yang hilang.                     |
+| `false`              | Nilai boolean yang valid.                                                               | Jangan menggantinya dengan nilai default hanya karena falsy. |
+| Data tidak valid     | Nilai tersedia, tetapi bentuk atau isinya tidak sesuai kontrak.                         | Validasi dan tangani sebagai kesalahan data.                 |
+| Belum selesai dimuat | Data belum memiliki hasil karena proses asynchronous masih berjalan.                    | Tampilkan status loading/hydration yang sesuai.              |
 
 Perhatikan bahwa `null`, `undefined`, string kosong, array kosong, angka nol, dan `false` dapat memiliki arti bisnis yang berbeda. Jangan menyatukannya menjadi satu kondisi tanpa memeriksa kontrak fitur.
 
@@ -85,7 +85,7 @@ Baca implementasi pemanggil dan penerima. Jangan memperbaiki komponen tampilan s
 
 Contoh tipe eksplisit:
 
-~~~ts
+```ts
 type User = {
   id: string;
   name: string;
@@ -93,7 +93,7 @@ type User = {
 };
 
 type UserResponse = User | null;
-~~~
+```
 
 Contoh ini bersifat konseptual. Sesuaikan tipe dengan kontrak API aktual proyek.
 
@@ -128,31 +128,31 @@ Bila proyek memakai pustaka validasi skema seperti Zod untuk respons JSON atau b
 
 Gunakan pemeriksaan eksplisit sesuai nilai yang hendak ditangani.
 
-~~~ts
+```ts
 function getUserName(user: User | null | undefined): string {
   if (user == null) {
-    return "Pengguna tidak tersedia";
+    return 'Pengguna tidak tersedia';
   }
 
   return user.name;
 }
-~~~
+```
 
 Pemeriksaan `user == null` menangani kedua nilai `null` dan `undefined`. Gunakan pemeriksaan ini hanya ketika kedua kondisi memang memiliki penanganan yang sama.
 
 Jangan memakai pemeriksaan truthy secara sembarangan:
 
-~~~ts
+```ts
 // Salah jika angka 0 merupakan nilai yang valid.
 if (!quantity) {
-  return "Jumlah tidak tersedia";
+  return 'Jumlah tidak tersedia';
 }
 
 // Benar jika hanya null/undefined yang berarti tidak tersedia.
 if (quantity == null) {
-  return "Jumlah tidak tersedia";
+  return 'Jumlah tidak tersedia';
 }
-~~~
+```
 
 ### 5. Pilih operator secara sadar
 
@@ -160,9 +160,9 @@ if (quantity == null) {
 
 Gunakan untuk mengakses properti atau fungsi pada jalur yang memang opsional.
 
-~~~ts
+```ts
 const city = user?.profile?.address?.city;
-~~~
+```
 
 Optional chaining tidak memvalidasi bentuk object dan tidak otomatis membuat data wajib menjadi aman. Jangan menggunakannya di seluruh alur hanya untuk menghilangkan error tanpa memahami mengapa data bisa tidak tersedia.
 
@@ -170,10 +170,10 @@ Optional chaining tidak memvalidasi bentuk object dan tidak otomatis membuat dat
 
 Gunakan ketika fallback hanya diperlukan untuk `null` atau `undefined`.
 
-~~~ts
-const displayName = user?.name ?? "Tanpa nama";
+```ts
+const displayName = user?.name ?? 'Tanpa nama';
 const volume = settings?.volume ?? 0;
-~~~
+```
 
 **Logical OR (`||`)**
 
@@ -191,24 +191,24 @@ Jangan menggunakan satu nilai `null` untuk mewakili loading, gagal, kosong, dan 
 
 Gunakan model status yang eksplisit. Contoh:
 
-~~~ts
+```ts
 type LoadState<T> =
-  | { status: "idle" }
-  | { status: "loading" }
-  | { status: "success"; data: T }
-  | { status: "error"; error: Error };
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success'; data: T }
+  | { status: 'error'; error: Error };
 
 type UsersState = LoadState<User[]>;
-~~~
+```
 
 Saat merender, tangani setiap status secara eksplisit:
 
-~~~tsx
-if (state.status === "idle" || state.status === "loading") {
+```tsx
+if (state.status === 'idle' || state.status === 'loading') {
   return <LoadingView />;
 }
 
-if (state.status === "error") {
+if (state.status === 'error') {
   return <ErrorView message={state.error.message} />;
 }
 
@@ -217,7 +217,7 @@ if (state.data.length === 0) {
 }
 
 return <UsersList users={state.data} />;
-~~~
+```
 
 Pola ini hanya contoh. Pertahankan struktur state management yang telah dipilih proyek. Untuk query library, gunakan status dan kemampuan library versi aktual; jangan membuat state duplikat yang bertentangan dengan cache query.
 
@@ -238,7 +238,6 @@ Bila sebuah store Zustand (atau store in-memory sejenis) harus mengisi daftarnya
 Contoh terpasang berikut hanya membuktikan pola, bukan norma yang mengunci nama entitas pada proyek lain: pada `src/store/apk-store.ts:17` penanda `sudahDimuatApk` mulai `false` dengan `daftarApk: []` di `src/store/apk-store.ts:26`; aksi `muatApk` di `src/store/apk-store.ts:34` memeriksa penanda lebih dulu dan hanya menetapkannya pada sukses; dan pemanggilannya terjadi sekali di efek layout root pada `src/app/_layout.tsx:36`.
 
 Tes yang wajib menyertai pola ini: pemanggilan pertama menyimpan hasil repository ke daftar dan menetapkan penanda; pemanggilan kedua berhenti tanpa memanggil repository lagi; hasil kosong yang sah dari repository tetap menetapkan penanda sehingga tidak dimuat ulang; kegagalan repository meninggalkan penanda `false` dan pemanggilan berikutnya dapat mencoba lagi; titik pemuatan awal memanggil aksi muat sekali tepat satu kali.
-
 
 ### 7. Penanganan pada React Native UI
 
@@ -261,9 +260,11 @@ Tes yang wajib menyertai pola ini: pemanggilan pertama menyimpan hasil repositor
 
 Hindari pola `items.length && <List />` jika nilai nol dapat tampil sebagai teks `0`. Gunakan kondisi boolean eksplisit:
 
-~~~tsx
-{items.length > 0 ? <UsersList users={items} /> : <EmptyUsersView />}
-~~~
+```tsx
+{
+  items.length > 0 ? <UsersList users={items} /> : <EmptyUsersView />;
+}
+```
 
 Pilih kondisi loading/error terlebih dahulu sebelum memutuskan bahwa daftar memang kosong.
 
@@ -314,15 +315,15 @@ Untuk AsyncStorage, SecureStore, SQLite, atau penyimpanan lain:
 
 ## Pola Perbaikan yang Harus Dihindari
 
-| Pola bermasalah | Risiko | Pendekatan yang benar |
-| --- | --- | --- |
-| Menambahkan `!` di semua lokasi error | Crash runtime tetap mungkin terjadi. | Tambahkan guard atau perbaiki tipe/kontrak. |
-| Mengubah banyak tipe menjadi `any` | Pemeriksaan tipe kehilangan manfaat. | Gunakan tipe eksplisit, `unknown`, dan type guard. |
-| `data ?? []` di semua tempat | Loading/error dapat tersamarkan sebagai data kosong. | Modelkan status asynchronous terpisah. |
-| Menggunakan `value || fallback` untuk angka/boolean | Nilai valid `0` dan `false` tertimpa. | Gunakan `??` atau pemeriksaan eksplisit sesuai makna. |
-| `catch { return null; }` | Kegagalan jaringan/parse disalahartikan sebagai data tidak ada. | Bedakan hasil kosong dan error. |
-| Menonaktifkan `strictNullChecks` | Masalah null tersembunyi secara luas. | Pertahankan strict checking dan perbaiki sumbernya. |
-| Menambahkan fallback pada UI tanpa memeriksa sumber | Akar masalah data tidak ditemukan. | Telusuri alur dari sumber hingga UI. |
+| Pola bermasalah                                     | Risiko                                                          | Pendekatan yang benar                               |
+| --------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------- |
+| Menambahkan `!` di semua lokasi error               | Crash runtime tetap mungkin terjadi.                            | Tambahkan guard atau perbaiki tipe/kontrak.         |
+| Mengubah banyak tipe menjadi `any`                  | Pemeriksaan tipe kehilangan manfaat.                            | Gunakan tipe eksplisit, `unknown`, dan type guard.  |
+| `data ?? []` di semua tempat                        | Loading/error dapat tersamarkan sebagai data kosong.            | Modelkan status asynchronous terpisah.              |
+| Menggunakan `value                                  |                                                                 | fallback` untuk angka/boolean                       | Nilai valid `0` dan `false` tertimpa. | Gunakan `??` atau pemeriksaan eksplisit sesuai makna. |
+| `catch { return null; }`                            | Kegagalan jaringan/parse disalahartikan sebagai data tidak ada. | Bedakan hasil kosong dan error.                     |
+| Menonaktifkan `strictNullChecks`                    | Masalah null tersembunyi secara luas.                           | Pertahankan strict checking dan perbaiki sumbernya. |
+| Menambahkan fallback pada UI tanpa memeriksa sumber | Akar masalah data tidak ditemukan.                              | Telusuri alur dari sumber hingga UI.                |
 
 ## Langkah Kerja Saat Memperbaiki Kode
 

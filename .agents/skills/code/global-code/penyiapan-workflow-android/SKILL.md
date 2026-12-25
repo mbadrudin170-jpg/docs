@@ -182,7 +182,7 @@ Jika proyek Expo menggunakan GitHub Actions + Gradle:
 3. Jadikan Application ID production yang saat ini berlaku sebagai nilai production. Tentukan Application ID development yang berbeda secara eksplisit dan valid. Jangan menebak package name; ambil dari konfigurasi proyek.
 4. Contoh konseptual pola konfigurasi:
 
-~~~ts
+```ts
 import type { ExpoConfig, ConfigContext } from 'expo/config';
 
 export default ({ config }: ConfigContext): ExpoConfig => {
@@ -195,13 +195,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     name: varianDevelopment ? `${namaAplikasi} Dev` : namaAplikasi,
     android: {
       ...config.android,
-      package: varianDevelopment
-        ? 'com.example.app.dev'
-        : 'com.example.app',
+      package: varianDevelopment ? 'com.example.app.dev' : 'com.example.app',
     },
   };
 };
-~~~
+```
 
 Ganti kedua Application ID contoh dengan nilai proyek yang sudah diverifikasi. Pastikan nilai production sama persis dengan Application ID rilis sebelumnya. Fallback `??` untuk `name` dan `slug` juga harus memakai nilai dari `app.json` proyek yang bersangkutan, bukan nilai contoh di atas.
 
@@ -210,21 +208,21 @@ Ganti kedua Application ID contoh dengan nilai proyek yang sudah diverifikasi. P
 - Tetapkan APP_VARIANT pada langkah **Expo Prebuild**, bukan hanya pada langkah Gradle setelahnya. Prebuild harus menghasilkan proyek Android dengan konfigurasi varian yang benar.
 - Contoh development:
 
-~~~yaml
+```yaml
 - name: Expo Prebuild
   env:
     APP_VARIANT: development
   run: CI=1 npx expo prebuild --platform android
-~~~
+```
 
 - Contoh production:
 
-~~~yaml
+```yaml
 - name: Expo Prebuild
   env:
     APP_VARIANT: production
   run: CI=1 npx expo prebuild --platform android
-~~~
+```
 
 - Jadikan production sebagai cabang default bila `APP_VARIANT` kosong atau bernilai selain `development`, dan tetapkan `APP_VARIANT: development` secara eksplisit hanya pada workflow/varian yang memang harus memakai Application ID berbeda. Dengan begitu, build lokal dan job CI yang tidak menghasilkan APK terpasang (lint/compile) tetap memakai Application ID production tanpa perubahan perilaku.
 - Sertakan file Dynamic App Configuration (`app.config.ts`/`app.config.js`) pada `hashFiles` key cache Gradle di kedua workflow build, karena file tersebut mengubah hasil Prebuild (`applicationId` dan nama aplikasi) tanpa mengubah lockfile maupun `app.json`; tanpa itu, cache Gradle dapat ter-restore dari konfigurasi varian lama.
@@ -237,10 +235,10 @@ Ganti kedua Application ID contoh dengan nilai proyek yang sudah diverifikasi. P
 
 Jalankan pemeriksaan konfigurasi non-build untuk setiap varian:
 
-~~~bash
+```bash
 APP_VARIANT=development npx expo config --type public
 APP_VARIANT=production npx expo config --type public
-~~~
+```
 
 Periksa nilai android.package pada kedua hasil:
 
@@ -391,7 +389,7 @@ Pilih **satu** mekanisme cache Gradle per workflow; jangan menumpuknya. Dokument
 
 - **Manual `actions/cache`:** cache hanya `~/.gradle/caches` dan `~/.gradle/wrapper`, **bukan** seluruh `~/.gradle` (daemon, log, dan file temporer ikut tersimpan dan membengkak tanpa cleanup) dan bukan output build `**/build`. Beri prefix key berbeda per workflow (mis. `gradle-debug`, `gradle-release`) dan `restore-keys` berprefix sama. Ganti prefix key berarti entry cache lama tidak akan ter-restore menurut pola baru; run pertama setelah perubahan key akan dingin (cold).
 - **Penempatan dan key untuk Expo CNG:** step cache diletakkan **setelah** Expo Prebuild, karena direktori `android/` adalah hasil generate. Key memuat lockfile package manager (mis. `package-lock.json`) dan pola Gradle di dalam `android/` (mis. `android/**/*.gradle*`, `android/**/gradle-wrapper.properties`). Pola `hashFiles('**/*.gradle*')` yang dihitung **sebelum** prebuild tidak melihat file Gradle hasil generate (yang ter-hash justru file di `node_modules`/modul lokal), sehingga pola contoh workflow repo referensi dengan `android/` yang ter-commit tidak boleh disalin mentah untuk proyek CNG. Key juga memuat faktor yang mengubah hasil prebuild/kompilasi tanpa mengubah lockfile: script `postinstall` yang mem-PATCH kode native di `node_modules` (bila ada), konfigurasi app (mis. `app.json`), plugin config yang menulis `gradle.properties`/aturan ProGuard, `android/gradle.properties` hasil prebuild, serta source dan file build modul native lokal (mis. `modules/**/*.kt`, `modules/**/build.gradle*`). Batasi pola hash Gradle pada `android/**` dan modul lokal; hindari `**/*.gradle*` dari root setelah prebuild karena ikut men-hash ribuan file Gradle di `node_modules` padahal versi dependency sudah tercakup hash lockfile.
-- **`gradle/actions/setup-gradle@v6`:** tanpa parameter, caching aktif secara default lewat provider **enhanced** (library proprietary `gradle-actions-caching`; gratis untuk repository publik dan *free preview* untuk privat). Provider **basic** yang tersedia sejak v6.1.0 (`cache-provider: basic`) adalah wrapper MIT di atas `actions/cache` yang hanya menyimpan `~/.gradle/caches` dan `~/.gradle/wrapper` dengan **satu** key hash pola `**/*.gradle*` tanpa restore-keys, sehingga exact-miss berarti mulai dari cache kosong. Provider enhanced menyimpan subset yang lebih luas (compiled build scripts, `caches/modules-2`, transforms, local build cache `caches/build-cache-1`, distribusi wrapper, `notifications`), memakai restore berjenjang berbasis OS/job/workflow/git SHA, deduplikasi artefak, dan cache cleanup default `on-success` yang membuang file yang tidak terpakai sebelum menyimpan. Periksa dokumen upstream versi yang benar-benar dipakai saat memilih provider; jangan menjadikan angka versi pada skill ini patokan permanen.
+- **`gradle/actions/setup-gradle@v6`:** tanpa parameter, caching aktif secara default lewat provider **enhanced** (library proprietary `gradle-actions-caching`; gratis untuk repository publik dan _free preview_ untuk privat). Provider **basic** yang tersedia sejak v6.1.0 (`cache-provider: basic`) adalah wrapper MIT di atas `actions/cache` yang hanya menyimpan `~/.gradle/caches` dan `~/.gradle/wrapper` dengan **satu** key hash pola `**/*.gradle*` tanpa restore-keys, sehingga exact-miss berarti mulai dari cache kosong. Provider enhanced menyimpan subset yang lebih luas (compiled build scripts, `caches/modules-2`, transforms, local build cache `caches/build-cache-1`, distribusi wrapper, `notifications`), memakai restore berjenjang berbasis OS/job/workflow/git SHA, deduplikasi artefak, dan cache cleanup default `on-success` yang membuang file yang tidak terpakai sebelum menyimpan. Periksa dokumen upstream versi yang benar-benar dipakai saat memilih provider; jangan menjadikan angka versi pada skill ini patokan permanen.
 - **Hanya default branch yang menulis:** kedua provider `setup-gradle` secara default hanya menyimpan cache dari job di default branch; job di branch/tag lain hanya me-restore. `workflow_dispatch` dari default branch tetap menyimpan cache, sedangkan perilaku simpan untuk trigger berbasis tag (mis. `release: published`) wajib diverifikasi dari log run, bukan diasumsikan.
 - **Batas platform GitHub (berlaku untuk semua mekanisme):** entry cache yang tidak diakses selama lebih dari 7 hari dihapus, total cache default dibatasi 10 GB per repository (dapat dinaikkan dengan biaya), eviksi saat penuh dimulai dari yang paling lama tidak diakses, scope restore dibatasi pada branch yang sama atau default branch (run pull request memakai scope merge ref), dan `actions/cache` hanya menyimpan entry baru bila job selesai dengan sukses — build yang gagal tidak menghasilkan entry baru. Beberapa entry besar sekaligus (Gradle, npm, kandidat cache baru) dapat memicu eviction timbal-balik; ukur durasi per-step dari log run sebelum menambah cache baru.
 - **Pengaturan Gradle/RN terkait (bukan path cache baru):** periksa `android/gradle.properties` hasil prebuild sebelum mengklaim build cache aktif — local build cache (`caches/build-cache-1`, yang sudah tercakup path manual) hanya terisi bila `org.gradle.caching=true`. Template `gradle.properties` hasil prebuild Expo yang diperiksa (generate prebuild untuk inspeksi, lalu memeriksa file hasil generate — inspeksi ini bukan build APK) tidak memuat properti tersebut, sehingga build cache nonaktif secara default; untuk proyek CNG tetapkan persisten lewat Expo config plugin (`withGradleProperties`), bukan edit manual file hasil generate, dan verifikasi nilainya muncul tepat satu kali pada hasil prebuild inspeksi (folder hasil generate inspeksi dihapus setelahnya). Sejak React Native 0.79 tersedia Gradle configuration cache (`org.gradle.configuration-cache=true`); data configuration cache dapat memuat informasi sensitif, sehingga upstream `setup-gradle` hanya menyimpan data itu bila `cache-encryption-key` disediakan — jangan men-cache direktori proyek `android/.gradle` secara utuh tanpa menilai isi tersebut. Di runner CI ephemeral, configuration cache tanpa strategi cache untuk direktori proyeknya tidak memberi manfaat lintas-run, jadi jangan mengaktifkannya hanya untuk CI; pertimbangkan untuk development lokal bila kompatibel, atau di CI hanya bersama penilaian keamanan penyimpanan datanya. Untuk kompilasi C/C++ native yang berulang, React Native merekomendasikan ccache; di CI wajib memakai `compiler_check = content` karena timestamp tidak andal pada file hasil checkout baru, dan build tetap clean untuk menghindari cache beracun.
@@ -400,6 +398,7 @@ Pilih **satu** mekanisme cache Gradle per workflow; jangan menumpuknya. Dokument
 - **Cache Android SDK/NDK — tetap bersyarat:** tambahkan hanya setelah manfaatnya terukur dari log run dan key invalidasinya jelas (versi paket SDK/NDK diturunkan dari konfigurasi native proyek yang sebenarnya). Runner image umumnya sudah menyediakan SDK, jadi cache SDK tidak boleh diasumsikan selalu menghemat waktu.
 
 Sumber resmi yang diperiksa pada 2026-12-10:
+
 - https://docs.gradle.org/current/userguide/github-actions.html
 - https://github.com/gradle/actions/blob/main/docs/setup-gradle.md
 - https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
@@ -452,10 +451,10 @@ Kelima job tersebut harus berdiri sendiri tanpa `needs:` yang membuatnya saling 
 - Tentukan trigger sesuai kebijakan repo dan kebutuhan pengguna, misalnya `push`, `pull_request`, atau `workflow_dispatch`. Jangan menyalin trigger dari repo lain tanpa persetujuan/kebutuhan yang jelas.
 - **Lewati workflow untuk perubahan dokumentasi murni dengan `paths-ignore`:** pada trigger `push` dan `pull_request`, `paths-ignore` dengan pola `'**.md'` membuat GitHub tidak membuat run sama sekali bila seluruh file pada push/PR adalah berkas `.md`; push campuran `.md` dengan kode tetap menjalankan workflow karena ada file di luar pola, dan `workflow_dispatch` tidak terpengaruh filter ini. Pola ini lebih aman daripada daftar `paths` eksplisit karena file penting yang terlupa dari daftar `paths` akan membuat CI diam-diam tidak berjalan. Perubahan pointer submodule tetap menjalankan workflow karena GitHub melihatnya sebagai satu entri perubahan, bukan isi file di dalamnya. Catatan status repo ini: filter tersebut terpasang pada `.github/workflows/ci.yml:11` dan `.github/workflows/ci.yml:16` dengan komentar penjelas di blok `on:`-nya.
 - **Filter `paths` untuk menjalankan workflow build hanya pada perubahan relevan:** filter `paths` hanya dievaluasi GitHub pada event `push`, `pull_request`, dan `pull_request_target`; untuk `workflow_dispatch` filter path tidak ada dan run manual selalu berjalan. Workflow berjalan bila minimal satu file pada push cocok dengan pola; bila tidak ada satu pun yang cocok, GitHub tidak membuat run sama sekali sehingga build tidak memakan menit CI. Pola `**/*.kt`, `**/*.kts`, `**/*.java`, `**/*.gradle`, `**/gradle-wrapper.properties`, dan `**/gradle.properties` menangkap perubahan kode native dan build script pada modul lokal maupun folder native hasil prebuild bila suatu saat folder itu ter-commit. Pasangan wajib yang tidak boleh terlupa: `package.json` dan lockfile package manager karena workflow memasang dependency dari situ, file konfigurasi app seperti `app.json` karena folder native dihasilkan darinya pada proyek CNG, dan folder plugin config (misalnya `plugins/**`) bila plugin config menulis konfigurasi Gradle, ProGuard, atau R8 pada hasil prebuild. Risiko daftar `paths` yang kurang lengkap sama seperti risiko `paths-ignore` pada butir sebelumnya: file penting yang terlupa membuat build diam-diam tidak berjalan, jadi daftar pola wajib ditelaah ulang setiap kali struktur proyek berubah. Filter path tidak dievaluasi untuk push tag, dan push yang hanya mengubah file workflow itu sendiri tidak memicu run kecuali push yang sama juga menyertakan file yang cocok dengan pola. Pola terpasang pada workflow debug proyek ini di `.github/workflows/android-debug.yml:11` sampai `.github/workflows/android-debug.yml:28`, berdampingan dengan `workflow_dispatch` di `.github/workflows/android-debug.yml:6` agar build tetap bisa dipicu manual kapan pun. Sumber resmi: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
-- **Build yang terpicu `push` dapat digerbang variabel repository.** Pola terpasang pada workflow debug repo ini: trigger `push` hanya cabang `main` (`.github/workflows/android-debug.yml:17`), dan job hanya benar-benar build bila `github.event_name == 'workflow_dispatch' || vars.ANDROID_DEBUG_OTOMATIS == 'true'` (`.github/workflows/android-debug.yml:34`); selain itu run berakhir *skipped* dan build tetap manual. Variabel diatur pemilik repo di Settings > Secrets and variables > Actions > Variables; nilai selain `'true'` berarti tidak ada build otomatis. Agent tidak boleh mengubah variabel ini, menjalankan workflow, atau memicu build dengan push/commit — memulai build hanya boleh pengguna sendiri dari halaman Actions.
+- **Build yang terpicu `push` dapat digerbang variabel repository.** Pola terpasang pada workflow debug repo ini: trigger `push` hanya cabang `main` (`.github/workflows/android-debug.yml:17`), dan job hanya benar-benar build bila `github.event_name == 'workflow_dispatch' || vars.ANDROID_DEBUG_OTOMATIS == 'true'` (`.github/workflows/android-debug.yml:34`); selain itu run berakhir _skipped_ dan build tetap manual. Variabel diatur pemilik repo di Settings > Secrets and variables > Actions > Variables; nilai selain `'true'` berarti tidak ada build otomatis. Agent tidak boleh mengubah variabel ini, menjalankan workflow, atau memicu build dengan push/commit — memulai build hanya boleh pengguna sendiri dari halaman Actions.
 - Gunakan permission minimum, misalnya `contents: read`, jika workflow hanya membaca source.
-- Pilih nilai `cancel-in-progress` berdasarkan tujuan workflow, jangan menyamaratakan satu nilai untuk semua jenis run. Untuk workflow pemeriksaan (lint, pemeriksaan tipe, test) pada commit/ref yang sama, `cancel-in-progress: true` sesuai karena hasil run lama yang sudah digantikan pembaruan baru tidak perlu dilanjutkan dan menit CI dapat dihemat. Untuk workflow build APK manual yang menghasilkan artefak (misalnya workflow debug), pakai `cancel-in-progress: false` sebagai bawaan: run yang sedang berjalan dibiarkan selesai termasuk upload artefak, sedangkan run baru dalam group yang sama menunggu sebagai run *pending*. Pola terpasang pada workflow debug repo ini memakai group workflow/ref yang sama dengan `cancel-in-progress: false`, sehingga pemanggilan manual kedua saat build pertama masih berjalan tidak membatalkan build pertama itu.
-- Ingat batas antrean bawaan: tanpa properti `queue`, hanya satu run yang boleh berstatus *pending* dalam satu group; bila run kedua sudah menunggu lalu datang run ketiga dalam group yang sama, run yang menunggu itu dibatalkan dan digantikan run terbaru meskipun `cancel-in-progress: false`. Nilai `false` hanya melindungi run yang sedang berjalan, bukan run yang menunggu. Bila beberapa run manual harus mengantre semua tanpa ada yang digantikan, tetapkan `queue: max` di samping group (maksimal 100 run *pending*; run tambahan setelah antrean penuh dibatalkan) dan jangan gabungkan dengan `cancel-in-progress: true` karena kombinasi itu tidak valid. Run dalam satu group diproses mengikuti waktu mulai menunggu (FIFO, pertama menunggu pertama dilayani), tetapi urutan akhirnya tidak dijamin.
+- Pilih nilai `cancel-in-progress` berdasarkan tujuan workflow, jangan menyamaratakan satu nilai untuk semua jenis run. Untuk workflow pemeriksaan (lint, pemeriksaan tipe, test) pada commit/ref yang sama, `cancel-in-progress: true` sesuai karena hasil run lama yang sudah digantikan pembaruan baru tidak perlu dilanjutkan dan menit CI dapat dihemat. Untuk workflow build APK manual yang menghasilkan artefak (misalnya workflow debug), pakai `cancel-in-progress: false` sebagai bawaan: run yang sedang berjalan dibiarkan selesai termasuk upload artefak, sedangkan run baru dalam group yang sama menunggu sebagai run _pending_. Pola terpasang pada workflow debug repo ini memakai group workflow/ref yang sama dengan `cancel-in-progress: false`, sehingga pemanggilan manual kedua saat build pertama masih berjalan tidak membatalkan build pertama itu.
+- Ingat batas antrean bawaan: tanpa properti `queue`, hanya satu run yang boleh berstatus _pending_ dalam satu group; bila run kedua sudah menunggu lalu datang run ketiga dalam group yang sama, run yang menunggu itu dibatalkan dan digantikan run terbaru meskipun `cancel-in-progress: false`. Nilai `false` hanya melindungi run yang sedang berjalan, bukan run yang menunggu. Bila beberapa run manual harus mengantre semua tanpa ada yang digantikan, tetapkan `queue: max` di samping group (maksimal 100 run _pending_; run tambahan setelah antrean penuh dibatalkan) dan jangan gabungkan dengan `cancel-in-progress: true` karena kombinasi itu tidak valid. Run dalam satu group diproses mengikuti waktu mulai menunggu (FIFO, pertama menunggu pertama dilayani), tetapi urutan akhirnya tidak dijamin.
 - Susun nama group secara sengaja karena group menentukan run mana yang saling membatalkan atau mengantrekan. Pola group berisi nama workflow dan ref membuat run dari `push` dan `workflow_dispatch` pada branch yang sama berada dalam satu group, sehingga pemicu yang satu dapat memengaruhi pemicu lain; nama group juga tidak membedakan huruf besar dan kecil. Dokumentasi resmi mengizinkan `cancel-in-progress` berupa ekspresi dengan konteks yang diizinkan (misalnya `github`, `inputs`, `vars`) sehingga pembatalan dapat dibedakan antarperistiwa, tetapi perilaku ekspresi tersebut wajib diverifikasi pada run pertama. `concurrency` dapat diletakkan di level workflow untuk run secara keseluruhan atau di level job untuk job tertentu; pilih levelnya sesuai sasaran perlindungan dan periksa hasilnya pada run pertama, terutama bila ada job yang dilewati oleh kondisi `if`.
 - Jangan menghapus blok `concurrency` hanya untuk menghindari pembatalan tanpa menilai akibatnya: tanpa group, run berjalan bersamaan dan memakai kuota runner secara paralel, serta dapat berebut menyimpan cache dengan key yang sama (misalnya cache Gradle exact key) atau mengunggah ke tag rilis yang sama. Untuk build artefak manual, antrean sekuensial dengan `cancel-in-progress: false` (ditambah `queue: max` bila antrean lebih dari satu run memang dibutuhkan) biasanya lebih aman daripada paralel penuh. Sumber resmi: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
 - Lima job paralel mempercepat feedback dan mengisolasi hasil, tetapi setiap job memiliki runner serta proses setup sendiri. Pertimbangkan waktu dan kuota CI; jangan menyatakan pemisahan job mengurangi total penggunaan runner.
@@ -690,6 +689,7 @@ Gunakan dokumentasi sesuai framework dan versi proyek. Utamakan dokumentasi resm
 - [ ] APK ditemukan dan divalidasi sebelum upload.
 - [ ] Nama file workflow dan nama artefak sama antara script `build_apk` (`WORKFLOW_FILE`/`ARTIFACT`) dan repository, dan file workflow sudah ada di default branch remote.
 - [ ] Laporan membedakan hasil teruji dan belum terverifikasi.
+
 ## Kegagalan umum Expo/React Native
 
 - `react-native-track-player` 4.1.2 gagal compile Kotlin dengan error `Arguments.fromBundle` menerima `Bundle?` padahal `Bundle` non-null. Perbaikan: tambahkan `!!` pada `originalItem` di `MusicModule.kt` melalui script `scripts/patch-track-player.js` yang dijalankan oleh `postinstall`.

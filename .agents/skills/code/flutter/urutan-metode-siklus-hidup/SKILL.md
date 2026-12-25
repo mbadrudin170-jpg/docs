@@ -8,6 +8,7 @@ description: Gunakan saat menentukan atau meninjau urutan method lifecycle pada 
 ## Tujuan dan pola
 
 Menjaga urutan method lifecycle pada kelas State agar konsisten dan mudah dibaca. Urutan wajib:
+
 1. initState()
 2. dispose()
 3. build(BuildContext context)

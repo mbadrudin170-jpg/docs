@@ -137,6 +137,7 @@ Jika proyek tidak menggunakan Flutter atau Expo:
 ## Pemicu penggunaan
 
 Gunakan skill ini saat:
+
 - Pengguna meminta menambah, memperbarui, menghapus, atau memeriksa dependency.
 - Import package belum tersedia pada manifest.
 - Muncul error package tidak ditemukan atau versi tidak kompatibel.

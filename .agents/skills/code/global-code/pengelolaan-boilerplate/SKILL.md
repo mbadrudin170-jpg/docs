@@ -13,23 +13,23 @@ Menstandarkan cara mengenali, membuat, memakai, dan mengurangi boilerplate agar 
 
 Boilerplate adalah kode atau template berulang yang diperlukan sebagai kerangka, misalnya deklarasi yang diwajibkan framework, struktur file yang selalu sama, penghubung ke API/protocol, atau hasil generate. Bedakan tiga kategori berikut sebelum mengubah kode:
 
-| Kategori | Ciri | Tindakan |
-| --- | --- | --- |
-| Boilerplate perlu | Diwajibkan kontrak framework/API/protocol, dihasilkan generator resmi, atau struktur yang memang sama untuk setiap unit baru | Pertahankan; kelola lewat generator/template resmi bila tersedia |
-| Boilerplate buatan berlebih | Salin-tempel manual yang perilakunya sama persis dan dapat diganti helper/komponen/template bersama tanpa mengubah perilaku | Kurangi menjadi satu sumber bersama |
-| Bukan boilerplate | Logika yang kebetulan mirip, tetapi perilaku, validasi, atau kasusnya berbeda per tempat | Jangan dipaksa disatukan; tulis langsung per kasus |
+| Kategori                    | Ciri                                                                                                                         | Tindakan                                                         |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Boilerplate perlu           | Diwajibkan kontrak framework/API/protocol, dihasilkan generator resmi, atau struktur yang memang sama untuk setiap unit baru | Pertahankan; kelola lewat generator/template resmi bila tersedia |
+| Boilerplate buatan berlebih | Salin-tempel manual yang perilakunya sama persis dan dapat diganti helper/komponen/template bersama tanpa mengubah perilaku  | Kurangi menjadi satu sumber bersama                              |
+| Bukan boilerplate           | Logika yang kebetulan mirip, tetapi perilaku, validasi, atau kasusnya berbeda per tempat                                     | Jangan dipaksa disatukan; tulis langsung per kasus               |
 
 ## Klasifikasi dan bentuk pengelola
 
-| Kelas kebutuhan | Bentuk pengelola yang tepat |
-| --- | --- |
-| Kerangka proyek baru | Generator resmi framework (mis. `create-expo-app`, `flutter create`), bukan menyalin manual folder proyek lain |
-| Kerangka file/fitur yang strukturnya selalu sama | Template file sebagai satu sumber di repo, mengikuti pola file sejenis yang sudah ada |
-| Potongan pendek yang sering diketik ulang di editor | Snippet editor; ikuti skill `pembuatan-snippet` |
-| Logika yang perilakunya sama persis dan dipakai berulang | Helper/fungsi bersama di modul yang tepat |
-| Tampilan/UI yang berulang | Komponen bersama |
-| File hasil generate (mis. hasil prebuild/generated) | Ubah sumber persistennya (config, plugin, generator, atau template), jangan andalkan edit manual pada file hasil generate |
-| Deklarasi wajib framework/API | Tulis langsung atau lewat snippet; boilerplate jenis ini memang perlu dipertahankan |
+| Kelas kebutuhan                                          | Bentuk pengelola yang tepat                                                                                               |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Kerangka proyek baru                                     | Generator resmi framework (mis. `create-expo-app`, `flutter create`), bukan menyalin manual folder proyek lain            |
+| Kerangka file/fitur yang strukturnya selalu sama         | Template file sebagai satu sumber di repo, mengikuti pola file sejenis yang sudah ada                                     |
+| Potongan pendek yang sering diketik ulang di editor      | Snippet editor; ikuti skill `pembuatan-snippet`                                                                           |
+| Logika yang perilakunya sama persis dan dipakai berulang | Helper/fungsi bersama di modul yang tepat                                                                                 |
+| Tampilan/UI yang berulang                                | Komponen bersama                                                                                                          |
+| File hasil generate (mis. hasil prebuild/generated)      | Ubah sumber persistennya (config, plugin, generator, atau template), jangan andalkan edit manual pada file hasil generate |
+| Deklarasi wajib framework/API                            | Tulis langsung atau lewat snippet; boilerplate jenis ini memang perlu dipertahankan                                       |
 
 ## Memilih bentuk
 
@@ -148,7 +148,6 @@ Pola ini dipakai saat satu komponen atau file yang sudah ada meminta dirapikan d
 - Entri gaya yang seluruh nilainya sama persis dengan gaya dasar boleh dihapus karena tidak mengubah tampilan. Batasnya adalah kontrak antarfile: prop yang masih diteruskan pemanggil tidak dihapus diam-diam hanya karena tidak lagi dibaca; pertahankan pada tipe props tanpa memakainya di badan komponen, kecuali pengguna secara eksplisit meminta seluruh pemanggil dibersihkan dalam ruang lingkup yang sama.
 - Perapian bentuk wajib membuktikan kesamaan perilaku, bukan hanya baris yang berkurang: bandingkan urutan dan nilai konfigurasi sebelum dan sesudah (durasi, nilai awal, rentang nilai, opsi API, dan cleanup), lalu jalankan format, lint, pemeriksaan tipe, dan test terkait repo. Bila hasil test menunjukkan kegagalan yang sudah ada sebelum perubahan (mis. kode keluar bukan nol padahal semua test lulus karena peringatan log async lama), bandingkan dengan baseline sebelum menyimpulkan ada regresi. Gerak visual di perangkat tetap belum terverifikasi sampai pengguna membuktikannya setelah build manual dari GitHub Actions.
 - Log lama yang memakai variabel turunan tidak ikut diubah hanya karena variabelnya kini dipakai ulang; perubahan log mengikuti skill `panduan-log` dan izin pengguna untuk log tersebut.
-
 
 ## Pola modal konfirmasi bersama gaya Alert
 

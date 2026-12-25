@@ -38,7 +38,10 @@ Prinsip plugin: tetapkan properti Gradle dengan mengganti nilai properti lama bi
 ```js
 const fs = require('fs');
 const path = require('path');
-const { withDangerousMod, withGradleProperties } = require('@expo/config-plugins');
+const {
+  withDangerousMod,
+  withGradleProperties,
+} = require('@expo/config-plugins');
 
 const PENANDA_AWAL = '# === atur-proguard-r8:nama-proyek ===';
 const PENANDA_AKHIR = '# === akhir atur-proguard-r8:nama-proyek ===';
@@ -64,8 +67,16 @@ function tetapkanPropertiGradle(daftarProperti, kunci, nilai) {
 
 function withProguardR8(config) {
   config = withGradleProperties(config, (configMod) => {
-    tetapkanPropertiGradle(configMod.modResults, 'android.enableMinifyInReleaseBuilds', 'true');
-    tetapkanPropertiGradle(configMod.modResults, 'android.enableShrinkResourcesInReleaseBuilds', 'true');
+    tetapkanPropertiGradle(
+      configMod.modResults,
+      'android.enableMinifyInReleaseBuilds',
+      'true'
+    );
+    tetapkanPropertiGradle(
+      configMod.modResults,
+      'android.enableShrinkResourcesInReleaseBuilds',
+      'true'
+    );
     tetapkanPropertiGradle(configMod.modResults, 'org.gradle.caching', 'true');
     return configMod;
   });
@@ -84,8 +95,13 @@ function withProguardR8(config) {
         : '';
       if (!isiLama.includes(PENANDA_AWAL)) {
         const akhirBaris = String.fromCharCode(10);
-        const pemisah = isiLama.endsWith(akhirBaris) || isiLama === '' ? '' : akhirBaris;
-        await fs.promises.writeFile(berkasAturan, isiLama + pemisah + ATURAN_TAMBAHAN, 'utf8');
+        const pemisah =
+          isiLama.endsWith(akhirBaris) || isiLama === '' ? '' : akhirBaris;
+        await fs.promises.writeFile(
+          berkasAturan,
+          isiLama + pemisah + ATURAN_TAMBAHAN,
+          'utf8'
+        );
       }
       return configMod;
     },
@@ -169,7 +185,7 @@ Setelah menerapkan pola ini, verifikasi yang wajib dijalankan adalah pemeriksaan
    - `android/gradle.properties` memuat `android.enableMinifyInReleaseBuilds=true` dan, bila shrink diaktifkan, `android.enableShrinkResourcesInReleaseBuilds=true`, masing-masing tepat satu baris;
    - blok release pada `android/app/build.gradle` mengaitkan `minifyEnabled`/`shrinkResources` ke properti tersebut dan memasang `proguard-android-optimize.txt` + `proguard-rules.pro`;
    - `android/app/proguard-rules.pro` tetap memuat aturan template dan blok keep proyek tepat satu kali.
-   Hapus folder `android/` hasil inspeksi setelah pemeriksaan selesai.
+     Hapus folder `android/` hasil inspeksi setelah pemeriksaan selesai.
 3. **Workflow:** parse YAML workflow release setelah cache key berubah, dan pastikan hanya workflow release yang diubah bila R8 hanya dimaksudkan untuk release.
 4. **Referensi:** jalankan `rg` untuk nama plugin, nama properti, dan istilah proguard pada `app.json`, folder plugin, dan workflow terkait untuk memastikan tidak ada referensi yang tertinggal atau inkonsisten.
 5. **Pemeriksaan statis proyek:** jalankan pemeriksaan yang diwajibkan aturan repository (Expo: ESLint dan `tsc --noEmit`) dan laporkan hasilnya apa adanya. Catat batas cakupannya: file plugin `.js` umumnya berada di luar `include` TypeScript (`**/*.ts`/`**/*.tsx`) dan pola `files` ESLint proyek, sehingga validasi plugin bertumpu pada `node --check` dan hasil prebuild di atas — jangan mengklaim ESLint/tsc telah memeriksa file plugin.

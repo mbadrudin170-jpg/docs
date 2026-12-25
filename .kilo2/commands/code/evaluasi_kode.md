@@ -1,5 +1,5 @@
 ---
-description: "Evaluasi kode: optimasi teknis, UX, dan UI dengan pembahasan bertahap dan terpisah."
+description: 'Evaluasi kode: optimasi teknis, UX, dan UI dengan pembahasan bertahap dan terpisah.'
 agent: code
 ---
 

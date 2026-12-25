@@ -109,7 +109,10 @@ Bentuk parameter yang didukung versi terpasang: array untuk parameter `?`, objek
 
 ```typescript
 // Contoh pola repository — nama tabel dan kolom mengikuti schema.ts versi repo.
-import { ambilPesanKesalahan, log } from '../../shared_react_native/src/log/logger';
+import {
+  ambilPesanKesalahan,
+  log,
+} from '../../shared_react_native/src/log/logger';
 
 import { ambilDatabase } from './sqlite';
 
@@ -126,7 +129,7 @@ type BarisLaguTerakhir = {
 export async function ambilLaguTerakhir(): Promise<BarisLaguTerakhir | null> {
   const database = await ambilDatabase();
   const baris = await database.getFirstAsync<BarisLaguTerakhir>(
-    'SELECT id_aset, url, judul, durasi, sumber, posisi_detik, diperbarui_pada FROM lagu_terakhir WHERE id = 1',
+    'SELECT id_aset, url, judul, durasi, sumber, posisi_detik, diperbarui_pada FROM lagu_terakhir WHERE id = 1'
   );
   return baris; // null berarti memang belum ada baris — bukan error.
 }

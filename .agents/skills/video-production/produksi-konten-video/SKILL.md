@@ -70,6 +70,7 @@ Memandu proses produksi video dari penentuan pertanyaan sampai evaluasi performa
 #### Pemeriksaan makna saat menulis ulang
 
 Untuk setiap bagian naskah, pastikan:
+
 1. Fakta utama yang ada dalam riset tetap tersampaikan.
 2. Hubungan waktu, sebab-akibat, pelaku, dan dampaknya tidak berubah.
 3. Tingkat kepastian tidak berubah; dugaan tidak boleh ditulis sebagai kepastian.
@@ -79,6 +80,7 @@ Untuk setiap bagian naskah, pastikan:
 7. Rujukan kata ganti, pelaku, objek, waktu, tempat, dan hubungan antarperistiwa jelas tanpa harus melihat teks atau gambar.
 
 Contoh prinsip:
+
 - Gaya riset: “Setelah memperoleh penunjukan sebagai pejabat, ia menjalankan tanggung jawab administratif di wilayah tersebut.”
 - Gaya naskah: “Setelah dipercaya memegang jabatan itu, ia mulai mengurus pemerintahan di wilayah tersebut.”
 - Perubahan kata diperbolehkan karena maknanya tetap. Jangan mengubahnya menjadi “Ia menjadi penguasa wilayah itu” jika sumber hanya menyebut jabatan administratif.

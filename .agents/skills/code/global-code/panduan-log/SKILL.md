@@ -18,13 +18,13 @@ Mencatat kejadian operasional dan membuktikan bahwa setiap perubahan perilaku me
 
 Bedakan log berdasarkan tujuan dengan level logger yang berbeda. Jangan menambah properti, awalan pesan, atau variabel khusus hanya untuk menandai kategori.
 
-| Level | Kategori | Kegunaan |
-|---|---|---|
-| `log.info` | Khusus instruksi pengguna | Hanya boleh ditambahkan jika pengguna secara eksplisit memerintahkan penambahan `log.info`. AI dilarang menambahkannya atas inisiatif sendiri, termasuk untuk proses yang dianggap penting. |
-| `log.warn` | Permanen | Kondisi tidak normal, fallback, atau kegagalan yang berhasil ditangani tetapi perlu diketahui. |
-| `log.error` | Permanen | Operasi benar-benar gagal dan perlu ditelusuri atau ditindaklanjuti. |
-| `log.debug` | Sementara | Informasi tambahan untuk menyelidiki bug atau memeriksa perilaku tertentu. |
-| `log.trace` | Sementara | Rincian alur, iterasi, dan nilai langkah demi langkah ketika investigasi membutuhkan detail tinggi. |
+| Level       | Kategori                  | Kegunaan                                                                                                                                                                                    |
+| ----------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `log.info`  | Khusus instruksi pengguna | Hanya boleh ditambahkan jika pengguna secara eksplisit memerintahkan penambahan `log.info`. AI dilarang menambahkannya atas inisiatif sendiri, termasuk untuk proses yang dianggap penting. |
+| `log.warn`  | Permanen                  | Kondisi tidak normal, fallback, atau kegagalan yang berhasil ditangani tetapi perlu diketahui.                                                                                              |
+| `log.error` | Permanen                  | Operasi benar-benar gagal dan perlu ditelusuri atau ditindaklanjuti.                                                                                                                        |
+| `log.debug` | Sementara                 | Informasi tambahan untuk menyelidiki bug atau memeriksa perilaku tertentu.                                                                                                                  |
+| `log.trace` | Sementara                 | Rincian alur, iterasi, dan nilai langkah demi langkah ketika investigasi membutuhkan detail tinggi.                                                                                         |
 
 **Log permanen** tetap dipertahankan di source code setelah investigasi selesai karena berguna untuk pemantauan normal. Error penting yang menandakan operasi benar-benar gagal dan perlu ditelusuri atau ditindaklanjuti wajib dicatat dengan `log.error` atau logger setara, pada semua bahasa. Catat satu kali pada batas penanganan yang tepat; jangan mencatat error yang sama berulang di setiap lapisan. Kondisi normal, validasi yang memang diperkirakan, atau data kosong bukan otomatis error. Gunakan `warn` untuk fallback/kondisi tidak normal yang berhasil ditangani tetapi tetap perlu diketahui. Jangan menambahkan `log.info` atas inisiatif sendiri. Hanya tambahkan jika pengguna secara eksplisit memberi instruksi khusus untuk menambahkan level tersebut. Larangan ini tidak menghapus kewajiban `log.warn` dan `log.error` sesuai kondisi yang dijelaskan di atas.
 
@@ -37,6 +37,7 @@ Level tidak menjamin log pasti terlihat di produksi atau tersimpan selamanya. Vi
 Log operasional TypeScript/JavaScript dan Dart/Flutter tetap selektif, tetapi **log verifikasi perubahan perilaku wajib lengkap pada seluruh jalur yang terdampak**. Jangan menafsirkan "tidak setiap fungsi/baris" sebagai izin untuk menyisakan satu log awal dan satu log sukses. Jumlah log mengikuti jumlah batas data dan keputusan bermakna yang harus dibuktikan, bukan target jumlah log yang sedikit.
 
 Untuk setiap jalur yang dapat memengaruhi hasil, pasang `log.debug` (atau padanan logger proyek) pada titik berikut sesuai struktur aktual:
+
 - **Sumber:** nilai atau ringkasan aman saat pertama kali diterima/dibuat, seperti input pengguna, parameter, props, event, respons, data database, konfigurasi, atau state awal.
 - **Sebelum perpindahan:** nilai yang benar-benar dikirim pemanggil saat data melewati helper, service, repository, callback, event, antrean, store, operasi asinkron, atau batas bahasa/framework.
 - **Sesudah diterima:** nilai yang benar-benar diterima di sisi penerima ketika ada batas antarlapisan atau risiko nilai berubah, hilang, tertukar, atau tidak diteruskan.
@@ -95,6 +96,7 @@ Pilih nilai yang relevan untuk tiap titik; jangan mencetak objek besar, payload 
 ### Meneruskan log native ke TypeScript
 
 Karena sesi pengembangan proyek dapat berjalan melalui tunnel Metro tanpa emulator/adb, log Kotlin yang harus terlihat pada terminal Metro wajib diteruskan ke TypeScript. Ikuti pola pada skill `expo-modules-native-integration`:
+
 1. Kelas pembantu non-`Module` menerima callback pencatatan melalui constructor dan memanggilnya pada titik wajib di atas.
 2. `Module()` mendaftarkan `Events("onLog")` dan meneruskan callback melalui `sendEvent`.
 3. Wrapper TypeScript memasang satu listener `addListener('onLog', ...)` di level modul, bukan listener baru pada setiap pemanggilan fungsi, lalu meneruskan catatan ke logger bersama.
@@ -146,6 +148,7 @@ Bagian ini **wajib diterapkan pada setiap perubahan perilaku kode**, bukan hanya
 ### Prioritas aturan ketika command debugging dipakai
 
 Jika instrumentasi dilakukan melalui command `/tambah_log`, ikuti seluruh ketentuan command tersebut yang lebih ketat, termasuk:
+
 - Semua log diagnostik baru hanya menggunakan `log.debug(...)`; jangan menggantinya dengan level atau API logger lain.
 - Semua variabel dalam inventaris command wajib tercatat dengan representasi aman.
 - Tahap pertama hanya menambahkan log, tanpa mengubah logika bisnis.

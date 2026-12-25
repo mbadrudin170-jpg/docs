@@ -10,6 +10,7 @@ agent: code
 Memeriksa dan memperbarui dokumentasi README berdasarkan kondisi aktual seluruh repository dalam workspace, bukan hanya repository tempat command dijalankan.
 
 Cakupan utama:
+
 - Repository utama/workspace yang sedang dikerjakan.
 - Seluruh repository yang terpasang sebagai Git submodule.
 - Submodule bertingkat (submodule di dalam submodule), jika tersedia dan dapat diakses.
@@ -34,6 +35,7 @@ Sebelum mengedit:
 7. Jangan menganggap folder biasa sebagai submodule. Pastikan statusnya melalui metadata Git.
 
 Untuk setiap repository yang tersedia:
+
 - Baca instruksi repository yang berlaku, seperti `AGENTS.md`, `MEMORI.md`, dan aturan di `.agents/rules/` jika tersedia.
 - Tentukan branch sumber secara eksplisit. Gunakan `master` jika branch tersebut tersedia; jika tidak tersedia, gunakan `main`.
 - Jangan berpindah branch untuk melakukan pemeriksaan atau perubahan. Jika branch target tidak tersedia atau repository tidak dapat diakses, catat sebagai kendala.
@@ -51,6 +53,7 @@ Secara default, target pembaruan adalah README utama pada root setiap repository
 Kenali nama file README yang benar-benar ada, termasuk variasi kapitalisasi yang digunakan repository. Jangan membuat README baru jika tidak ada, kecuali pengguna secara eksplisit meminta pembuatan README.
 
 README di dalam direktori modul atau subfolder bukan target default. Perbarui README tambahan tersebut hanya jika:
+
 - Pengguna menyebutkan path-nya; atau
 - Perubahan yang sedang didokumentasikan secara langsung berkaitan dengan modul tersebut dan README itu memang dokumentasi utama modul.
 
@@ -61,6 +64,7 @@ Jika sebuah repository memiliki beberapa kandidat README root yang membingungkan
 Lakukan audit secara terpisah untuk setiap repository. Jangan mencampur informasi antarrepository.
 
 Baca README target secara keseluruhan, lalu periksa sumber kebenaran yang berkaitan:
+
 - Struktur direktori dan file yang tersedia.
 - Source code, entry point, modul, dan arsitektur.
 - Manifest, konfigurasi, serta versi dependensi.
@@ -75,6 +79,7 @@ Jangan menyimpulkan fitur hanya dari nama file, nama package, komentar, atau ren
 ## 4. Audit dan Verifikasi Isi README
 
 Periksa setiap README untuk menemukan:
+
 - Informasi usang atau tidak sesuai kondisi aktual.
 - Path, nama file, command, konfigurasi, versi, dan tautan yang salah.
 - Fitur yang diklaim tersedia tetapi belum diimplementasikan.
@@ -85,6 +90,7 @@ Periksa setiap README untuk menemukan:
 - Detail yang terlalu panjang dan lebih tepat berada di dokumentasi khusus.
 
 Sebelum menulis:
+
 1. Cocokkan klaim dengan source code dan konfigurasi repository yang sama.
 2. Periksa path, file, command, dan script secara langsung.
 3. Verifikasi versi dari manifest atau lockfile yang relevan.
@@ -100,6 +106,7 @@ Jangan menyajikan rencana sebagai fitur yang sudah tersedia. Jangan mengarang in
 Setelah inventarisasi dan audit selesai, perbarui setiap README target yang memang membutuhkan perubahan.
 
 Panduan penulisan:
+
 - Pertahankan tujuan dan identitas masing-masing repository.
 - Gunakan bahasa yang konsisten dengan README atau preferensi pengguna.
 - Jelaskan fungsi repository, fitur yang benar-benar tersedia, struktur penting, dan cara penggunaan/pengembangan yang relevan.
@@ -132,6 +139,7 @@ Lakukan perubahan sekecil mungkin selama README sudah akurat, lengkap untuk tuju
 Jika submodule belum diinisialisasi, jangan menjalankan update/init yang mengubah workspace tanpa izin. Catat path dan nama submodule tersebut sebagai belum dapat diperiksa.
 
 Jika repository tidak dapat diakses, branch sumber tidak tersedia, README tidak ditemukan, atau perubahan lokal pengguna berisiko tertimpa:
+
 - Jangan menebak isi README.
 - Jangan menganggap pemeriksaan atau pembaruan berhasil.
 - Lewati hanya repository/README yang terdampak.
@@ -153,6 +161,7 @@ Lakukan verifikasi untuk setiap repository secara terpisah:
 7. Pastikan perubahan pengguna yang sudah ada tetap terjaga.
 
 Setelah itu, lakukan pemeriksaan tingkat workspace:
+
 - Pastikan seluruh submodule yang terdaftar sudah masuk inventarisasi.
 - Pastikan submodule bertingkat ikut diperiksa.
 - Pastikan tidak ada repository yang diam-diam terlewat.
@@ -163,12 +172,14 @@ Jangan menyatakan semua README berhasil diperbarui jika masih ada repository yan
 ## Laporan Akhir
 
 **Cakupan pemeriksaan**
+
 - Repository utama.
 - Jumlah submodule dan submodule bertingkat.
 - Daftar repository yang diperiksa beserta branch sumbernya.
 
 **Hasil per repository**
 Untuk setiap repository, laporkan:
+
 - Nama dan path repository.
 - Branch sumber yang digunakan.
 - README target.
@@ -176,17 +187,20 @@ Untuk setiap repository, laporkan:
 - Status: diperbarui, sudah sesuai/tidak perlu perubahan, atau terlewati beserta alasannya.
 
 **Verifikasi**
+
 - Hasil pemeriksaan isi, path, command, tautan, dan format.
 - Hasil pemeriksaan diff per repository.
 - Konfirmasi bahwa tidak ada file non-README yang diubah.
 
 **Kendala**
+
 - Submodule belum diinisialisasi.
 - Repository atau branch tidak tersedia.
 - README tidak ditemukan.
 - Perubahan lokal yang memerlukan penanganan pengguna.
 
 **Status keseluruhan**
+
 - Berhasil: semua repository dalam cakupan dapat diperiksa dan seluruh README yang perlu diperbarui telah diperbarui serta diverifikasi.
 - Sebagian: sebagian repository/README terlewati atau belum dapat diverifikasi.
 - Tidak ada perubahan: semua README yang dapat diperiksa sudah sesuai dengan kondisi aktual.

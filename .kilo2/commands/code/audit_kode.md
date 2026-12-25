@@ -1,5 +1,5 @@
 ---
-description: "Audit kode menyeluruh secara read-only (hanya membaca): dummy/backend, fungsi belum terhubung, bug data null, UX, tes, dan dokumentasi."
+description: 'Audit kode menyeluruh secara read-only (hanya membaca): dummy/backend, fungsi belum terhubung, bug data null, UX, tes, dan dokumentasi.'
 agent: code
 ---
 
@@ -121,4 +121,3 @@ Urutan laporan:
 - [ ] Status "berfungsi" dibedakan tegas dari "simulasi" dan "berfungsi lokal saja".
 - [ ] Perbedaan dummy/backend/persistensi, keadaan data kosong, cakupan tes, dan kesesuaian dokumentasi sudah dilaporkan atau dinyatakan sebagai kesenjangan.
 - [ ] Laporan berhenti pada rekomendasi dan menunggu pilihan pengguna.
-
