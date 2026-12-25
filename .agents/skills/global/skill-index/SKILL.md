@@ -7,13 +7,14 @@ description: Gunakan saat perlu membuat, memperbarui, atau memeriksa daftar skil
 
 ## Tujuan
 
-Menstandarkan pendaftaran dan pengelolaan semua skill wajib di `.agents/rules/skill_index/`, dengan membagi skill berdasarkan folder skill (flutter, global, react_expo) serta builtin.
+Menstandarkan pendaftaran dan pengelolaan semua skill wajib di `.agents/rules/skill_index/`, dengan membagi skill berdasarkan scope global, global-code, teknologi, dan domain khusus serta builtin.
 
 ## File yang dikelola
 
 - `.agents/rules/skill_index/flutter.md` — skill berbasis Flutter.
 - `.agents/rules/skill_index/global_md.md` — skill global (termasuk builtin).
 - `.agents/rules/skill_index/react_expo.md` — skill berbasis React Native Expo.
+- `.agents/rules/skill_index/video-production.md` — skill produksi konten video.
 
 ## Format entri skill
 
@@ -46,7 +47,7 @@ Deskripsi diambil dari frontmatter `description` di file `SKILL.md` skill terseb
 Gunakan prosedur ini saat pengguna meminta audit indeks, atau saat menambah, menghapus, memindahkan, mengganti nama, maupun memperbarui metadata skill.
 
 1. Identifikasi lokasi sumber skill yang benar-benar digunakan oleh repository. Periksa apakah .agents/skills/ atau subfolder teknologinya berupa symlink; ikuti targetnya dan inventarisasi direktori sumber yang sebenarnya.
-2. Temukan seluruh file bernama SKILL.md pada kelompok global, flutter, dan react_expo yang tersedia. Jangan menganggap struktur folder tertentu tanpa memeriksa repository.
+2. Temukan seluruh file bernama SKILL.md pada semua scope yang tersedia, termasuk global, global-code, teknologi, dan domain khusus. Jangan membatasi inventaris pada tiga folder lama atau menganggap struktur folder tertentu tanpa memeriksa repository.
 3. Bandingkan inventaris file dengan seluruh indeks:
    - Setiap SKILL.md harus memiliki tepat satu entri pada indeks kelompok yang benar.
    - Setiap entri harus menunjuk ke file yang benar-benar ada.
