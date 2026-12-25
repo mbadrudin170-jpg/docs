@@ -157,7 +157,8 @@ Contoh:
 8. Semua klaim faktual penting harus dapat ditelusuri ke sumber.
 9. Bedakan fakta, ketidakpastian, interpretasi, dan dramatisasi.
 10. Jika perubahan riset memengaruhi alur atau makna, perbarui kerangka sebelum naskah.
-11. Uji naskah utama dengan membacanya keras-keras; revisi bagian yang terdengar kaku, sulit diucapkan, atau tidak wajar. dengan membacanya keras-keras; revisi bagian yang terdengar kaku, sulit diucapkan, atau tidak wajar.
-12. Lakukan uji tafsir dari sudut pandang pendengar dan perbaiki kalimat yang berpotensi disalahpahami.
-13. Jangan lanjut ke produksi final bila fakta utama, kesetiaan makna, kemungkinan tafsir keliru, kronologi, atau audio/visual penting belum tervalidasi.
-14. Gunakan Bahasa Indonesia kecuali pengguna meminta bahasa lain.
+11. Uji naskah utama dengan membacanya keras-keras; revisi bagian yang terdengar kaku, sulit diucapkan, atau tidak wajar.
+12. Uji naskah TTS melalui hasil audio; perbaiki pelafalan, jeda, intonasi, dan kelancaran tanpa mengubah fakta atau makna.
+13. Lakukan uji tafsir dari sudut pandang pendengar dan perbaiki kalimat yang berpotensi disalahpahami.
+14. Jangan lanjut ke produksi final bila fakta utama, kesetiaan makna, kemungkinan tafsir keliru, kronologi, atau audio/visual penting belum tervalidasi.
+15. Gunakan Bahasa Indonesia kecuali pengguna meminta bahasa lain.
