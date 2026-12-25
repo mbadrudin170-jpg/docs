@@ -11,16 +11,17 @@ Memilih indeks skill berdasarkan cakupan pekerjaan agar panduan umum, panduan pe
 - `global`: skill yang dapat berlaku pada aktivitas apa pun dan lintas teknologi. Evaluasi indeks ini pada setiap pekerjaan repository, lalu muat hanya skill yang relevan.
 - `global-code`: skill untuk pekerjaan pemrograman lintas bahasa dan framework, seperti membaca atau menulis kode, debugging, refactor, pengujian, analisis statis, dan pemeliharaan source code. Evaluasi hanya ketika permintaan mencakup pekerjaan pemrograman.
 - Scope teknologi seperti `flutter` dan `react_expo`: skill yang hanya berlaku ketika teknologi tersebut digunakan atau disentuh.
-- Scope domain lain: hanya berlaku jika domain tersebut memiliki folder skill dan indeks resmi, misalnya `video-production` setelah keduanya tersedia.
+- Scope domain lain: evaluasi indeks domain saat tugas menyentuh domain tersebut, misalnya `.agents/rules/skill_index/video-production.md` untuk produksi video. Scope domain hanya berlaku jika folder skill dan indeks resminya tersedia.
 
 ## Pemilihan indeks
 
 1. Selalu evaluasi `.agents/rules/skill_index/global.md` untuk pekerjaan repository.
 2. Jika ada pekerjaan pemrograman, evaluasi juga `.agents/rules/skill_index/global-code.md`.
 3. Jika pekerjaan menggunakan atau menyentuh teknologi tertentu, evaluasi indeks teknologinya, misalnya `flutter.md` atau `react_expo.md`.
-4. Untuk pekerjaan lintas teknologi atau domain, gabungkan semua indeks yang relevan. Jangan memilih satu indeks hanya karena file utama berada pada teknologi tersebut.
-5. Untuk pekerjaan non-koding, jangan memuat indeks `global-code` hanya karena pekerjaan dilakukan di repository; pemicunya adalah aktivitas pemrograman, bukan lokasi file.
-6. Setelah indeks dipilih, evaluasi seluruh entri dan baca penuh setiap skill yang relevan sesuai prosedur **Wajib Skills-First** di `AGENTS.md`.
+4. Jika pekerjaan termasuk domain khusus yang memiliki indeks, evaluasi indeks domain tersebut, misalnya `video-production.md` untuk ide, riset, naskah, storyboard, animasi, dan evaluasi video.
+5. Untuk pekerjaan lintas teknologi atau domain, gabungkan semua indeks yang relevan. Jangan memilih satu indeks hanya karena file utama berada pada teknologi tersebut.
+6. Untuk pekerjaan non-koding, jangan memuat indeks `global-code` hanya karena pekerjaan dilakukan di repository; pemicunya adalah aktivitas pemrograman, bukan lokasi file.
+7. Setelah indeks dipilih, evaluasi seluruh entri dan baca penuh setiap skill yang relevan sesuai prosedur **Wajib Skills-First** di `AGENTS.md`.
 
 ## Hubungan scope dan category
 
