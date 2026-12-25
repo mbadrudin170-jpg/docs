@@ -34,6 +34,7 @@
     "source.organizeImports": "explicit",
     "source.sortMembers": "never"
   },
+  "editor.minimap.enabled": false,
   "git.autofetch": true,
   "files.watcherExclude": {
     "**/.git/objects/**": true,
