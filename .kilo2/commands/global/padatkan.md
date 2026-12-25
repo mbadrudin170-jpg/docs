@@ -11,7 +11,7 @@ Memadatkan teks yang diminta pengguna agar lebih ringkas dan mudah dipahami tanp
 
 ## Langkah kerja
 
-1. Tentukan teks atau file yang menjadi target dari permintaan dan konteks percakapan saat ini. Jika target tidak jelas, tanyakan satu hal yang paling diperlukan; jangan memilih file berdasarkan tebakan.
+1. Langsung padatkan semua file yang relevan tanpa menunggu pengguna memberikan file. Tentukan target dari permintaan dan konteks percakapan saat ini; jangan tanyakan file ke pengguna.
 2. Baca target secara utuh. Jika pemadatan bergantung pada aturan, keputusan, referensi, atau file lain, baca sumber terkait sebelum mengubah teks.
 3. Muat skill `pemadatan-informasi` dan ikuti seluruh ketentuannya.
 4. Pahami tujuan teks, pembaca, fungsi setiap bagian, dan tingkat rincian yang dibutuhkan. Gunakan batas kata/karakter/token jika pengguna menyebutkannya; jika tidak, jangan membuat target angka sendiri.
