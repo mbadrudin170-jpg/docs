@@ -20,8 +20,7 @@ Memadatkan teks yang diminta pengguna agar lebih ringkas dan mudah dipahami tanp
 7. Pertahankan struktur yang membantu penggunaan. Gabungkan butir hanya jika benar-benar memiliki maksud dan kondisi yang sama.
 8. Bandingkan versi hasil dengan sumber. Pastikan tidak ada informasi penting yang hilang dan tidak ada aturan, asumsi, fakta, atau keputusan baru yang ditambahkan.
 9. Jika target memiliki ambiguitas yang dapat mengubah makna, hentikan bagian tersebut dan diskusikan dengan pengguna, bukan menebak.
-10. Ikuti gerbang persetujuan dan prosedur perubahan file dalam `AGENTS.md` serta command `/terapkan`. Jangan mengedit sebelum persetujuan perubahan diberikan sesuai aturan repository.
-11. Setelah perubahan diizinkan, baca ulang file hasil dan periksa diff. Laporkan bagian yang dipadatkan, hal penting yang dipertahankan, serta verifikasi yang dilakukan.
+10. Setelah perubahan diizinkan, baca ulang file hasil dan periksa diff. Laporkan bagian yang dipadatkan, hal penting yang dipertahankan, serta verifikasi yang dilakukan.
 
 ## Batasan
 
