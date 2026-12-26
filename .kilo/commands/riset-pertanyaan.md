@@ -68,21 +68,26 @@ Tambahkan hasil pada `gudang-riset.md` dengan format yang konsisten:
 - Status riset: Terverifikasi / Sebagian terverifikasi / Diperdebatkan / Belum terverifikasi
 
 ### Jawaban ringkas
+
 [Jawaban langsung berdasarkan bukti, beserta batas kepastiannya.]
 
 ### Temuan dan bukti
-| ID | Klaim/temuan | Status | Bukti dan batasan |
-|---|---|---|---|
-| F-001 | ... | Terverifikasi / Sebagian / Diperdebatkan / Belum terverifikasi | ... |
+
+| ID    | Klaim/temuan | Status                                                         | Bukti dan batasan |
+| ----- | ------------ | -------------------------------------------------------------- | ----------------- |
+| F-001 | ...          | Terverifikasi / Sebagian / Diperdebatkan / Belum terverifikasi | ...               |
 
 ### Perbedaan atau kekosongan bukti
+
 [Catat sumber yang bertentangan, hal yang belum diketahui, dan pertanyaan yang belum terjawab. Tulis "Tidak ditemukan" hanya setelah pemeriksaan yang memadai.]
 
 ### Sumber
+
 1. [Judul] — [penerbit/penulis], [tanggal publikasi jika tersedia]. Jenis: [primer/sekunder]. Mendukung: [ID klaim]. URL: [tautan].
 2. ...
 
 ### Batas penggunaan
+
 [Hal yang aman dinyatakan, hal yang harus diberi konteks, dan klaim yang tidak boleh dinyatakan sebagai fakta.]
 ```
 
@@ -99,6 +104,7 @@ Jangan menulis status "Terverifikasi" jika sumber hanya berupa snippet, sumber t
 ## Verifikasi dan laporan
 
 Sebelum selesai, baca ulang kedua file dan pastikan:
+
 - Pertanyaan asli tersimpan persis dan tidak duplikat.
 - ID pertanyaan dan riset saling terhubung.
 - Setiap klaim penting memiliki bukti dan sumber yang dapat ditelusuri.

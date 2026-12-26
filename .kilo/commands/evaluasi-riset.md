@@ -53,6 +53,7 @@ Evaluasi apakah hasil riset di folder proyek sudah cukup kuat, akurat, dan relev
 ### 5. Kelayakan untuk konten
 
 Nilai apakah riset:
+
 - memiliki jawaban/fakta utama yang jelas;
 - memiliki detail spesifik yang menarik tanpa sensasionalisme;
 - menyediakan konteks agar penonton tidak salah memahami fakta;
@@ -64,6 +65,7 @@ Kelayakan konten bukan pengganti akurasi. Cerita yang menarik tetapi bukti utama
 ## Verifikasi web
 
 Gunakan tool pencarian web dan pembaca halaman yang tersedia untuk mengecek ulang sumber serta mencari konfirmasi independen atau sumber yang lebih kuat. Jika tool tidak tersedia atau gagal:
+
 - lakukan hanya pemeriksaan struktur dan konsistensi internal yang memang dapat dibuktikan;
 - tandai evaluasi sebagai terbatas;
 - jangan memberi status "Layak" seolah-olah verifikasi sumber sudah dilakukan;
@@ -95,13 +97,16 @@ Format:
 - Cakupan pemeriksaan: [struktur internal dan/atau verifikasi web]
 
 #### Temuan
+
 - [Klaim/bukti/sumber yang kuat]
 - [Klaim tanpa bukti, sumber lemah, konflik, atau kekosongan]
 
 #### Perbaikan riset yang diperlukan
+
 - [Langkah riset spesifik; tulis "Tidak ada" jika tidak ada]
 
 #### Batas penggunaan konten
+
 - [Klaim yang aman digunakan dan konteks yang wajib dipertahankan]
 ```
 
@@ -117,6 +122,7 @@ Jangan menulis ulang, menghapus, atau mengubah kesimpulan dan temuan riset asli.
 ## Verifikasi dan laporan
 
 Baca ulang bagian evaluasi yang ditulis dan pastikan temuan asli tidak berubah. Laporkan:
+
 - path proyek dan ID yang dievaluasi;
 - status tiap riset beserta alasan;
 - klaim/sumber yang bermasalah;
