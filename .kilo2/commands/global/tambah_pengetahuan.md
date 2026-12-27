@@ -164,7 +164,7 @@ Laporan harus membedakan:
 - konfirmasi tidak ada penulisan ke `MEMORI.md`;
 - sinkronisasi/pemeriksaan yang berhasil, gagal, atau belum dapat dijalankan.
 
-Jangan mengklaim kesalahan sudah dicegah sepenuhnya hanya karena instruksi diperbarui. Nyatakan bahwa instruksi telah diperkuat; efektivitasnya baru terbukti setelah diterapkan dan diverifikasi pada pelaksanaan berikutnya."
+Jangan mengklaim kesalahan sudah dicegah sepenuhnya hanya karena instruksi diperbarui. Nyatakan bahwa instruksi telah diperkuat; efektivitasnya baru terbukti setelah diterapkan dan diverifikasi pada pelaksanaan berikutnya.
 
 Sampaikan:
 
