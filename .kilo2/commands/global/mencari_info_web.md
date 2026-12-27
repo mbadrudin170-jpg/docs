@@ -69,6 +69,17 @@ Bukti riset yang sah:
 
 Menyebut nama tool, menuliskan query, mencantumkan URL, atau mengulang snippet bukan bukti riset dilakukan.
 
+### Permintaan eksplisit untuk membuka lebih banyak artikel
+
+Permintaan seperti "banyakin webfetch", "buka lebih banyak artikel", atau "webfetch bukan websearch" harus diperlakukan sebagai instruksi tentang pembacaan halaman, bukan sekadar pencarian kandidat.
+
+1. Periksa URL hasil websearch sebelumnya dan URL yang sudah tersedia dalam konteks. Identifikasi kandidat relevan yang belum dibuka.
+2. Jika pengguna meminta lebih banyak artikel, panggil webfetch pada URL kandidat yang belum diperiksa. Jangan hanya menambah query pencarian, mengulang ringkasan, atau meminta keputusan yang sama sebelum menuntaskan URL yang tersedia.
+3. Jika pengguna secara eksplisit mengatakan webfetch, bukan websearch, jangan jalankan websearch. Gunakan URL yang sudah ditemukan atau diberikan.
+4. Jika tidak ada URL kandidat baru yang tersisa dan pengguna melarang pencarian, laporkan bahwa pembacaan tambahan membutuhkan URL baru atau izin untuk mencari kandidat; jangan berpura-pura sudah menambah artikel.
+5. Catat artikel yang benar-benar berhasil dibaca, bagian yang relevan, tanggal/penerbit, dan status akses. Bedakan sumber independen dari salinan atau sindikasi.
+6. Dalam jawaban, tunjukkan tambahan bukti dari halaman yang baru dibuka. Jangan menyebut pembacaan bertambah bila hanya mengulang sumber lama.
+
 ## 3. Konfigurasi Web Search Kilo
 
 Periksa dokumentasi resmi dan konfigurasi aktual; jangan ubah konfigurasi otomatis.
