@@ -143,6 +143,17 @@ Jika pertanyaan tidak terkait repository, jangan memaksakan pemeriksaan kode.
 
 Jangan menganggap kode benar hanya karena mirip contoh dokumentasi. Periksa target SDK, permission, lifecycle/callback, batas API, dan tujuan produk.
 
+## 6A. Verifikasi artikel yang memuat gambar
+
+Jika pengguna meminta artikel/sumber yang memiliki foto atau gambar tertentu:
+
+1. Perlakukan hasil `websearch` sebagai kandidat, bukan bukti bahwa gambar yang dimaksud benar-benar ada pada halaman.
+2. Buka setiap halaman artikel kandidat dengan `webfetch` sebelum menyatakan bahwa artikel tersebut memuat gambar relevan.
+3. Periksa konten halaman untuk memastikan gambar benar-benar tampil/tersemat dan sesuai subjek. Periksa caption, kredit fotografer/pemilik, tanggal, serta konteks gambar bila tersedia.
+4. Bedakan URL halaman artikel dari URL berkas gambar langsung. Jangan menyebut URL artikel sebagai tautan gambar langsung atau sebaliknya.
+5. Jika halaman tidak dapat dibuka, konten gambar tidak tersedia dalam hasil fetch, atau kecocokannya tidak dapat dipastikan, tampilkan sebagai **kandidat belum terverifikasi** dan jelaskan bagian yang belum dapat diperiksa. Jangan mengklaim artikel berisi gambar yang relevan.
+6. Jika pengguna bertanya apakah visual perlu dimasukkan ke konten, jawab pertimbangan editorialnya terlebih dahulu. Keterbatasan `webfetch` atau inspeksi gambar hanya membatasi verifikasi aset, bukan menentukan keputusan editorial.
+
 ## 7. Format laporan
 
 Mulai dari jawaban utama. Sertakan:

@@ -161,3 +161,5 @@ Jika referensi tidak bisa dibuka: periksa path relatif dari root repo/direktori 
 - [ ] Semua aturan dibaca.
 - [ ] Indeks skill + `available_skills` diperiksa; skill relevan dimuat penuh (atau dinyatakan tidak ada) sebelum analisis/pengeditan.
 - [ ] Konteks proyek dipahami sebelum bekerja.
+
+**23. Verifikasi sumber dan media web.** Hasil pencarian hanya petunjuk, bukan bukti isi halaman. Klaim tentang isi artikel atau keberadaan gambar di dalam artikel wajib didasarkan pada halaman yang benar-benar dibuka dan diperiksa. Bedakan URL artikel dari URL berkas gambar langsung; jangan menyebut gambar tersedia/relevan jika belum diverifikasi. Jika halaman gagal dibuka, tandai kandidat sebagai belum terverifikasi. Saat pengguna meminta pertimbangan editorial tentang perlu/tidaknya suatu visual, jawab fungsi editorialnya secara terpisah dari kemampuan memeriksa berkas media; keterbatasan inspeksi media bukan alasan untuk menyimpulkan visual tidak diperlukan.

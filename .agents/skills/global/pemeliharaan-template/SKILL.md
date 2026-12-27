@@ -74,6 +74,13 @@ Untuk pekerjaan yang hanya menyentuh satu bagian, periksa template terkait dan d
 3. Masukkan pelajaran sebagai standar hanya setelah bukti cukup dan pengguna menyetujui perubahan editorial bila menyangkut preferensi.
 4. Setelah standar atau skill pemilik diperbarui, audit template yang menerapkan prinsip tersebut dan selaraskan bila diperlukan.
 
+## Rekomendasi editorial dan pemeriksaan media
+
+- Pisahkan keputusan editorial tentang perlu/tidaknya foto, ilustrasi, diagram, atau visual lain dari pemeriksaan teknis terhadap berkas media.
+- Jika pengguna bertanya apakah suatu visual perlu disertakan, nilai fungsi visual itu terhadap alur cerita, konteks, bukti, kejelasan, dan kebutuhan audiens; jawab pertanyaan editorial secara langsung.
+- Jika berkas atau halaman media belum dapat dibuka/diperiksa, nyatakan keterbatasan pemeriksaannya secara terpisah. Jangan menyimpulkan visual tidak diperlukan hanya karena asetnya belum dapat diperiksa.
+- Bedakan foto dokumenter, ilustrasi AI, rekonstruksi, dan visual pendukung. Jangan menyajikan ilustrasi atau rekonstruksi sebagai dokumentasi autentik; kebutuhan label/keterangan harus mengikuti konteks dan sumber.
+
 ## Batas tindakan
 
 - Jangan mengubah preferensi pengguna, identitas kanal, susunan editorial, nama istilah, atau format yang berdampak pada gaya tanpa persetujuan.
