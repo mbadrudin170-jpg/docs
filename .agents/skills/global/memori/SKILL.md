@@ -1,6 +1,18 @@
 ---
 name: memori
-description: Gunakan untuk menyimpan atau memperbarui konteks penting antar sesi dan memisahkan pengetahuan lintas repository dari pengetahuan khusus proyek.
+description: >-
+  Gunakan skill ini untuk menyimpan atau memperbarui pengetahuan lintas sesi dan
+  memisahkan pengetahuan global dari pengetahuan khusus proyek. Setiap kali
+  ditemukan informasi penting—keputusan, preferensi, batasan, konfigurasi,
+  root cause, risiko, atau status verifikasi—wajib menambahkan atau
+  memperbarui file memori proyek `memori/repos/<nama-repository>.md`; progres
+  rutin yang mudah dibangun ulang dari kode/Git tidak dicatat. Simpan fakta
+  terverifikasi dan dugaan secara terpisah, dengan alasan, batasan, dan sumber
+  bila relevan. Tulisan wajib ringkas: hilangkan pengulangan dan kata pengisi,
+  tetapi jangan menghapus substansi, alasan, pengecualian, atau status.
+metadata:
+  scope: global
+  category: documentation
 ---
 
 # Memori Global dan Memori Repository
@@ -16,7 +28,13 @@ Menjaga pengetahuan jangka panjang akurat dan mudah ditemukan. Prinsip utama: ri
 
 ## Pemicu
 
-Gunakan saat pengguna meminta menyimpan/mengingat informasi atau pekerjaan menemukan keputusan, preferensi, batasan, akar masalah, workaround, konfigurasi, risiko, maupun status proyek yang berguna untuk sesi berikutnya. Jangan menambahkan progres rutin yang mudah diketahui dari kode/Git. Permintaan eksplisit menyimpan informasi wajib dipenuhi selama aman.
+Wajib digunakan saat pengguna meminta menyimpan/mengingat informasi atau setiap kali pekerjaan menemukan informasi penting: keputusan dan alasannya, preferensi, batasan, akar masalah, workaround, konfigurasi, risiko, status verifikasi, atau pengetahuan yang tidak mudah disimpulkan dari kode/Git. Informasi penting itu wajib ditambahkan atau diperbarui di file memori proyek terkait, bukan hanya dicatat dalam jawaban. Jangan menambahkan progres rutin yang mudah diketahui dari kode/Git. Permintaan eksplisit menyimpan informasi wajib dipenuhi selama aman.
+
+## Wajib catat dan ringkas
+
+- Informasi penting adalah hal yang memengaruhi keputusan, kerja berikutnya, atau mencegah pengulangan: keputusan dan alasannya, preferensi, batasan, konfigurasi, struktur/kontrak yang tidak jelas dari kode, root cause dan perbaikan terbukti, risiko, status verifikasi, serta pengetahuan negatif. Progres rutin yang mudah diketahui dari kode/Git bukan informasi penting.
+- Setiap informasi penting wajib masuk `memori/repos/<nama-repository>.md`; gunakan memori global hanya bila informasinya benar-benar lintas repository. Jangan menunggu permintaan eksplisit untuk menyimpan fakta penting.
+- Tulisan wajib ringkas: satu paragraf satu gagasan, hilangkan pengulangan, kata pengisi, dan redaksi berlebihan. Ringkas redaksi, bukan substansi; jangan menghapus alasan, batasan, pengecualian, status, atau referensi yang masih diperlukan.
 
 ## Pembacaan dan cakupan
 
@@ -48,7 +66,7 @@ Jangan hilangkan alasan, cakupan, pengecualian, ketergantungan, path/simbol, ata
 
 Gunakan heading deskriptif. Setiap section/subsection berisi tepat satu paragraf; jangan gunakan bullet/daftar di isi memori. Jangan tulis tanggal pada isi paragraf. Satu penanda waktu di bawah judul utama: > Diperbarui: YYYY-MM-DD HH:mm:ss WIB (Asia/Jakarta). Gunakan Bahasa Indonesia, istilah konsisten, serta path/simbol yang membantu menemukan sumber. Cantumkan nomor baris hanya jika telah diverifikasi dan berguna. Tandai status seperti terverifikasi, belum terverifikasi, atau keputusan pengguna bila penting.
 
-Tidak ada batas karakter, kata, kalimat, atau ukuran file. Jika panjang, hilangkan pengulangan atau pecah berdasarkan topik—jangan buang substansi. Satu paragraf bukan alasan mencampur topik berbeda.
+Tidak ada batas karakter, kata, kalimat, atau ukuran file. Jika panjang, hilangkan pengulangan atau pecah berdasarkan topik—jangan buang substansi. Satu paragraf bukan alasan mencampur topik berbeda. Isi memori juga wajib ringkas: satu paragraf satu gagasan, tanpa pengulangan atau kata pengisi.
 
 ## Larangan
 
@@ -57,8 +75,10 @@ Jangan mencampur informasi proyek ke memori global; membaca semua memori proyek;
 ## Aturan wajib dan checklist
 
 - Permintaan eksplisit menyimpan informasi harus dipenuhi.
+- Setiap informasi penting wajib ditambahkan atau diperbarui di file memori proyek; jangan hanya mencatatnya di jawaban.
 - Jika ragu apakah fakta berguna, simpan versi ringkas dan tandai statusnya.
 - Jangan menimpa informasi lama yang masih valid; perbarui selektif.
 - Setiap perubahan isi memperbarui penanda waktu WIB di bagian atas.
 - Perubahan memori tidak memerlukan commit kecuali diminta.
+- Penulisan wajib ringkas: hilangkan pengulangan dan kata pengisi tanpa menghapus substansi, alasan, batasan, atau status.
 - Pastikan cakupan benar, fakta/dugaan dibedakan, alasan dan batasan penting tetap ada, tidak ada secret, setiap section satu paragraf, waktu valid, dan hasil sesuai inventaris.
