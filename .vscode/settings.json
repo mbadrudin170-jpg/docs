@@ -49,5 +49,5 @@
   "files.exclude": {
     "**/.*": false
   },
-  "git.autofetchPeriod": 300
+  "git.autofetchPeriod": 60
 }
