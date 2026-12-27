@@ -119,6 +119,12 @@ Lakukan pemeriksaan ini sebelum memutuskan bahwa pengetahuan cukup disimpan di R
 2. **Skill:** perbarui Skill pemilik topik untuk pengetahuan yang dapat digunakan kembali pada pelaksanaan topik tersebut, termasuk pengetahuan domain/provider khusus yang ditemukan dari satu proyek. Periksa seluruh indeks yang berlaku dan baca Skill kandidat penuh. Buat Skill baru hanya jika kebutuhan berulang, pemicu dan tanggung jawabnya berbeda, serta belum ada Skill yang dapat diperluas.
 3. Jika teknologi atau pemilik tidak dapat dipastikan dan pilihan akan mengubah cakupan atau perilaku, ajukan satu pertanyaan spesifik kepada pengguna sebelum mengubah file.
 
+### Kepatuhan terhadap persetujuan dan keputusan pengguna
+
+Jika pengguna menyetujui rekomendasi konkret yang diajukan dalam proses ini (misalnya dengan "setuju", "oke kerjakan", atau ungkapan setara yang jelas merujuk pada usulan), lanjutkan pelaksanaan seluruh langkah yang tercakup dalam persetujuan tersebut. Jangan memperlakukan persetujuan sebagai izin untuk menganalisis saja, lalu menolak tindakan yang sebelumnya direkomendasikan dengan alasan batasan yang dibuat oleh command ini. Jangan mengubah pilihan eksplisit pengguna menjadi beberapa alternatif atau mempertahankan opsi yang telah ditolak.
+
+Sebelum menerapkan, cocokkan tindakan dengan cakupan persetujuan dan aturan berprioritas lebih tinggi. Jika ada konflik nyata, risiko baru, prasyarat yang belum terpenuhi, atau bagian usulan yang ambigu, hentikan hanya bagian yang terdampak, jelaskan konflik/bukti spesifik, dan ajukan satu klarifikasi yang diperlukan. Jangan mengabaikan bagian lain yang sudah jelas disetujui. Catat keputusan pengguna sebagai keputusan, bukan hipotesis; jangan memperluasnya menjadi standar lintas proyek/provider kecuali cakupannya memang dinyatakan atau disetujui.
+
 ### 7. Terapkan perubahan
 
 1. Baca seluruh file target dan aturan/skill pemeliharaan yang relevan sebelum mengedit.
