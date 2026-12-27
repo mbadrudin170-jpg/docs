@@ -16,19 +16,19 @@ Jika pemuat skill gagal, baca langsung file `SKILL.md` sesuai aturan `.agents/ru
 
 ## Struktur utama
 
-| Lokasi                             | Kegunaan                                                      |
-| ---------------------------------- | ------------------------------------------------------------- |
-| `AGENTS.md`                        | Instruksi utama agent dalam repository ini.                   |
-| `MEMORI.md`                        | Memori global pengguna dan pengetahuan lintas repository.     |
-| `.agents/rules/`                   | Aturan kerja; termasuk indeks pada `skill_index/`.            |
-| `.agents/skills/global/`           | Skill global: aturan, command, memori, dan lain-lain.         |
-| `.agents/skills/code/`             | Skill code: `global-code`, `flutter`, dan `react_expo`.       |
-| `.kilo2/commands/`                 | Command Kilo Code yang dipanggil pengguna.                    |
-| `.kilo2/kilo2.json`                | Konfigurasi Kilo Code generasi kedua.                         |
-| `.vscode/`                         | Pengaturan editor dan snippet.                                |
-| `plugins/khusus/`                  | Sumber skill dan manifest sinkronisasi plugin ChatGPT Khusus. |
-| `script/`                          | Skrip pembantu dan sinkronisasi.                              |
-| `keybinding.json`                  | Keybinding editor.                                            |
+| Lokasi                   | Kegunaan                                                      |
+| ------------------------ | ------------------------------------------------------------- |
+| `AGENTS.md`              | Instruksi utama agent dalam repository ini.                   |
+| `MEMORI.md`              | Memori global pengguna dan pengetahuan lintas repository.     |
+| `.agents/rules/`         | Aturan kerja; termasuk indeks pada `skill_index/`.            |
+| `.agents/skills/global/` | Skill global: aturan, command, memori, dan lain-lain.         |
+| `.agents/skills/code/`   | Skill code: `global-code`, `flutter`, dan `react_expo`.       |
+| `.kilo2/commands/`       | Command Kilo Code yang dipanggil pengguna.                    |
+| `.kilo2/kilo2.json`      | Konfigurasi Kilo Code generasi kedua.                         |
+| `.vscode/`               | Pengaturan editor dan snippet.                                |
+| `plugins/khusus/`        | Sumber skill dan manifest sinkronisasi plugin ChatGPT Khusus. |
+| `script/`                | Skrip pembantu dan sinkronisasi.                              |
+| `keybinding.json`        | Keybinding editor.                                            |
 
 Indeks Video Produksi tersedia, tetapi folder skill `.agents/skills/video-production/` sudah dihapus dari repository ini; periksa path target pada indeks sebelum memuat skill.
 
