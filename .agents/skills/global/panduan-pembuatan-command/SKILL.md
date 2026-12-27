@@ -71,7 +71,7 @@ Susun instruksi berdasarkan kebutuhan command, dengan urutan yang mudah dijalank
 7. Verifikasi yang membuktikan hasil.
 8. Format laporan akhir bila diperlukan.
 
-Gunakan kalimat operasional dan istilah yang konsisten. Bedakan dengan tegas tindakan hanya-baca, perubahan file, operasi Git, dan tindakan eksternal. Hindari mengulang aturan global secara panjang; rujuk file aturan/skill yang benar-benar ada. Command tidak boleh melemahkan atau membatalkan AGENTS.md, rules, skills, maupun persetujuan eksplisit pengguna.
+Gunakan kalimat operasional dan istilah yang konsisten. Bedakan dengan tegas tindakan hanya-baca, perubahan file, operasi Git, dan tindakan eksternal. Hindari mengulang aturan global secara panjang; rujuk file aturan/skill yang benar-benar ada. Command tidak boleh melemahkan atau membatalkan AGENTS.md, rules, skills, maupun persetujuan eksplisit pengguna. Jika pengguna secara eksplisit menyetujui rekomendasi atau langkah konkret yang diajukan command, perlakukan persetujuan itu sebagai instruksi untuk melaksanakan langkah tersebut dalam cakupan yang disetujui. Jangan mengulang penolakan berdasarkan batasan command yang dibuat sendiri atau menafsirkan persetujuan sebagai sekadar izin untuk menganalisis. Jika langkah bertentangan dengan aturan berprioritas lebih tinggi, tidak aman, atau prasyarat faktualnya belum terpenuhi, jelaskan konflik spesifik dan minta keputusan yang benar-benar diperlukan; jangan diam-diam mengabaikan persetujuan.
 
 Jangan membuat command terlalu umum tanpa pemicu atau hasil yang jelas. Periksa command sejenis sebelum membuat yang baru; perluas command yang sudah ada bila tanggung jawabnya sama dan tidak menimbulkan konflik.
 

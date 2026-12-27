@@ -38,4 +38,6 @@ Memilih indeks skill berdasarkan cakupan pekerjaan agar panduan umum, panduan pe
 
 ## Fallback dan verifikasi
 
+Sebelum memuat skill dari indeks, verifikasi bahwa setiap path yang akan digunakan benar-benar tersedia pada sumber kanonis repository (ikuti symlink bila berlaku). Jika path tidak ditemukan, tandai sebagai referensi rusak, laporkan path dan indeks asalnya, lalu jangan mengklaim skill tersebut tersedia atau telah dimuat. Jangan mengarang path pengganti. Lanjutkan dengan skill relevan lain yang valid bila memungkinkan.
+
 Jika pemuat skill gagal, baca langsung file `SKILL.md` yang tercantum pada indeks sesuai aturan repository. Jangan mengaku skill telah dimuat jika isi lengkapnya belum berhasil dibaca. Sebelum bekerja, pastikan semua indeks yang sesuai sudah dievaluasi dan semua skill relevan sudah dibaca penuh.
