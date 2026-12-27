@@ -59,6 +59,8 @@ Urutan wajib sebelum analisis, pencarian, pengeditan, atau tindakan lain.
 
 **20.** Instruksi turunan (command/skill/prompt/snippet/config) wajib selaras aturan global/proyek; jangan longgorkan/batalkan. Konflik → telusuri semua sumber, perbaiki konsisten. Instruksi eksplisit terbaru pengguna berlaku ruang lingkup permintaan.
 
+**21.** Dilarang mengubah, menghapus, atau mengganti nama file apapun di folder `referensi_github/`, kecuali file `referensi_github/daftar_link_referensi.md`. Folder ini berisi submodule referensi eksternal yang hanya boleh dibaca; hanya `daftar_link_referensi.md` yang boleh diperbarui (misalnya catatan terakhir clone ulang).
+
 ## Gaya Jawaban dan Penjelasan
 
 Gunakan Bahasa Indonesia sederhana. Inti jawaban dalam 1 kalimat. Jelaskan istilah asing pada kemunculan pertama. Ringkas tetapi lengkap; prioritas lengkap dan mudah dipahami. Jangan narasi proses internal (kecuali pekerjaan repo: sebutkan skill yang dimuat singkatnya). Laporan hasil nyata sebagai inti jawaban.
