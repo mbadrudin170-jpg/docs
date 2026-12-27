@@ -1,12 +1,39 @@
 ---
-description: 'Simpan pengetahuan baru hanya ke Rules atau Skill. Command ini tidak menulis ke MEMORI.md.'
+description: 'Audit dan tingkatkan Rules atau Skill pada setiap pemanggilan berdasarkan kesalahan, celah, dan peluang perbaikan yang terverifikasi.'
 ---
 
 # Tambah Pengetahuan
 
 ## Tujuan
 
-Mengidentifikasi, memverifikasi, dan menyimpan pengetahuan baru hanya ke lokasi kanonik Rules atau Skill yang paling sesuai; Dokumentasi/referensi dan Command bukan lokasi akhir. Untuk pengetahuan yang memperbaiki atau melengkapi cara kerja suatu topik, wajib telusuri dan perbarui Skill pemilik topik bila pengetahuan itu dapat digunakan kembali pada pelaksanaan berikutnya. Jangan otomatis memasukkan semua pengetahuan ke skill, tetapi jangan mengabaikan Skill hanya karena temuan awal berasal dari satu proyek atau satu provider.
+Melakukan perbaikan berkelanjutan terhadap Rules atau Skill berdasarkan pekerjaan, kesalahan, koreksi pengguna, dan celah prosedur yang ditemukan. Setiap pemanggilan wajib menerapkan minimal satu peningkatan bermakna pada Rules atau Skill pemilik topik; bukan hanya menyimpan pengetahuan baru. Jika tidak ada pengetahuan baru, lakukan audit proaktif untuk menemukan instruksi yang ambigu, tahapan yang terlewat, batasan yang belum jelas, atau validasi yang lemah. Dokumentasi/referensi dan Command bukan lokasi akhir penyimpanan pengetahuan.
+
+## Prinsip Perbaikan Berkelanjutan (Wajib)
+
+Setiap pemanggilan command ini wajib menghasilkan **minimal satu perubahan bermakna pada Rules atau Skill** yang relevan. Jangan mengakhiri proses hanya dengan menyatakan tidak ada pengetahuan baru.
+
+Bentuk peningkatan yang dapat diterapkan:
+- **Penambahan:** memasukkan fakta atau prosedur baru yang sudah diverifikasi.
+- **Penegasan:** memperkuat kewajiban yang terbukti sering terlewat.
+- **Perjelasan:** menghilangkan instruksi ambigu atau tafsir ganda.
+- **Penyempurnaan:** memperbaiki urutan kerja, prasyarat, atau pembagian tanggung jawab.
+- **Pencegahan:** menambahkan batas, kondisi berhenti, atau penanganan kegagalan agar kesalahan tidak berulang.
+- **Validasi:** menambahkan pemeriksaan hasil yang dapat membuktikan pekerjaan benar.
+- **Konsolidasi:** menyelesaikan duplikasi atau konflik tanpa menghilangkan ketentuan yang masih diperlukan.
+
+Perubahan dinilai bermakna bila memperjelas perilaku yang harus dilakukan, kondisi pemicunya, hasil yang diharapkan, atau cara memverifikasinya. Utamakan instruksi operasional yang menyebut tindakan, bukti hasil, dan respons ketika pemeriksaan gagal.
+
+Jika kesalahan terjadi meskipun instruksi serupa sudah ada, jangan sekadar mengulang kalimat yang sama. Cari penyebab kegagalan dan perkuat mekanisme yang relevan, misalnya urutan wajib, pemeriksaan sebelum lanjut, kriteria lulus/gagal, atau kewajiban melaporkan bukti. Jangan menganggap pengulangan teks otomatis membuat instruksi lebih dipatuhi.
+
+Jika tidak ada pengetahuan baru atau kesalahan eksplisit, lakukan audit proaktif pada Rules/Skill pemilik topik. Periksa sekurang-kurangnya:
+- pemicu dan cakupan instruksi;
+- prasyarat serta urutan langkah;
+- kasus tepi, variasi provider, format, dan jenis file yang relevan;
+- fallback ketika sumber, tool, atau akses tidak tersedia;
+- kriteria validasi dan bukti penyelesaian;
+- konflik, duplikasi, atau istilah yang berpotensi disalahartikan.
+
+Jangan membuat perubahan kosmetik, mengganti sinonim tanpa memperbaiki makna, menambahkan catatan kasus sekali pakai, atau mengubah file yang tidak berkaitan hanya untuk menghasilkan diff. Jangan menghitung perubahan pada command ini, laporan, README, dokumentasi, atau MEMORI.md sebagai pemenuhan kewajiban; peningkatan wajib harus benar-benar diterapkan pada Rules atau Skill pemilik topik.
 
 ## Larangan: Penulisan ke MEMORI.md
 
@@ -59,7 +86,18 @@ Untuk domain yang memiliki Skill khusus (misalnya produksi video, animasi, voice
 
 Pengecualian: kewajiban atau larangan yang harus diketahui dan dipatuhi pada setiap pekerjaan dalam cakupan, tanpa menunggu topik tertentu muncul, tetap ditempatkan pada Rules sesuai cakupan global atau teknologinya. Skill digunakan untuk panduan teknis yang dimuat saat topik terkait dikerjakan.
 
-### 4. Telusuri dampak dan pemilik Skill
+### 4. Pastikan root workspace dan sumber kanonis
+
+Sebelum menyatakan Rules atau Skill tidak tersedia, temukan lokasi sumber yang benar. Jangan hanya memeriksa folder target atau root repository aktif.
+
+1. Identifikasi root workspace, root repository aktif, lokasi file yang sedang dikerjakan, serta direktori induk yang instruksinya berlaku.
+2. Periksa `AGENTS.md`, `.gitmodules`, status submodule, dan symlink yang relevan. Ikuti symlink sampai ke target sebenarnya bila akses tersedia.
+3. Periksa `.agents/` pada repository aktif dan root induk yang berlaku. Jika repository menggunakan submodule atau symlink `docs/`, periksa sumber kanonis `docs/.agents/` atau path hasil resolusi symlink tersebut.
+4. Baca Rules, indeks, dan Skill dari sumber kanonis yang benar. Bedakan file yang tidak ada, symlink putus, submodule belum tersedia, akses ditolak, dan tool pembaca gagal.
+5. Jangan menyimpulkan Rules/Skill tidak tersedia hanya karena `<root-repository-aktif>/.agents/` tidak ditemukan. Jangan menebak path; buktikan dari konfigurasi dan filesystem aktual.
+6. Jika sumber kanonis tidak dapat dijangkau, laporkan setiap path yang benar-benar diperiksa dan jenis hambatannya. Jangan mengklaim semua Rules/Skill sudah diaudit atau dimuat.
+
+### 5. Telusuri dampak dan pemilik Skill
 
 Lakukan pemeriksaan ini sebelum memutuskan bahwa pengetahuan cukup disimpan di Rules atau Skill.
 
@@ -73,13 +111,13 @@ Lakukan pemeriksaan ini sebelum memutuskan bahwa pengetahuan cukup disimpan di R
 8. Jika tidak ada Skill yang sesuai, baru pertimbangkan membuat Skill baru setelah memastikan kebutuhan berulang, pemicu dan tanggung jawabnya berbeda, serta tidak ada Skill lama yang dapat diperluas. Jika pengetahuan benar-benar hanya fakta/keputusan satu kali yang tidak mengubah cara kerja berulang, jangan memaksakannya ke Skill.
 9. Catat Skill yang diperiksa, Skill yang diperbarui, dan alasan jika kandidat tidak diubah. Jika pemilik atau cakupan tetap tidak dapat dipastikan dan akan mengubah hasil secara material, ajukan satu pertanyaan spesifik sebelum mengedit.
 
-### 5. Periksa pemilik dan cakupan
+### 6. Periksa pemilik dan cakupan
 
 1. **Rules:** tentukan apakah kewajiban berlaku global atau khusus teknologi. Perbarui file aturan yang sudah memiliki topik tersebut. Untuk aturan baru, ikuti ketentuan repository tentang pendaftaran pada `AGENTS.md`; jangan membuat lokasi aturan baru tanpa memeriksa konvensi.
 2. **Skill:** perbarui Skill pemilik topik untuk pengetahuan yang dapat digunakan kembali pada pelaksanaan topik tersebut, termasuk pengetahuan domain/provider khusus yang ditemukan dari satu proyek. Periksa seluruh indeks yang berlaku dan baca Skill kandidat penuh. Buat Skill baru hanya jika kebutuhan berulang, pemicu dan tanggung jawabnya berbeda, serta belum ada Skill yang dapat diperluas.
 3. Jika teknologi atau pemilik tidak dapat dipastikan dan pilihan akan mengubah cakupan atau perilaku, ajukan satu pertanyaan spesifik kepada pengguna sebelum mengubah file.
 
-### 6. Terapkan perubahan
+### 7. Terapkan perubahan
 
 1. Baca seluruh file target dan aturan/skill pemeliharaan yang relevan sebelum mengedit.
 2. Ikuti instruksi repository, skill terkait, format, konvensi penamaan, dan batas izin.
@@ -88,15 +126,16 @@ Lakukan pemeriksaan ini sebelum memutuskan bahwa pengetahuan cukup disimpan di R
 5. Perbarui referensi silang dan indeks skill bila diwajibkan oleh aturan repository.
 6. Jangan mengubah file di luar lokasi yang dipilih kecuali sinkronisasi atau referensi terkait memang diwajibkan.
 
-### 7. Verifikasi dan laporkan
+### 8. Verifikasi dan laporkan
 
 1. Baca ulang semua file yang diubah.
 2. Pastikan pengetahuan tersimpan pada lokasi yang tepat, tidak duplikat, tidak bertentangan, dan tidak memperluas cakupan tanpa bukti.
 3. Jika pengetahuan memengaruhi pelaksanaan suatu topik, pastikan Skill pemilik benar-benar diperbarui. Baca ulang bagian hasil perubahan dan cocokkan dengan perilaku yang diharapkan serta cakupan provider/format yang telah diverifikasi. Jangan menyatakan selesai hanya karena command ini sudah diperbarui. Pastikan tidak ada penulisan ke `MEMORI.md`.
-4. Pastikan laporan menyebut Skill yang diperiksa, Skill yang diperbarui, serta alasan eksplisit bila tidak ada Skill yang diubah.
-5. Periksa format, tautan, path, indeks, dan referensi silang yang terdampak.
-6. Jalankan pemeriksaan atau sinkronisasi yang diwajibkan oleh aturan repository. Jangan menyatakan pemeriksaan berhasil jika tool atau lingkungan tidak tersedia.
-7. Laporkan ringkas: pengetahuan yang disimpan, alasan pemilihan lokasi, Skill yang diperiksa/diperbarui, file yang berubah, bukti/verifikasi, konfirmasi bahwa tidak ada penulisan ke `MEMORI.md`, serta keterbatasan yang belum diselesaikan.
+4. Pastikan minimal satu peningkatan bermakna benar-benar diterapkan pada Rules atau Skill. Perubahan pada command ini saja tidak memenuhi kewajiban tersebut.
+5. Pastikan laporan menyebut Rules/Skill yang diperiksa dan diperbarui, serta alasan dan bukti untuk setiap kandidat relevan yang tidak diubah.
+6. Periksa format, tautan, path, indeks, dan referensi silang yang terdampak.
+7. Jalankan pemeriksaan atau sinkronisasi yang diwajibkan oleh aturan repository. Jangan menyatakan pemeriksaan berhasil jika tool atau lingkungan tidak tersedia.
+8. Laporkan ringkas: pengetahuan yang disimpan, alasan pemilihan lokasi, Skill yang diperiksa/diperbarui, file yang berubah, bukti/verifikasi, konfirmasi bahwa tidak ada penulisan ke `MEMORI.md`, serta keterbatasan yang belum diselesaikan.
 
 ## Batasan
 
@@ -108,9 +147,24 @@ Lakukan pemeriksaan ini sebelum memutuskan bahwa pengetahuan cukup disimpan di R
 - Jangan melakukan perubahan tanpa izin yang diwajibkan. Jangan commit atau push kecuali pengguna memintanya secara eksplisit.
 - Jika lokasi penyimpanan tetap ambigu, berhenti pada bagian yang bergantung pada keputusan pengguna dan tanyakan secara spesifik.
 
-## Penegasan Saat Tidak Ada Penambahan Baru
+## Kondisi Selesai, Hambatan, dan Pelaporan
 
-Jika pemanggilan command ini tidak menghasilkan Skill atau Rule baru, AI wajib mempertegas Skill atau aturan yang sudah ada sesuai topik yang dikerjakan: sebutkan Skill/Rule yang relevan, status pemuatannya, dan bagian yang sudah berlaku, agar setiap AI tidak mengulang kesalahan yang sama. Jangan mengklaim penambahan baru bila tidak ada perubahan file."
+Command baru dianggap selesai jika minimal satu peningkatan bermakna telah diterapkan pada Rules atau Skill pemilik topik, dibaca ulang, dan diverifikasi. Penambahan informasi baru tidak diwajibkan; peningkatan dapat berupa penegasan, perjelasan, penyempurnaan prosedur, pencegahan, validasi, atau konsolidasi yang memiliki alasan jelas.
+
+Jika tidak ada temuan baru, jangan berhenti. Selesaikan audit proaktif pada Rules/Skill yang relevan, pilih celah paling berdampak dan paling sempit cakupannya, lalu perbaiki pemiliknya. Bila satu kesalahan telah berulang, prioritaskan perbaikan yang mencegah pengulangan, bukan sekadar mencatat bahwa kesalahan pernah terjadi.
+
+Jika perubahan tidak dapat diterapkan karena sumber kanonis tidak dapat diakses, izin tidak tersedia, konflik aturan belum dapat diselesaikan, atau tidak ada cara aman untuk membuktikan perubahan, jangan membuat edit palsu atau mengklaim command selesai. Laporkan penyebab spesifik, path dan sumber yang diperiksa, perubahan yang terhambat, serta satu keputusan yang diperlukan untuk melanjutkan. Kondisi ini adalah hambatan pekerjaan, bukan hasil normal berupa "tidak ada pengetahuan baru".
+
+Laporan harus membedakan:
+- kesalahan atau celah yang ditemukan dan bukti pendukungnya;
+- jenis peningkatan yang diterapkan serta dampak perilaku yang diharapkan;
+- Rules/Skill pemilik yang diperiksa dan diperbarui;
+- Rules/Skill kandidat yang tidak diubah beserta alasannya;
+- file yang berubah dan hasil pembacaan ulang/verifikasi;
+- konfirmasi tidak ada penulisan ke `MEMORI.md`;
+- sinkronisasi/pemeriksaan yang berhasil, gagal, atau belum dapat dijalankan.
+
+Jangan mengklaim kesalahan sudah dicegah sepenuhnya hanya karena instruksi diperbarui. Nyatakan bahwa instruksi telah diperkuat; efektivitasnya baru terbukti setelah diterapkan dan diverifikasi pada pelaksanaan berikutnya."
 
 Sampaikan:
 
