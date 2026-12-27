@@ -3,4 +3,4 @@ description: Memulai sesi kerja dengan memeriksa repository, dokumentasi, dan se
 # agent: ask
 ---
 
-Baca file `AGENTS.md` lalu patuhi patuhi dulu semua perintah yang ada di file itu, sebelum memluai sesi
+Baca file `AGENTS.md` lalu patuhi patuhi dulu semua perintah yang ada di file itu, sebelum memulai sesi
