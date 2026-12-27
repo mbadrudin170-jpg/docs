@@ -13,6 +13,7 @@ Melakukan perbaikan berkelanjutan terhadap Rules atau Skill berdasarkan pekerjaa
 Setiap pemanggilan command ini wajib menghasilkan **minimal satu perubahan bermakna pada Rules atau Skill** yang relevan. Jangan mengakhiri proses hanya dengan menyatakan tidak ada pengetahuan baru.
 
 Bentuk peningkatan yang dapat diterapkan:
+
 - **Penambahan:** memasukkan fakta atau prosedur baru yang sudah diverifikasi.
 - **Penegasan:** memperkuat kewajiban yang terbukti sering terlewat.
 - **Perjelasan:** menghilangkan instruksi ambigu atau tafsir ganda.
@@ -26,6 +27,7 @@ Perubahan dinilai bermakna bila memperjelas perilaku yang harus dilakukan, kondi
 Jika kesalahan terjadi meskipun instruksi serupa sudah ada, jangan sekadar mengulang kalimat yang sama. Cari penyebab kegagalan dan perkuat mekanisme yang relevan, misalnya urutan wajib, pemeriksaan sebelum lanjut, kriteria lulus/gagal, atau kewajiban melaporkan bukti. Jangan menganggap pengulangan teks otomatis membuat instruksi lebih dipatuhi.
 
 Jika tidak ada pengetahuan baru atau kesalahan eksplisit, lakukan audit proaktif pada Rules/Skill pemilik topik. Periksa sekurang-kurangnya:
+
 - pemicu dan cakupan instruksi;
 - prasyarat serta urutan langkah;
 - kasus tepi, variasi provider, format, dan jenis file yang relevan;
@@ -156,6 +158,7 @@ Jika tidak ada temuan baru, jangan berhenti. Selesaikan audit proaktif pada Rule
 Jika perubahan tidak dapat diterapkan karena sumber kanonis tidak dapat diakses, izin tidak tersedia, konflik aturan belum dapat diselesaikan, atau tidak ada cara aman untuk membuktikan perubahan, jangan membuat edit palsu atau mengklaim command selesai. Laporkan penyebab spesifik, path dan sumber yang diperiksa, perubahan yang terhambat, serta satu keputusan yang diperlukan untuk melanjutkan. Kondisi ini adalah hambatan pekerjaan, bukan hasil normal berupa "tidak ada pengetahuan baru".
 
 Laporan harus membedakan:
+
 - kesalahan atau celah yang ditemukan dan bukti pendukungnya;
 - jenis peningkatan yang diterapkan serta dampak perilaku yang diharapkan;
 - Rules/Skill pemilik yang diperiksa dan diperbarui;

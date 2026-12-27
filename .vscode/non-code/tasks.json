@@ -6,7 +6,7 @@
     {
       "label": "prettier: write file",
       "type": "shell",
-      "command": "npx prettier --write .",
+      "command": "npx prettier --write . --ignore-path .prettierignore",
       "problemMatcher": []
     }
   ]
