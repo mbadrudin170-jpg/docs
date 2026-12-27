@@ -11,9 +11,11 @@ Menstandarkan pendaftaran dan pengelolaan semua skill wajib di `.agents/rules/sk
 
 ## File yang dikelola
 
+- `.agents/rules/skill_index/global.md` — skill global (termasuk builtin).
+- `.agents/rules/skill_index/global-code.md` — skill pemrograman lintas bahasa/framework.
 - `.agents/rules/skill_index/flutter.md` — skill berbasis Flutter.
-- `.agents/rules/skill_index/global_md.md` — skill global (termasuk builtin).
 - `.agents/rules/skill_index/react_expo.md` — skill berbasis React Native Expo.
+- `.agents/rules/skill_index/khusus-repo.md` — skill khusus proyek/repositori.
 - `.agents/rules/skill_index/video-production.md` — skill produksi konten video.
 
 ## Format entri skill
@@ -38,7 +40,7 @@ Deskripsi diambil dari frontmatter `description` di file `SKILL.md` skill terseb
 2. Pastikan frontmatter `SKILL.md` memiliki `name` dan `description`.
 3. Buka file `.agents/rules/skill_index/<folder>.md` yang sesuai.
 4. Tambahkan entri skill baru dengan format: \`nama-skill\` — deskripsi — path.
-5. Jika skill baru adalah builtin, tambahkan ke `global_md.md` dengan keterangan `builtin`.
+5. Jika skill baru adalah builtin, tambahkan ke `global.md` dengan keterangan `builtin`.
 6. Simpan file.
    ""
 
