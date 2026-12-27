@@ -155,6 +155,20 @@ Format rentang baris: rentang pada label, arahkan ke baris awal terverifikasi.
 
 Jika referensi tidak bisa dibuka: periksa path relatif dari root repo/direktori sesi yang benar; multi-repository pastikan path ke repo yang dikerjakan; file tersedia dan dalam cakupan; path tidak dapat diselesaikan/ambigu → periksa direktori sesi, path absolut hanya bila diperlukan; jangan menyatakan pasti dapat dibuka bila belum diselesaikan; berikan alasan kegagalan, jangan ganti nomor terverifikasi dengan perkiraan.
 
+
+
+## Resolusi Path Absolut ke Repository GitHub
+
+Jika pengguna memberikan path absolut yang menunjukkan file di dalam repository lokal, jangan menganggap path tersebut harus dibaca dari filesystem ChatGPT atau meminta unggahan ulang sebelum memeriksa repository GitHub.
+
+1. Untuk pola `/home/<akun>/<nama-repository>/<path-file>`, perlakukan `<nama-repository>` sebagai identitas kandidat repository dan seluruh bagian setelahnya sebagai path relatif repository. Nama akun pada direktori home bukan otomatis pemilik GitHub dan boleh berbeda dari nama akun yang dikenal.
+2. Pertahankan nama file, kapitalisasi, spasi, ekstensi, dan seluruh segmen path; jangan memotong atau menormalkan nama file secara sembarang.
+3. Resolusikan repository menggunakan identitas `owner/repository` yang sudah terverifikasi dari konteks proyek, remote, atau metadata Git. Jika belum diketahui, cari repository terpasang dengan nama yang sama persis dan verifikasi identitasnya melalui metadata repository. Jangan memilih hasil yang hanya mirip atau menebak owner dari nama direktori home.
+4. Setelah repository teridentifikasi, baca file melalui konektor GitHub pada branch/ref yang sesuai. Gunakan path relatif hasil pemetaan. Jika file tidak ditemukan, periksa branch/ref dan path yang tepat sebelum menyatakan tidak tersedia; bedakan file yang belum diunggah ke GitHub, path salah, akses ditolak, dan kegagalan tool.
+5. Jika beberapa repository dengan nama sama masih mungkin menjadi target dan konteks tidak menentukan salah satunya, minta identitas `owner/repository`; jangan membaca repository tebakan.
+6. Untuk file biner/media, gunakan metode pengambilan yang benar-benar didukung konektor dan bedakan keberhasilan mengambil bytes, membaca metadata, mengekstrak transkrip, serta memeriksa isi media. Base64, ukuran, durasi, codec, waveform, atau metadata lain tidak membuktikan bahwa audio telah didengarkan atau video/gambar telah dilihat.
+7. Klaim bahwa media telah didengar atau dilihat hanya jika kontennya benar-benar tersedia melalui input/modality atau alat inspeksi media yang dapat diproses. Jika konektor hanya mengembalikan bytes/teks Base64 dan tidak ada jalur media yang didukung, jelaskan batasan spesifik serta pemeriksaan yang berhasil dilakukan. Jangan mengarang penilaian isi media. Utamakan jalur pemeriksaan langsung dari repository; minta unggahan atau tindakan pengguna hanya bila tidak ada jalur repository yang dapat menyerahkan konten ke kemampuan inspeksi yang tersedia.
+
 ## Checklist Sebelum Bekerja
 
 - [ ] Folder `.agents/` diperiksa; seluruh aturan dibaca atau keterbatasan dicatat.
