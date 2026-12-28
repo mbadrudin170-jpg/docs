@@ -1,19 +1,23 @@
 ---
-description: 'Tambah pengetahuan hanya untuk pekerjaan terakhir yang AI lakukan.'
+description: 'Wajib mencatat semua pekerjaan AI (hapus, tambah, edit, buat) ke skill yang relevan; identifikasi pekerjaan sesi lalu cari dan perbarui skill agar semua AI tahu tugas yang telah dikerjakan.'
 ---
 
-# Tambah Pengetahuan
+# Tambah Pengetahuan (Wajib)
 
 ## Tujuan
 
-Menambahkan pengetahuan baru ke Rules atau Skill hanya berdasarkan pekerjaan terakhir yang AI lakukan. Command ini tidak melakukan audit proaktif, tidak wajib minimal satu perubahan bermakna pada setiap pemanggilan, dan tidak mencari celah di luar pekerjaan terakhir.
+Menambahkan pengetahuan ke Rules atau Skill untuk **setiap** pekerjaan yang AI lakukan dalam sesi ini, termasuk menghapus, menambah, mengedit, dan membuat file/kode/keterangan. Command ini wajib dijalankan setelah setiap unit pekerjaan selesai agar semua AI mengetahui tugas yang telah dikerjakan pada sesi tersebut.
 
-## Prinsip Perubahan (Wajib)
+Pengetahuan diambil dari seluruh tugas yang AI selesaikan dalam sesi, bukan hanya pekerjaan terakhir. Setelah mengidentifikasi pekerjaan, command wajib mencari skill yang relevan dan menambahkan pengetahuan baru ke skill tersebut, setidaknya memperjelas agar semua AI tahu mengenai tugas yang telah dikerjakan.
 
-- Command ini hanya menangkap pengetahuan dari pekerjaan terakhir AI, bukan pekerjaan sebelumnya maupun seluruh riwayat.
-- Tidak ada kewajiban minimal satu perubahan bermakna pada setiap pemanggilan command.
-- Jika tidak ada pengetahuan baru dari pekerjaan terakhir, hentikan tanpa mengedit Rules atau Skill.
-- Simpan pengetahuan hanya di Rules atau Skill sesuai sifat dan cakupan, bukan di `MEMORI.md`.
+## Prinsip Perubahan (Wajib dan Sangat Wajib)
+
+- Setiap pekerjaan AI (hapus, tambah, edit, buat, dll.) wajib ditambahkan pengetahuan tentangnya ke skill yang relevan. Tidak boleh melewatkan pekerjaan apa pun.
+- Pekerjaan yang tidak dicatat pengetahuannya dianggap belum selesai secara pengetahuan.
+- Jika pekerjaan dilakukan dalam sesi, semua pekerjaan tersebut wajib diidentifikasi dan dicatat ke skill.
+- Simpan pengetahuan hanya di **Rules** atau **Skill** sesuai sifat dan cakupan, bukan di `MEMORI.md`.
+- Jika tidak ada skill yang cocok untuk pekerjaan yang dilakukan, buat skill baru atau perbarui skill pemilik topik yang sudah ada.
+- Laporan akhir wajib menyebutkan pekerjaan apa saja yang dikerjakan, skill yang diperiksa dan diperbarui, serta alasan bukti setiap kandidat yang tidak diubah.
 
 ## Larangan: Penulisan ke MEMORI.md
 
@@ -23,15 +27,26 @@ Menambahkan pengetahuan baru ke Rules atau Skill hanya berdasarkan pekerjaan ter
 
 ## Langkah Kerja
 
-### 1. Pahami dan verifikasi pengetahuan dari pekerjaan terakhir
+### 1. Identifikasi semua pekerjaan AI dalam sesi
 
-1. Ambil pengetahuan dari konteks percakapan, kode, konfigurasi, hasil pengujian, dokumentasi, atau temuan yang terkait dengan pekerjaan terakhir AI.
-2. Rumuskan inti pengetahuan, alasan atau bukti pendukung, kondisi penerapan, cakupan, serta manfaatnya untuk pekerjaan berikutnya.
-3. Pisahkan fakta terverifikasi, keputusan eksplisit pengguna, rekomendasi, dan hipotesis. Jangan menyimpan hipotesis sebagai fakta atau instruksi.
-4. Periksa sumber terkait dan lokasi penyimpanan yang sudah ada. Cari duplikasi, konflik, dan pemilik topik sebelum menulis.
-5. Jangan menyimpan secret, token, password, kredensial, atau data sensitif. Jangan menyimpan detail sementara yang tidak berguna lintas pekerjaan.
+1. Kumpulkan seluruh tugas yang AI telah lakukan dalam sesi ini dari konteks percakapan, kode, konfigurasi, hasil pengujian, dokumentasi, atau temuan.
+2. Identifikasi jenis pekerjaan: menghapus file/folder, menambah file/folder, mengedit file, membuat file/folder, mengubah konfigurasi, dll.
+3. Catat path file yang berubah dan nomor baris yang diverifikasi dari file aktual.
+4. Rumuskan inti pengetahuan dari setiap pekerjaan: alasan atau bukti pendukung, kondisi penerapan, cakupan, serta manfaatnya untuk pekerjaan berikutnya.
+5. Pisahkan fakta terverifikasi, keputusan eksplisit pengguna, rekomendasi, dan hipotesis. Jangan menyimpan hipotesis sebagai fakta atau instruksi.
 
-### 2. Tentukan lokasi berdasarkan sifat pengetahuan
+### 2. Cari skill yang relevan untuk setiap pekerjaan
+
+1. Rumuskan perubahan perilaku yang diharapkan dari setiap pekerjaan: apa yang sebelumnya terlewat/salah, apa yang seharusnya dilakukan AI, dan pada kondisi apa ketentuan itu berlaku.
+2. Cari seluruh indeks Skill yang relevan dan evaluasi semua entri yang berpotensi menjadi pemilik topik. Jangan hanya mencari kata yang sama dengan temuan; periksa Skill berdasarkan tanggung jawabnya.
+3. Baca penuh `SKILL.md` kandidat yang relevan beserta referensi wajib yang berlaku. Tentukan Skill pemilik berdasarkan tugas yang diatur, bukan hanya nama file atau tempat masalah ditemukan.
+4. Telusuri cakupan dampak: semua provider, format keluaran, jenis file, tahap proses, dan variasi alur yang disebut pengguna atau tercakup oleh prosedur Skill. Bedakan ketentuan universal dari ketentuan khusus provider.
+5. **Wajib perbarui Skill pemilik topik** jika pengetahuan baru memperbaiki, melengkapi, atau mengoreksi prosedur, standar keluaran, validasi, batasan, atau keputusan yang akan digunakan kembali saat Skill tersebut dijalankan.
+6. Tempatkan pengetahuan pada bagian paling tepat di Skill: aturan umum untuk ketentuan lintas provider; bagian provider/format untuk ketentuan khusus; bagian validasi/checklist untuk persyaratan pemeriksaan.
+7. Jika tidak ada Skill yang sesuai, baru pertimbangkan membuat Skill baru setelah memastikan kebutuhan berulang, pemicu dan tanggung jawabnya berbeda, serta tidak ada Skill lama yang dapat diperluas.
+8. Catat Skill yang diperiksa, Skill yang diperbarui, dan alasan jika kandidat tidak diubah.
+
+### 3. Tentukan lokasi penyimpanan berdasarkan sifat pengetahuan
 
 Gunakan urutan keputusan berikut. Pilih lokasi paling sempit yang tetap memenuhi kebutuhan penggunaan.
 
@@ -51,42 +66,19 @@ Sebelum memilih jenis penyimpanan, klasifikasikan cakupan pengetahuan: global li
 - Command ini tidak boleh menggunakan **MEMORI.md** untuk menyimpan pengetahuan apa pun, termasuk konteks antar sesi.
 - Jangan membuat salinan pengetahuan yang sama di beberapa lokasi. Bila satu pengetahuan memiliki bagian berbeda, pecah hanya jika tiap bagian memang memiliki fungsi dan pemilik yang berbeda; hubungkan dengan referensi seperlunya.
 
-### 3. Klasifikasikan cakupan pengetahuan
-
-Tentukan salah satu cakupan berikut sebelum memilih file tujuan:
-
-- **Global lintas repository:** pengetahuan berlaku tanpa bergantung pada framework atau teknologi tertentu. Aturan yang wajib dipatuhi pada setiap pekerjaan masuk ke Rules global. Pengetahuan teknis yang hanya dibutuhkan saat topik tertentu muncul masuk ke Skill global.
-- **Lintas proyek dalam satu teknologi:** pengetahuan berlaku berulang pada semua atau sebagian besar repository yang menggunakan teknologi yang sama, misalnya seluruh proyek React Native Expo atau seluruh proyek Flutter. Pengetahuan teknis, pola implementasi, prosedur, dan temuan yang dapat digunakan ulang wajib dimasukkan ke Skill teknologi terkait, meskipun tidak berlaku untuk repository dengan teknologi lain.
-- **Lintas pelaksanaan dalam satu topik/keahlian:** pengetahuan berlaku setiap kali suatu pekerjaan khusus dilakukan, meskipun hanya berada pada satu domain, satu jenis artefak, atau satu provider. Jika pengetahuan memperbaiki prosedur, standar keluaran, validasi, atau batasan dari Skill yang sudah ada, simpan pada Skill pemilik topik tersebut.
-- **Khusus proyek:** pengetahuan hanya berupa fakta, pilihan, nilai konfigurasi, atau keputusan satu kali yang tidak mengubah cara kerja yang dapat digunakan ulang. Command ini tidak punya lokasi valid untuk hal itu; jangan dipaksakan ke Rules atau Skill, jangan gunakan `MEMORI.md`, dan hentikan untuk menanyakan keputusan pengguna bila memang perlu direkam.
-
-### 4. Telusuri dampak dan pemilik Skill
-
-Lakukan pemeriksaan ini sebelum memutuskan bahwa pengetahuan cukup disimpan di Rules atau Skill.
-
-1. Rumuskan perubahan perilaku yang diharapkan: apa yang sebelumnya terlewat/salah, apa yang seharusnya dilakukan AI, dan pada kondisi apa ketentuan itu berlaku.
-2. Cari seluruh indeks Skill yang relevan dan evaluasi semua entri yang berpotensi menjadi pemilik topik. Jangan hanya mencari kata yang sama dengan temuan; periksa Skill berdasarkan tanggung jawabnya.
-3. Baca penuh `SKILL.md` kandidat yang relevan beserta referensi wajib yang berlaku. Tentukan Skill pemilik berdasarkan tugas yang diatur, bukan hanya nama file atau tempat masalah ditemukan.
-4. Telusuri cakupan dampak: semua provider, format keluaran, jenis file, tahap proses, dan variasi alur yang disebut pengguna atau tercakup oleh prosedur Skill. Bedakan ketentuan universal dari ketentuan khusus provider.
-5. **Wajib perbarui Skill pemilik topik** jika pengetahuan baru memperbaiki, melengkapi, atau mengoreksi prosedur, standar keluaran, validasi, batasan, atau keputusan yang akan digunakan kembali saat Skill tersebut dijalankan.
-6. Tempatkan pengetahuan pada bagian paling tepat di Skill: aturan umum untuk ketentuan lintas provider; bagian provider/format untuk ketentuan khusus; bagian validasi/checklist untuk persyaratan pemeriksaan.
-7. Jangan menganggap menambahkan catatan di lokasi lain sudah menggantikan pembaruan Skill atau Rules. Jika Skill pemilik seharusnya berubah tetapi belum diperbarui, pekerjaan belum lengkap.
-8. Jika tidak ada Skill yang sesuai, baru pertimbangkan membuat Skill baru setelah memastikan kebutuhan berulang, pemicu dan tanggung jawabnya berbeda, serta tidak ada Skill lama yang dapat diperluas.
-9. Catat Skill yang diperiksa, Skill yang diperbarui, dan alasan jika kandidat tidak diubah.
-
-### 5. Periksa pemilik dan cakupan
+### 4. Periksa pemilik dan cakupan
 
 1. **Rules:** tentukan apakah kewajiban berlaku global atau khusus teknologi. Perbarui file aturan yang sudah memiliki topik tersebut. Untuk aturan baru, ikuti ketentuan repository tentang pendaftaran pada `AGENTS.md`; jangan membuat lokasi aturan baru tanpa memeriksa konvensi.
 2. **Skill:** perbarui Skill pemilik topik untuk pengetahuan yang dapat digunakan kembali pada pelaksanaan topik tersebut. Periksa seluruh indeks yang berlaku dan baca Skill kandidat penuh. Buat Skill baru hanya jika kebutuhan berulang, pemicu dan tanggung jawabnya berbeda, serta belum ada Skill yang dapat diperluas.
 3. Jika teknologi atau pemilik tidak dapat dipastikan dan pilihan akan mengubah cakupan atau perilaku, ajukan satu pertanyaan spesifik kepada pengguna sebelum mengubah file.
 
-### 6. Kepatuhan terhadap persetujuan dan keputusan pengguna
+### 5. Kepatuhan terhadap persetujuan dan keputusan pengguna
 
 Jika pengguna menyetujui rekomendasi konkret yang diajukan dalam proses ini (misalnya dengan "setuju", "oke kerjakan", atau ungkapan setara yang jelas merujuk pada usulan), lanjutkan pelaksanaan seluruh langkah yang tercakup dalam persetujuan tersebut. Jangan memperlakukan persetujuan sebagai izin untuk menganalisis saja, lalu menolak tindakan yang sebelumnya direkomendasikan dengan alasan batasan yang dibuat oleh command ini.
 
 Sebelum menerapkan, cocokkan tindakan dengan cakupan persetujuan dan aturan berprioritas lebih tinggi. Jika ada konflik nyata, risiko baru, prasyarat yang belum terpenuhi, atau bagian usulan yang ambigu, hentikan hanya bagian yang terdampak, jelaskan konflik/bukti spesifik, dan ajukan satu klarifikasi yang diperlukan.
 
-### 7. Terapkan perubahan
+### 6. Terapkan perubahan
 
 1. Baca seluruh file target dan aturan/skill pemeliharaan yang relevan sebelum mengedit.
 2. Ikuti instruksi repository, skill terkait, format, konvensi penamaan, dan batas izin.
@@ -95,7 +87,7 @@ Sebelum menerapkan, cocokkan tindakan dengan cakupan persetujuan dan aturan berp
 5. Perbarui referensi silang dan indeks skill bila diwajibkan oleh aturan repository.
 6. Jangan mengubah file di luar lokasi yang dipilih kecuali sinkronisasi atau referensi terkait memang diwajibkan.
 
-### 8. Verifikasi dan laporkan
+### 7. Verifikasi dan laporkan
 
 1. Baca ulang semua file yang diubah.
 2. Pastikan pengetahuan tersimpan pada lokasi yang tepat, tidak duplikat, tidak bertentangan, dan tidak memperluas cakupan tanpa bukti.
@@ -103,17 +95,22 @@ Sebelum menerapkan, cocokkan tindakan dengan cakupan persetujuan dan aturan berp
 4. Pastikan laporan menyebut Rules/Skill yang diperiksa dan diperbarui, serta alasan dan bukti untuk setiap kandidat relevan yang tidak diubah.
 5. Periksa format, tautan, path, indeks, dan referensi silang yang terdampak.
 6. Jalankan pemeriksaan atau sinkronisasi yang diwajibkan oleh aturan repository. Jangan menyatakan pemeriksaan berhasil jika tool atau lingkungan tidak tersedia.
-7. Laporkan ringkas: pengetahuan yang disimpan, alasan pemilihan lokasi, Skill yang diperiksa/diperbarui, file yang berubah, bukti/verifikasi, konfirmasi bahwa tidak ada penulisan ke `MEMORI.md`, serta keterbatasan yang belum diselesaikan.
+7. Laporkan ringkas: pekerjaan apa yang dikerjakan dalam sesi, pengetahuan yang disimpan, alasan pemilihan lokasi, Skill yang diperiksa/diperbarui, file yang berubah, bukti/verifikasi, konfirmasi bahwa tidak ada penulisan ke `MEMORI.md`, serta keterbatasan yang belum diselesaikan.
 
 ## Kondisi Selesai, Hambatan, dan Pelaporan
 
-Command baru dianggap selesai jika pengetahuan dari pekerjaan terakhir telah disimpan di Rules atau Skill, dibaca ulang, dan diverifikasi. Jika tidak ada pengetahuan baru dari pekerjaan terakhir, command berakhir tanpa mengedit Rules atau Skill, dan ini bukanlah kegagalan.
+Command baru dianggap selesai jika:
+
+- Semua pekerjaan AI dalam sesi telah diidentifikasi dan dicatat;
+- Pengetahuan dari setiap pekerjaan telah disimpan di Rules atau Skill;
+- Skill yang relevan telah diperiksa dan diperbarui;
+- Semua file telah dibaca ulang dan diverifikasi.
 
 Jika perubahan tidak dapat diterapkan karena sumber kanonis tidak dapat diakses, izin tidak tersedia, konflik aturan belum dapat diselesaikan, atau tidak ada cara aman untuk membuktikan perubahan, jangan membuat edit palsu atau mengklaim command selesai. Laporkan penyebab spesifik, path dan sumber yang diperiksa, perubahan yang terhambat, serta satu keputusan yang diperlukan untuk melanjutkan.
 
 Laporan harus membedakan:
 
-- pengetahuan dari pekerjaan terakhir dan bukti pendukungnya;
+- pekerjaan yang dikerjakan AI dalam sesi dan bukti pendukungnya;
 - jenis peningkatan yang diterapkan serta dampak perilaku yang diharapkan;
 - Rules/Skill pemilik yang diperiksa dan diperbarui;
 - Rules/Skill kandidat yang tidak diubah beserta alasannya;
