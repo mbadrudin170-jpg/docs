@@ -1,16 +1,16 @@
 ---
-description: 'Wajib mencatat semua pekerjaan AI (hapus, tambah, edit, buat) ke skill yang relevan; identifikasi pekerjaan sesi lalu cari dan perbarui skill agar semua AI tahu tugas yang telah dikerjakan.'
+description: 'Wajib mencatat setiap pekerjaan AI (hapus, tambah, edit, buat) ke skill yang relevan; identifikasi pekerjaan sesi lalu cari dan perbarui skill agar semua AI tahu tugas yang telah dikerjakan. Tidak ada opsi melewatkan.'
 ---
 
-# Tambah Pengetahuan (Wajib)
+# Tambah Pengetahuan (Wajib dan Paksa)
 
 ## Tujuan
 
 Menambahkan pengetahuan ke Rules atau Skill untuk **setiap** pekerjaan yang AI lakukan dalam sesi ini, termasuk menghapus, menambah, mengedit, dan membuat file/kode/keterangan. Command ini wajib dijalankan setelah setiap unit pekerjaan selesai agar semua AI mengetahui tugas yang telah dikerjakan pada sesi tersebut.
 
-Pengetahuan diambil dari seluruh tugas yang AI selesaikan dalam sesi, bukan hanya pekerjaan terakhir. Setelah mengidentifikasi pekerjaan, command wajib mencari skill yang relevan dan menambahkan pengetahuan baru ke skill tersebut, setidaknya memperjelas agar semua AI tahu mengenai tugas yang telah dikerjakan.
+Pengetahuan diambil dari seluruh tugas AI yang selesaikan dalam sesi, bukan hanya pekerjaan terakhir. Setelah mengidentifikasi pekerjaan, command wajib mencari skill yang relevan dan menambahkan atau memperbarui pengetahuan baru ke skill tersebut, setidaknya memperjelas agar semua AI tahu mengenai tugas yang telah dikerjakan.
 
-## Prinsip Perubahan (Wajib dan Sangat Wajib)
+## Prinsip Perubahan (Wajib dan Sangat Wajib, Tidak Ada Opsi Melewatkan)
 
 - Setiap pekerjaan AI (hapus, tambah, edit, buat, dll.) wajib ditambahkan pengetahuan tentangnya ke skill yang relevan. Tidak boleh melewatkan pekerjaan apa pun.
 - Pekerjaan yang tidak dicatat pengetahuannya dianggap belum selesai secara pengetahuan.
@@ -25,7 +25,7 @@ Pengetahuan diambil dari seluruh tugas yang AI selesaikan dalam sesi, bukan hany
 - Simpan pengetahuan hanya di **Rules** atau **Skill** sesuai sifat dan cakupannya.
 - Jika informasi tidak cocok dengan Rules atau Skill, jangan dipaksakan ke `MEMORI.md` atau ke Dokumentasi/referensi/Command; hentikan dan tanyakan keputusan pengguna atau cari pemilik topik yang lebih tepat.
 
-## Langkah Kerja
+## Langkah Kerja (Wajib Dilaksanakan Secara Berurutan)
 
 ### 1. Identifikasi semua pekerjaan AI dalam sesi
 
