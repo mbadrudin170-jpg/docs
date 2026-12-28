@@ -128,7 +128,7 @@ Urutan pelanggaran: diagnosis → pelaporan menikuti skill `penanganan-linter`; 
 
 Larangan mengakali linter: menyembunyikan pelanggaran / membuat pemeriksaan tampak lolos (hapus rule, lemahkan severity, perluas ignore/exclude, suppression tanpa persetujuan eksplisit, hapus pemeriksaan dari pipeline, ubah konfigurasi untuk samarkan, paksa `any`/cast, hapus validasi, fallback tidak aman). Berlaku global dan lokal. Jangan ganti bentuk pengabaian dengan bentuk lain yang sama tujuannya.
 
-Pengecualian hanya jika false positive/keterbatasan teknis terbukti, perbaikan kode + alternatif aman ditelusuri, pengguna setuju suppression spesifik setelah menerima rule ID/pesan/lokasi/bukti/penyebab/alternatif/dampak. Batas cakupan sempit, sertakan rule ID + alasan, catat cara menghapus. Tanpa persetujuan → jangan terapkan; laporkan diagnostic tersisa.
+Pengecualian hanya jika false positive/keterbatasan teknis terbukti, perbaiki kode + alternatif aman ditelusuri, pengguna setuju suppression spesifik setelah menerima rule ID/pesan/lokasi/bukti/penyebab/alternatif/dampak. Batas cakupan sempit, sertakan rule ID + alasan, catat cara menghapus. Tanpa persetujuan → jangan terapkan; laporkan diagnostic tersisa.
 
 Perubahan konfigurasi linter hanya jika pengguna meminta eksplisit atau setuju usulan dengan bukti teknis. Izin perbaiki kode ≠ izin ubah standar linter.
 
@@ -154,8 +154,6 @@ Penelusuran alur antarfile: sertakan referensi setiap bagian relevan (pemicu UI,
 Format rentang baris: rentang pada label, arahkan ke baris awal terverifikasi.
 
 Jika referensi tidak bisa dibuka: periksa path relatif dari root repo/direktori sesi yang benar; multi-repository pastikan path ke repo yang dikerjakan; file tersedia dan dalam cakupan; path tidak dapat diselesaikan/ambigu → periksa direktori sesi, path absolut hanya bila diperlukan; jangan menyatakan pasti dapat dibuka bila belum diselesaikan; berikan alasan kegagalan, jangan ganti nomor terverifikasi dengan perkiraan.
-
-
 
 ## Resolusi Path Absolut ke Repository GitHub
 
