@@ -1,15 +1,6 @@
 ---
 name: panduan-pembuatan-command
-description: >-
-  Gunakan skill ini saat membuat, memperbaiki, meninjau, menguji, atau
-  mendiagnosis slash command/workflow Kilo Code berbentuk Markdown. Skill ini
-  memandu struktur dan lokasi sumber command, nama pemanggilan, YAML
-  frontmatter, agent/model/variant, substitusi file dan environment, izin,
-  serta sinkronisasi mirror. Muat juga ketika command tidak muncul, gagal
-  diparse, memilih agent/model yang keliru, atau perilakunya tidak sesuai.
-  Skill ini membedakan sumber kanonik repository dari direktori runtime Kilo
-  dan mirror; bukan panduan pembuatan skill, rules, custom agent, atau
-  konfigurasi umum.
+description: Gunakan skill ini saat membuat, memperbaiki, meninjau, menguji, atau mendiagnosis slash command/workflow Kilo Code berbentuk Markdown. Skill ini memandu struktur dan lokasi sumber command, nama pemanggilan, YAML frontmatter, agent/model/variant, substitusi file dan environment, izin, serta sinkronisasi mirror. Muat juga ketika command tidak muncul, gagal diparse, memilih agent/model yang keliru, atau perilakunya tidak sesuai. Skill ini membedakan sumber kanonik repository dari direktori runtime Kilo dan mirror; bukan panduan pembuatan skill, rules, custom agent, atau konfigurasi umum.
 metadata:
   scope: global
   category: workflow

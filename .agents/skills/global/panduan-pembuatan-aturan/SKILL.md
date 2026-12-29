@@ -47,7 +47,6 @@ Periksa aturan induk dan aturan lebih spesifik. Jangan menyalin aturan global ke
 8. Perbarui secara minimal; pertahankan konten lama yang masih benar.
 9. Perbarui referensi dan registrasi Kilo.
 10. Rule baru wajib didaftarkan pada AGENTS.md root repository; jangan menjadikan file baru sebagai pengganti.
-    ""
 11. Baca ulang hasil, periksa format, cakupan, konflik, duplikasi, dan bukti sinkronisasi.
 12. Laporkan file, cakupan, alasan, hasil verifikasi, dan hambatan.
 

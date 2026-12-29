@@ -26,9 +26,9 @@ Snippet proyek ini memakai format JSON `.code-snippets` (VS Code), dengan strukt
 
 Aturan format:
 
-- `scope` — bahasa/tipe file target. Contoh: `dart`, `typescript`, `javascript`, `md`, `snippets`, atau gabungan dipisah koma. **Wajib ada pada setiap snippet.**
+- `scope` — bahasa/tipe file target. Contoh: `dart`, `typescript`, `javascript`, `md`, `snippets`, atau gabungan dipisah koma. Wajib ada pada setiap snippet.
 - `prefix` — teks pemicu; proyek ini memakai awalan `/` (mis. `/freezed_model`, `/widget`).
-- `body` — array string; setiap elemen satu baris. Gunakan tabstop `$1`, `$2`, … dan `$0` sebagai kursor akhir. Bagian yang bisa berubah (mis. nama variabel, tipe, judul) **wajib** memakai tabstop `$1`/`$2`/… agar snippet bisa dipakai di berbagai situasi. Setiap tabstop **wajib** diberi nilai default/contoh, mis. `${1:variabel}`, `${2:Container()}`, agar snippet langsung punya contoh yang bisa diisi ulang.
+- `body` — array string; setiap elemen satu baris. Gunakan tabstop `$1`, `$2`, … dan `$0` sebagai kursor akhir. Bagian yang bisa berubah (mis. nama variabel, tipe, judul) wajib memakai tabstop `$1`/`$2`/… agar snippet bisa dipakai di berbagai situasi. Setiap tabstop wajib diberi nilai default/contoh, mis. `${1:variabel}`, `${2:Container()}`, agar snippet langsung punya contoh yang bisa diisi ulang.
 - `description` — deskripsi singkat satu kalimat.
 - Setiap entri dipisah koma; file dibungkus `{ ... }`.
 
@@ -105,19 +105,19 @@ Snippet pembuat snippet (meta) yang sudah ada di `docs/.vscode/custom.code-snipp
 
 Hal-hal yang sering bikin snippet rusak, wajib dihindari:
 
-1. **Trailing comma pada JSON** — koma setelah entri/array terakhir (mis. `"description": "...",` lalu `}`, atau `"$0",` lalu `]`) membuat JSON tidak valid. Hapus koma terakhir sebelum `}`/`]` di file `.code-snippets`.
-2. **Koma ganda `,,`** — terjadi bila koma ditulis di dalam default placeholder **dan** sebagai literal di luarnya (mis. `${1:  leading: ...,}` + `,`). Cukup satu koma saja.
-3. **`}` di dalam default placeholder** — karakter `}` (mis. pada `() {}`) akan menutup placeholder terlalu awal sehingga output jadi `{ , }` atau terpotong. Hindari brace di default; pilih default tanpa brace (mis. `onTap: null`). Bila benar-benar perlu, escape `}` jadi `\}` (di file JSON tulis `\\}` karena `\}` adalah escape tidak valid dalam JSON).
-4. **Escape JSON** — `\}` tidak valid dalam JSON; gunakan `\\}` agar string snippet berisi `\}`.
-5. **Salah lokasi saat memakai snippet** — snippet widget/method ditempatkan di dalam kelas (mis. `_HomeState`), bukan di dalam `build` atau di tengah ekspresi, agar struktur kode tidak rusak.
-6. **Verifikasi** — setelah mengedit, validasi JSON (mis. `python3 -c "import json;json.load(open('<file>'))"`) dan cek tidak ada `,,` atau `{ , }` pada output default.
-7. **Membungkus blok ber-brace sebagai satu placeholder** — bila user minta membungkus blok yang mengandung `{}` (mis. `IconButton(... onPressed: () {...})`) jadi satu tabstop, `}` di dalamnya **wajib** di-escape (`{\}` → di JSON `\\}`), dan letakkan `$0` di luar placeholder. Ikon/nama di dalam blok tidak bisa jadi tabstop terpisah (nested tabstop hanya untuk placeholder non-brace).
-8. **Nested tabstop** — tabstop bersarang di dalam placeholder non-brace diperbolehkan, mis. `${2:return ${3:Placeholder()};}` (placeholder `$3` di dalam `$2`). Output default tetap `return Placeholder();`.
-9. **Default widget** — untuk snippet `Widget custom`, default widget sebaiknya `Placeholder()` (bukan `Container()`), dan seluruh `return ...;` dapat dibungkus placeholder agar mudah diganti.
-10. **Jangan edit berdasarkan tampilan read yang ter-cache** — kadang tool read menampilkan isi lama; verifikasi dengan `sed -n`/`cat -A` sebelum edit agar `oldString` cocok.
-11. **Hanya bungkus bagian dinamis** — bungkus nama variabel saja (mis. `_${1:nama}Controller`), bukan seluruh deklarasi atau tipe.
-12. **Inferensi tipe** — untuk variabel yang diinisialisasi langsung, pakai `final` tanpa tipe dan tanpa `late`.
-13. **Mirror tabstop** — pakai `$1` yang sama di beberapa baris untuk mengisi nilai identik (mis. controller + focus node dengan nama sama).
+1. Trailing comma pada JSON — koma setelah entri/array terakhir membuat JSON tidak valid. Hapus koma terakhir sebelum `}`/`]` di file `.code-snippets`.
+2. Koma ganda `,,` — terjadi bila koma ditulis di dalam default placeholder dan sebagai literal di luarnya. Cukup satu koma saja.
+3. `}` di dalam default placeholder — karakter `}` akan menutup placeholder terlalu awal. Hindari brace di default; pilih default tanpa brace (mis. `onTap: null`). Bila benar-benar perlu, escape `}` jadi `\\}` (di JSON tulis `\\}` karena `\}` adalah escape tidak valid dalam JSON).
+4. Escape JSON — `\}` tidak valid dalam JSON; gunakan `\\}` agar string snippet berisi `\}`.
+5. Salah lokasi saat memakai snippet — snippet widget/method ditempatkan di dalam kelas (mis. `_HomeState`), bukan di dalam `build` atau di tengah ekspresi, agar struktur kode tidak rusak.
+6. Verifikasi — setelah mengedit, validasi JSON dan cek tidak ada `,,` atau `{ , }` pada output default.
+7. Membungkus blok ber-brace sebagai satu placeholder — bila user minta membungkus blok yang mengandung `{}` jadi satu tabstop, `}` di dalamnya wajib di-escape (`\\}` di JSON), dan letakkan `$0` di luar placeholder.
+8. Nested tabstop — tabstop bersarang di dalam placeholder non-brace diperbolehkan, mis. `${2:return ${3:Placeholder()};}`. Output default tetap `return Placeholder();`.
+9. Default widget — untuk snippet `Widget custom`, default widget sebaiknya `Placeholder()` (bukan `Container()`), dan seluruh `return ...;` dapat dibungkus placeholder agar mudah diganti.
+10. Jangan edit berdasarkan tampilan read yang ter-cache — verifikasi dengan `sed -n`/`cat -A` sebelum edit agar `oldString` cocok.
+11. Hanya bungkus bagian dinamis — bungkus nama variabel saja (mis. `_${1:nama}Controller`), bukan seluruh deklarasi atau tipe.
+12. Inferensi tipe — untuk variabel yang diinisialisasi langsung, pakai `final` tanpa tipe dan tanpa `late`.
+13. Mirror tabstop — pakai `$1` yang sama di beberapa baris untuk mengisi nilai identik (mis. controller + focus node dengan nama sama).
 
 ## Langkah
 
@@ -125,7 +125,7 @@ Hal-hal yang sering bikin snippet rusak, wajib dihindari:
 2. Baca file tujuan terlebih dahulu agar tidak menimpa entri yang sudah ada.
 3. Tentukan `scope` sesuai bahasa target (Dart untuk Flutter, `typescript`/`javascript` untuk Expo). `scope` wajib diisi, jangan dikosongkan.
 4. Tentukan `prefix` dengan awalan `/` agar konsisten.
-5. Susun `body` sebagai array baris; gunakan `$1`, `$2`, … untuk tabstop dan `$0` untuk kursor akhir. Setiap bagian yang dapat berubah (nama variabel, tipe, judul, dsb.) wajib jadi tabstop **dan diberi nilai default/contoh**, mis. `${1:variabel}`, `${2:Container()}`.
+5. Susun `body` sebagai array baris; gunakan `$1`, `$2`, … untuk tabstop dan `$0` untuk kursor akhir. Setiap bagian yang dapat berubah (nama variabel, tipe, judul, dsb.) wajib jadi tabstop dan diberi nilai default/contoh, mis. `${1:variabel}`, `${2:Container()}`.
 6. Gunakan choice `${n|a,b|}` bila ada beberapa opsi, dan transform `TM_FILENAME_BASE` bila snippet perlu mengikuti nama file.
 7. Tambahkan `description` singkat.
 8. Pastikan sintaks JSON valid (koma antar entri, tanda kutip, penutup kurung).
@@ -160,11 +160,11 @@ Hal-hal yang sering bikin snippet rusak, wajib dihindari:
 
 1. Selalu gunakan bahasa Indonesia dalam komunikasi dan isi snippet (deskripsi/komentar).
 2. Baca file `.code-snippets` tujuan sebelum mengedit.
-3. Setiap snippet **wajib** memiliki `scope`; snippet tanpa `scope` tidak valid.
+3. Setiap snippet wajib memiliki `scope`; snippet tanpa `scope` tidak valid.
 4. `scope` harus sesuai bahasa target (Flutter → `dart`; Expo → `typescript`/`javascript`).
 5. `prefix` diawali `/`.
 6. `body` berupa array string, satu elemen per baris, diakhiri `$0` bila interaktif.
-7. Bagian yang bisa berubah (nama variabel, tipe, judul) wajib memakai tabstop `$1`/`$2`/… **dan diberi nilai default/contoh** (mis. `${1:variabel}`, `${2:Container()}`) agar snippet dapat dipakai di berbagai situasi.
+7. Bagian yang bisa berubah (nama variabel, tipe, judul) wajib memakai tabstop `$1`/`$2`/… dan diberi nilai default/contoh (mis. `${1:variabel}`, `${2:Container()}`) agar snippet dapat dipakai di berbagai situasi.
 8. Gunakan choice `${n|a,b|}` dan transform `TM_FILENAME_BASE` sesuai kebutuhan.
 9. Pastikan JSON valid setelah diedit.
 10. Cegah trailing comma, koma ganda `,,`, dan `}` tak-escape di dalam default placeholder.

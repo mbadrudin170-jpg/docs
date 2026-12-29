@@ -1,10 +1,6 @@
 ---
 name: panduan-pembuatan-skill
-description: >-
-  Gunakan skill ini saat merancang, membuat, memperbarui, memindahkan, atau mengaudit skill berbasis `SKILL.md`, termasuk ketika menentukan apakah pengetahuan baru perlu menjadi skill tersendiri atau digabung ke skill yang sudah ada.
-  Skill ini memandu penamaan, frontmatter, metadata `scope` dan `category`, struktur isi, pemicu pemuatan, pendaftaran indeks, serta sinkronisasi mirror.
-  Cakupannya meliputi pemisahan skill `global`, `global-code`, dan skill teknologi seperti Flutter serta React Native Expo, termasuk penentuan indeks yang tepat.
-  Gunakan untuk pengelolaan instruksi skill, bukan untuk menulis kode aplikasi, aturan agent, atau command.
+description: Gunakan skill ini saat merancang, membuat, memperbarui, memindahkan, atau mengaudit skill berbasis `SKILL.md`, termasuk ketika menentukan apakah pengetahuan baru perlu menjadi skill tersendiri atau digabung ke skill yang sudah ada. Skill ini memandu penamaan, frontmatter, metadata `scope` dan `category`, struktur isi, pemicu pemuatan, pendaftaran indeks, serta sinkronisasi mirror. Cakupannya meliputi pemisahan skill `global`, `global-code`, dan skill teknologi seperti Flutter serta React Native Expo, termasuk penentuan indeks yang tepat. Gunakan untuk pengelolaan instruksi skill, bukan untuk menulis kode aplikasi, aturan agent, atau command.
 metadata:
   scope: global
   category: skill-management
@@ -18,8 +14,7 @@ Menjamin skill memiliki format, nama, dan struktur konsisten agar mudah ditemuka
 
 ## Lokasi file skill
 
-Setiap skill ditempatkan di `.agents/skills/<folder>/<nama-skill>/SKILL.md`.
-Folder `<folder>` mengikuti nilai `metadata.scope`. Scope inti yang tersedia: `global`, `global-code`, `flutter`, dan `react_expo`.
+Setiap skill ditempatkan di `.agents/skills/<folder>/<nama-skill>/SKILL.md`. Folder `<folder>` mengikuti nilai `metadata.scope`. Scope inti yang tersedia: `global`, `global-code`, `flutter`, dan `react_expo`.
 
 ## Cakupan Skill
 
@@ -38,7 +33,7 @@ Nilai `scope` bukan kategori keahlian. `metadata.category` mengelompokkan fungsi
 1. Periksa seluruh indeks dan description frontmatter skill relevan (global + teknologi pendamping + skill area pendukung).
 2. Jika skill ada, perbarui skill tersebut. Jangan mengulang kewajiban atau memindahkan kepemilikan topik tanpa update indeks rujukan.
 3. Jika pengetahuan tersebar fragment per skill area, perbaiki di skill area pemilik. Bukan alasan buat skill umum mengulang isi area.
-4. Skill baru layak bila kebutuhan berulang, pemicu berbeda dari skill ada, dan punya metode bersama belum dimiliki skill mana pun. Bila syarat belum terpenuhi, laporkus ke pengguna jangan buat otomatis.
+4. Skill baru layak bila kebutuhan berulang, pemicu berbeda dari skill ada, dan punya metode bersama belum dimiliki skill mana pun. Bila syarat belum terpenuhi, laporkan ke pengguna, jangan buat otomatis.
 5. Pastikan nama skill baru belum dipakai skill lain pada kategori apa pun (salinan datar gabung kategori jadi satu folder, nama sama menimpa).
 6. Ikuti uji wajib tiap saat di skill panduan-pembuatan-aturan; jangan menyalin teks kewajibannya ke skill ini.
 
@@ -48,7 +43,7 @@ Hanya huruf kecil `a-z`, angka `0-9`, dan tanda hubung `-` sebagai pemisah. Bole
 
 ## Standar Deskripsi Skill
 
-Field `description` pada frontmatter bukan sekadar ringkasan judul atau kalimat pemicu yang umum. Deskripsi adalah metadata utama yang membantu agent memutuskan apakah suatu skill harus dimuat sebelum bekerja. Karena itu, **setiap skill wajib memiliki deskripsi yang sangat detail, spesifik, dan cukup mandiri untuk dipakai memilih skill tanpa harus menebak dari nama folder atau nama skill**.
+Field `description` pada frontmatter bukan sekadar ringkasan judul atau kalimat pemicu yang umum. Deskripsi adalah metadata utama yang membantu agent memutuskan apakah suatu skill harus dimuat sebelum bekerja. Karena itu, setiap skill wajib memiliki deskripsi yang sangat detail, spesifik, dan cukup mandiri untuk dipakai memilih skill tanpa harus menebak dari nama folder atau nama skill.
 
 ### Informasi yang wajib dijelaskan
 
@@ -64,7 +59,7 @@ Setiap deskripsi harus menjelaskan unsur-unsur berikut sesuai konteks skill:
 
 ### Tingkat perincian dan kualitas
 
-- Tulis deskripsi dalam **minimal 4 kalimat substantif** dan umumnya sekitar **60–120 kata**. Deskripsi boleh lebih panjang bila ruang lingkupnya memang kompleks; jangan menambah kalimat hanya untuk memenuhi hitungan.
+- Tulis deskripsi dalam minimal 4 kalimat substantif dan umumnya sekitar 60–120 kata. Deskripsi boleh lebih panjang bila ruang lingkupnya memang kompleks; jangan menambah kalimat hanya untuk memenuhi hitungan.
 - Gunakan kalimat operasional yang menjelaskan kapan skill dimuat dan pekerjaan apa yang dicakup. Hindari deskripsi yang hanya berbentuk "Gunakan saat mengerjakan X" tanpa rincian masalah, tindakan, dan batasannya.
 - Buat deskripsi cukup spesifik untuk membedakan skill dari skill lain yang namanya mirip atau menangani tahap berdekatan. Jika dua skill memiliki cakupan beririsan, jelaskan pembeda tanggung jawabnya.
 - Sebutkan beberapa contoh tugas atau kondisi konkret yang mewakili cakupan skill, tetapi jangan mengubah deskripsi menjadi daftar panjang semua isi prosedur.
@@ -136,8 +131,7 @@ Setiap skill baru wajib didaftarkan di `.agents/rules/skill_index/<folder>.md` s
 - React Native Expo → `react_expo.md`
 - Scope domain/teknologi lain → `<scope>.md` setelah indeksnya dibuat
 
-Format entri: `- `nama-skill` — <deskripsi lengkap yang sama dengan frontmatter> — .agents/skills/<folder>/<nama-skill>/SKILL.md`. Deskripsi harus disalin utuh dari frontmatter, bukan diringkas atau dipersingkat.
-Untuk builtin (mis. `kilo-config`), tambahkan keterangan `builtin`.
+Format entri: `- `nama-skill` — <deskripsi lengkap yang sama dengan frontmatter> — .agents/skills/<folder>/<nama-skill>/SKILL.md`. Deskripsi harus disalin utuh dari frontmatter, bukan diringkas atau dipersingkat. Untuk builtin (mis. `kilo-config`), tambahkan keterangan `builtin`.
 
 ## Aturan wajib
 

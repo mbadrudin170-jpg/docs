@@ -1,7 +1,6 @@
 ---
 name: pemeliharaan-template
-description: >-
-  Gunakan skill ini secara otomatis sebelum menyalin atau membuat folder topik dari direktori template, sebelum memulai produksi konten yang memakai template, serta ketika preferensi pengguna, standar konten, prosedur skill produksi, data benchmark, atau pedoman YouTube berubah. Skill ini memeriksa kesesuaian template dengan sumber kanonik yang sudah disetujui, membedakan ketentuan resmi platform, keputusan editorial kanal, hipotesis Analytics, dan placeholder. Skill ini menentukan file yang terdampak, menyelaraskan sumber instruksi dan template tanpa mengubah materi produksi aktif, serta mencatat sumber, hasil pemeriksaan, dan konflik yang menunggu keputusan. Skill ini mengelola pemeliharaan template dan tidak menggantikan skill riset, penulisan naskah, metadata, audio, visual, atau teknis produksi.
+description: Gunakan skill ini secara otomatis sebelum menyalin atau membuat folder topik dari direktori template, sebelum memulai produksi konten yang memakai template, serta ketika preferensi pengguna, standar konten, prosedur skill produksi, data benchmark, atau pedoman YouTube berubah. Skill ini memeriksa kesesuaian template dengan sumber kanonik yang sudah disetujui, membedakan ketentuan resmi platform, keputusan editorial kanal, hipotesis Analytics, dan placeholder. Skill ini menentukan file yang terdampak, menyelaraskan sumber instruksi dan template tanpa mengubah materi produksi aktif, serta mencatat sumber, hasil pemeriksaan, dan konflik yang menunggu keputusan. Skill ini mengelola pemeliharaan template dan tidak menggantikan skill riset, penulisan naskah, metadata, audio, visual, atau teknis produksi.
 metadata:
   scope: global
   category: template-maintenance

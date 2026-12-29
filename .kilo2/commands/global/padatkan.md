@@ -7,22 +7,22 @@ agent: code
 
 ## Tujuan
 
-Memadatkan teks yang diminta pengguna agar lebih ringkas dan mudah dipahami tanpa mengubah maksud atau menghilangkan informasi penting.
+Memadatkan teks agar lebih ringkas dan mudah dipahami tanpa mengubah maksud atau menghilangkan informasi penting.
 
 ## Langkah kerja
 
-1. Baca `AGENTS.md` dan patuhi semua perintah di dalamnya untuk sesi ini.
+1. Baca `AGENTS.md` dan patuhi semua perintah untuk sesi ini.
 2. Tanyakan file target kepada pengguna; jangan memadatkan tanpa pilihan.
-3. Baca target utuh. Baca sumber terkait (aturan, keputusan, referensi, file lain) jika diperlukan.
+3. Baca target utuh. Baca sumber terkait bila diperlukan.
 4. Muat skill `pemadatan-informasi` dan ikuti seluruh ketentuannya.
-5. Pahami tujuan, pembaca, fungsi bagian, dan tingkat rincian yang diperlukan. Gunakan batas kata/karakter/token jika disebutkan; jangan membuat target sendiri.
-6. Petakkan maksud, fakta, syarat, batasan, larangan, pengecualian, urutan, contoh, istilah, path, perintah, tautan, kriteria verifikasi yang harus dipertahankan.
+5. Pahami tujuan, pembaca, fungsi bagian, dan tingkat rincian. Gunakan batas kata/karakter/token jika disebutkan.
+6. Petakkan maksud, fakta, syarat, batasan, larangan, pengecualian, urutan, contoh, istilah, path, perintah, tautan, kriteria verifikasi.
 7. Identifikasi pengulangan dan kalimat bertele-tele. Padatkan tanpa mengubah cakupan, ketegasan, atau hubungan antar-informasi.
 8. Pertahankan struktur yang berguna. Gabungkan butir hanya jika maksud dan kondisi sama.
-9. Cek konflik hanya pada `docs/AGENTS.md`, `.agents/rules/`, `.agents/skills/`, `.kilo2/commands/`. Skip file konflik dan lanjut. Catat daftar konflik; laporkan setelah selesai dengan alasan dan saran perbaikan.
-10. Bandingkan hasil dengan sumber. Pastikan tidak ada informasi penting hilang dan tidak ada aturan/asumsi/fakta/keputusan baru ditambahkan.
-11. Jika ada ambiguitas yang dapat mengubah makna, hentikan dan diskusikan dengan pengguna; jangan menebak.
-12. Setelah diizinkan, baca ulang hasil dan periksa diff. Laporkan bagian yang dipadatkan, hal yang dipertahankan, dan verifikasi yang dilakukan.
+9. Cek konflik hanya pada `docs/AGENTS.md`, `.agents/rules/`, `.agents/skills/`, `.kilo2/commands/`. Catat daftar konflik; laporkan setelah selesai.
+10. Bandingkan hasil dengan sumber. Pastikan tidak ada informasi penting hilang dan tidak ada aturan/asumsi/fakta/keputusan baru.
+11. Jika ada ambiguitas yang dapat mengubah makna, hentikan dan diskusikan dengan pengguna.
+12. Setelah diizinkan, baca ulang hasil dan periksa diff. Laporkan bagian yang dipadatkan, hal yang dipertahankan, dan verifikasi.
 
 ## Batasan
 

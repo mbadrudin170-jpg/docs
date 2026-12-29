@@ -1,15 +1,6 @@
 ---
 name: memori
-description: >-
-  Gunakan skill ini untuk menyimpan atau memperbarui pengetahuan lintas sesi dan
-  memisahkan pengetahuan global dari pengetahuan khusus proyek. Setiap kali
-  ditemukan informasi penting—keputusan, preferensi, batasan, konfigurasi,
-  root cause, risiko, atau status verifikasi—wajib menambahkan atau
-  memperbarui file memori proyek `memori/repos/<nama-repository>.md`; progres
-  rutin yang mudah dibangun ulang dari kode/Git tidak dicatat. Simpan fakta
-  terverifikasi dan dugaan secara terpisah, dengan alasan, batasan, dan sumber
-  bila relevan. Tulisan wajib ringkas: hilangkan pengulangan dan kata pengisi,
-  tetapi jangan menghapus substansi, alasan, pengecualian, atau status.
+description: Gunakan skill ini untuk menyimpan atau memperbarui pengetahuan lintas sesi dan memisahkan pengetahuan global dari pengetahuan khusus proyek. Setiap kali ditemukan informasi penting—keputusan, preferensi, batasan, konfigurasi, root cause, risiko, atau status verifikasi—wajib menambahkan atau memperbarui file memori proyek `memori/repos/<nama-repository>.md`; progres rutin yang mudah dibangun ulang dari kode/Git tidak dicatat. Simpan fakta terverifikasi dan dugaan secara terpisah, dengan alasan, batasan, dan sumber bila relevan. Tulisan wajib ringkas: hilangkan pengulangan dan kata pengisi, tetapi jangan menghapus substansi, alasan, pengecualian, atau status.
 metadata:
   scope: global
   category: documentation
