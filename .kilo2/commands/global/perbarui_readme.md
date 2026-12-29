@@ -165,7 +165,7 @@ Setelah itu, lakukan pemeriksaan tingkat workspace:
 - Pastikan seluruh submodule yang terdaftar sudah masuk inventarisasi.
 - Pastikan submodule bertingkat ikut diperiksa.
 - Pastikan tidak ada repository yang diam-diam terlewat.
-- Laporkan repository yang berhasil, tidak memerlukan perubahan, atau terhalang kendala.
+- Laporkan repository yang berhasil, tidak memerlukan perubahan, atau terlewati kendala.
 
 Jangan menyatakan semua README berhasil diperbarui jika masih ada repository yang belum dapat diperiksa.
 
@@ -178,6 +178,7 @@ Jangan menyatakan semua README berhasil diperbarui jika masih ada repository yan
 - Daftar repository yang diperiksa beserta branch sumbernya.
 
 **Hasil per repository**
+
 Untuk setiap repository, laporkan:
 
 - Nama dan path repository.

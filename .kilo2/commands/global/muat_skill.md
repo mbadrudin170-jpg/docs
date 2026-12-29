@@ -63,7 +63,7 @@ Periksa sumber-sumber berikut selama dapat diakses:
 **C. Skill global**
 
 - `~/.kilo/skills/`
-- Lokasi global lain yang tercantum pada konfigurasi aktif atau benar-benar dideteksi oleh Kilo.
+- Lokasi global lain yang tercantum pada konfigurasi aktif atau benar-benar terdeteksi oleh Kilo.
 - Jangan mengarang lokasi global yang tidak ada pada konfigurasi/lingkungan.
 
 **D. Indeks dan konfigurasi**
