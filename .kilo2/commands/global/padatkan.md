@@ -10,6 +10,7 @@ agent: code
 Memadatkan teks yang diminta pengguna agar lebih ringkas dan mudah dipahami tanpa mengubah maksud atau menghilangkan informasi penting.
 
 ## Langkah kerja
+jika belum pernah baca file AGENTS.md baca terlebih dahulu file itu dan kerjakan dulu semua perintah di file AGENTS.md dan jangan lupa patuhi semua aturan yang ada di file itu untuk sesi ini.
 1. Tanyakan kepada pengguna file mana yang akan dipadatkan (semua command, semua skill, semua aturan, semua command/skill/aturan, atau hanya satu file). Jika pengguna memilih satu file, minta path file-nya. Jangan padatkan file tanpa pilihan pengguna.
 2. Baca target secara utuh. Jika pemadatan bergantung pada aturan, keputusan, referensi, atau file lain, baca sumber terkait sebelum mengubah teks.
 3. Muat skill `pemadatan-informasi` dan ikuti seluruh ketentuannya.
