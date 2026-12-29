@@ -10,25 +10,26 @@ agent: code
 Memadatkan teks yang diminta pengguna agar lebih ringkas dan mudah dipahami tanpa mengubah maksud atau menghilangkan informasi penting.
 
 ## Langkah kerja
-jika belum pernah baca file AGENTS.md baca terlebih dahulu file itu dan kerjakan dulu semua perintah di file AGENTS.md dan jangan lupa patuhi semua aturan yang ada di file itu untuk sesi ini.
-1. Tanyakan kepada pengguna file mana yang akan dipadatkan (semua command, semua skill, semua aturan, semua command/skill/aturan, atau hanya satu file). Jika pengguna memilih satu file, minta path file-nya. Jangan padatkan file tanpa pilihan pengguna.
-2. Baca target secara utuh. Jika pemadatan bergantung pada aturan, keputusan, referensi, atau file lain, baca sumber terkait sebelum mengubah teks.
-3. Muat skill `pemadatan-informasi` dan ikuti seluruh ketentuannya.
-4. Pahami tujuan teks, pembaca, fungsi setiap bagian, dan tingkat rincian yang dibutuhkan. Gunakan batas kata/karakter/token jika pengguna menyebutkannya; jika tidak, jangan membuat target angka sendiri.
-5. Petakan maksud, fakta, syarat, batasan, larangan, pengecualian, urutan, contoh, istilah, path, perintah, tautan, dan kriteria verifikasi yang harus dipertahankan.
-6. Identifikasi pengulangan dan kalimat bertele-tele. Padatkan hanya bagian yang dapat diringkas tanpa mengubah cakupan, ketegasan, atau hubungan antar-informasi.
-7. Pertahankan struktur yang membantu penggunaan. Gabungkan butir hanya jika benar-benar memiliki maksud dan kondisi yang sama.
-8. Selama pemadatan, cek konflik hanya pada file `docs/AGENTS.md`, `.agents/rules/`, `.agents/skills/`, dan `.kilo2/commands/`. Jangan cek file lain. Jika ditemukan konflik, skip file tersebut dan lanjut ke file lain; catat daftar konflik. Setelah semua file selesai, laporkan file yang dikonflik beserta alasannya dan saran perbaikannya.
-9. Bandingkan versi hasil dengan sumber. Pastikan tidak ada informasi penting yang hilang dan tidak ada aturan, asumsi, fakta, atau keputusan baru yang ditambahkan.
-10. Jika target memiliki ambiguitas yang dapat mengubah makna, hentikan bagian tersebut dan diskusikan dengan pengguna, bukan menebak.
-11. Setelah perubahan diizinkan, baca ulang file hasil dan periksa diff. Laporkan bagian yang dipadatkan, hal penting yang dipertahankan, serta verifikasi yang dilakukan.
+
+1. Baca `AGENTS.md` dan patuhi semua perintah di dalamnya untuk sesi ini.
+2. Tanyakan file target kepada pengguna; jangan memadatkan tanpa pilihan.
+3. Baca target utuh. Baca sumber terkait (aturan, keputusan, referensi, file lain) jika diperlukan.
+4. Muat skill `pemadatan-informasi` dan ikuti seluruh ketentuannya.
+5. Pahami tujuan, pembaca, fungsi bagian, dan tingkat rincian yang diperlukan. Gunakan batas kata/karakter/token jika disebutkan; jangan membuat target sendiri.
+6. Petakkan maksud, fakta, syarat, batasan, larangan, pengecualian, urutan, contoh, istilah, path, perintah, tautan, kriteria verifikasi yang harus dipertahankan.
+7. Identifikasi pengulangan dan kalimat bertele-tele. Padatkan tanpa mengubah cakupan, ketegasan, atau hubungan antar-informasi.
+8. Pertahankan struktur yang berguna. Gabungkan butir hanya jika maksud dan kondisi sama.
+9. Cek konflik hanya pada `docs/AGENTS.md`, `.agents/rules/`, `.agents/skills/`, `.kilo2/commands/`. Skip file konflik dan lanjut. Catat daftar konflik; laporkan setelah selesai dengan alasan dan saran perbaikan.
+10. Bandingkan hasil dengan sumber. Pastikan tidak ada informasi penting hilang dan tidak ada aturan/asumsi/fakta/keputusan baru ditambahkan.
+11. Jika ada ambiguitas yang dapat mengubah makna, hentikan dan diskusikan dengan pengguna; jangan menebak.
+12. Setelah diizinkan, baca ulang hasil dan periksa diff. Laporkan bagian yang dipadatkan, hal yang dipertahankan, dan verifikasi yang dilakukan.
 
 ## Batasan
 
-- Jangan mengubah substansi hanya demi mempersingkat teks.
-- Jangan menghapus syarat, pengecualian, larangan, peringatan, atau langkah verifikasi.
+- Jangan mengubah substansi demi mempersingkat.
+- Jangan menghapus syarat, pengecualian, larangan, peringatan, langkah verifikasi.
 - Jangan menghapus contoh, tabel, referensi, path, atau perintah yang masih dibutuhkan.
 - Jangan mengubah tingkat ketegasan instruksi.
-- Jangan memperluas ruang lingkup ke file atau bagian lain yang tidak diminta.
+- Jangan memperluas ruang lingkup ke file/bagian lain yang tidak diminta.
 - Jangan mengklaim penghematan token tanpa pengukuran.
-- Jangan melakukan commit, push, atau tindakan eksternal kecuali diminta secara eksplisit.
+- Jangan commit, push, atau tindakan eksternal tanpa izin eksplisit.
