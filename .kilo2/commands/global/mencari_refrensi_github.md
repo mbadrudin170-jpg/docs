@@ -336,7 +336,7 @@ Untuk kandidat yang hanya cocok sebagai referensi fitur, jelaskan fitur spesifik
 
 ## 10. Urutkan Hasil Setelah Semua Pencarian Selesai
 
-Urutan penyajian harus mengutamakan:
+Urutkan penyajian harus mengutamakan:
 
 1. Tingkat relevansi terhadap kategori, tujuan, dan fungsi proyek.
 2. Kelengkapan fitur yang sesuai.
@@ -427,8 +427,7 @@ Di bagian akhir, sertakan:
 - [ ] Nama repository pada teks tautan sesuai dengan tujuan URL.
 - [ ] Tidak ada nama repository tanpa tautan, URL tebakan, atau placeholder contoh yang tertinggal.
 - [ ] Kandidat yang URL-nya belum terverifikasi tidak ditampilkan sebagai rekomendasi bernama.
-
-Jika masih ada satu nama repository yang tidak memiliki tautan langsung dan terverifikasi, perbaiki laporan sebelum mengirimkannya. **Jangan kirim hasil akhir yang hanya menampilkan nama repository sebagai teks biasa.**
+- [ ] Jika masih ada satu nama repository yang tidak memiliki tautan langsung dan terverifikasi, perbaiki laporan sebelum mengirimkannya. **Jangan kirim hasil akhir yang hanya menampilkan nama repository sebagai teks biasa.**
 
 ## 12. Batasan Pekerjaan
 

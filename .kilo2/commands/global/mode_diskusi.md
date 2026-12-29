@@ -123,7 +123,7 @@ Ketentuan tambahan:
 6. Beri nomor yang stabil pada setiap keputusan dan setiap langkah pelaksanaan, misalnya `K1`, `K2` untuk keputusan dan `L1`, `L2` untuk langkah, agar `/terapkan` dapat merujuk dan melaporkan setiap item dengan tepat.
 7. Bila keputusan baru menggantikan keputusan lama pada topik yang sama, nyatakan secara eksplisit keputusan lama tersebut digantikan dan jangan mencampurnya dalam kontrak keputusan.
 8. Catat keadaan awal yang terverifikasi saat diskusi, misalnya berkas yang sudah dalam keadaan yang diinginkan pengguna atau sesi paralel yang sudah mengerjakan sebagian item, lengkap dengan bukti lokasi atau status Git, agar `/terapkan` tidak mengerjakannya lagi.
-9. Jangan menyisakan keputusan terbuka untuk bagian yang akan dieksekusi. Bila masih ada hal yang belum diputuskan, tandai bagian pekerjaan yang bergantung padanya sebagai terblokir dan tidak boleh dieksekusi.
+9. Jangan menyisikan keputusan terbuka untuk bagian yang akan dieksekusi. Bila masih ada hal yang belum diputuskan, tandai bagian pekerjaan yang bergantung padanya sebagai terblokir dan tidak boleh dieksekusi.
 
 ## Keluaran: kontrak keputusan
 
@@ -135,7 +135,7 @@ Akhiri mode diskusi dengan bagian Peta Bukti terlebih dahulu sesuai bagian Penal
 4. **Keadaan awal terverifikasi:** kondisi aktual repository saat diskusi, termasuk item yang sudah terpenuhi beserta buktinya.
 5. **Langkah pelaksanaan:** langkah-langkah bernomor secara berurutan, masing-masing dengan hasil akhir yang jelas dan dapat dibuktikan.
 6. **Verifikasi wajib:** pemeriksaan yang harus dijalankan oleh `/terapkan` untuk pekerjaan ini.
-7. **Keputusan terbuka:** wajib kosong untuk bagian yang akan dieksekusi; bila ada yang masih terbuka, sebutkan bagian yang terblokir karenanya.
+7. **Keputusan terbuka:** wajib kosong untuk bagian yang akan dieksekusi; bila ada yang masih terbuka, sebutkan bagian yang terblokir karanya.
 8. **Ringkasan singkat:** tiga sampai lima baris berisi tujuan diskusi, hasil keputusan utama, dan tindak lanjut berikutnya; bukan keputusan baru dan kontrak tetap berlaku bila berbeda.
 
 Bagian Ringkasan Singkat ditampilkan sesudah kontrak keputusan dan sebelum Penutup.
