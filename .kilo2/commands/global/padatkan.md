@@ -24,6 +24,7 @@ Memadatkan teks agar lebih ringkas dan mudah dipahami tanpa mengubah maksud atau
 11. sekalian susun agar isifile nya itu mudah di rawat dan di baca.
 12. jika user memilih folder maka semua file di folder itu yang harus di padatkan.
 13. sekalian perbarui bagian `description` nya juga untuk file file target tersebut.
+
 ## Batasan
 
 - Jangan mengubah substansi demi mempersingkat.q
