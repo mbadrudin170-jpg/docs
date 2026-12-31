@@ -8,6 +8,13 @@ metadata:
 
 # Panduan Pembuatan Skill
 
+## Pemicu penggunaan
+
+- Pengguna ingin membuat skill baru.
+- Pengguna ingin memperbarui skill yang sudah ada.
+- Perlu memutuskan apakah pengetahuan baru memerlukan skill baru atau cukup masuk ke skill yang sudah ada.
+- Perlu meninjau apakah skill sudah konsisten dengan standar ini.
+
 ## Tujuan
 
 Menjamin skill memiliki format, nama, dan struktur konsisten agar mudah ditemukan, dimuat, dan digunakan sesuai topik.
@@ -88,9 +95,7 @@ Setiap file `SKILL.md` harus diawali frontmatter YAML yang valid. `name` dan `de
 ```yaml
 ---
 name: nama-skill
-description: >-
-  Deskripsi detail yang menjelaskan tujuan, pemicu konkret, cakupan pekerjaan,
-  hasil yang dipandu, prasyarat, dan batas penggunaan skill.
+description: Deskripsi detail yang menjelaskan tujuan, pemicu konkret, cakupan pekerjaan, hasil yang dipandu, prasyarat, dan batas penggunaan skill.
 metadata:
   scope: global
   category: skill-management
@@ -113,13 +118,11 @@ Field `description` harus berupa string YAML yang valid. Scalar terlipat (`>-`) 
 Setiap skill harus mencakup (bahasa Indonesia):
 
 1. `# <Judul Skill>` — judul sesuai nama skill
-2. `## Tujuan` — tujuan singkat penggunaan skill
-3. `## Format yang dipakai` (opsional) — format file atau pola hasil
-4. `## Pola` (opsional) — contoh kode/pola
-5. `## Langkah` — langkah-langkah penggunaan skill
-6. `## Pemicu penggunaan` — kondisi kapan skill dipanggil
-7. `## Yang tidak dilakukan` — hal dilarang dalam skill
-8. `## Aturan wajib` — aturan keras harus dipatuhi
+2. `## Pemicu penggunaan` — kondisi kapan skill dipanggil
+3. `## Tujuan` — tujuan singkat penggunaan skill
+4. `## Langkah` — langkah-langkah penggunaan skill
+5. `## Yang tidak dilakukan` — hal dilarang dalam skill
+6. `## Aturan wajib` — aturan keras harus dipatuhi
 
 ## Pendaftaran ke skill_index
 
@@ -144,13 +147,6 @@ Format entri: `- `nama-skill` — <deskripsi lengkap yang sama dengan frontmatte
 7. Setiap kali membuat, memperbarui, menghapus, memindahkan, mengganti nama, atau mengubah metadata skill (termasuk sinkronisasi `skill_index`), perbarui indeks yang sesuai.
 8. Cakupan skill mengikuti `metadata.scope`: `global` untuk semua aktivitas lintas framework, `global-code` untuk pekerjaan pemrograman lintas teknologi, `flutter` untuk pekerjaan Flutter, dan `react_expo` untuk pekerjaan React Native Expo. Scope domain/teknologi lain hanya boleh ditambahkan bersama folder dan indeksnya. Skill dilarang dikhususkan untuk satu repo; nilai repo hanya boleh contoh terpasang yang dilabeli jelas dan didampingi pola umum.
 9. Sebelum membuat skill baru, periksa kepemilikan topik pada seluruh indeks dan frontmatter skill relevan (termasuk pasangan global dan teknologi pendamping, skill area pendukung). Bila topik sudah ada pemiliknya, perbarui pemiliknya dan jangan buat skill baru yang menumpang tindih.
-
-## Pemicu penggunaan
-
-- Pengguna ingin membuat skill baru.
-- Pengguna ingin memperbarui skill yang sudah ada.
-- Perlu memutuskan apakah pengetahuan baru memerlukan skill baru atau cukup masuk ke skill yang sudah ada.
-- Perlu meninjau apakah skill sudah konsisten dengan standar ini.
 
 ## Yang tidak dilakukan
 
