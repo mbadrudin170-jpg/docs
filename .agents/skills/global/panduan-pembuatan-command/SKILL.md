@@ -34,9 +34,6 @@ Dokumentasi resmi Kilo saat ini mencantumkan field berikut:
 | ------------- | ------------------------------------------------------------------ |
 | `description` | Deskripsi yang tampil pada pemilih command.                        |
 | `agent`       | Agent yang digunakan ketika command dipanggil.                     |
-| `model`       | Override model untuk command.                                      |
-| `variant`     | Override reasoning variant; hanya berlaku jika model mendukungnya. |
-| `subtask`     | Jika `true`, command dijalankan sebagai sesi sub-agent.            |
 
 Gunakan hanya field yang didokumentasikan atau yang telah diverifikasi pada versi Kilo aktual. Jangan menambahkan `name`, `argument-hint`, atau field khusus Claude/Cline hanya karena digunakan oleh sistem lain. Identitas command berasal dari nama file, bukan field `name`. Jangan menebak nilai `agent`, model, atau variant; pastikan tersedia pada konfigurasi/runtime yang digunakan. Bila tidak memerlukan override, hilangkan field terkait.
 
@@ -98,26 +95,6 @@ Jika command perlu menerima input pengguna, tulis instruksi agar agent memeriksa
 10. Pastikan file berada di sumber kanonik. Uji pemanggilan aktual bila runtime tersedia; jika hanya dapat memeriksa isi/YAML/path, laporkan sebagai validasi statis, bukan uji runtime.
 11. Setelah perubahan, sinkronkan mirror sesuai pemetaan repository dan verifikasi isi setiap pasangan sumber-salinan. Jangan mengedit mirror sebagai sumber utama.
 12. Laporkan file, cara pemanggilan, perubahan, pemeriksaan, hasil uji, dan keterbatasan.
-
-## Sinkronisasi repository docs
-
-Untuk command pada repository `mbadrudin170-jpg/docs`, sumber kanonik berada di `.kilo2/commands/`. Pemetaan mirror:
-
-- `.kilo2/commands/` → `.kilo/commands/` untuk runtime Kilo.
-
-## Diagnosis kegagalan
-
-Ambil pesan error lengkap dan tentukan kategori masalah:
-
-- **Command tidak ditemukan:** periksa direktori runtime, mirror, nama file, ekstensi, symlink, dan permission sumber Markdown.
-- **Command tidak tampil di picker:** periksa `description`, YAML, lokasi, dan dukungan versi.
-- **Frontmatter gagal diparse:** periksa delimiter, indentasi, tipe YAML, key ganda, dan karakter khusus.
-- **Agent/model/variant salah:** periksa nilai frontmatter, ketersediaan agent/model, dukungan variant, serta override konfigurasi.
-- **Input tidak terbaca:** periksa cara input diberikan dan jangan mengasumsikan placeholder yang tidak didukung.
-- **Akses ditolak:** periksa permission agent, `markdown_source`, sumber eksternal, dan batas workspace.
-- **Hasil tidak sesuai:** periksa urutan instruksi, prasyarat, konteks, konflik aturan, dan bukti yang dipakai agent.
-
-Perbaiki akar masalah dan uji ulang. Jangan menghapus frontmatter, permission, validasi, atau batas keamanan sebagai jalan pintas.
 
 ## Jangan dilakukan
 
