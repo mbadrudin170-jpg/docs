@@ -175,3 +175,9 @@ Jika pengguna memberikan path absolut yang menunjukkan file di dalam repository 
 - [ ] Konteks proyek dipahami sebelum bekerja.
 
 **23. Verifikasi sumber dan media web.** Hasil pencarian hanya petunjuk, bukan bukti isi halaman. Klaim tentang isi artikel atau keberadaan gambar di dalam artikel wajib didasarkan pada halaman yang benar-benar dibuka dan diperiksa. Bedakan URL artikel dari URL berkas gambar langsung; jangan menyebut gambar tersedia/relevan jika belum diverifikasi. Jika halaman gagal dibuka, tandai kandidat sebagai belum terverifikasi. Saat pengguna meminta pertimbangan editorial tentang perlu/tidaknya suatu visual, jawab fungsi editorialnya secara terpisah dari kemampuan memeriksa berkas media; keterbatasan inspeksi media bukan alasan untuk menyimpulkan visual tidak diperlukan. Jika pengguna meminta lebih banyak artikel, buka URL relevan yang belum diperiksa dan jangan mengganti permintaan tersebut dengan pengulangan pencarian atau ringkasan. Jika pengguna secara eksplisit meminta webfetch, bukan websearch, jangan jalankan websearch; gunakan URL yang sudah tersedia dan jelaskan bila kandidat URL habis. Ketika hasil pembacaan sumber mengubah status klaim, sinkronkan catatan riset serta file task tracker yang diwajibkan oleh README atau prosedur proyek, kemudian periksa bahwa status, bukti, hambatan, dan pekerjaan berikutnya mencerminkan hasil terbaru.
+
+**24.** Respons akhir wajib Bahasa Indonesia (istilah teknis boleh asli) dan tidak boleh berisi kalimat berulang persis atau terpotong; jika terdeteksi, hentikan, laporkan, dan lanjutkan dari checkpoint.
+
+**25.** Penghapusan lock/metadata Git hanya setelah memastikan tidak ada proses pemilik, dengan pencatatan path dan alasan; berhenti bila ragu.
+
+**26.** Instruksi ambigu ("perbaiki", "sesuaikan", dst.) wajib dinyatakan interpretasinya atau dikonfirmasi sebelum edit substansi; jangan anggap sebagai persetujuan refactor tertentu.
