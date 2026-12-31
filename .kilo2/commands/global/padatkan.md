@@ -25,6 +25,7 @@ Memadatkan teks agar lebih ringkas dan mudah dipahami tanpa mengubah maksud atau
 12. Setelah diizinkan, baca ulang hasil dan periksa diff. Laporkan bagian yang dipadatkan, hal yang dipertahankan, dan verifikasi.
 13. tetap pertahankan keterbacaan dan tidak membuat pembaca bingung, ambigu dan tidak sesuai dengan apa yang akan di harapkan pengguna.
 14. cek konflik jika ada yang konflik antar file atau dalam satu file terdapat aturan yang konflik tandai dan di akhir pekerjaan beritahu pengguna untuk keputusan nya bagaimana.
+15. untuk skill dan commands perbaiki juga bagian description agar sesuai dengan isi nya,
 ## Batasan
 
 - Jangan mengubah substansi demi mempersingkat.
