@@ -22,7 +22,7 @@ Memadatkan teks agar lebih ringkas dan mudah dipahami tanpa mengubah maksud atau
 9. Setelah diizinkan, baca ulang hasil dan periksa diff. Laporkan bagian yang dipadatkan, yang dipertahankan, dan verifikasi. Pertahankan keterbacaan; hindari kebingungan, ambigu, dan ketidakcocokan dengan ekspektasi pengguna.
 10. Untuk skill dan commands, perbaiki bagian description agar sesuai dengan isi. Jika command, baca skill mengenai pembuatan command agar sesuai dengan aturan yang berlaku; begitu pula dengan file skill dan aturan.
 11. sekalian susun agar isifile nya itu mudah di rawat dan di baca.
-
+12. jika user memilih folder maka semua file di folder itu yang harus di padatkan.
 ## Batasan
 
 - Jangan mengubah substansi demi mempersingkat.q
