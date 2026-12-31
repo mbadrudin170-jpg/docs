@@ -21,10 +21,11 @@ Memadatkan teks agar lebih ringkas dan mudah dipahami tanpa mengubah maksud atau
 8. Bandingkan hasil dengan sumber. Pastikan tidak ada informasi penting hilang dan tidak ada aturan/asumsi/fakta/keputusan baru. Jika ada ambiguitas yang dapat mengubah makna, hentikan dan diskusikan dengan pengguna.
 9. Setelah diizinkan, baca ulang hasil dan periksa diff. Laporkan bagian yang dipadatkan, yang dipertahankan, dan verifikasi. Pertahankan keterbacaan; hindari kebingungan, ambigu, dan ketidakcocokan dengan ekspektasi pengguna.
 10. Untuk skill dan commands, perbaiki bagian description agar sesuai dengan isi. Jika command, baca skill mengenai pembuatan command agar sesuai dengan aturan yang berlaku; begitu pula dengan file skill dan aturan.
+11. sekalian susun agar isifile nya itu mudah di rawat dan di baca.
 
 ## Batasan
 
-- Jangan mengubah substansi demi mempersingkat.
+- Jangan mengubah substansi demi mempersingkat.q
 - Jangan menghapus syarat, pengecualian, larangan, peringatan, langkah verifikasi.
 - Jangan menghapus contoh, tabel, referensi, path, atau perintah yang masih dibutuhkan.
 - Jangan mengubah tingkat ketegasan instruksi.
