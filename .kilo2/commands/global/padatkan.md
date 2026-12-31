@@ -26,6 +26,7 @@ Memadatkan teks agar lebih ringkas dan mudah dipahami tanpa mengubah maksud atau
 13. tetap pertahankan keterbacaan dan tidak membuat pembaca bingung, ambigu dan tidak sesuai dengan apa yang akan di harapkan pengguna.
 14. cek konflik jika ada yang konflik antar file atau dalam satu file terdapat aturan yang konflik tandai dan di akhir pekerjaan beritahu pengguna untuk keputusan nya bagaimana.
 15. untuk skill dan commands perbaiki juga bagian description agar sesuai dengan isi nya,
+16. cek juga konflik antar file, jika anada sedang mengerjakan pemadataan pada suatu file cek juga apakah ada yang konflik salah satu aturan  dengan file file lain, misal nya di file command, kill atau aturan yang ada.
 ## Batasan
 
 - Jangan mengubah substansi demi mempersingkat.
