@@ -30,10 +30,10 @@ Frontmatter bersifat opsional. Jika digunakan, letakkan di awal file dan batasi 
 
 Dokumentasi resmi Kilo saat ini mencantumkan field berikut:
 
-| Field         | Fungsi                                                             |
-| ------------- | ------------------------------------------------------------------ |
-| `description` | Deskripsi yang tampil pada pemilih command.                        |
-| `agent`       | Agent yang digunakan ketika command dipanggil.                     |
+| Field         | Fungsi                                         |
+| ------------- | ---------------------------------------------- |
+| `description` | Deskripsi yang tampil pada pemilih command.    |
+| `agent`       | Agent yang digunakan ketika command dipanggil. |
 
 Gunakan hanya field yang didokumentasikan atau yang telah diverifikasi pada versi Kilo aktual. Jangan menambahkan `name`, `argument-hint`, atau field khusus Claude/Cline hanya karena digunakan oleh sistem lain. Identitas command berasal dari nama file, bukan field `name`. Jangan menebak nilai `agent`, model, atau variant; pastikan tersedia pada konfigurasi/runtime yang digunakan. Bila tidak memerlukan override, hilangkan field terkait.
 
