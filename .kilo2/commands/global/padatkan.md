@@ -11,7 +11,7 @@ Memadatkan teks agar lebih ringkas dan mudah dipahami tanpa mengubah maksud atau
 
 ## Langkah kerja
 
-1. Baca `AGENTS.md` dan patuhi semua perintah untuk sesi ini.
+1. Baca `AGENTS.md` dan patuhi semua perintah untuk sesi ini dan wajib baca skill yang relevan.
 2. Tanyakan file target kepada pengguna; jangan memadatkan tanpa pilihan.
 3. Baca target utuh. Baca sumber terkait bila perlu.
 4. Muat skill `pemadatan-informasi` dan ikuti seluruh ketentuannya.
@@ -23,6 +23,7 @@ Memadatkan teks agar lebih ringkas dan mudah dipahami tanpa mengubah maksud atau
 10. Untuk skill dan commands, perbaiki bagian description agar sesuai dengan isi. Jika command, baca skill mengenai pembuatan command agar sesuai dengan aturan yang berlaku; begitu pula dengan file skill dan aturan.
 11. sekalian susun agar isifile nya itu mudah di rawat dan di baca.
 12. jika user memilih folder maka semua file di folder itu yang harus di padatkan.
+13. sekalian perbarui bagian `description` nya juga untuk file file target tersebut.
 ## Batasan
 
 - Jangan mengubah substansi demi mempersingkat.q
