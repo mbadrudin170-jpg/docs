@@ -15,7 +15,7 @@ Memadatkan teks agar lebih ringkas dan mudah dipahami tanpa mengubah maksud atau
 2. Tanyakan file target kepada pengguna; jangan memadatkan tanpa pilihan.
 3. Baca target utuh. Baca sumber terkait bila diperlukan.
 4. Muat skill `pemadatan-informasi` dan ikuti seluruh ketentuannya.
-5. Pahami tujuan, pembaca, fungsi bagian, dan tingkat rincia
+5. Pahami tujuan, pembaca, fungsi bagian, dan tingkat rincian.
 6. Petakkan maksud, fakta, syarat, batasan, larangan, pengecualian, urutan, contoh, istilah, path, perintah, tautan, kriteria verifikasi.
 7. Identifikasi pengulangan dan kalimat bertele-tele. Padatkan tanpa mengubah cakupan, ketegasan, atau hubungan antar-informasi.
 8. Pertahankan struktur yang berguna. Gabungkan butir hanya jika maksud dan kondisi sama.
