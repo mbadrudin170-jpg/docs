@@ -181,3 +181,5 @@ Jika pengguna memberikan path absolut yang menunjukkan file di dalam repository 
 **25.** Penghapusan lock/metadata Git hanya setelah memastikan tidak ada proses pemilik, dengan pencatatan path dan alasan; berhenti bila ragu.
 
 **26.** Instruksi ambigu ("perbaiki", "sesuaikan", dst.) wajib dinyatakan interpretasinya atau dikonfirmasi sebelum edit substansi; jangan anggap sebagai persetujuan refactor tertentu.
+
+**27.** Saat menyentuh penataan, pemadatan, konsistensi, atau pemeliharaan file teks di repository, wajib memuat dan membaca `.agents/skills/standar-kualitas-file/SKILL.md` sebelum edit; ikuti aturan dan pengecualiannya. Jika path itu tidak tersedia, cari salinan skill yang setara di `.agents/skills/global/` atau laporkan path yang tidak ditemukan; jangan menebak isi skill.
