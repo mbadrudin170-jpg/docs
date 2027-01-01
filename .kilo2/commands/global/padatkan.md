@@ -27,7 +27,7 @@ Memadatkan teks agar lebih ringkas dan mudah dipahami tanpa mengubah maksud atau
 
 ## Batasan
 
-- Jangan mengubah substansi demi mempersingkat.q
+- Jangan mengubah substansi demi mempersingkat.
 - Jangan menghapus syarat, pengecualian, larangan, peringatan, langkah verifikasi.
 - Jangan menghapus contoh, tabel, referensi, path, atau perintah yang masih dibutuhkan.
 - Jangan mengubah tingkat ketegasan instruksi.

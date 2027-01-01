@@ -23,7 +23,7 @@ Urutan wajib sebelum analisis, pencarian, pengeditan, atau tindakan lain.
 
 **3.** Setelah mengerjakan file kode, jalankan gerbang selesai: Flutter `flutter analyze`; Expo `npx prettier --write <file>` → `npx prettier --check <file>` → `npx eslint && npx tsc --noEmit` (Prettier setelah edit terakhir dan sebelum ESLint/TypeScript). Cakupan: hanya file TS/JS/TSX/JSX/JSON/YAML konfigurasi yang benar-benar diubah dan didukung Prettier (dari status/diff Git root + submodule); kecualikan generate, `node_modules`, `referensi_github`, lockfile, salinan sinkronisasi; jangan format seluruh repo. Belum selesai bila Prettier gagal, `--check` melaporkan file belum rapi, atau Prettier tidak tersedia; laporkan penyebab + file. Laporan akhir Expo wajib: file diformat, hasil `--check`, analisis.
 
-**4.** Pelihara memori sesuai cakupan (`.agents/skills/global/memori/SKILL.md`): lintas repo di `MEMORI.md` root `docs`; spesifik proyek di `memori/repos/<nama-repo>.md`. Satu paragraf per section, tanpa tanggal di isi, penanda WIB di atas. Pertahankan informasi lama; jangan pindahkan/ringkas massal tanpa audit fakta.
+**4.** Pelihara memori sesuai cakupan (`.agents/skills/memori/SKILL.md`): lintas repo di `MEMORI.md` root `docs`; spesifik proyek di `memori/repos/<nama-repo>.md`. Satu paragraf per section, tanpa tanggal di isi, penanda WIB di atas. Pertahankan informasi lama; jangan pindahkan/ringkas massal tanpa audit fakta.
 
 **5.** Baca seluruh file di `.agents/rules` terlebih dahulu, patuhi semua aturan.
 
@@ -49,13 +49,13 @@ Urutan wajib sebelum analisis, pencarian, pengeditan, atau tindakan lain.
 
 **16.** Baca file `referensi_github` untuk meningkatkan proyek.
 
-**17.** Patuhi `.agents/rules/build_hanya_github_actions.md`: dilarang build lokal dan memicu GitHub Actions. Commit/push eksplisit pengguna boleh (efek samping workflow otomatis diterima, jangan minta persetujuan ulang bila trigger terverifikasi).
+**17.** Patuhi `docs/.agents/rules/code/build_hanya_github_actions.md`: dilarang build lokal dan memicu GitHub Actions. Commit/push eksplisit pengguna boleh (efek samping workflow otomatis diterima, jangan minta persetujuan ulang bila trigger terverifikasi).
 
 **18.** Gunakan alat pengeditan bawaan Kilo (`edit`, `apply_patch`, `write`) untuk setiap perubahan kode. Dilarang Python/skrip/terminal sebagai pengganti; alternatif hanya setelah persetujuan eksplisit pengguna.
 
-**19.** Setiap perubahan perilaku kode wajib log debug menelusuri alur sumber → pemakai. (`.agents/skills/global/panduan-log/SKILL.md`)
+**19.** Setiap perubahan perilaku kode wajib log debug menelusuri alur sumber → pemakai. (`docs/.agents/skills/code/global-code/panduan-log/SKILL.md`)
 
-**22.** Kode Kotlin/Java baru/diubah modul native wajib log dan teruskan ke TypeScript. (panduan-log + `expo-modules-native-integration`)
+**22.** Kode Kotlin/Java baru/diubah modul native wajib log dan teruskan ke TypeScript. (panduan-log)
 
 **20.** Instruksi turunan (command/skill/prompt/snippet/config) wajib selaras aturan global/proyek; jangan longgorkan/batalkan. Konflik → telusuri semua sumber, perbaiki konsisten. Instruksi eksplisit terbaru pengguna berlaku ruang lingkup permintaan.
 
@@ -111,7 +111,7 @@ Laporan akhir wajib menyebutkan skill yang dimuat dan diterapkan (atau tidak ada
 
 ## Integritas Linter dan Static Analysis
 
-Normatif: `.agents/rules/integritas_linter.md`; prosedur/laporan: skill `.agents/skills/global/penanganan-linter/SKILL.md`.
+Normatif: `docs/.agents/rules/code/integritas_linter.md`; prosedur/laporan: skill `docs/.agents/skills/code/global-code/penanganan-linter/SKILL.md`.
 
 Linter/analyzer/formatter/type checker menjaga kualitas, konsistensi, keselamatan kode. Tujuan: perbaiki kode agar memenuhi aturan, jangan ubah/matikan aturan agar pemeriksaan terlihat berhasil.
 
